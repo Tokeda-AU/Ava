@@ -1,5 +1,5 @@
-const CACHE_NAME = "lb-pwa-v5";
-const CORE_ASSETS = [
+const CACHE_NAME = "lb-pwa-v7";
+const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
@@ -10,63 +10,97 @@ const CORE_ASSETS = [
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_ASSETS))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS)).catch(() => {})
   );
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    )
   );
+  self.clients.claim();
 });
+
+function fetchWithTimeout(req, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timeout")), ms);
+    fetch(req).then(res => {
+      clearTimeout(timer);
+      resolve(res);
+    }, err => {
+      clearTimeout(timer);
+      reject(err);
+    });
+  });
+}
 
 self.addEventListener("fetch", event => {
   const req = event.request;
   if (req.method !== "GET") return;
-
   const url = new URL(req.url);
-  // Не перехватываем запросы к облачным API Firebase, Мосбирже и календарю
-  const bypassHosts = [
-    "firestore.googleapis.com",
-    "identitytoolkit.googleapis.com",
-    "securetoken.googleapis.com",
-    "firebaseinstallations.googleapis.com",
-    "iss.moex.com",
-    "xmlcalendar.ru"
-  ];
-  if (bypassHosts.some(h => url.hostname.includes(h))) return;
 
-  // Для HTML и скриптов используем Network-First (всегда свежее при наличии сети, офлайн из кэша)
-  if (req.mode === "navigate" || url.pathname.endsWith(".html") || url.hostname.includes("gstatic.com")) {
+  // Никогда не кэшируем живые API Firebase / Google Auth / Мосбиржу / календарь
+  if (
+    url.hostname.includes("firestore.googleapis.com") ||
+    url.hostname.includes("identitytoolkit.googleapis.com") ||
+    url.hostname.includes("securetoken.googleapis.com") ||
+    url.hostname.includes("iss.moex.com") ||
+    url.hostname.includes("xmlcalendar.ru")
+  ) {
+    return;
+  }
+
+  // Версионные SDK Firebase (gstatic.com) — строго Cache-First для мгновенного старта на телефоне!
+  if (url.hostname.includes("gstatic.com")) {
     event.respondWith(
-      fetch(req)
-        .then(resp => {
-          if (resp && (resp.status === 200 || resp.type === "opaque")) {
-            const copy = resp.clone();
-            caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+      caches.match(req).then(cached => {
+        if (cached) return cached;
+        return fetch(req).then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(req, copy)).catch(() => {});
           }
-          return resp;
-        })
-        .catch(() => caches.match(req).then(cached => cached || caches.match("./index.html")))
+          return res;
+        });
+      })
     );
     return;
   }
 
-  // Для иконок и манифеста — Cache-First с фоновым обновлением
-  event.respondWith(
-    caches.match(req).then(cached => {
-      const fetchPromise = fetch(req).then(resp => {
-        if (resp && resp.status === 200) {
-          const copy = resp.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
-        }
-        return resp;
-      }).catch(() => cached);
-      return cached || fetchPromise;
-    })
-  );
+  // index.html и навигация: Network-First с жёстким таймаутом 2.5с (если сеть/VPN тормозит — открываем сразу из кэша!)
+  if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html")) {
+    event.respondWith(
+      fetchWithTimeout(new Request(req, { cache: "no-cache" }), 2500)
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match("./index.html").then(c => c || caches.match(req))
+        )
+    );
+    return;
+  }
+
+  // Остальные статические файлы (манифест, иконки): Stale-While-Revalidate (мгновенно из кэша + тихое обновление)
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.match(req).then(cached => {
+        const netFetch = fetch(req).then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        }).catch(() => cached);
+        return cached || netFetch;
+      })
+    );
+  }
 });
