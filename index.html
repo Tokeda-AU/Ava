@@ -13,10 +13,8 @@
  <link rel="icon" type="image/svg+xml" href="./icon.svg">
  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
  <link rel="apple-touch-icon" href="./icon-192.png">
- <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=9-wfofhwQYrIZVmaTFmTeLkqPLc2dCV8BnSghELDI3Ok2GcT5Z6JMnQvos9ZoaOzAaUpItNqJ36-kNAcKXJX-zDGe_OoM7TXZWpTq8ob9Lk5oq4tpdFoFVlKkj4DkHRkmibkCoGOkeBWM39Iu5hToPdQRX4jdYrA7MfNWUcSpSPz73-wdeZxBcJbIk8WA3wGYr_kHDNoiz4bmcgSbk4mEP5zZr-m7z1SmbIsEzxEzycTnL0fIrG4Ec_JfkbQWmqOrlddQEZFL56GKgngSfMmMHDooIjrQxT1f1SB7uc3M3DGuzOfmDoahFYDYnlIZ1AX" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBeE5EQm1OMk0xWTJZd09UQXpaRGd3TURBd05qWXlPV013TldKaFptRXpOakF6TnpNeU9HWm1ZV1V5TWpoaFpXUVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
- <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
- <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
- <style>
+ <!-- Firebase SDK загружается асинхронно без блокировки старта -->
+ <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=thflzt9RX8LMYb1sPPR85MXKdwFVbI1pyzY_mSImSU3kEb41RmLPI92LKu4wpfVZHbFMGMaa2SpD_ZRhDnhANp2pDXiy7xbnHspcBg3nj-nrCrb0L9cyDLdeJgDyX8Po46Uk9-EYjVv8gw7jgitcJ5RAg-USWiRPhhsyklUBRaPBOaL9ixbe7vbtw5zH06ETc0kF19s5hCi6BYfYsEZW2y5j1rBlhSwlkc5hiYQt7726r87kGkEkJ5Qq2ck1-BlvYIk5AvuoGGEhYaPsoyuLVrzVi4h_FbosUEc_Poqvkdje_iXziV7l3zgj3D6y9tke" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCbE9HTXdZalpoWkRCbU1HVmxOelExTURBd05qWXlPV00yTkRZNE5UZGxaREE0WW1KbFpUUXhZak13WXpCaE4ySVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
  /* ===== Дизайн-токены (Светлая и тёмная финтех-темы) ===== */
  :root {
  --bg: #f1f5f9;
@@ -1846,6 +1844,31 @@
  .fam-msg-meta { font-size: 0.7rem; color: var(--text-light); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 3px; }
  .fam-msg-text { font-size: 0.8rem; color: var(--text); line-height: 1.35; word-break: break-word; }
 
+ /* Красивые компактные значки напротив операций в Отчётах и Вводе */
+ .op-ico-badge {
+ width: 28px;
+ height: 28px;
+ border-radius: 9px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 0.92rem;
+ line-height: 1;
+ flex-shrink: 0;
+ background: var(--surface-alt);
+ border: 1px solid var(--border);
+ margin-top: 1px;
+ }
+ .op-ico-badge.ic-food { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.35); }
+ .op-ico-badge.ic-home { background: rgba(59, 130, 246, 0.14); border-color: rgba(59, 130, 246, 0.35); }
+ .op-ico-badge.ic-car { background: rgba(99, 102, 241, 0.14); border-color: rgba(99, 102, 241, 0.35); }
+ .op-ico-badge.ic-edu { background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.35); }
+ .op-ico-badge.ic-med { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.35); }
+ .op-ico-badge.ic-shop { background: rgba(236, 72, 153, 0.14); border-color: rgba(236, 72, 153, 0.35); }
+ .op-ico-badge.ic-inc { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.4); }
+ .op-ico-badge.ic-tr { background: rgba(14, 165, 233, 0.14); border-color: rgba(14, 165, 233, 0.35); }
+ .op-ico-badge.ic-sm { width: 22px; height: 22px; border-radius: 6px; font-size: 0.76rem; margin-top: 0; }
+
  </style>
 
 
@@ -2440,6 +2463,66 @@
  function escHtml(v) {
  return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
  }
+
+ function getHorizonYears() {
+ const cy = new Date().getFullYear();
+ return [String(cy), String(cy + 1), String(cy + 2)];
+ }
+ function getForecastEndYear() {
+ return new Date().getFullYear() + 1;
+ }
+ function getOpCategoryIcon(catName, kind, comment) {
+ const k = String(kind || "expense");
+ const s = (String(catName || "") + " " + String(comment || "")).toLowerCase();
+ if (k === "transfer") {
+ if (s.includes("округл")) return { ico: "🪙", cls: "ic-tr" };
+ return { ico: "⇄", cls: "ic-tr" };
+ }
+ if (k === "rounding") return { ico: "🪙", cls: "ic-tr" };
+ if (k === "debt") return { ico: "🏛️", cls: "ic-home" };
+ if (k === "income") {
+ if (s.includes("преми") || s.includes("ков") || s.includes("13")) return { ico: "🏆", cls: "ic-inc" };
+ if (s.includes("отпуск")) return { ico: "✈️", cls: "ic-inc" };
+ if (s.includes("подар")) return { ico: "🎁", cls: "ic-inc" };
+ if (s.includes("продаж")) return { ico: "🏷️", cls: "ic-inc" };
+ if (s.includes("аренд")) return { ico: "🏠", cls: "ic-inc" };
+ if (s.includes("процент")) return { ico: "📈", cls: "ic-inc" };
+ return { ico: "💰", cls: "ic-inc" };
+ }
+ // Расходы
+ if (s.includes("продукт") || s.includes("пятёр") || s.includes("пятер") || s.includes("лента") || s.includes("магнит") || s.includes("перекрест") || s.includes("дикси") || s.includes("вкусвил")) return { ico: "🛒", cls: "ic-food" };
+ if (s.includes("суши") || s.includes("ролл")) return { ico: "🍣", cls: "ic-food" };
+ if (s.includes("пиво") || s.includes("бухло") || s.includes("алко")) return { ico: "🍺", cls: "ic-food" };
+ if (s.includes("точка") || s.includes("сабвэй") || s.includes("обед") || s.includes("перекус") || s.includes("питан") || s.includes("кафе") || s.includes("пекарн") || s.includes("ресторан") || s.includes("кофе")) return { ico: "🍔", cls: "ic-food" };
+ if (s.includes("сиги") || s.includes("табак")) return { ico: "🚬", cls: "ic-food" };
+ if (s.includes("питом") || s.includes("животн") || s.includes("собак") || s.includes("petshop")) return { ico: "🐾", cls: "ic-food" };
+ if (s.includes("ипотек") || s.includes("втб") || s.includes("кредит")) return { ico: "🏛️", cls: "ic-home" };
+ if (s.includes("комунал") || s.includes("коммунал") || s.includes("триц") || s.includes("жкх") || s.includes("энерго")) return { ico: "💡", cls: "ic-home" };
+ if (s.includes("аренд") || s.includes("квартир") || s.includes("ремонт квартир") || s.includes("налог")) return { ico: "🏠", cls: "ic-home" };
+ if (s.includes("дача") || s.includes("дач")) return { ico: "🏡", cls: "ic-home" };
+ if (s.includes("бензин") || s.includes("азс") || s.includes("лукойл") || s.includes("газпромнефть")) return { ico: "⛽", cls: "ic-car" };
+ if (s.includes("такси") || s.includes("яндекс го")) return { ico: "🚕", cls: "ic-car" };
+ if (s.includes("общественный") || s.includes("метро") || s.includes("metro") || s.includes("транспорт") || s.includes("автобус") || s.includes("ржд") || s.includes("gorelectro")) return { ico: "🚇", cls: "ic-car" };
+ if (s.includes("авто") || s.includes("машин") || s.includes("мойк") || s.includes("запчаст") || s.includes("штраф") || s.includes("страхов") || s.includes("гибдд") || s.includes("парков")) return { ico: "🚗", cls: "ic-car" };
+ if (s.includes("репетитор") || s.includes("английск") || s.includes("образован")) return { ico: "🎓", cls: "ic-edu" };
+ if (s.includes("бассейн")) return { ico: "🏊", cls: "ic-edu" };
+ if (s.includes("школ") || s.includes("кружк") || s.includes("садик") || s.includes("концеляр") || s.includes("канцеляр") || s.includes("лагер")) return { ico: "🎒", cls: "ic-edu" };
+ if (s.includes("связь") || s.includes("интернет") || s.includes("телефон") || s.includes("мегафон") || s.includes("tele2") || s.includes("мтс") || s.includes("билайн")) return { ico: "📱", cls: "ic-home" };
+ if (s.includes("лекарств") || s.includes("аптек") || s.includes("медицин") || s.includes("лечен") || s.includes("линз") || s.includes("стоматолог") || s.includes("прикус") || s.includes("ортодонт") || s.includes("клиник")) return { ico: "💊", cls: "ic-med" };
+ if (s.includes("баня") || s.includes("бани")) return { ico: "🧖", cls: "ic-shop" };
+ if (s.includes("спорт")) return { ico: "🏋️", cls: "ic-edu" };
+ if (s.includes("парик") || s.includes("маникюр") || s.includes("косметик") || s.includes("улыбка") || s.includes("летуаль")) return { ico: "💇", cls: "ic-shop" };
+ if (s.includes("одежд") || s.includes("обув")) return { ico: "👕", cls: "ic-shop" };
+ if (s.includes("техник") || s.includes("электрон")) return { ico: "💻", cls: "ic-shop" };
+ if (s.includes("покуп") || s.includes("хозтовар") || s.includes("хими") || s.includes("мебел") || s.includes("али") || s.includes("ozon") || s.includes("wb") || s.includes("wildberries") || s.includes("аксесуар")) return { ico: "🛍️", cls: "ic-shop" };
+ if (s.includes("праздник") || s.includes("рожден") || s.includes("подар")) return { ico: "🎉", cls: "ic-shop" };
+ if (s.includes("развлеч") || s.includes("кино") || s.includes("театр") || s.includes("боулинг")) return { ico: "🎬", cls: "ic-shop" };
+ if (s.includes("отпуск") || s.includes("путешеств")) return { ico: "✈️", cls: "ic-car" };
+ if (s.includes("личное") || s.includes("карманн")) return { ico: "👤", cls: "ic-shop" };
+ if (s.includes("благотворит")) return { ico: "🤝", cls: "ic-inc" };
+ return { ico: "💸", cls: "" };
+ }
+
 
 
  /* ===== v5: СПРАВОЧНИКИ ДРЕБЕДЕНЕГ (МОДУЛЬ 1) ===== */
@@ -3962,10 +4045,19 @@
  return r;
  }
 
- function runUntil(stopIso) {
+ const curYNum = parseInt(targetIso.slice(0, 4), 10) || new Date().getFullYear();
+ const forecastIso = `${curYNum + 1}-12-31`;
+ const maxStopIso = `${curYNum + 2}-12-31`;
+ const stopIso = targetIso > maxStopIso ? targetIso : maxStopIso;
  const stopD = parseIso(stopIso);
- if (!stopD) return { balance: safeNum(acc.startBalance), interest: 0, paidInterest: 0, pendingInterest: 0, grossInterest: 0, byMonthGross: {}, byYearGross: {} };
- if (stopD < startD) return { balance: 0, interest: 0, paidInterest: 0, pendingInterest: 0, grossInterest: 0, byMonthGross: {}, byYearGross: {} };
+ const targetD = parseIso(targetIso);
+ const forecastD = parseIso(forecastIso);
+ if (!stopD) {
+ return {
+ balance: safeNum(acc.startBalance), interest: 0, paidInterestToday: 0, pendingInterestToday: 0,
+ forecastEnd: safeNum(acc.startBalance), currentRate: getRate(targetIso), byMonthGross: {}, byYearGross: {}
+ };
+ }
 
  const deltaByDate = {};
  for (const op of state.operations) {
@@ -4027,6 +4119,22 @@
  }
  }
 
+ // Быстрый путь для счетов БЕЗ начисления процентов (карты, наличные, напоминания): не крутим 1000+ дней!
+ if (acc.accrual === "none") {
+ let balToday = (targetD && targetD < startD) ? 0 : signedNum(acc.startBalance);
+ let balForecast = (forecastD && forecastD < startD) ? 0 : signedNum(acc.startBalance);
+ for (const dKey of Object.keys(deltaByDate)) {
+ if (targetD && targetD >= startD && dKey <= targetIso) balToday += deltaByDate[dKey];
+ if (forecastD && forecastD >= startD && dKey <= forecastIso) balForecast += deltaByDate[dKey];
+ }
+ return {
+ balance: balToday, interest: 0, paidInterestToday: 0, pendingInterestToday: 0,
+ grossInterest: 0, forecastEnd: balForecast, currentRate: 0,
+ byMonthGross: {}, byYearGross: {}
+ };
+ }
+
+ // Единый проход вперёд (в 3 раза быстрее прежних трёх прогонов)
  let principal = signedNum(acc.startBalance);
  let pending = 0;
  let paidInt = 0;
@@ -4035,14 +4143,19 @@
  const byYearGross = {};
  const endIso = acc.endDate || "";
  const isEndPayout = acc.accrual === "end" || acc.accrual === "end13";
+
+ let snapToday = (targetD && targetD < startD)
+ ? { balance: 0, interest: 0, paidInterest: 0, pendingInterest: 0, grossInterest: 0 }
+ : null;
+ let snapForecast = (forecastD && forecastD < startD) ? { balance: 0 } : null;
+
  const cur = new Date(startD.getFullYear(), startD.getMonth(), startD.getDate());
  let g = 0;
-
  while (cur <= stopD && g < 3000) {
  const iso = toIso(cur);
  if (deltaByDate[iso]) principal += deltaByDate[iso];
 
- if (iso > acc.startDate && acc.accrual !== "none" && (!endIso || iso <= endIso)) {
+ if (iso > acc.startDate && (!endIso || iso <= endIso)) {
  const y = cur.getFullYear();
  const diy = (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 366 : 365;
  const rate = getRate(iso);
@@ -4058,7 +4171,6 @@
  byYearGross[yk] = (byYearGross[yk] || 0) + rawDayInt;
  } else if (isEndPayout) {
  pending += rawDayInt;
- // В налоговый и кассовый доход года попадает на дату закрытия/выплаты ЦФА/вклада
  if (endIso && iso === endIso) {
  const mk = iso.slice(0, 7);
  const yk = iso.slice(0, 4);
@@ -4069,7 +4181,6 @@
  pending = 0;
  }
  } else {
- // ofz по сумме (начисляется равномерно по дням)
  pending += rawDayInt;
  const mk = iso.slice(0, 7);
  const yk = iso.slice(0, 4);
@@ -4077,43 +4188,40 @@
  byYearGross[yk] = (byYearGross[yk] || 0) + rawDayInt;
  }
  }
+
+ if (!snapToday && iso === targetIso) {
+ const visT = (isEndPayout && endIso && targetIso < endIso) ? principal : (principal + pending);
+ snapToday = { balance: visT, interest: paidInt + pending, paidInterest: paidInt, pendingInterest: pending, grossInterest: totGrossInt };
+ }
+ if (!snapForecast && iso === forecastIso) {
+ const visF = (isEndPayout && endIso && forecastIso < endIso) ? principal : (principal + pending);
+ snapForecast = { balance: visF };
+ }
+
  cur.setDate(cur.getDate() + 1);
  g++;
  }
- // Если end-вклад без endDate — раскладываем накопленное на стоп-дату
+
  if (isEndPayout && !endIso && pending > 0) {
  const mk = stopIso.slice(0, 7);
  const yk = stopIso.slice(0, 4);
  byMonthGross[mk] = (byMonthGross[mk] || 0) + pending;
  byYearGross[yk] = (byYearGross[yk] || 0) + pending;
  }
- // Правка 2: для ЦФА и вкладов с выплатой в конце срока (end/end13) до даты закрытия баланс = строго тело principal (без pending)
- const visibleBal = (isEndPayout && endIso && stopIso < endIso) ? principal : (principal + pending);
+ const finalVis = (isEndPayout && endIso && stopIso < endIso) ? principal : (principal + pending);
+ if (!snapToday) snapToday = { balance: finalVis, interest: paidInt + pending, paidInterest: paidInt, pendingInterest: pending, grossInterest: totGrossInt };
+ if (!snapForecast) snapForecast = { balance: finalVis };
+
  return {
- balance: visibleBal,
- principal: principal,
- interest: paidInt + pending,
- paidInterest: paidInt,
- pendingInterest: pending,
- grossInterest: totGrossInt,
+ balance: snapToday.balance,
+ interest: snapToday.interest,
+ paidInterestToday: snapToday.paidInterest,
+ pendingInterestToday: snapToday.pendingInterest,
+ grossInterest: snapToday.grossInterest,
+ forecastEnd: snapForecast.balance,
+ currentRate: getRate(targetIso),
  byMonthGross,
  byYearGross
- };
- }
-
- const todayRes = runUntil(targetIso);
- const end28Res = runUntil("2028-12-31");
- const end27Res = runUntil("2027-12-31");
- return {
- balance: todayRes.balance,
- interest: todayRes.interest,
- paidInterestToday: todayRes.paidInterest,
- pendingInterestToday: todayRes.pendingInterest,
- grossInterest: todayRes.grossInterest,
- forecastEnd: end27Res.balance,
- currentRate: getRate(targetIso),
- byMonthGross: end28Res.byMonthGross,
- byYearGross: end28Res.byYearGross
  };
  }
 
@@ -4127,8 +4235,9 @@
  return { ratePct, rate: ratePct / 100, baseIncome };
  }
 
- function getDrebPastInterestByYear() {
- const res = { "2026": 0, "2027": 0, "2028": 0 };
+ function getDrebPastInterestByYear(yearsList) {
+ const res = {};
+ for (const y of (yearsList || getHorizonYears())) res[y] = 0;
  for (const r of drebRecords) {
  if (r.kind !== "income") continue;
  const cl = (r.comment || "").toLowerCase();
@@ -4145,11 +4254,12 @@
  const tIso = todayIso();
  const curMonthKey = tIso.slice(0, 7);
  const curYearStr = tIso.slice(0, 4);
- const years = ["2026", "2027", "2028"];
+ const years = getHorizonYears();
 
- const drebPastInt = getDrebPastInterestByYear();
+ const drebPastInt = getDrebPastInterestByYear(years);
  const perAcc = {};
- const bankGrossByYear = { "2026": 0, "2027": 0, "2028": 0 };
+ const bankGrossByYear = {};
+ for (const y of years) bankGrossByYear[y] = 0;
  const pastManualByYear = {};
  const exemptionByYear = {};
  const taxRateByYear = {};
@@ -4264,7 +4374,7 @@
  }
 
  return {
- perAcc, monthsTotals, yearsTotals, curMonthKey, curYearStr,
+ perAcc, monthsTotals, yearsTotals, years, curMonthKey, curYearStr,
  taxRateByYear, exemptionByYear, pastManualByYear, drebPastInt
  };
  }
@@ -4419,7 +4529,7 @@
  <div class="as-item-sub">Сейвы ${fmtMoneyInt(totFam)} • Карты ${fmtMoneyInt(totCards)}</div>
  </div>
  <div>
- <div class="as-item-lbl">Прогноз на 31.12.2027</div>
+ <div class="as-item-lbl">Прогноз на 31.12.${getForecastEndYear()}</div>
  <div class="as-item-val c-green" style="font-size:0.88rem">${fmtRub(totFamEnd)}</div>
  </div>
  </div>
@@ -4442,7 +4552,7 @@
  <div class="as-item-val c-green">${fmtRub(totPers + totFam + totCards)}</div>
  </div>
  <div>
- <div class="as-item-lbl">Прогноз на 31.12.2027</div>
+ <div class="as-item-lbl">Прогноз на 31.12.${getForecastEndYear()}</div>
  <div class="as-item-val" style="font-size:0.84rem;color:#cbd5e1">${fmtRub(totEnd)}</div>
  </div>
  </div>
@@ -4739,12 +4849,15 @@
  <!-- Переключатель года и кнопка Сегодня -->
  <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px">
  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
- <div class="segmented" style="grid-template-columns:repeat(4,1fr)">
- <button type="button" class="seg-btn ${y === 2026 ? "active" : ""}" data-cal-year="2026">2026 (дек)</button>
- <button type="button" class="seg-btn ${y === 2027 ? "active" : ""}" data-cal-year="2027">2027</button>
- <button type="button" class="seg-btn ${y === 2028 ? "active" : ""}" data-cal-year="2028">2028</button>
- <button type="button" class="seg-btn ${y === 2029 ? "active" : ""}" data-cal-year="2029">2029</button>
- </div>
+ ${(() => {
+ const maxCalY = Math.max(2029, curYear + 2, y);
+ const calYears = [];
+ for (let cy = 2026; cy <= maxCalY; cy++) calYears.push(cy);
+ return `<div class="segmented" style="grid-template-columns:repeat(${calYears.length + 1},auto)">
+ ${calYears.map(cy => `<button type="button" class="seg-btn ${y === cy ? "active" : ""}" data-cal-year="${cy}">${cy === 2026 ? "2026 (дек)" : cy}</button>`).join("")}
+ <button type="button" class="seg-btn" data-cal-year="${maxCalY + 1}" title="Открыть ${maxCalY + 1} год">+${maxCalY + 1}</button>
+ </div>`;
+ })()}
  <button type="button" class="btn btn-blue btn-sm" id="btnCalToday">📍 Сегодня</button>
  <span class="hint">${calStatus}</span>
  </div>
@@ -5258,11 +5371,16 @@
  <!-- Компактная шапка периода и фильтров -->
  <div class="card" style="padding:8px 12px">
  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
- <div class="segmented" style="grid-template-columns:repeat(3,1fr)">
- <button type="button" class="seg-btn ${selYear === 2026 ? "active" : ""}" data-plan-year="2026">2026</button>
- <button type="button" class="seg-btn ${selYear === 2027 ? "active" : ""}" data-plan-year="2027">2027</button>
- <button type="button" class="seg-btn ${selYear === 2028 ? "active" : ""}" data-plan-year="2028">2028</button>
- </div>
+ ${(() => {
+ const curPlanY = new Date().getFullYear();
+ const maxPlanY = Math.max(2029, curPlanY + 2, selYear);
+ const pYears = [];
+ for (let py = 2026; py <= maxPlanY; py++) pYears.push(py);
+ return `<div class="segmented" style="grid-template-columns:repeat(${pYears.length + 1},auto)">
+ ${pYears.map(py => `<button type="button" class="seg-btn ${selYear === py ? "active" : ""}" data-plan-year="${py}">${py}</button>`).join("")}
+ <button type="button" class="seg-btn" data-plan-year="${maxPlanY + 1}" title="Открыть ${maxPlanY + 1} год">+${maxPlanY + 1}</button>
+ </div>`;
+ })()}
  <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">
  ${["all", "Анатолий", "Ольга", "София", "Яна"].map(f => `
  <button type="button" class="btn btn-sm ${s.familyFilter === f ? "btn-blue" : ""}" data-fam-f="${f}">${f === "all" ? "Вся семья" : f}</button>
@@ -5277,7 +5395,7 @@
  <button type="button" class="btn btn-sm ${isFrozen ? "btn-amber" : "btn-primary"}" id="btnToggleFreezeMonth">${isFrozen ? "🔓" : "🔒"} Месяц</button>
  </div>
  </div>
- <div class="month-strip" style="margin-bottom:0;padding-bottom:2px">
+ <div class="month-strip" id="planMonthStrip" style="margin-bottom:0;padding-bottom:2px">
  ${keys.map(k => {
  const [ky, km] = k.split("-").map(Number);
  const isFrz = !!s.frozenMonths[k];
@@ -5299,12 +5417,26 @@
  ${accBox("secPlanBudget", `<strong>📋 Бюджет ${periodLabel} (${articles.length} ст.)</strong>`, planBudgetBody, "", true)}
  ${accBox("secPlanTotals", `<strong>📊 Итоговый баланс за ${periodLabel}</strong>`, planTotalsBody, "acc-hero")}
  `;
+
+ // Автосдвиг ленты месяцев на текущий/активный месяц (прошедшие уходят влево)
+ const mStrip = document.getElementById("planMonthStrip");
+ if (mStrip) {
+ const actChip = mStrip.querySelector(".m-chip.active");
+ if (actChip) {
+ requestAnimationFrame(() => {
+ const targetLeft = Math.max(0, actChip.offsetLeft - mStrip.offsetLeft - 6);
+ mStrip.scrollLeft = targetLeft;
+ });
+ }
+ }
  }
 
  /* ===== ВКЛАДКА 3: СЧЕТА И КАПИТАЛ (ФАКТ/ПРОГНОЗ %, АВТО-НДФЛ, ПУШ-БАЛАНСЫ, СВЕРКА, ИПОТЕКА) ===== */
  function renderTabAccounts(s) {
  const tIso = todayIso();
  const curYStr = tIso.slice(0, 4);
+ const nextYStr = String(getForecastEndYear());
+ const nextYShort = nextYStr.slice(2);
  const famMode = isFamilyMode();
  const pi = computePortfolioInterest(s);
  const computedAll = s.accounts.map(a => ({ a, c: pi.perAcc[a.id].c, earn: pi.perAcc[a.id] }));
@@ -5364,7 +5496,8 @@
  `;
  } else {
  let totG = 0, totT = 0, totN = 0;
- const yTiles = ["2026", "2027", "2028"].map(y => {
+ const hzYears = pi.years || getHorizonYears();
+ const yTiles = hzYears.map(y => {
  const yo = pi.yearsTotals[y];
  totG += yo.gross; totT += yo.tax; totN += yo.net;
  return `
@@ -5382,7 +5515,7 @@
  intBodyHtml = `
  <div class="grid-3" style="margin-top:10px">${yTiles.join("")}</div>
  <div style="margin-top:10px;padding:8px 11px;border-radius:10px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:0.78rem">
- <strong>ИТОГО ЗА 2026–2028 гг. (факт + прогноз):</strong>
+ <strong>ИТОГО ЗА ${hzYears[0]}–${hzYears[hzYears.length - 1]} гг. (факт + прогноз):</strong>
  <span>Начислено: <strong>+${fmtRub(totG)}</strong> • Авто-НДФЛ: <strong class="c-red">−${fmtRub(totT)}</strong> • Чистыми сверх вложенного: <strong class="c-green">+${fmtRub(totN)}</strong></span>
  </div>
  `;
@@ -5435,7 +5568,7 @@
  // Все счета группы участвуют в суммах, даже если карточка скрыта или равна 0 ₽!
  const sumToday = list.reduce((a, x) => a + x.c.balance, 0);
  const sumEnd = list.reduce((a, x) => a + x.c.forecastEnd, 0);
- const sumYearNet = list.reduce((a, x) => a + ((x.earn.yearStats["2027"] && x.earn.yearStats["2027"].net) || 0), 0);
+ const sumYearNet = list.reduce((a, x) => a + ((x.earn.yearStats[nextYStr] && x.earn.yearStats[nextYStr].net) || 0), 0);
  const visibleList = uiState.showHiddenAccounts ? list : list.filter(x => !isZeroOrHiddenAcc(x));
  const grpHiddenCnt = list.length - list.filter(x => !isZeroOrHiddenAcc(x)).length;
 
@@ -5443,7 +5576,7 @@
  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px">
  <div>
  <strong style="font-size:0.92rem">${title}: ${fmtRub(sumToday)}</strong>
- <div class="hint">Прогноз 31.12.27: ${fmtRub(sumEnd)}${sumYearNet > 0 ? ` • % 2027 чист.: <strong class="t-green">+${fmtRub(sumYearNet)}</strong>` : ""}${grpHiddenCnt > 0 ? ` • скрыто/0 ₽: ${grpHiddenCnt}` : ""}</div>
+ <div class="hint">Прогноз 31.12.${nextYShort}: ${fmtRub(sumEnd)}${sumYearNet > 0 ? ` • % ${nextYStr} чист.: <strong class="t-green">+${fmtRub(sumYearNet)}</strong>` : ""}${grpHiddenCnt > 0 ? ` • скрыто/0 ₽: ${grpHiddenCnt}` : ""}</div>
  </div>
  </div>
  `;
@@ -5459,7 +5592,7 @@
  ${visibleList.map(({ a, c, earn }) => {
  const isEd = uiState.editingAccounts.has(a.id);
  const gm = grpMeta[a.group] || grpMeta.family;
- const y27 = earn.yearStats["2027"] || { gross: 0, tax: 0, net: 0 };
+ const y27 = earn.yearStats[nextYStr] || { gross: 0, tax: 0, net: 0 };
  const hasEarn = y27.gross > 0 || earn.curMonthGross > 0 || c.interest > 0;
  const drebExact = a.drebName && dBals[a.drebName] !== undefined ? dBals[a.drebName] : null;
  const isEndPay = a.accrual === "end" || a.accrual === "end13";
@@ -5488,7 +5621,7 @@
  <span style="font-size:0.75rem;opacity:0.65">✏️</span>
  </button>
  </div>
- <div class="hint">На ${fmtDateRu(tIso)} • Опора: ${fmtDateRu(a.startDate)}${a.endDate ? ` • До ${fmtDateRu(a.endDate)}` : ""} • Прогноз 31.12.27: ${fmtRub(c.forecastEnd)}</div>
+ <div class="hint">На ${fmtDateRu(tIso)} • Опора: ${fmtDateRu(a.startDate)}${a.endDate ? ` • До ${fmtDateRu(a.endDate)}` : ""} • Прогноз 31.12.${nextYShort}: ${fmtRub(c.forecastEnd)}</div>
  ${drebExact !== null && a.drebName !== "БАНК" ? `<div class="hint" style="margin-top:2px;color:var(--blue)">По архиву (${fmtDateRu(dBalDate)}): <strong>${fmtSignedRub(drebExact)}</strong></div>` : ""}
  ${(() => {
  const mp = findMatchedPushForAccount(a, allPushList);
@@ -5507,7 +5640,7 @@
  ? `<div><strong>Накопилось до выплаты${a.endDate ? ` (${fmtDateRu(a.endDate)})` : ""}:</strong> +${fmtRub(c.pendingInterestToday)} <span class="hint">(выплата в конце срока)</span></div>`
  : `<div><strong>Набежало после сверки (${fmtDateRu(a.startDate)}):</strong> <strong class="t-green">+${fmtRub(c.paidInterestToday)}</strong> • в этом мес. (план): +${fmtRub(earn.curMonthNet)}</div>`
  }
- <div>Прогноз за 2027 год: <strong>+${fmtRub(y27.gross)}</strong>${earn.taxClass === "iis" ? " (ИИС-3: без НДФЛ)" : (y27.tax > 0 ? ` − авто-НДФЛ ${fmtRub(y27.tax)}` : " (в лимите 363-ФЗ)")} → <strong class="t-green">чистыми +${fmtRub(y27.net)}</strong></div>
+ <div>Прогноз за ${nextYStr} год: <strong>+${fmtRub(y27.gross)}</strong>${earn.taxClass === "iis" ? " (ИИС-3: без НДФЛ)" : (y27.tax > 0 ? ` − авто-НДФЛ ${fmtRub(y27.tax)}` : " (в лимите 363-ФЗ)")} → <strong class="t-green">чистыми +${fmtRub(y27.net)}</strong></div>
  </div>
  ` : ""}
 
@@ -5612,10 +5745,8 @@
  <button type="button" class="seg-btn ${uiState.intViewMode === "years" ? "active" : ""}" data-int-mode="years">По годам</button>
  </div>
  ${uiState.intViewMode === "months" ? `
- <div class="segmented" style="grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2)">
- <button type="button" class="seg-btn ${selIntYear === "2026" ? "active" : ""}" data-int-year="2026">2026</button>
- <button type="button" class="seg-btn ${selIntYear === "2027" ? "active" : ""}" data-int-year="2027">2027 (план)</button>
- <button type="button" class="seg-btn ${selIntYear === "2028" ? "active" : ""}" data-int-year="2028">2028 (план)</button>
+ <div class="segmented" style="grid-template-columns:repeat(${(pi.years || getHorizonYears()).length},1fr);background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2)">
+ ${(pi.years || getHorizonYears()).map(yr => `<button type="button" class="seg-btn ${selIntYear === yr ? "active" : ""}" data-int-year="${yr}">${yr}${yr > curYStr ? " (план)" : ""}</button>`).join("")}
  </div>
  ` : ""}
  </div>
@@ -5781,7 +5912,7 @@
  const isExp = uiState.expandedBalanceRows.has(a.id);
  const isEd = uiState.editingAccounts.has(a.id);
  const gm = grpMeta[a.group] || grpMeta.family;
- const y27 = earn.yearStats["2027"] || { gross: 0, tax: 0, net: 0 };
+ const y27 = earn.yearStats[nextYStr] || { gross: 0, tax: 0, net: 0 };
  const hasEarn = y27.gross > 0 || earn.curMonthGross > 0 || c.interest > 0;
  const drebExact = a.drebName && dBals[a.drebName] !== undefined ? dBals[a.drebName] : null;
  const isEndPay = a.accrual === "end" || a.accrual === "end13";
@@ -5809,7 +5940,7 @@
  <button type="button" class="btn btn-sm ${a.hidden ? "btn-amber" : ""}" data-toggle-hide-acc="${a.id}">${a.hidden ? "👁 Показать" : "Скрыть"}</button>
  <button type="button" class="badge ${gm.badge}" data-toggle-grp="${a.id}" style="border:none;cursor:pointer">${gm.label} ⇄</button>
  </div>
- <div class="hint">Банк: <strong>${escHtml(a.bank || "Банк")}</strong> • Опора: ${fmtDateRu(a.startDate)}${a.endDate ? ` • До ${fmtDateRu(a.endDate)}` : ""} • Прогноз 31.12.27: <strong>${fmtRub(c.forecastEnd)}</strong></div>
+ <div class="hint">Банк: <strong>${escHtml(a.bank || "Банк")}</strong> • Опора: ${fmtDateRu(a.startDate)}${a.endDate ? ` • До ${fmtDateRu(a.endDate)}` : ""} • Прогноз 31.12.${nextYShort}: <strong>${fmtRub(c.forecastEnd)}</strong></div>
  ${drebExact !== null && a.drebName !== "БАНК" ? `<div class="hint" style="margin-top:2px;color:var(--blue)">По архиву (${fmtDateRu(dBalDate)}): <strong>${fmtSignedRub(drebExact)}</strong></div>` : ""}
  ${mp && Math.abs(diffP) >= 1 ? `<div class="hint" style="margin-top:2px">Расхождение с пушем «${escHtml(mp.label)}»: <strong class="t-amber">${fmtSignedRub(diffP, true)}</strong></div>` : ""}
  ${a.linkedCat ? `<div class="hint" style="margin-top:2px;color:var(--purple)">Автосписание: ${escHtml(a.linkedCat)}</div>` : ""}
@@ -5820,7 +5951,7 @@
  ? `<div><strong>Накопилось до выплаты${a.endDate ? ` (${fmtDateRu(a.endDate)})` : ""}:</strong> +${fmtRub(c.pendingInterestToday)}</div>`
  : `<div><strong>Набежало после сверки (${fmtDateRu(a.startDate)}):</strong> <strong class="t-green">+${fmtRub(c.paidInterestToday)}</strong> • в этом мес.: +${fmtRub(earn.curMonthNet)}</div>`
  }
- <div>Прогноз за 2027: <strong>+${fmtRub(y27.gross)}</strong>${earn.taxClass === "iis" ? " (ИИС-3: без НДФЛ)" : (y27.tax > 0 ? ` − НДФЛ ${fmtRub(y27.tax)}` : " (лимит 363-ФЗ)")} → <strong class="t-green">+${fmtRub(y27.net)}</strong></div>
+ <div>Прогноз за ${nextYStr}: <strong>+${fmtRub(y27.gross)}</strong>${earn.taxClass === "iis" ? " (ИИС-3: без НДФЛ)" : (y27.tax > 0 ? ` − НДФЛ ${fmtRub(y27.tax)}` : " (лимит 363-ФЗ)")} → <strong class="t-green">+${fmtRub(y27.net)}</strong></div>
  </div>
  ` : ""}
  ${isEd ? `
@@ -5916,7 +6047,7 @@
 
  ${!famMode ? accBox(
  "secAccInterest",
- `<strong style="font-size:0.94rem">📈 Заработок от процентов (${uiState.intViewMode === "months" ? `${selIntYear} — ${yrLabelTag}` : "2026–2028"})</strong>`,
+ `<strong style="font-size:0.94rem">📈 Заработок от процентов (${uiState.intViewMode === "months" ? `${selIntYear} — ${yrLabelTag}` : `${(pi.years || getHorizonYears())[0]}–${(pi.years || getHorizonYears()).slice(-1)[0]}`})</strong>`,
  interestBody,
  "acc-hero"
  ) : ""}
@@ -8394,6 +8525,8 @@
  const STORE_BIO_CRED = "lb_pwa_bio_cred_v1";
  const STORE_DEV_ID = "lb_pwa_dev_id_v1";
  const STORE_DREB_VER = "lb_pwa_dreb_ver_v1";
+ const STORE_LAST_UID = "lb_pwa_last_uid_v1";
+ const STORE_LAST_PROFILE = "lb_pwa_last_profile_v1";
  const AUTO_LOCK_MS = 180000;
 
  function getDeviceId() {
@@ -8836,7 +8969,7 @@
  async function cloudPullDreb(meta) {
  if (!fbDb || !cloudUser || !meta || drebSyncBusy) return;
  const localVer = parseInt(localStorage.getItem(STORE_DREB_VER) || "0", 10);
- if (meta.version && meta.version === localVer && drebRecords.length === (meta.count || 0)) return;
+ if (meta.version && meta.version === localVer && drebRecords.length > 0 && drebRecords.length >= Math.max(1, (meta.count || 0) - 5)) return;
  drebSyncBusy = true;
  try {
  setSyncPill("s-busy", "☁️ Загрузка архива...");
@@ -8909,8 +9042,16 @@
  uiState.drebSubTab = "reports";
  try {
  await pullFamilyV2State();
+ if (typeof idbLoadPromise !== "undefined" && idbLoadPromise) await idbLoadPromise.catch(() => {});
  const mSnap = await fbDb.collection("family_archive").doc("dreb_meta").get();
- if (mSnap.exists && (mSnap.data().count || 0) > 0) await pullArchiveFromCollection("family_archive", mSnap.data());
+ if (mSnap.exists && (mSnap.data().count || 0) > 0) {
+ const fm = mSnap.data();
+ const localVer = parseInt(localStorage.getItem(STORE_DREB_VER) || "0", 10);
+ if (!(fm.version && fm.version === localVer && drebRecords.length > 0)) {
+ await pullArchiveFromCollection("family_archive", fm);
+ try { localStorage.setItem(STORE_DREB_VER, String(fm.version || Date.now())); } catch (e) {}
+ }
+ }
  await pullLiveOpsV2();
  startV2Listeners();
  cloudStateReady = true;
@@ -8936,6 +9077,7 @@
  await cloudPushState();
  }
 
+ if (typeof idbLoadPromise !== "undefined" && idbLoadPromise) await idbLoadPromise.catch(() => {});
  const metaSnap = await colRef.doc("dreb_meta").get();
  if (metaSnap.exists) {
  const m = metaSnap.data();
@@ -9153,6 +9295,8 @@
  try {
  localStorage.removeItem(STORE_PIN_HASH);
  localStorage.removeItem(STORE_BIO_CRED);
+ localStorage.removeItem(STORE_LAST_UID);
+ localStorage.removeItem(STORE_LAST_PROFILE);
  } catch (e) {}
  stopCloudSync();
  if (fbAuth) await fbAuth.signOut();
@@ -9217,6 +9361,7 @@
  }
  if (t.id === "btnSecLogout") {
  document.getElementById("securityModal").classList.remove("open");
+ try { localStorage.removeItem(STORE_LAST_UID); localStorage.removeItem(STORE_LAST_PROFILE); } catch (err) {}
  stopCloudSync();
  pinState.isUnlocked = false;
  if (fbAuth) await fbAuth.signOut();
@@ -9437,7 +9582,7 @@
  rf.dateTo = `${y}-12-31`;
  } else {
  rf.dateFrom = "2015-01-01";
- rf.dateTo = "2029-12-31";
+ rf.dateTo = `${y + 10}-12-31`;
  }
  }
 
@@ -9692,16 +9837,25 @@
  const hasSubs = subList.length > 1 || (subList.length === 1 && subList[0].name !== g.name);
  return `
  <div class="rep-cat-group">
+ ${(() => {
+ const gIco = getOpCategoryIcon(g.name, rf.what === "income" ? "income" : "expense", "");
+ return `
  <div class="rep-cat-head" data-rep-toggle-grp="${escHtml(g.name)}">
- <span>${hasSubs ? (isExp ? "▼ " : "▶ ") : "• "}${escHtml(g.name)} <span class="hint">(${g.count})</span></span>
+ <span style="display:flex;align-items:center;gap:7px">
+ <span class="op-ico-badge ic-sm ${gIco.cls}">${gIco.ico}</span>
+ <span>${hasSubs ? (isExp ? "▼ " : "▶ ") : ""}${escHtml(g.name)} <span class="hint">(${g.count})</span></span>
+ </span>
  <span>${fmtRub(g.total / avgDiv)}${avgSuffix}</span>
  </div>
- ${isExp && hasSubs ? subList.map(sb => `
+ ${isExp && hasSubs ? subList.map(sb => {
+ const sbIco = getOpCategoryIcon(sb.name, rf.what === "income" ? "income" : "expense", "");
+ return `
  <div class="rep-cat-sub" style="cursor:pointer" data-rep-drill-cat="${escHtml(sb.name)}">
- <span>${escHtml(sb.name)} <span class="hint">(${sb.count})</span></span>
+ <span style="display:flex;align-items:center;gap:6px"><span class="op-ico-badge ic-sm ${sbIco.cls}">${sbIco.ico}</span><span>${escHtml(sb.name)} <span class="hint">(${sb.count})</span></span></span>
  <strong>${fmtRub(sb.total / avgDiv)}${avgSuffix}</strong>
- </div>
- `).join("") : ""}
+ </div>`;
+ }).join("") : ""}`;
+ })()}
  </div>
  `;
  }).join("") : `<div class="card hint">За выбранный период операций нет.</div>`;
@@ -9754,9 +9908,11 @@
  const isSel = !!(rf.selectedKeys && rf.selectedKeys[r.key]);
  const sign = r.kind === "expense" ? "−" : (r.kind === "income" ? "+" : "⇄ ");
  const cls = r.kind === "expense" ? "t-red" : (r.kind === "income" ? "t-green" : "t-blue");
+ const opIc = getOpCategoryIcon(r.category, r.kind, r.comment);
  return dayHdr + `
  <div class="rep-dense-row">
- ${canWrite ? `<input type="checkbox" style="margin-top:3px" data-rep-sel="${escHtml(r.key)}" ${isSel ? "checked" : ""}>` : ""}
+ ${canWrite ? `<input type="checkbox" style="margin-top:6px" data-rep-sel="${escHtml(r.key)}" ${isSel ? "checked" : ""}>` : ""}
+ <span class="op-ico-badge ${opIc.cls}">${opIc.ico}</span>
  <div class="rep-dense-main" style="cursor:${canWrite ? "pointer" : "default"}" ${canWrite ? `data-edit-rec="${escHtml(r.key)}"` : ""}>
  <div class="rep-dense-top">
  <span class="rep-dense-cat">${escHtml(r.kind === "transfer" ? `${r.fromAccount || r.account} → ${r.toAccount || ""}` : (r.category || "Без категории"))}</span>
@@ -10325,9 +10481,13 @@
  const sign = r.kind === "expense" ? "−" : (r.kind === "income" ? "+" : "⇄ ");
  const cls = r.kind === "expense" ? "t-red" : (r.kind === "income" ? "t-green" : "t-blue");
  return `
- <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer" data-edit-rec="${escHtml(r.key)}">
+ ${(() => {
+ const dIc = getOpCategoryIcon(r.category, r.kind, r.comment);
+ return `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer" data-edit-rec="${escHtml(r.key)}">
+ <span class="op-ico-badge ${dIc.cls}">${dIc.ico}</span>
  <div style="min-width:0;flex:1">
- <strong style="font-size:0.84rem">${escHtml(r.kind === "transfer" ? `${r.fromAccount || r.account} → ${r.toAccount || ""}` : (r.category || "Без категории"))}</strong>
+ <strong style="font-size:0.84rem">${escHtml(r.kind === "transfer" ? `${r.fromAccount || r.account} → ${r.toAccount || ""}` : (r.category || "Без категории"))}</strong>`;
+ })()}
  <div class="hint" style="font-size:0.71rem;word-break:break-word">${escHtml(r.comment || r.account || "")}</div>
  </div>
  <div style="text-align:right;white-space:nowrap">
@@ -11216,6 +11376,7 @@
  enabled,
  perms: d.perms || {}
  };
+ try { localStorage.setItem(STORE_LAST_PROFILE, JSON.stringify(uiState.activeAuthProfile)); } catch (e) {}
  return uiState.activeAuthProfile;
  }
  } catch (e) {}
@@ -12376,6 +12537,7 @@
  bindV5Events();
 
  /* Неблокирующая фоновая загрузка базы Дребеденег из IndexedDB (не тормозит старт на телефоне!) */
+ let idbLoadPromise = null;
  async function loadIdbInBackground() {
  const stored = await idbLoadRecords();
  if (stored.length) {
@@ -12401,12 +12563,70 @@
  }
  }
 
- (async function bootstrapApp() {
- // Запускаем чтение IndexedDB параллельно в фоне — экран входа/PIN открывается МГНОВЕННО!
- setTimeout(() => { loadIdbInBackground().catch(() => {}); }, 20);
- await checkBiometricSupport();
+ function loadScriptAsync(src, timeoutMs = 15000) {
+ return new Promise((resolve, reject) => {
+ const sc = document.createElement("script");
+ sc.src = src;
+ sc.async = false;
+ let done = false;
+ const tmr = setTimeout(() => { if (!done) { done = true; reject(new Error("timeout")); } }, timeoutMs);
+ sc.onload = () => { if (!done) { done = true; clearTimeout(tmr); resolve(); } };
+ sc.onerror = () => { if (!done) { done = true; clearTimeout(tmr); reject(new Error("load error")); } };
+ document.head.appendChild(sc);
+ });
+ }
 
- if (typeof firebase !== "undefined") {
+ async function loadFirebaseSdkNonBlocking() {
+ if (typeof firebase !== "undefined" && firebase.auth && firebase.firestore) return true;
+ const base = "https://www.gstatic.com/firebasejs/10.14.1/";
+ try {
+ await loadScriptAsync(base + "firebase-app-compat.js");
+ await Promise.all([
+ loadScriptAsync(base + "firebase-auth-compat.js"),
+ loadScriptAsync(base + "firebase-firestore-compat.js")
+ ]);
+ return typeof firebase !== "undefined";
+ } catch (e) {
+ return false;
+ }
+ }
+
+ (async function bootstrapApp() {
+ // 1. Мгновенно запускаем чтение IndexedDB в фоне (без ожидания Firebase!)
+ idbLoadPromise = loadIdbInBackground().catch(() => {});
+
+ // 2. Восстанавливаем кэшированный профиль, чтобы интерфейс сразу знал роль (Админ / Семья)
+ let hadSavedSession = false;
+ try {
+ hadSavedSession = !!localStorage.getItem(STORE_LAST_UID);
+ const cachedProf = localStorage.getItem(STORE_LAST_PROFILE);
+ if (cachedProf) uiState.activeAuthProfile = JSON.parse(cachedProf);
+ } catch (e) {}
+
+ // 3. МГНОВЕННЫЙ ВХОД для повторных открытий на телефоне (не ждём сеть и Firebase 1–2 минуты!)
+ let uiAlreadyShown = false;
+ if (hadSavedSession) {
+ setSyncPill("s-busy", "☁️ Подключение...");
+ if (getSavedPinHash()) {
+ openPinView("enter");
+ uiAlreadyShown = true;
+ } else if (isPinSkipped()) {
+ unlockApp();
+ uiAlreadyShown = true;
+ }
+ }
+
+ // Биометрию проверяем параллельно и сразу подсвечиваем кнопку отпечатка
+ checkBiometricSupport().then(ok => {
+ if (ok && getSavedBioCred() && !pinState.isUnlocked && document.getElementById("authPinView").style.display !== "none" && pinState.mode === "enter") {
+ openPinView("enter");
+ setTimeout(() => verifyBiometric(), 150);
+ }
+ }).catch(() => {});
+
+ // 4. Подключаем Firebase в фоне (из локального кэша sw.js или по сети)
+ const sdkOk = await loadFirebaseSdkNonBlocking();
+ if (sdkOk && typeof firebase !== "undefined") {
  try {
  if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
  fbAuth = firebase.auth();
@@ -12415,16 +12635,22 @@
 
  fbAuth.onAuthStateChanged(async user => {
  if (!user) {
+ try { localStorage.removeItem(STORE_LAST_UID); localStorage.removeItem(STORE_LAST_PROFILE); } catch (e) {}
  stopCloudSync();
  pinState.isUnlocked = false;
  showAuthScreen("login");
  return;
  }
+ try { localStorage.setItem(STORE_LAST_UID, user.uid); } catch (e) {}
  startCloudSync(user);
+ // Если экран PIN или приложение уже открыты мгновенно — не перебиваем ввод пользователя!
+ if (pinState.isUnlocked || (uiAlreadyShown && document.getElementById("authPinView").style.display !== "none")) {
+ return;
+ }
  if (getSavedPinHash()) {
  openPinView("enter");
  if (getSavedBioCred() && pinState.bioSupported) {
- setTimeout(() => verifyBiometric(), 250);
+ setTimeout(() => verifyBiometric(), 200);
  }
  } else if (isPinSkipped()) {
  unlockApp();
@@ -12433,13 +12659,19 @@
  }
  });
  } catch (err) {
- setSyncPill("s-err", "⚠️ Ошибка Firebase");
- showAuthScreen("login");
+ setSyncPill("", "☁️ Офлайн");
+ if (!uiAlreadyShown) {
+ if (getSavedPinHash()) openPinView("enter");
+ else showAuthScreen("login");
+ }
  }
  } else {
  setSyncPill("", "☁️ Офлайн");
+ if (!uiAlreadyShown) {
  if (getSavedPinHash()) openPinView("enter");
- else unlockApp();
+ else if (hadSavedSession || hasMeaningfulLocalData(workState)) unlockApp();
+ else showAuthScreen("login");
+ }
  }
  })();
  })();

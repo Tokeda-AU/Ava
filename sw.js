@@ -1,4 +1,4 @@
-const CACHE_NAME = "lb-pwa-v10";
+const CACHE_NAME = "lb-pwa-v11";
 const CORE_ASSETS = [
  "./",
  "./index.html",
@@ -27,12 +27,32 @@ self.addEventListener("fetch", event => {
  const req = event.request;
  if (req.method !== "GET") return;
  const url = new URL(req.url);
+
+ // 1. Кэшируем скрипты Firebase SDK (gstatic.com) по стратегии Cache-First — мгновенный старт на телефоне!
+ if (url.origin === "https://www.gstatic.com" && url.pathname.startsWith("/firebasejs/")) {
+ event.respondWith(
+ caches.match(req).then(cached => {
+ if (cached) return cached;
+ return fetch(req).then(resp => {
+ if (resp && (resp.ok || resp.type === "opaque")) {
+ const copy = resp.clone();
+ caches.open(CACHE_NAME).then(c => c.put(req, copy));
+ }
+ return resp;
+ });
+ })
+ );
+ return;
+ }
+
  if (url.origin !== self.location.origin) return;
 
+ // 2. Для index.html: Stale-While-Revalidate (мгновенное открытие из кэша + тихое обновление в фоне)
  const isHtml = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
  if (isHtml) {
  event.respondWith(
- fetch(new Request(req, { cache: "no-cache" }))
+ caches.match("./index.html").then(cached => {
+ const netUpdate = fetch(new Request("./index.html", { cache: "no-cache" }))
  .then(resp => {
  if (resp && resp.ok) {
  const copy = resp.clone();
@@ -40,11 +60,19 @@ self.addEventListener("fetch", event => {
  }
  return resp;
  })
- .catch(() => caches.match("./index.html").then(r => r || caches.match("./")))
+ .catch(() => null);
+
+ if (cached) {
+ event.waitUntil(netUpdate);
+ return cached;
+ }
+ return netUpdate.then(resp => resp || caches.match("./"));
+ })
  );
  return;
  }
 
+ // 3. Остальные статические файлы (иконки, manifest) — Cache-First
  event.respondWith(
  caches.match(req).then(cached => cached || fetch(req).then(resp => {
  if (resp && resp.ok) {
