@@ -14,7 +14,7 @@
  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
  <link rel="apple-touch-icon" href="./icon-192.png">
  <!-- Firebase SDK загружается асинхронно без блокировки старта -->
- <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=MJp7OiDRiLCrnnfJDjSHjBokQHi1_zRCxE3lZCjNo_rrKI4OrNWpMLHkxXdun9aNeM5TQ3AiZa6FBlJVpVynNaCO47aFIVFCOF-cHd4ItcPn4yGFdSYdInKMTzc3rwsu6iaHf9-qYR-m7lqaxRGIabutVqDgHK-DQLhXYYhJD6btGoJBuohXJVnulQ4_E02ErxFsYfNIc7XaQUlaoivM4FigIOkX_CuxAtAOZaZ2nnznuUjGBpLnR96Qbi7RHYBkAsXW4QcKXQNSYOiGEk2aFakpbI24lBTUx7HUX2w3rF0wCEUKsOGjGQVPS9OBRTT6" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBM1ptSmpNV0ZrTjJFMk5XVmtOemt3TURBd05qWXlPV000TnpGak5qWmtNekEzWm1RNFpqazRNRGd6TVRjMU1HVVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
+ <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=k-hQlbG757BF5sb2C8A3XK1-MiSLzHxIExYZ8O2ugsR9-mHNy4543UisxbfHMKlMb6EFMwfl3buDqcB6M5GVYGSkVvyHv-8JEXn8QOEjUe1KIkm38q_dIg47n4KGGjlx6lc5v8atKkOrIdndBduynvNFofwHEovH0qrZfOf2sJ1HLn1S24mWIP71ieH6qDKmuGDyRt0l-nTbSm61-sO1DhyV9KRPgl_R2PLlQl4-vRNa8TpC7wtpk4K1l7FnOg92rTmoM2o_YRB11gYYWLQfnKrSru2ME85jRG2rzSCdvn86zcn9sa7gxY0NO9wdaXFC" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMlpXSmxZV1ZpTkdFd09UazFPVGt5TURBd05qWXlPV05qWmpka1ltWTVZVEF4TnpVelltWTJaamd3TlRaa01UQVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
  /* ===== Дизайн-токены (Светлая и тёмная финтех-темы) ===== */
  :root {
  --bg: #f1f5f9;
@@ -2173,6 +2173,7 @@
  <button type="button" class="link-btn" id="btnPinCancelSetup" style="display:none">Отмена</button>
  </div>
  </div>
+ <div class="hint" style="margin-top:10px;font-size:0.65rem;opacity:0.55">v13</div>
  </div>
  </div>
 
@@ -6230,178 +6231,6 @@
 
  /* ===== ВКЛАДКА 4: ДРЕБЕДЕНЬГИ (IndexedDB + ЖУРНАЛ 2015–2026+ + БЭКАП + EXCEL) ===== */
  function renderTabImport(s) {
- const d = s.dreb;
- const artOpts = `<option value="">— Не привязано —</option>` + s.articleTemplate.map(a => `<option value="${a.id}">${escHtml(a.name)}</option>`).join("");
- const cats = d.discoveredCategories.length ? d.discoveredCategories : Object.keys(d.categoryMap);
-
- const yearsSet = new Set(), accsSet = new Set(), catsSet = new Set(), memsSet = new Set();
- for (const r of drebRecords) {
- if (r.date) yearsSet.add(r.date.slice(0, 4));
- if (r.account) accsSet.add(r.account);
- if (r.fromAccount) accsSet.add(r.fromAccount);
- if (r.toAccount) accsSet.add(r.toAccount);
- if (r.category) catsSet.add(r.category);
- if (r.member) memsSet.add(r.member);
- }
- const yearsList = [...yearsSet].sort().reverse();
- const accsList = [...accsSet].sort();
- const catsList = [...catsSet].sort();
- const memsList = [...memsSet].sort();
- const jf = uiState.journal;
-
- const impUploadBody = `
- <input type="file" id="drebFileInput" accept=".zip,.txt,application/zip,text/plain" style="display:none">
- <label class="drop-zone" id="drebDropZone" for="drebFileInput">
- <div style="font-size:1.4rem;margin-bottom:4px">📂</div>
- <strong style="font-size:0.86rem;display:block">Нажмите сюда или перетащите .zip архив / .txt файл из «Дребеденег»</strong>
- <div class="hint" style="margin-top:4px">Вся история с 2015 года сохраняется в IndexedDB без лимита 5 МБ. Дубли пропускаются, личные заначки и замороженные месяцы не трогаются.</div>
- <span class="btn btn-primary btn-sm" style="margin-top:10px;pointer-events:none">Выбрать файл (.zip / .txt)</span>
- </label>
-
- ${uiState.importStatus ? `<div id="drebImportStatus" style="margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--blue-bg);border:1px solid var(--blue-border);font-size:0.8rem;font-weight:600;color:var(--blue)">⏳ ${escHtml(uiState.importStatus)}</div>` : ""}
- ${uiState.importError ? `<div id="drebImportError" style="margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--danger-bg);border:1px solid var(--danger-border);font-size:0.8rem;font-weight:600;color:var(--danger)">⚠️ ${escHtml(uiState.importError)}</div>` : ""}
-
- ${d.lastFile || drebRecords.length ? `
- <div style="margin-top:10px;padding:12px;border-radius:12px;background:var(--accent-bg);border:1px solid var(--accent-border);font-size:0.8rem;line-height:1.55">
- <strong>✅ База в IndexedDB:</strong> ${escHtml(d.lastFile || "загружено")} ${d.lastImportAt ? `(${escHtml(d.lastImportAt)})` : ""}<br>
- • Период архива: <strong>${fmtDateRu(d.stats.dateMin)} – ${fmtDateRu(d.stats.dateMax)}</strong> (исходных строк: ${fmtInt(d.stats.totalRaw)})<br>
- • Сохранено в базе целиком: <strong>${fmtInt(drebRecords.length)} оп.</strong> (в т.ч. 2026+: <strong>${fmtInt(d.stats.count2026Plus || 0)}</strong>, переводов: <strong>${fmtInt(d.stats.transfersCount || 0)}</strong>)<br>
- • Последний месяц (${escHtml(d.stats.lastMonthKey || "—")}): <strong>${d.stats.lastMonthCount || 0} оп.</strong> • Очистка: дублей пушей <strong>${d.stats.dedupPush || 0}</strong> • внутр. переводов карт <strong>${d.stats.familyTrRemoved || 0}</strong> • Сейвов/корр. <strong>${d.stats.ignoredTr || 0}</strong> • рекламы/отмен <strong>${d.stats.promoIgnored || 0}</strong> • округлений <strong>${d.stats.roundings || 0}</strong> • автокатегорий <strong>${d.stats.kwResolved || 0}</strong>
- <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
- ${d.stats.lastMonthKey ? `<button type="button" class="btn btn-primary btn-sm" id="btnGoLastDrebMonth">Открыть ${escHtml(d.stats.lastMonthKey)} в «План / Факт» →</button>` : ""}
- <button type="button" class="btn btn-blue btn-sm" id="btnForceCloudSync">☁️ Отправить в облако</button>
- <button type="button" class="btn btn-sm" id="btnForceCloudPull">⬇️ Загрузить из облака</button>
- <button type="button" class="btn btn-sm" id="btnReapplyRules">🔄 Пересчитать категории по правилам</button>
- <button type="button" class="btn btn-danger btn-sm" id="btnClearDreb">Очистить базу</button>
- </div>
- </div>
- ` : ""}
- `;
-
- const activeIssues = (d.auditIssues || []).filter(is => !(d.auditDismissed && d.auditDismissed[is.id]));
- const impRevizorHtml = !drebRecords.length ? "" : (
- !activeIssues.length
- ? `<div class="card" style="padding:10px 14px;background:var(--accent-bg);border-color:var(--accent-border)"><strong style="font-size:0.86rem;color:var(--accent-strong)">✅ Ревизор: замечаний и расхождений не обнаружено</strong><span class="hint" style="margin-left:8px">(дебет с кредитом проверен)</span></div>`
- : accBox(
- "secImpRevizor",
- `<strong>🛡️ Ревизор: проверьте ${activeIssues.length} замечаний</strong>`,
- `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
- <div class="hint">Автоматическая проверка при импорте: минусы на счетах, подозрительные переводы и неразобранные траты.</div>
- <button type="button" class="btn btn-sm" id="btnRevDismissAll">Оставить все как есть</button>
- </div>
- ${activeIssues.slice(0, 15).map(is => `
- <div class="rev-item ${is.sev === "danger" ? "rev-danger" : ""}">
- <div style="flex:1;min-width:200px">
- <strong>${escHtml(is.title)}</strong>
- <div class="hint">${escHtml(is.desc)}</div>
- </div>
- <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
- ${is.fixType === "reconcile" ? `<button type="button" class="btn btn-primary btn-sm" data-rev-fix-rec="${escHtml(is.accId)}" data-rev-id="${escHtml(is.id)}">Сверить с банком</button>` : ""}
- ${is.fixType === "to_transfer" ? `<button type="button" class="btn btn-blue btn-sm" data-rev-fix-tr="${escHtml(is.recKey)}" data-rev-id="${escHtml(is.id)}">Сделать переводом</button>` : ""}
- ${is.fixType === "assign_art" ? `
- <select class="input input-sm" style="width:auto;min-width:125px" data-rev-sel="${escHtml(is.id)}">${artOpts}</select>
- <button type="button" class="btn btn-primary btn-sm" data-rev-fix-art="${escHtml(is.recKey)}" data-rev-id="${escHtml(is.id)}">Назначить</button>
- ` : ""}
- <button type="button" class="btn btn-sm" data-rev-dismiss="${escHtml(is.id)}">Оставить так</button>
- </div>
- </div>
- `).join("")}
- ${activeIssues.length > 15 ? `<div class="hint">Показаны первые 15 из ${activeIssues.length} замечаний.</div>` : ""}`
- )
- );
-
- const impJournalBody = drebRecords.length ? `
- <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
- <button type="button" class="btn btn-sm" id="btnJReset">Сбросить фильтры</button>
- </div>
- <div class="field">
- <input type="text" class="input" id="inpJSearch" value="${escHtml(jf.search)}" placeholder="Поиск по слову, магазину, комментарию или сумме (например: 2500 или пятероч)...">
- </div>
- <div class="j-filters">
- <div>
- <label class="field-lbl"><span>Год</span></label>
- <select class="input input-sm" id="selJYear">
- <option value="all">Все годы (${yearsList.length})</option>
- ${yearsList.map(y => `<option value="${y}" ${jf.year === y ? "selected" : ""}>${y}</option>`).join("")}
- </select>
- </div>
- <div>
- <label class="field-lbl"><span>Месяц</span></label>
- <select class="input input-sm" id="selJMonth">
- <option value="all">Все месяцы</option>
- ${MONTHS_RU.map((mn, i) => { const mv = pad(i + 1); return `<option value="${mv}" ${jf.month === mv ? "selected" : ""}>${mn}</option>`; }).join("")}
- </select>
- </div>
- <div>
- <label class="field-lbl"><span>Тип операции</span></label>
- <select class="input input-sm" id="selJKind">
- <option value="all" ${jf.kind === "all" ? "selected" : ""}>Все типы</option>
- <option value="expense" ${jf.kind === "expense" ? "selected" : ""}>Расходы</option>
- <option value="income" ${jf.kind === "income" ? "selected" : ""}>Доходы</option>
- <option value="transfer" ${jf.kind === "transfer" ? "selected" : ""}>Переводы</option>
- <option value="rounding" ${jf.kind === "rounding" ? "selected" : ""}>Округления</option>
- </select>
- </div>
- <div>
- <label class="field-lbl"><span>Счёт / карта</span></label>
- <select class="input input-sm" id="selJAcc">
- <option value="all">Все счета</option>
- ${accsList.map(a => `<option value="${escHtml(a)}" ${jf.account === a ? "selected" : ""}>${escHtml(a)}</option>`).join("")}
- </select>
- </div>
- <div>
- <label class="field-lbl"><span>Категория</span></label>
- <select class="input input-sm" id="selJCat">
- <option value="all">Все категории</option>
- <option value="__no_art__" ${jf.category === "__no_art__" ? "selected" : ""}>⚠️ Вне 18 статей (Прочее)</option>
- ${catsList.map(c => `<option value="${escHtml(c)}" ${jf.category === c ? "selected" : ""}>${escHtml(c)}</option>`).join("")}
- </select>
- </div>
- <div>
- <label class="field-lbl"><span>Член семьи</span></label>
- <select class="input input-sm" id="selJMem">
- <option value="all">Вся семья</option>
- ${memsList.map(m => `<option value="${m}" ${jf.member === m ? "selected" : ""}>${m}</option>`).join("")}
- </select>
- </div>
- </div>
- <div id="drebJournalListHost"></div>
- ` : `<div class="hint">Загрузите .zip или .txt бэкап «Дребеденег» выше, чтобы открыть журнал всех операций с 2015 года.</div>`;
-
- const impRulesBody = `
- <div style="display:flex;flex-direction:column;gap:7px;font-size:0.8rem;margin-bottom:10px">
- <label><input type="checkbox" id="chkDedup" ${d.ruleDedupPush ? "checked" : ""}> Автоудаление дублей пушей (одинаковая сумма по карте в пределах 3 мин)</label>
- <label><input type="checkbox" id="chkApplyTr" ${d.ruleApplyDrebTransfers !== false ? "checked" : ""}> Обновлять остатки счетов и карт по переводам из Дребеденег (строго после даты сверки)</label>
- <label><input type="checkbox" id="chkIgnTr" ${d.ruleIgnoreTransfers ? "checked" : ""}> Автофильтр списаний на «Сейвы» (Яндекс / Рыбулька), корректировок и рекламных/отменённых пушей</label>
- <label><input type="checkbox" id="chkFamTr" ${d.ruleDedupFamilyTransfers !== false ? "checked" : ""}> Исключать дубли внутренних переводов между картами разных банков (семья / карты Ольги и Софии)</label>
- <label><input type="checkbox" id="chkRound" ${d.ruleSmartRounding ? "checked" : ""}> Умное округление Яндекс Банка (&lt; 100 ₽ → в «На плюшки» и «Банк Оля» после даты сверки)</label>
- <label><input type="checkbox" id="chkIpot" ${d.ruleMergeIpoteka ? "checked" : ""}> Объединять «Проценты ипотека_23» и переводы на «Втб» в статью «ипотека»</label>
- <label><input type="checkbox" id="chkAutoKw" ${d.ruleAutoKw ? "checked" : ""}> Авторазбор «Без категории» по ключевым словам (магазины, транспорт, связь, Яна/София)</label>
- <label><input type="checkbox" id="chkOlgaFood" ${d.ruleOlgaDefaultFood !== false ? "checked" : ""}> Покупки Ольги «Без категории» без магазина (MirPay и др.) → автоматически в «Продукты»</label>
- </div>
- <div class="grid-4">
- <div><label class="field-lbl"><span>USD (₽)</span></label><input type="number" class="input input-sm" data-cur="USD" value="${d.rates.USD}"></div>
- <div><label class="field-lbl"><span>EUR (₽)</span></label><input type="number" class="input input-sm" data-cur="EUR" value="${d.rates.EUR}"></div>
- <div><label class="field-lbl"><span>THB (₽)</span></label><input type="number" class="input input-sm" data-cur="THB" value="${d.rates.THB}" step="0.1"></div>
- <div><label class="field-lbl"><span>KZT (₽)</span></label><input type="number" class="input input-sm" data-cur="KZT" value="${d.rates.KZT}" step="0.01"></div>
- </div>
- `;
-
- const impBackupBody = `
- <div style="display:flex;gap:8px;flex-wrap:wrap">
- <button type="button" class="btn btn-primary btn-sm" id="btnDlJson">⬇ Скачать полную копию (.json)</button>
- <input type="file" id="inpUlJson" accept=".json" style="display:none">
- <label for="inpUlJson" class="btn btn-sm" style="cursor:pointer">⬆ Восстановить из (.json)</label>
- <button type="button" class="btn btn-blue btn-sm" id="btnExportXlsx">📊 Выгрузить в Excel (.xlsx)</button>
- <button type="button" class="btn btn-danger btn-sm" id="btnAskReset">Сбросить всё</button>
- </div>
- <div id="resetConfirmInline" style="display:none;margin-top:10px;padding:10px;border-radius:10px;background:var(--danger-bg);border:1px solid var(--danger-border)">
- <div style="font-size:0.8rem;font-weight:700;color:var(--danger);margin-bottom:6px">Сбросить все настройки и очистить базу IndexedDB?</div>
- <button type="button" class="btn btn-danger btn-sm" id="btnDoReset">Да, сбросить</button>
- <button type="button" class="btn btn-sm" id="btnNoReset">Отмена</button>
- </div>
- `;
-
  const subTab = uiState.drebSubTab || "detailed";
  if (subTab === "detailed" || subTab === "categories") {
  uiState.report.how = subTab;
@@ -6413,51 +6242,13 @@
  <button type="button" class="entry-type-tab ${subTab === "monthly" ? "active" : ""}" data-dreb-sub="monthly">По месяцам</button>
  </div>
  `;
+ const el = document.getElementById("tab-import");
+ if (!el) return;
  if (subTab === "monthly") {
- document.getElementById("tab-import").innerHTML = subNavHtml + renderMonthlySummaryView(s);
+ el.innerHTML = subNavHtml + renderMonthlySummaryView(s);
  return;
  }
- document.getElementById("tab-import").innerHTML = subNavHtml + renderDrebedengiReportsView(s);
- return;
-
- document.getElementById("tab-import").innerHTML = subNavHtml + `
- ${accBox(
- "secImpUpload",
- `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
- <strong>📂 Загрузка бэкапа «Дребеденег» (.zip / .txt)</strong>
- <span class="badge ${uiState.idbError ? "b-red" : "b-green"}">${uiState.idbError ? "⚠️ " + escHtml(uiState.idbError) : "💾 IndexedDB: " + fmtInt(drebRecords.length) + " оп."}</span>
- </div>`,
- impUploadBody
- )}
- ${impRevizorHtml}
- ${accBox("secImpJournal", `<strong>📒 Журнал всех операций (2015–2026+)</strong>`, impJournalBody)}
- ${accBox("secImpRules", `<strong>⚙️ Умный движок очистки, переводы и курсы валют</strong>`, impRulesBody)}
- ${accBox(
- "secKwRules",
- `<strong>🔍 Правила авторазбора «Без категории» (${d.kwRules.length})</strong>`,
- `${d.kwRules.map(r => `
- <div style="display:grid;grid-template-columns:1.5fr 1fr auto;gap:6px;margin-bottom:6px;align-items:center">
- <input type="text" class="input input-sm" data-kw-w="${r.id}" value="${escHtml(r.words)}">
- <select class="input input-sm" data-kw-a="${r.id}">${artOpts.replace(`value="${r.artId}"`, `value="${r.artId}" selected`)}</select>
- <button type="button" class="btn btn-danger btn-sm" data-del-kw="${r.id}">✕</button>
- </div>
- `).join("")}
- <button type="button" class="btn btn-sm" id="btnAddKw">+ Добавить правило</button>`
- )}
- ${accBox(
- "secCatMap",
- `<strong>🔗 Сопоставление категорий Дребеденег → статьи (${cats.length})</strong>`,
- `${cats.map(c => `
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-bottom:5px">
- <span style="font-size:0.78rem;font-weight:600">${escHtml(c)}</span>
- <select class="input input-sm" data-cat-map="${escHtml(c)}">${artOpts.replace(`value="${d.categoryMap[c] || ""}"`, `value="${d.categoryMap[c] || ""}" selected`)}</select>
- </div>
- `).join("")}`
- )}
- ${accBox("secImpBackup", `<strong>💾 Резервная копия (.json) и выгрузка в Excel (.xlsx)</strong>`, impBackupBody)}
- `;
-
- if (drebRecords.length) renderDrebJournalList(s);
+ el.innerHTML = subNavHtml + renderDrebedengiReportsView(s);
  }
 
  /* ===== PURE-JS ZIP-РАСПАКОВЩИК (потоковый DecompressionStream без зависаний) ===== */
@@ -8844,11 +8635,19 @@
  if (pinState.buf.length < 4) return;
 
  const code = pinState.buf;
- const uid = cloudUser ? cloudUser.uid : "local";
+ let savedUid = "local";
+ try { savedUid = localStorage.getItem(STORE_LAST_UID) || "local"; } catch (e) {}
+ const uid = (cloudUser && cloudUser.uid) ? cloudUser.uid : savedUid;
 
  if (pinState.mode === "enter") {
+ const savedHash = getSavedPinHash();
  const h = await hashPin(code, uid);
- if (h === getSavedPinHash()) {
+ let ok = (h === savedHash);
+ if (!ok && uid !== "local") {
+ const hLoc = await hashPin(code, "local");
+ if (hLoc === savedHash) ok = true;
+ }
+ if (ok) {
  unlockApp();
  } else {
  updatePinDots(true);
@@ -8889,7 +8688,7 @@
  }
 
  function lockAppNow() {
- if (!cloudUser) return;
+ if (!cloudUser && !getSavedPinHash()) return;
  if (getSavedPinHash()) {
  pinState.isUnlocked = false;
  openPinView("enter");
@@ -12579,9 +12378,11 @@
  toast("Обновление загружено — применится при следующем открытии");
  });
  window.addEventListener("load", () => {
+ setTimeout(() => {
  navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
  .then(reg => { if (reg && typeof reg.update === "function") reg.update().catch(() => {}); })
  .catch(() => {});
+ }, 5000);
  });
  }
 
@@ -12651,10 +12452,7 @@
  }
 
  (async function bootstrapApp() {
- // 1. Мгновенно запускаем чтение IndexedDB в фоне (без ожидания Firebase!)
- idbLoadPromise = loadIdbInBackground().catch(() => {});
-
- // 2. Восстанавливаем локальную сессию и кэшированный профиль (учитываем и апдейт с v10, где STORE_LAST_UID ещё не было!)
+ // 1. Восстанавливаем локальную сессию и кэшированный профиль за 0 мс
  let hadSavedUid = false;
  try {
  hadSavedUid = !!localStorage.getItem(STORE_LAST_UID);
@@ -12665,7 +12463,7 @@
  const hasSkippedPin = isPinSkipped();
  const hasLocalSession = hadSavedUid || hasPin || hasSkippedPin || hasMeaningfulLocalData(workState);
 
- // 3. МГНОВЕННЫЙ ВХОД за 0 мс для любого уже авторизованного устройства (НЕ ждём сеть/VPN/Firebase!)
+ // 2. МГНОВЕННЫЙ ВХОД за 0 мс (ДО чтения IndexedDB и ДО загрузки Firebase SDK!)
  let uiAlreadyShown = false;
  if (hasPin) {
  setSyncPill("s-busy", "☁️ Подключение...");
@@ -12676,7 +12474,6 @@
  unlockApp();
  uiAlreadyShown = true;
  } else {
- // Даже на чистом устройстве не держим заглушку «Проверка доступа...» дольше 2.5 секунд
  setTimeout(() => {
  const ld = document.getElementById("authLoadingView");
  if (!pinState.isUnlocked && ld && ld.style.display !== "none") {
@@ -12685,15 +12482,26 @@
  }, 2500);
  }
 
- // Биометрию проверяем параллельно и сразу подсвечиваем кнопку отпечатка
+ // 3. Биометрию поднимаем сразу, не дожидаясь ни IndexedDB, ни Firebase
  checkBiometricSupport().then(ok => {
  if (ok && getSavedBioCred() && !pinState.isUnlocked && document.getElementById("authPinView").style.display !== "none" && pinState.mode === "enter") {
  openPinView("enter");
- setTimeout(() => verifyBiometric(), 120);
+ verifyBiometric();
  }
  }).catch(() => {});
 
- // 4. Подключаем Firebase в фоне (из постоянного кэша lb-firebase-cdn-v1 или по сети)
+ // 4. Чтение 23 тыс. операций из IndexedDB запускаем ПОСЛЕ первого кадра (не морозит экран PIN/отпечатка!)
+ idbLoadPromise = new Promise(resolve => {
+ const startIdb = () => loadIdbInBackground().catch(() => {}).then(resolve);
+ if (typeof requestAnimationFrame === "function") {
+ requestAnimationFrame(() => setTimeout(startIdb, 40));
+ } else {
+ setTimeout(startIdb, 50);
+ }
+ });
+
+ // 5. Подключаем Firebase в фоне после отрисовки UI (из постоянного кэша lb-firebase-cdn-v1 или по сети)
+ await new Promise(r => setTimeout(r, uiAlreadyShown ? 250 : 0));
  const sdkOk = await loadFirebaseSdkNonBlocking();
  if (sdkOk && typeof firebase !== "undefined") {
  try {
