@@ -1187,7 +1187,224 @@
  padding: 6px 8px;
  text-decoration: underline;
  }
+
+ /* ===== v5: Триггер дефицита, Советник, Модули Дребеденег, QR, RBAC и Устройства ===== */
+ .deficit-trigger {
+ border-radius: 12px;
+ padding: 10px 12px;
+ margin-bottom: 10px;
+ border: 1px solid var(--accent-border);
+ background: var(--accent-bg);
+ font-variant-numeric: tabular-nums;
+ }
+ .deficit-trigger.is-deficit {
+ border-color: var(--danger-border);
+ background: var(--danger-bg);
+ }
+ .def-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+ .def-cell {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: 9px;
+ padding: 7px 9px;
+ }
+ .def-cell.bad { border-color: var(--danger-border); }
+ .def-cell.ok { border-color: var(--accent-border); }
+ .dev-bar {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 5px;
+ align-items: center;
+ margin-bottom: 6px;
+ font-size: 0.7rem;
+ }
+ .dev-chip {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 2px 8px;
+ border-radius: 99px;
+ background: var(--surface);
+ border: 1px solid var(--border);
+ font-weight: 700;
+ color: var(--text-muted);
+ }
+ .adv-item {
+ padding: 8px 10px;
+ border-radius: 10px;
+ border: 1px solid var(--border);
+ background: var(--surface-alt);
+ margin-bottom: 6px;
+ font-size: 0.77rem;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ flex-wrap: wrap;
+ }
+ .adv-item.adv-danger { border-color: var(--danger-border); background: var(--danger-bg); }
+ .adv-item.adv-warn { border-color: var(--amber-border); background: var(--amber-bg); }
+ .adv-item.adv-ok { border-color: var(--accent-border); background: var(--accent-bg); }
+ .dreb-subtabs {
+ display: flex;
+ gap: 5px;
+ overflow-x: auto;
+ padding-bottom: 6px;
+ margin-bottom: 10px;
+ }
+ .dreb-subtab {
+ flex: 0 0 auto;
+ padding: 6px 11px;
+ border-radius: 9px;
+ border: 1px solid var(--border-strong);
+ background: var(--surface);
+ color: var(--text-muted);
+ font-family: var(--font);
+ font-size: 0.75rem;
+ font-weight: 700;
+ cursor: pointer;
+ }
+ .dreb-subtab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+ .op-type-tabs {
+ display: grid;
+ grid-template-columns: repeat(5, 1fr);
+ gap: 4px;
+ background: var(--surface-alt);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 3px;
+ margin-bottom: 10px;
+ }
+ .op-type-btn {
+ border: none;
+ border-radius: 8px;
+ padding: 6px 2px;
+ background: transparent;
+ color: var(--text-light);
+ font-family: var(--font);
+ font-size: 0.71rem;
+ font-weight: 700;
+ cursor: pointer;
+ }
+ .op-type-btn.active { background: var(--blue); color: #fff; }
+ .tag-chip {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 3px 8px;
+ border-radius: 99px;
+ background: var(--blue-bg);
+ border: 1px solid var(--blue-border);
+ color: var(--blue);
+ font-size: 0.72rem;
+ font-weight: 700;
+ }
+ .tag-chip button {
+ border: none;
+ background: none;
+ color: inherit;
+ cursor: pointer;
+ font-weight: 800;
+ padding: 0 2px;
+ }
+ .hint-chip {
+ border: 1px solid var(--border-strong);
+ background: var(--surface-alt);
+ color: var(--text-muted);
+ border-radius: 99px;
+ padding: 2px 8px;
+ font-size: 0.7rem;
+ cursor: pointer;
+ }
+ .hint-chip:hover { border-color: var(--blue); color: var(--blue); }
+ .rep-cat-group {
+ border: 1px solid var(--border);
+ border-radius: 11px;
+ margin-bottom: 7px;
+ overflow: hidden;
+ background: var(--surface);
+ }
+ .rep-cat-head {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 9px 12px;
+ background: var(--surface-alt);
+ cursor: pointer;
+ font-size: 0.82rem;
+ font-weight: 700;
+ }
+ .rep-cat-sub {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 6px 12px 6px 24px;
+ border-top: 1px solid var(--border);
+ font-size: 0.78rem;
+ }
+ .rep-day-head {
+ font-size: 0.76rem;
+ font-weight: 800;
+ color: var(--blue);
+ padding: 8px 4px 4px;
+ border-bottom: 1px solid var(--border);
+ margin-bottom: 6px;
+ }
+ .month-sum-row {
+ display: grid;
+ grid-template-columns: 1.1fr 1fr 1fr 1fr;
+ gap: 6px;
+ align-items: center;
+ padding: 8px 10px;
+ border-bottom: 1px solid var(--border);
+ font-size: 0.78rem;
+ cursor: pointer;
+ font-variant-numeric: tabular-nums;
+ }
+ .month-sum-row:hover { background: var(--surface-hover); }
+ .tree-parent {
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 8px 10px;
+ margin-bottom: 7px;
+ background: var(--surface-alt);
+ }
+ .tree-child {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 6px;
+ padding: 4px 8px;
+ margin-top: 4px;
+ border-radius: 7px;
+ background: var(--surface);
+ border: 1px solid var(--border);
+ font-size: 0.76rem;
+ }
+ .perm-grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 5px;
+ margin-top: 6px;
+ font-size: 0.74rem;
+ }
+ .qr-video-wrap {
+ position: relative;
+ border-radius: 12px;
+ overflow: hidden;
+ background: #000;
+ margin-bottom: 8px;
+ max-height: 260px;
+ }
+ .qr-video-wrap video { width: 100%; height: 220px; object-fit: cover; display: block; }
+ @media (max-width: 640px) {
+ .def-grid { grid-template-columns: 1fr; }
+ .op-type-tabs { grid-template-columns: repeat(3, 1fr); }
+ .perm-grid { grid-template-columns: 1fr; }
+ .month-sum-row { grid-template-columns: 1fr 1fr; }
+ }
  </style>
+
 </head>
 <body class="app-locked">
  <!-- ========================================================= -->
@@ -1201,6 +1418,7 @@
  <div class="brand-title">Личная бухгалтерия</div>
  </div>
  <div class="top-actions">
+ <button type="button" class="btn btn-primary btn-sm" id="btnQuickNewRecord" title="Добавить расход, доход, перевод или отсканировать QR чек">➕ Запись</button>
  <button type="button" class="sync-pill" id="syncStatusPill" title="Облачная синхронизация и доступ">☁️ Облако</button>
  <button type="button" class="btn btn-sm" id="btnPrivMask" title="Скрыть все суммы (•••• ₽)">👁 Скрыть</button>
  <button type="button" class="btn btn-sm" id="btnPrivFamily" title="Семейный режим: скрывает оклад, премии и личные заначки">👨‍👩‍👧 Семья</button>
@@ -1213,15 +1431,18 @@
  </div>
  </div>
 
+ <!-- Индикатор подключённых Android-устройств семьи -->
+ <div class="dev-bar" id="devicesStatusBar" style="display:none"></div>
+
  <!-- Компактная сводка активов на сегодняшнюю дату (сворачиваемая) -->
  <div class="assets-strip-wrap" id="stickyAssetsWrap"></div>
 
- <!-- 4 вкладки в строгом порядке -->
- <nav class="main-tabs" role="tablist">
- <button type="button" class="main-tab active" data-tab="calendar">📅 Календарь и Доходы</button>
- <button type="button" class="main-tab" data-tab="plan">📊 План / Факт</button>
- <button type="button" class="main-tab" data-tab="accounts">🏦 Счета и Капитал</button>
- <button type="button" class="main-tab" data-tab="import">⚙️ Дребеденьги</button>
+ <!-- 4 вкладки в строгом порядке (для роли family вкладка Календарь скрыта) -->
+ <nav class="main-tabs" id="mainTabsNav" role="tablist">
+ <button type="button" class="main-tab active" data-tab="calendar" id="tabBtnCalendar">📅 Календарь и Доходы</button>
+ <button type="button" class="main-tab" data-tab="plan" id="tabBtnPlan">📊 План / Факт</button>
+ <button type="button" class="main-tab" data-tab="accounts" id="tabBtnAccounts">🏦 Счета и Капитал</button>
+ <button type="button" class="main-tab" data-tab="import" id="tabBtnImport">📒 Операции и Отчёты</button>
  </nav>
 
  <!-- Баннер Черновика -->
@@ -1477,6 +1698,48 @@
  </div>
  </div>
 
+
+ <!-- ===== МОДАЛКА: КАРТОЧКА ЗАПИСИ ОПЕРАЦИИ (МОДУЛЬ 4 + РАЗБИВКА + QR) ===== -->
+ <div class="modal-bg" id="recEditorModal">
+ <div class="modal-card" style="max-width:560px">
+ <div class="modal-head">
+ <h3 style="font-size:0.98rem;font-weight:800" id="recEditorTitle">Новая операция</h3>
+ <div style="display:flex;gap:6px;align-items:center">
+ <button type="button" class="btn btn-blue btn-sm" id="btnOpenQrScanner">📷 QR чек</button>
+ <button type="button" class="btn btn-sm" data-close="recEditorModal">✕</button>
+ </div>
+ </div>
+ <div id="recEditorBody"></div>
+ </div>
+ </div>
+
+ <!-- ===== МОДАЛКА: СКАНЕР QR ЧЕКА (ФНС РФ) ===== -->
+ <div class="modal-bg" id="qrScannerModal">
+ <div class="modal-card" style="max-width:460px">
+ <div class="modal-head">
+ <h3 style="font-size:0.98rem;font-weight:800">📷 Сканер QR чека</h3>
+ <button type="button" class="btn btn-sm" id="btnCloseQrModal">✕</button>
+ </div>
+ <div class="qr-video-wrap" id="qrVideoWrap" style="display:none">
+ <video id="qrVideo" playsinline autoplay muted></video>
+ </div>
+ <div id="qrStatusText" class="hint" style="margin-bottom:8px">Наведите камеру на QR-код чека ФНС, выберите фото чека или вставьте строку QR ниже.</div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+ <button type="button" class="btn btn-primary btn-sm" id="btnStartQrCam">🎥 Включить камеру</button>
+ <input type="file" id="inpQrPhoto" accept="image/*" capture="environment" style="display:none">
+ <label for="inpQrPhoto" class="btn btn-blue btn-sm" style="cursor:pointer">🖼️ Фото чека</label>
+ </div>
+ <div class="field">
+ <label class="field-lbl"><span>Строка QR чека (например: t=20261214T1530&amp;s=1250.50&amp;fn=...)</span></label>
+ <input type="text" class="input input-sm" id="inpQrManualText" placeholder="t=20261214T1530&s=1250.50">
+ </div>
+ <div style="display:flex;justify-content:flex-end;gap:8px">
+ <button type="button" class="btn btn-sm" id="btnCancelQr">Отмена</button>
+ <button type="button" class="btn btn-primary btn-sm" id="btnApplyQrManual">Разобрать чек</button>
+ </div>
+ </div>
+ </div>
+
  <div class="toast" id="toast"></div>
 
  <script>
@@ -1703,12 +1966,318 @@
  return (forcePlus ? "+" : "") + r.toLocaleString("ru-RU") + " ₽";
  }
  function isMaskMode() { return typeof uiState !== "undefined" && uiState.privacyMode === "mask"; }
- function isFamilyMode() { return typeof uiState !== "undefined" && uiState.privacyMode === "family"; }
+ function isFamilyMode() { return typeof uiState !== "undefined" && (uiState.privacyMode === "family" || isRoleFamily()); }
  function fmtPct(v, d = 1) {
  return (Number.isFinite(v) ? v : 0).toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d }) + "%";
  }
  function escHtml(v) {
  return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+ }
+
+
+ /* ===== v5: СПРАВОЧНИКИ ДРЕБЕДЕНЕГ (МОДУЛЬ 1) ===== */
+ const CURRENCIES_10 = ["RUB", "USD", "EUR", "THB", "KZT", "CNY", "TRY", "AED", "BYN", "GBP"];
+
+ function createDefaultCatalogs() {
+ const mkCat = (name, children = [], opts = {}) => ({
+ id: "cat_" + name.toLowerCase().replace(/[^a-z0-9а-яё]+/gi, "_"),
+ name,
+ personal: !!opts.personal,
+ hidden: !!opts.hidden,
+ hints: opts.hints || "",
+ children: children.map(ch => typeof ch === "string"
+ ? { id: "sub_" + ch.toLowerCase().replace(/[^a-z0-9а-яё]+/gi, "_"), name: ch, personal: !!opts.personal, hidden: false, hints: "" }
+ : { id: "sub_" + ch.name.toLowerCase().replace(/[^a-z0-9а-яё]+/gi, "_"), name: ch.name, personal: !!(ch.personal || opts.personal), hidden: !!ch.hidden, hints: ch.hints || "" })
+ });
+ const expenseTree = [
+ mkCat("Без категории", []),
+ mkCat("Питание", ["Продукты", "Пиво", "Суши", "Точка", "Сабвэй", "Сиги", "Продукты на работу", "Обеды, перекусы", "Еда питомцам", "Бухло"]),
+ mkCat("Квартира", ["Комунальные услуги(Цивилизация)", "Комунальные услуги(Европейский)", "Комунальные услуги(ТРИЦ)", "Комунальные услуги(Айвазовский)", "Аренда жилья", "Ремонт квартиры", "Налог на имущество"]),
+ mkCat("Транспорт", ["Бензин", "Мойка", "ТО", "Обслуживание авто (работы)", "Расходные материалы", "Ремонт автомобиля", "Общественный транспорт", "Запчасти", "Штрафы", "Страховка", "Такси", "Паромная переправа", "Оформление авто в ГИБДД", "Покупка машины"]),
+ mkCat("Покупки", ["Техника и электронника", "Одежда", "Хозтовары", "Бытовая химия", "Али экспресс", "Гербест", "Мебель", "Домашние животные"]),
+ mkCat("Школа, Садик, Кружки", [
+ "Школа София", "Школа Яна", "Английский София", "Концелярия", "Репетитор Соня", "Репетитор Яна", "Английский Яна", "Лагерь София", "Лагерь Яна", "Бассейн",
+ { name: "Кружки София", hidden: true },
+ { name: "Садик Яна", hidden: true },
+ { name: "Кружки Яна", hidden: true }
+ ]),
+ mkCat("Проценты ипотека_23", []),
+ mkCat("Связь", ["Сотовая связь", "Интернет и телевидение"]),
+ mkCat("Личное АЮ", ["Парикхмахерская АЮ", "Баня", "Одежда АЮ", "Обувь АЮ", "Химчистка", "ВФ", "Развлечения м+ж", "Аксесуары АЮ", "Спортзал"]),
+ mkCat("Личное Ольга", ["Образование", "Парикхмахерская ОИ", "Косметика ОИ", "Литература", "Одежда Ольга", "Обувь Ольга", "Аксесуары ОИ", "Маникюр ОИ", "Карманные расходы", "NL"]),
+ mkCat("Личное София", ["Одежда София", "Обувь София", "Аксесуары СА", "Парикхмахерская СА", "Исправление прикуса", "Ортодонтия СА"]),
+ mkCat("Личное Яна", ["Одежда Яна", "Обувь Яна", "Парикхмахерская ЯА"]),
+ mkCat("Медицина", ["Лекарства", "Лечение", "Линзы"]),
+ mkCat("Праздники и дни рождения", ["Анатолий", "Ольга", "София", "Яна", "Работа", "Мама", "Папа"]),
+ mkCat("Развлечения", ["Развлечения с детьми", "Рестораны", "Кино и театр", "На природе", "Дома", "Боулинг", "Источник"]),
+ mkCat("Дача", []),
+ mkCat("Прочее 2", []),
+ mkCat("Содержание", []),
+ mkCat("Кредит Газпром банк", []),
+ mkCat("Ремонт часов", []),
+ mkCat("Благотворительность", [])
+ ];
+
+ const incomeTree = [
+ { id: "inc_anatoliy", name: "Анатолий", children: ["Зарплата 14 А.Ю", "Аванс 28 А.Ю", "РОДИТЕЛИ", "Премия 23 февраля", "13 зарплата", "Отпускные", "Оклад перед отпуском", "Больничный", "Прочие", "Премия в сентябре", "ЗП21", "Командировка", "ЗП6"] },
+ { id: "inc_olga", name: "Ольга", children: ["Зарплата О.И"] },
+ { id: "inc_sale", name: "Продажа", children: [] },
+ { id: "inc_gifts", name: "Подарки", children: [] },
+ { id: "inc_other", name: "Прочие источники", children: [] },
+ { id: "inc_rent", name: "Аренда европейский", children: [] }
+ ];
+
+ const storagePlaces = [
+ { id: "sp_card", name: "КАРТА", icon: "💳", group: "family", isDebt: false },
+ { id: "sp_bank", name: "БАНК", icon: "🏦", group: "family", isDebt: false },
+ { id: "sp_card_olya", name: "Карта Ольга", icon: "💳", group: "family", isDebt: false },
+ { id: "sp_sber", name: "СБЕРБАНК", icon: "🏦", group: "family", isDebt: false },
+ { id: "sp_sofia", name: "София", icon: "💳", group: "family", isDebt: false },
+ { id: "sp_yana", name: "Яна", icon: "💳", group: "family", isDebt: false },
+ { id: "sp_otpusk", name: "ОТПУСК", icon: "🏖️", group: "family", isDebt: false },
+ { id: "sp_cash", name: "Наличные деньги", icon: "💵", group: "family", isDebt: false },
+ { id: "sp_cash_olya", name: "Наличные Ольга", icon: "💵", group: "family", isDebt: false },
+ { id: "sp_car", name: "МАШИНА", icon: "🚗", group: "family", isDebt: false },
+ { id: "sp_kukuruza", name: "КУКУРУЗА", icon: "💳", group: "family", isDebt: false },
+ { id: "sp_bank_au", name: "Банк АЮ", icon: "🏦", group: "personal", isDebt: false },
+ { id: "sp_sber_olya", name: "Сбербанк Оля", icon: "🏦", group: "family", isDebt: false },
+ { id: "sp_bank_olya", name: "Банк Оля", icon: "🏦", group: "family", isDebt: false },
+ { id: "sp_bank_sofia", name: "Банк София", icon: "🏦", group: "family", isDebt: false },
+ { id: "sp_kvartira", name: "Квартира", icon: "🏠", group: "family", isDebt: false },
+ { id: "sp_hidden", name: "Скрытые суммы", icon: "🔒", group: "personal", isDebt: false },
+ { id: "sp_vtb_debt", name: "Втб", icon: "🏛️", group: "family", isDebt: true }
+ ];
+
+ const tags = ["Автоввод", "Комуналка"];
+ return { expenseTree, incomeTree, storagePlaces, tags };
+ }
+
+ /* ===== v5: КОНСТРУКТОР ПРАВИЛ АВТОРАЗБОРА ПУШЕЙ/SMS (МОДУЛЬ 2) ===== */
+ function createDefaultParserRules() {
+ return {
+ insertRawComment: true,
+ namedRules: [
+ { id: "nr_sms", name: "СМС", words: "Покупка, Оплата, Списание", pkgFilter: "", action: "expense", account: "КАРТА", enabled: true },
+ { id: "nr_komfort", name: "KOMFORT", words: "KOMFORT", pkgFilter: "", action: "expense", account: "КАРТА", enabled: true },
+ { id: "nr_ali", name: "AliExpress", words: "ALIEXPRESS", pkgFilter: "", action: "expense", account: "КАРТА", enabled: true },
+ { id: "nr_cash", name: "Обналичка", words: "Снятие наличных, Выдача наличных", pkgFilter: "", action: "transfer", account: "Наличные деньги", enabled: true },
+ { id: "nr_tr", name: "Перевод", words: "Перевод между картами, Перевод на счёт в Сейвах", pkgFilter: "", action: "transfer", account: "БАНК", enabled: true },
+ { id: "nr_inc", name: "Зачисление", words: "Зачисление, Пополнение, Поступление", pkgFilter: "", action: "income", account: "КАРТА", enabled: true }
+ ],
+ catRules: [
+ { id: "cr1", word: "MONAKH", category: "Пиво" },
+ { id: "cr2", word: "CHESHSKIY", category: "Пиво" },
+ { id: "cr3", word: "AZS", category: "Бензин" },
+ { id: "cr4", word: "ALIEXPRESS", category: "Али экспресс" },
+ { id: "cr5", word: "LENTA", category: "Продукты" },
+ { id: "cr6", word: "TRIC", category: "Комунальные услуги(ТРИЦ)" },
+ { id: "cr7", word: "MAGNIT", category: "Продукты" },
+ { id: "cr8", word: "PYATEROCHKA", category: "Продукты" },
+ { id: "cr9", word: "DACHNIK", category: "Дача" },
+ { id: "cr10", word: "AVTOVOLT", category: "Ремонт автомобиля" },
+ { id: "cr11", word: "YUZHNYY", category: "Хозтовары" },
+ { id: "cr12", word: "PANATSEYA", category: "Лекарства" },
+ { id: "cr13", word: "AUTOENERGY", category: "Обслуживание авто (работы)" },
+ { id: "cr14", word: "EKSIST", category: "Обслуживание авто (работы)" },
+ { id: "cr15", word: "ZHNK", category: "Комунальные услуги(Цивилизация)" },
+ { id: "cr16", word: "STYLE", category: "Парикхмахерская АЮ" },
+ { id: "cr17", word: "ZHKH", category: "Комунальные услуги(Цивилизация)" },
+ { id: "cr18", word: "VIZIT", category: "Продукты" },
+ { id: "cr19", word: "BANI", category: "Баня" },
+ { id: "cr20", word: "AL-DENTIS", category: "Исправление прикуса" },
+ { id: "cr21", word: "LAZERSINEMA", category: "Кино и театр" },
+ { id: "cr22", word: "MARAFET", category: "Парикхмахерская ОИ" },
+ { id: "cr23", word: "TTS", category: "Общественный транспорт" },
+ { id: "cr24", word: "Metro", category: "Общественный транспорт" },
+ { id: "cr25", word: "tochka", category: "Точка" },
+ { id: "cr26", word: "APTEKA", category: "Лекарства" },
+ { id: "cr27", word: "TELE2", category: "Сотовая связь" }
+ ],
+ tagRules: [
+ { id: "tr1", word: "*", tag: "Автоввод" },
+ { id: "tr2", word: "TRIC", tag: "Комуналка" }
+ ],
+ commentRules: [
+ { id: "cm1", word: "AVTOVOLT", comment: "Ремонт электрики" },
+ { id: "cm2", word: "MONAKH", comment: "Монах Тук" },
+ { id: "cm3", word: "CHESHSKIY", comment: "Чешский дворик" },
+ { id: "cm4", word: "LENTA", comment: "Лента" },
+ { id: "cm5", word: "MAGNIT", comment: "Магнит" },
+ { id: "cm6", word: "PYATEROCHKA", comment: "Пятерочка" },
+ { id: "cm7", word: "MTU", comment: "Интернет МТС" },
+ { id: "cm8", word: "ROSTOVSKAJA", comment: "Сотовая связь теле 2" },
+ { id: "cm9", word: "AZS 325", comment: "Заправка возле Дачи" },
+ { id: "cm10", word: "YUZHNYY", comment: "Южный" },
+ { id: "cm11", word: "PANATSEYA", comment: "Аптека на Ленина" },
+ { id: "cm12", word: "AZS 310", comment: "Заправка возле Окея" },
+ { id: "cm13", word: "AUTOENERGY", comment: "Сервис Авто Энерджи 914791" },
+ { id: "cm14", word: "EKSIST", comment: "Расходные материалы и запчасти" },
+ { id: "cm15", word: "VIZIT", comment: "Хлеб" },
+ { id: "cm16", word: "BANI", comment: "Бани на Мира" },
+ { id: "cm17", word: "TSARSKIY", comment: "Бани Царский комплекс" }
+ ],
+ bankPackages: [
+ "com.yandex.bank", "ru.sberbankmobile", "ru.gazprombank.android.mobilebank.app",
+ "ru.ozon.fintech.finance", "ru.vtb24.mobilebanking.android", "com.idamob.tinkoff.android",
+ "ru.alfabank.mobile.android", "ru.bspb", "ru.nspk.mirpay", "com.google.android.apps.messaging"
+ ]
+ };
+ }
+
+ function isRoleFamily() {
+ return !!(uiState.activeAuthProfile && uiState.activeAuthProfile.role !== "admin");
+ }
+
+ function hasUserPerm(permKey) {
+ if (!uiState.activeAuthProfile) return true;
+ if (uiState.activeAuthProfile.role === "admin") return true;
+ const p = uiState.activeAuthProfile.perms || {};
+ return !!p[permKey];
+ }
+
+ /* Поиск подходящего банковского пуша для карты/счёта (Правка 3) */
+ function findMatchedPushForAccount(acc, pushList) {
+ if (!acc || !Array.isArray(pushList) || !pushList.length) return null;
+ if (acc.pushKey) {
+ const exact = pushList.find(p => p.key === acc.pushKey);
+ if (exact) return exact;
+ }
+ if (acc.group !== "cards" && acc.id !== "acc_olya") return null;
+ const dn = (acc.drebName || acc.name || "").toLowerCase();
+ if (acc.id === "acc_card_olya" || dn.includes("карта ольга")) {
+ return pushList.find(p => p.owner === "Ольга" && p.key.startsWith("yandex_pay_")) || pushList.find(p => p.owner === "Ольга" && !p.key.includes("save")) || null;
+ }
+ if (acc.id === "acc_olya" || dn.includes("банк оля")) {
+ return pushList.find(p => p.owner === "Ольга" && p.key.includes("save")) || null;
+ }
+ if (acc.id === "acc_card_my" || dn === "карта") {
+ return pushList.find(p => p.owner === "Анатолий" && p.key.startsWith("yandex_pay_")) || pushList.find(p => p.owner === "Анатолий" && !p.key.includes("save")) || null;
+ }
+ if (acc.id === "acc_card_sofia" || dn.includes("софия")) {
+ return pushList.find(p => p.owner === "София") || null;
+ }
+ return null;
+ }
+
+ /* ===== v5: АЛГОРИТМИЧЕСКИЙ «ФИНАНСОВЫЙ СОВЕТНИК» (ПРАВКА 10, ЛОКАЛЬНО БЕЗ ИИ-КЛЮЧЕЙ) ===== */
+ function buildFinancialAdvisorBox(s, mk, articles, dm, mpObj, plan6Tot, plan21Tot) {
+ const alerts = [];
+ const tIso = todayIso();
+ const curMk = tIso.slice(0, 7);
+ const [yNum, mNum] = mk.split("-").map(Number);
+ const daysInMonth = new Date(yNum, mNum, 0).getDate();
+ const elapsedDays = mk === curMk ? Math.max(1, parseInt(tIso.slice(8, 10), 10)) : (mk < curMk ? daysInMonth : 0);
+ const elapsedRatio = elapsedDays / daysInMonth;
+
+ // 1. Прогноз кассовых разрывов к 6-му и 21-му числу
+ const gap6 = mpObj.fam6 - plan6Tot;
+ const gap21 = mpObj.fam21 - plan21Tot;
+ if (gap6 < 0) {
+ alerts.push({
+ id: "gap6_" + mk,
+ sev: "danger",
+ title: `Кассовый разрыв на 6-е число: ${fmtSignedRub(gap6)}`,
+ desc: `Поступит в бюджет ${fmtRub(mpObj.fam6)}${mpObj.carriedFromDec ? " (с учётом переноса с декабря)" : ""}, а запланировано ${fmtRub(plan6Tot)}. Потребуется перераспределить статьи или взять из резерва.`
+ });
+ }
+ if (gap21 < 0) {
+ alerts.push({
+ id: "gap21_" + mk,
+ sev: "danger",
+ title: `Кассовый разрыв на 21-е число: ${fmtSignedRub(gap21)}`,
+ desc: `Аванс в бюджет ${fmtRub(mpObj.fam21)}, запланировано ${fmtRub(plan21Tot)}.`
+ });
+ }
+
+ // 2. Контроль темпа трат (burn-rate) по каждой статье
+ if (mk === curMk && elapsedDays >= 3) {
+ for (const a of articles) {
+ const planSum = safeNum(a.p6) + safeNum(a.p21);
+ if (planSum < 3000) continue;
+ const fSum = (dm.byArt[a.id] && dm.byArt[a.id].sum) || 0;
+ if (fSum <= 0) continue;
+ const spentRatio = fSum / planSum;
+ if (fSum > planSum) {
+ alerts.push({
+ id: "over_" + mk + "_" + a.id,
+ sev: "danger",
+ title: `Перерасход по статье «${a.name}»: ${fmtRub(fSum)} из ${fmtRub(planSum)}`,
+ desc: `Превышение на ${fmtRub(fSum - planSum)} (${Math.round(spentRatio * 100)}% плана на ${elapsedDays}-й день месяца).`
+ });
+ } else if (spentRatio > elapsedRatio + 0.25 && spentRatio >= 0.65) {
+ const proj = Math.round(fSum / elapsedRatio);
+ alerts.push({
+ id: "burn_" + mk + "_" + a.id,
+ sev: "warn",
+ title: `Высокий темп трат «${a.name}»: ${Math.round(spentRatio * 100)}% за ${Math.round(elapsedRatio * 100)}% месяца`,
+ desc: `При текущем темпе к концу месяца выйдет ~${fmtRub(proj)} при плане ${fmtRub(planSum)}.`
+ });
+ }
+ }
+ }
+
+ // 3. Поиск аномалий (> 2.5x средней по категории) и скрытых дублей за месяц
+ const monthExps = [];
+ for (const obj of Object.values(dm.byArt)) monthExps.push(...obj.ops);
+ monthExps.push(...dm.other.ops);
+ const seenDaySum = {};
+ let dupeCnt = 0;
+ for (const op of monthExps) {
+ if (op.splitGroupId) continue;
+ const sig = `${op.date}|${Math.round(op.amountRub)}|${op.account}`;
+ if (seenDaySum[sig] && op.amountRub >= 200) dupeCnt++;
+ seenDaySum[sig] = true;
+ }
+ if (dupeCnt > 0) {
+ alerts.push({
+ id: "dupe_" + mk,
+ sev: "warn",
+ title: `Найдены возможные скрытые дубли за ${mk}: ${dupeCnt} шт.`,
+ desc: "Откройте «Операции и Отчёты → Детально» и включите галочку «Поиск возможных дублей»."
+ });
+ }
+
+ const catAvg = {};
+ const catCnt = {};
+ for (let i = 0; i < Math.min(drebRecords.length, 3000); i++) {
+ const r = drebRecords[i];
+ if (r.kind !== "expense" || !r.category) continue;
+ catAvg[r.category] = (catAvg[r.category] || 0) + r.amountRub;
+ catCnt[r.category] = (catCnt[r.category] || 0) + 1;
+ }
+ for (const op of monthExps) {
+ if (op.amountRub < 5000 || !op.category || !catCnt[op.category] || catCnt[op.category] < 4) continue;
+ const avg = catAvg[op.category] / catCnt[op.category];
+ if (op.amountRub > avg * 2.5 && op.amountRub - avg > 3000) {
+ alerts.push({
+ id: "anom_" + op.key,
+ sev: "warn",
+ title: `Аномальная трата: ${fmtRub(op.amountRub)} (${op.category}, ${fmtDateRu(op.date)})`,
+ desc: `В ${(op.amountRub / avg).toFixed(1)}× выше среднего чека по категории (${fmtRub(avg)}).`
+ });
+ break;
+ }
+ }
+
+ const visible = alerts.filter(x => !uiState.advisorDismissed[x.id]);
+ const body = visible.length ? visible.map(al => `
+ <div class="adv-item adv-${al.sev}">
+ <div style="flex:1;min-width:200px">
+ <strong>${escHtml(al.title)}</strong>
+ <div class="hint">${escHtml(al.desc)}</div>
+ </div>
+ <button type="button" class="btn btn-sm" data-adv-dismiss="${escHtml(al.id)}">Ок</button>
+ </div>
+ `).join("") : `<div class="adv-item adv-ok"><strong>✅ Всё в норме:</strong> кассовых разрывов, перегрева темпа трат и аномалий за ${mk} не выявлено.</div>`;
+
+ return accBox(
+ "secPlanAdvisor",
+ `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+ <strong>🧭 Финансовый советник (${visible.length ? visible.length + " сигналов" : "всё спокойно"})</strong>
+ ${visible.some(x => x.sev === "danger") ? `<span class="badge b-red">Внимание</span>` : `<span class="badge b-green">Норма</span>`}
+ </div>`,
+ body
+ );
  }
 
  function createDefaultStashRules() {
@@ -1742,15 +2311,15 @@
  { id: "acc_pens", name: "Пенция", group: "personal", bank: "Яндекс Банк", kind: "Сейв", startBalance: 0, startDate: d0, endDate: "", accrual: "daily", rates: [{ from: d0, rate: 0 }], linkedCat: "", drebName: "" },
  { id: "acc_plush", name: "На плюшки", group: "personal", bank: "Яндекс Банк", kind: "Сейв", startBalance: 0, startDate: d0, endDate: "", accrual: "daily", rates: [{ from: d0, rate: 0 }], linkedCat: "", drebName: "" },
  { id: "acc_pod", name: "Подушка безопасности", group: "personal", bank: "Яндекс Банк", kind: "Сейв", startBalance: 0, startDate: d0, endDate: "", accrual: "daily", rates: [{ from: d0, rate: 0 }], linkedCat: "", drebName: "" },
- { id: "acc_cfa1", name: "ЦФА №1", group: "personal", bank: "Ozon Банк", kind: "ЦФА", startBalance: 0, startDate: d0, endDate: "", accrual: "end13", rates: [{ from: d0, rate: 0 }], linkedCat: "", drebName: "" },
+ { id: "acc_cfa1", name: "ЦФА №1", group: "family", bank: "Ozon Банк", kind: "ЦФА", startBalance: 0, startDate: d0, endDate: "", accrual: "end13", rates: [{ from: d0, rate: 0 }], linkedCat: "", drebName: "" },
  { id: "acc_cfa2", name: "ЦФА №2", group: "personal", bank: "Ozon Банк", kind: "ЦФА", startBalance: 0, startDate: d0, endDate: "", accrual: "end13", rates: [{ from: d0, rate: 0 }], linkedCat: "", drebName: "" },
  { id: "acc_ofz", name: "ИИС-3: ОФЗ 26248", group: "personal", bank: "Газпромбанк", kind: "ИИС / Брокер", startBalance: 0, startDate: d0, endDate: "", accrual: "ofz", rates: [{ from: d0, rate: 0 }], linkedCat: "", drebName: "", isOfz: true, ofzMode: "sum", ofzQty: 0, ofzPricePct: 86.5, ofzNkd: 15, ofzCoupon: 61.08, ofzYield: 14.5, ofzUpdated: "" },
  { id: "acc_vim", name: "ИИС-3: ВИМ — Ликвидность", group: "personal", bank: "Газпромбанк", kind: "ИИС / Брокер", startBalance: 0, startDate: d0, endDate: "", accrual: "none", rates: [{ from: d0, rate: 0 }], linkedCat: "", drebName: "" },
  /* Семейные / целевые счета */
  { id: "acc_bank", name: "БАНК", group: "family", bank: "Яндекс Банк", kind: "Сейв", startBalance: 0, startDate: d0, endDate: "", accrual: "daily", rates: [{ from: d0, rate: 0 }], linkedCat: "", drebName: "БАНК" },
- { id: "acc_rep", name: "Репетитор", group: "family", bank: "Яндекс Банк", kind: "Сейв", startBalance: 0, startDate: d0, endDate: "", accrual: "daily", rates: [{ from: d0, rate: 0 }], linkedCat: "Репетитор Яна", drebName: "" },
+ { id: "acc_rep", name: "Репетитор", group: "family", bank: "Яндекс Банк", kind: "Сейв", startBalance: 0, startDate: d0, endDate: "", accrual: "daily", rates: [{ from: d0, rate: 0 }], linkedCat: "Репетитор", drebName: "" },
  { id: "acc_ipot", name: "Ипотека", group: "family", bank: "Яндекс Банк", kind: "Сейв", startBalance: 0, startDate: d0, endDate: "", accrual: "daily", rates: [{ from: d0, rate: 0 }], linkedCat: "Ипотека_23", drebName: "" },
- { id: "acc_yball", name: "Яндекс баллы", group: "family", bank: "Яндекс Банк", kind: "Бонусы/Карта", startBalance: 0, startDate: d0, endDate: "", accrual: "none", rates: [{ from: d0, rate: 0 }], linkedCat: "", drebName: "" },
+ { id: "acc_yball", name: "Яндекс баллы", group: "personal", bank: "Яндекс Банк", kind: "Бонусы/Карта", startBalance: 0, startDate: d0, endDate: "", accrual: "none", rates: [{ from: d0, rate: 0 }], linkedCat: "", drebName: "" },
  { id: "acc_kvartira", name: "Квартира", group: "family", bank: "Яндекс Банк", kind: "Напоминание", startBalance: 0, startDate: d0, endDate: "", accrual: "none", rates: [{ from: d0, rate: 0 }], linkedCat: "", drebName: "Квартира", excludeFromBankPool: true }
  ];
  }
@@ -1773,6 +2342,11 @@
  base2026Manual: 0,
  manualSdzWork: "",
  hiddenPushKeys: {},
+ deletedPushKeys: {},
+ autoPushReconcile: false,
+ catalogs: null,
+ parserRules: null,
+ reportTemplates: [],
  vacations: [],
  trips: [], // { id, start, end, manualPay, perDiemRate, perDiemTaxable, manualPerDiem }
  sicks: [], // { id, start, end, manualBenefit }
@@ -1829,7 +2403,7 @@
  ruleAutoKw: true,
  ruleOlgaDefaultFood: true,
  ruleApplyDrebTransfers: true,
- rates: { USD: 95, EUR: 102, THB: 2.8, KZT: 0.19 },
+ rates: { RUB: 1, USD: 95, EUR: 102, THB: 2.8, KZT: 0.19, CNY: 13.2, TRY: 2.8, AED: 25.8, BYN: 29.0, GBP: 120 },
  kwRules: JSON.parse(JSON.stringify(DEFAULT_KW_RULES)),
  categoryMap: JSON.parse(JSON.stringify(DEFAULT_CAT_MAP)),
  discoveredCategories: [],
@@ -1860,6 +2434,7 @@
  secBonus: false,
  secIncomeHist: false,
  secCalGrid: true,
+ secPlanAdvisor: true,
  secPlanIncomes: true,
  secPlanBudget: true,
  secPlanTotals: true,
@@ -1921,7 +2496,7 @@
  }
  const TAB_SECTION_KEYS = {
  calendar: ["secCalHero", "secSalary", "secAbsences", "secBonus", "secIncomeHist", "secCalGrid"],
- plan: ["secPlanIncomes", "secPlanBudget", "secPlanTotals"],
+ plan: ["secPlanAdvisor", "secPlanIncomes", "secPlanBudget", "secPlanTotals"],
  accounts: ["secAccInterest", "secAccPush", "secAccCards", "secAccPersonal", "secAccFamily", "secAccMortgage", "secAccRecon", "secTaxRes", "secAccOps"],
  import: ["secImpUpload", "secImpRevizor", "secImpJournal", "secImpRules", "secKwRules", "secCatMap", "secImpBackup"]
  };
@@ -1959,7 +2534,38 @@
  member: "all",
  page: 1,
  pageSize: 50
- }
+ },
+ drebSubTab: "reports", // 'reports' | 'monthly' | 'rules' | 'catalogs' | 'quarantine' | 'import'
+ showHiddenCats: false,
+ report: {
+ what: "expense", // 'expense' | 'income' | 'all'
+ hideDebts: true,
+ how: "categories", // 'categories' | 'detailed'
+ periodPreset: "cur_month",
+ dateFrom: todayIso().slice(0, 7) + "-01",
+ dateTo: todayIso(),
+ member: "all",
+ convertRub: true,
+ useRateHistory: false,
+ account: "all",
+ category: "all",
+ tag: "all",
+ comment: "",
+ sumMin: "",
+ sumMax: "",
+ average: "none", // 'none' | 'month' | 'day'
+ splitByDays: true,
+ showRowBalances: false,
+ findDupes: false,
+ expandedGroups: {},
+ selectedKeys: {}
+ },
+ editingRec: null,
+ activeAuthProfile: null,
+ devicesList: [],
+ adminUsersList: [],
+ quarantinePushes: [],
+ advisorDismissed: {}
  };
 
  let workState = createDefaultState();
@@ -2053,6 +2659,13 @@
  }
  if (!state.monthExtraArticles) state.monthExtraArticles = {};
  if (!state.hiddenPushKeys || typeof state.hiddenPushKeys !== "object") state.hiddenPushKeys = {};
+ if (!state.deletedPushKeys || typeof state.deletedPushKeys !== "object") state.deletedPushKeys = {};
+ if (!Array.isArray(state.reportTemplates)) state.reportTemplates = [];
+ if (!state.catalogs || !Array.isArray(state.catalogs.expenseTree)) state.catalogs = createDefaultCatalogs();
+ if (!state.parserRules || !Array.isArray(state.parserRules.catRules)) state.parserRules = createDefaultParserRules();
+ if (state.dreb && state.dreb.rates) {
+ state.dreb.rates = Object.assign({ RUB: 1, USD: 95, EUR: 102, THB: 2.8, KZT: 0.19, CNY: 13.2, TRY: 2.8, AED: 25.8, BYN: 29.0, GBP: 120 }, state.dreb.rates);
+ }
  if (state.manualSdzWork === undefined) state.manualSdzWork = "";
  if (!state.mortgage) state.mortgage = createDefaultState().mortgage;
  if (!state.cbKeyRateMax) state.cbKeyRateMax = { "2026": 16, "2027": 16, "2028": 16 };
@@ -2851,7 +3464,9 @@
  if (tL === dn) deltaByDate[r.date] = (deltaByDate[r.date] || 0) + r.amountRub;
  }
  if (lc && r.kind === "expense") {
- if ((r.category || "").toLowerCase() === lc || (lc === "ипотека_23" && r.artId === "a12")) {
+ const rCatL = (r.category || "").toLowerCase();
+ const isRepMatch = (lc === "репетитор" || lc === "репетитор яна") && (rCatL.includes("репетитор") || r.artId === "a9");
+ if (rCatL === lc || isRepMatch || (lc === "ипотека_23" && r.artId === "a12")) {
  deltaByDate[r.date] = (deltaByDate[r.date] || 0) - r.amountRub;
  }
  }
@@ -2925,8 +3540,11 @@
  byMonthGross[mk] = (byMonthGross[mk] || 0) + pending;
  byYearGross[yk] = (byYearGross[yk] || 0) + pending;
  }
+ // Правка 2: для ЦФА и вкладов с выплатой в конце срока (end/end13) до даты закрытия баланс = строго тело principal (без pending)
+ const visibleBal = (isEndPayout && endIso && stopIso < endIso) ? principal : (principal + pending);
  return {
- balance: principal + pending,
+ balance: visibleBal,
+ principal: principal,
  interest: paidInt + pending,
  paidInterest: paidInt,
  pendingInterest: pending,
@@ -3194,15 +3812,30 @@
  };
  }
  const yModel = computeYearModel(state, yNum);
- const mp = yModel.items.filter(p => p.date.startsWith(mk));
+ // Правка 4: перенос ЗП с конца декабря (*_12_zp6_carry) исключаем из 6-го декабря и привязываем к 6-му января следующего года
+ let mp = yModel.items.filter(p => p.date.startsWith(mk) && !(mNum === 12 && p.id && p.id.endsWith("_12_zp6_carry")));
+ let carriedFromDec = null;
+ if (mNum === 1 && yNum >= 2027) {
+ const prevModel = computeYearModel(state, yNum - 1);
+ const carryItem = prevModel.items.find(p => p.id === `${yNum - 1}_12_zp6_carry`);
+ if (carryItem) {
+ mp = [carryItem, ...mp];
+ carriedFromDec = carryItem;
+ }
+ }
+ const p6Items = mp.filter(p => p.slot === "6");
+ const p21Items = mp.filter(p => p.slot === "21");
  return {
- net6: mp.filter(p => p.slot === "6").reduce((a, x) => a + x.net, 0),
- net21: mp.filter(p => p.slot === "21").reduce((a, x) => a + x.net, 0),
- stash6: mp.filter(p => p.slot === "6").reduce((a, x) => a + x.stashPlan, 0),
- stash21: mp.filter(p => p.slot === "21").reduce((a, x) => a + x.stashPlan, 0),
- fam6: mp.filter(p => p.slot === "6").reduce((a, x) => a + x.familyAmt, 0),
- fam21: mp.filter(p => p.slot === "21").reduce((a, x) => a + x.familyAmt, 0),
- famExtra: mp.filter(p => p.slot === "extra").reduce((a, x) => a + x.familyAmt, 0)
+ net6: p6Items.reduce((a, x) => a + x.net, 0),
+ net21: p21Items.reduce((a, x) => a + x.net, 0),
+ stash6: p6Items.reduce((a, x) => a + x.stashPlan, 0),
+ stash21: p21Items.reduce((a, x) => a + x.stashPlan, 0),
+ fam6: p6Items.reduce((a, x) => a + x.familyAmt, 0),
+ fam21: p21Items.reduce((a, x) => a + x.familyAmt, 0),
+ famExtra: mp.filter(p => p.slot === "extra").reduce((a, x) => a + x.familyAmt, 0),
+ p6Items,
+ p21Items,
+ carriedFromDec
  };
  }
 
@@ -3290,6 +3923,44 @@
  const isDraft = !!draftState;
  document.getElementById("draftBanner").classList.toggle("show", isDraft);
  document.getElementById("btnToggleDraft").classList.toggle("btn-amber", isDraft);
+ // Ролевой интерфейс (Админ vs Семья)
+ const roleFam = isRoleFamily();
+ const btnCal = document.getElementById("tabBtnCalendar");
+ const btnPlan = document.getElementById("tabBtnPlan");
+ const btnAccs = document.getElementById("tabBtnAccounts");
+ const btnDraft = document.getElementById("btnToggleDraft");
+ const btnFamTog = document.getElementById("btnPrivFamily");
+ const btnQuickAdd = document.getElementById("btnQuickNewRecord");
+ if (btnCal) btnCal.style.display = roleFam ? "none" : "flex";
+ if (btnPlan) btnPlan.style.display = (!roleFam || hasUserPerm("readFamilyState")) ? "flex" : "none";
+ if (btnAccs) btnAccs.style.display = (!roleFam || hasUserPerm("readFamilyState")) ? "flex" : "none";
+ if (btnDraft) btnDraft.style.display = roleFam ? "none" : "inline-flex";
+ if (btnFamTog) btnFamTog.style.display = roleFam ? "none" : "inline-flex";
+ if (btnQuickAdd) btnQuickAdd.style.display = (!roleFam || hasUserPerm("writeFamilyOps")) ? "inline-flex" : "none";
+ if (roleFam && uiState.activeTab === "calendar") uiState.activeTab = "import";
+ const navEl = document.getElementById("mainTabsNav");
+ if (navEl) {
+ const visCnt = Array.from(navEl.querySelectorAll(".main-tab")).filter(b => b.style.display !== "none").length;
+ navEl.style.gridTemplateColumns = `repeat(${Math.max(1, visCnt)}, 1fr)`;
+ }
+
+ // Индикатор подключённых Android-устройств (heartbeat из Firestore devices)
+ const devBar = document.getElementById("devicesStatusBar");
+ if (devBar) {
+ const devs = uiState.devicesList || [];
+ if (devs.length) {
+ const nowMs = Date.now();
+ devBar.style.display = "flex";
+ devBar.innerHTML = `<span class="hint">Устройства:</span>` + devs.map(dv => {
+ const ageMin = dv.lastSeenAt ? Math.round((nowMs - dv.lastSeenAt) / 60000) : 9999;
+ const dot = (dv.listenerEnabled !== false && ageMin < 180) ? "🟢" : (ageMin < 1440 ? "🟡" : "⚪");
+ return `<span class="dev-chip" title="Последний сигнал: ${dv.lastSeenAt ? new Date(dv.lastSeenAt).toLocaleString("ru-RU") : "нет"}">${dot} ${escHtml(dv.ownerName || "Устройство")}</span>`;
+ }).join("");
+ } else {
+ devBar.style.display = "none";
+ }
+ }
+
  document.querySelectorAll(".main-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === uiState.activeTab));
  ["calendar", "plan", "accounts", "import"].forEach(id => {
  document.getElementById("tab-" + id).style.display = uiState.activeTab === id ? "block" : "none";
@@ -3536,6 +4207,9 @@
  ` : ""}
  </div>
 
+ <!-- Правка 6: Производственный календарь поднят наверх сразу под выбор года -->
+ ${accBox("secCalGrid", `<strong>📅 Производственный календарь ${y}</strong>`, calGridBody)}
+
  ${!famMode ? `
  <!-- АККОРДЕОН 1: Оклад и заначка (суммы НЕ светятся в закрытом заголовке!) -->
  <div class="acc-card ${uiState.openSections.secSalary ? "open" : ""}" data-sec="secSalary">
@@ -3759,8 +4433,6 @@
  </div>
  ` : ""}
 
- <!-- Сетка производственного календаря (сворачиваемая) -->
- ${accBox("secCalGrid", `<strong>📅 Производственный календарь ${y}</strong>`, calGridBody)}
  `;
 
  if (!famMode) {
@@ -3816,7 +4488,9 @@
  for (let m = 1; m <= 12; m++) keys.push(`${selYear}-${pad(m)}`);
 
  const periodLabel = `${MONTHS_RU[mNum - 1]} ${yNum}`;
- const { fam6, fam21, famExtra, stash6, stash21 } = getMonthPlanPayouts(s, mk);
+ const mpObj = getMonthPlanPayouts(s, mk);
+ const { fam6, fam21, famExtra, stash6, stash21 } = mpObj;
+ const carryNote = mpObj.carriedFromDec ? ` (перенос с ${fmtDateRu(mpObj.carriedFromDec.date)})` : "";
  const isFrozen = !!s.frozenMonths[mk];
  const activeTplVer = getTemplateVersionForMonth(s, mk);
 
@@ -3853,12 +4527,14 @@
  const planIncomesBody = `
  <div class="grid-3" style="gap:6px">
  <div style="background:var(--surface-alt);padding:6px 9px;border-radius:8px;border:1px solid var(--border)">
- <div class="hint">6-е (в семью${!famMode ? `, заначка −${fmtMoneyInt(stash6)}` : ""}): <strong class="t-green">${fmtRub(fam6)}</strong></div>
- <div class="hint">Факт Дреб.: <strong>${fmtRub(dm.inc6)}</strong> • Вилка плана: <strong class="${rem6Plan >= 0 ? "t-green" : "t-red"}">${fmtSignedRub(rem6Plan, true)}</strong></div>
+ <div class="hint">6-е${carryNote} (в семью${!famMode ? `, заначка −${fmtMoneyInt(stash6)}` : ""}): <strong class="t-green">${fmtRub(fam6)}</strong></div>
+ <div class="hint">Факт: <strong>${fmtRub(dm.inc6)}</strong> (сверка с «В бюджет семьи»${dm.inc6 > 0 ? `: ${fmtSignedRub(dm.inc6 - fam6, true)}` : ""}) • Вилка: <strong class="${rem6Plan >= 0 ? "t-green" : "t-red"}">${fmtSignedRub(rem6Plan, true)}</strong></div>
+ ${!famMode && stash6 > 0 ? `<button type="button" class="btn btn-sm" style="margin-top:4px;min-height:24px" data-quick-stash-slot="6" data-mk="${mk}" data-amt="${Math.round(stash6)}">💰 Зачислить заначку ${fmtMoneyInt(stash6)} ₽ в 1 клик</button>` : ""}
  </div>
  <div style="background:var(--surface-alt);padding:6px 9px;border-radius:8px;border:1px solid var(--border)">
  <div class="hint">21-е (в семью${!famMode ? `, заначка −${fmtMoneyInt(stash21)}` : ""}): <strong class="t-green">${fmtRub(fam21)}</strong></div>
- <div class="hint">Факт Дреб.: <strong>${fmtRub(dm.inc21)}</strong> • Вилка плана: <strong class="${rem21Plan >= 0 ? "t-green" : "t-red"}">${fmtSignedRub(rem21Plan, true)}</strong></div>
+ <div class="hint">Факт: <strong>${fmtRub(dm.inc21)}</strong> (сверка с «В бюджет семьи»${dm.inc21 > 0 ? `: ${fmtSignedRub(dm.inc21 - fam21, true)}` : ""}) • Вилка: <strong class="${rem21Plan >= 0 ? "t-green" : "t-red"}">${fmtSignedRub(rem21Plan, true)}</strong></div>
+ ${!famMode && stash21 > 0 ? `<button type="button" class="btn btn-sm" style="margin-top:4px;min-height:24px" data-quick-stash-slot="21" data-mk="${mk}" data-amt="${Math.round(stash21)}">💰 Зачислить заначку ${fmtMoneyInt(stash21)} ₽ в 1 клик</button>` : ""}
  </div>
  <div style="background:var(--surface-alt);padding:6px 9px;border-radius:8px;border:1px solid var(--border)">
  <div class="hint">${famMode ? "Поступления Ольги и прочие" : "Премии / Ольга"}: <strong class="t-blue">${fmtRub(famMode ? (dm.incOlya + dm.incOther) : (famExtra + dm.incOlya))}</strong></div>
@@ -3970,25 +4646,56 @@
  ` : ""}
  `;
 
+ const hasDeficit = rem6Plan < 0 || rem21Plan < 0 || remMonthPlan < 0;
+ const deficitTriggerHtml = `
+ <div class="deficit-trigger ${hasDeficit ? "is-deficit" : ""}">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+ <strong style="font-size:0.84rem;color:${hasDeficit ? "var(--danger)" : "var(--accent-strong)"}">
+ ${hasDeficit ? "🚨 Дефицит бюджета" : "✅ Профицит бюджета"} — ${periodLabel}
+ </strong>
+ <span class="hint">${carryNote ? "Учтён новогодний перенос 6-го" : "Сверка «В бюджет семьи» минус план"}</span>
+ </div>
+ <div class="def-grid">
+ <div class="def-cell ${rem6Plan < 0 ? "bad" : "ok"}">
+ <div class="hint">На 6-е число${carryNote}</div>
+ <div style="font-size:0.96rem;font-weight:800" class="${rem6Plan < 0 ? "t-red" : "t-green"}">${fmtSignedRub(rem6Plan, true)}</div>
+ <div class="hint">${fmtMoneyInt(fam6)} − ${fmtMoneyInt(plan6Tot)} ₽</div>
+ </div>
+ <div class="def-cell ${rem21Plan < 0 ? "bad" : "ok"}">
+ <div class="hint">На 21-е число</div>
+ <div style="font-size:0.96rem;font-weight:800" class="${rem21Plan < 0 ? "t-red" : "t-green"}">${fmtSignedRub(rem21Plan, true)}</div>
+ <div class="hint">${fmtMoneyInt(fam21)} − ${fmtMoneyInt(plan21Tot)} ₽</div>
+ </div>
+ <div class="def-cell ${remMonthPlan < 0 ? "bad" : "ok"}">
+ <div class="hint">Итого за месяц (план)</div>
+ <div style="font-size:0.96rem;font-weight:800" class="${remMonthPlan < 0 ? "t-red" : "t-green"}">${fmtSignedRub(remMonthPlan, true)}</div>
+ <div class="hint">${fmtMoneyInt(fam6 + fam21 + famExtra)} − ${fmtMoneyInt(planMonthTot)} ₽</div>
+ </div>
+ </div>
+ </div>
+ `;
+
+ const advisorHtml = buildFinancialAdvisorBox(s, mk, articles, dm, mpObj, plan6Tot, plan21Tot);
+
  const planTotalsBody = `
  <div class="grid-4">
  <div style="background:rgba(255,255,255,0.07);padding:8px 10px;border-radius:10px">
- <div class="lbl">Вилка 6-го (План)</div>
+ <div class="lbl">Остаток с ЗП 6-го (план)</div>
  <div class="val-med ${rem6Plan >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(rem6Plan, true)}</div>
  <div class="sub-txt">${fmtMoneyInt(fam6)} − ${fmtMoneyInt(plan6Tot)} ₽</div>
  </div>
  <div style="background:rgba(255,255,255,0.07);padding:8px 10px;border-radius:10px">
- <div class="lbl">Вилка 21-го (План)</div>
+ <div class="lbl">Остаток с аванса 21-го (план)</div>
  <div class="val-med ${rem21Plan >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(rem21Plan, true)}</div>
  <div class="sub-txt">${fmtMoneyInt(fam21)} − ${fmtMoneyInt(plan21Tot)} ₽</div>
  </div>
  <div style="background:rgba(255,255,255,0.07);padding:8px 10px;border-radius:10px">
- <div class="lbl">Регулярный итог (Факт)</div>
+ <div class="lbl">Фактический остаток месяца (регулярный)</div>
  <div class="val-med ${remRegFact >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(remRegFact, true)}</div>
  <div class="sub-txt">План мес.: ${fmtSignedRub(remMonthPlan, true)}</div>
  </div>
  <div style="background:rgba(255,255,255,0.07);padding:8px 10px;border-radius:10px">
- <div class="lbl">Общий итог с разовыми</div>
+ <div class="lbl">Фактический остаток с разовыми</div>
  <div class="val-med ${remMonthFact >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(remMonthFact, true)}</div>
  <div class="sub-txt">Разовые вне плана: ${fmtRub(otherTot)}</div>
  </div>
@@ -4034,6 +4741,8 @@
  ` : ""}
  </div>
 
+ ${deficitTriggerHtml}
+ ${advisorHtml}
  ${accBox("secPlanIncomes", `<strong>💵 Поступления и вилка (${periodLabel})</strong>`, planIncomesBody)}
  ${accBox("secPlanBudget", `<strong>📋 Бюджет ${periodLabel} (${articles.length} ст.)</strong>`, planBudgetBody, "", true)}
  ${accBox("secPlanTotals", `<strong>📊 Итоговый баланс за ${periodLabel}</strong>`, planTotalsBody, "acc-hero")}
@@ -4128,10 +4837,16 @@
  }
  }
 
- // Остатки по последним пушам банков (убираем 0 ₽ по умолчанию + ручное скрытие любой карточки)
+ // Правка 1: отсечка пушей старше 90 дней + чёрный список deletedPushKeys + скрытие 0 ₽
  const pushBalsObj = (s.dreb && s.dreb.pushBalances) || {};
  const hiddenPushMap = s.hiddenPushKeys || {};
- const allPushList = Object.values(pushBalsObj).sort((a, b) => (b.dt || "").localeCompare(a.dt || ""));
+ const deletedPushMap = s.deletedPushKeys || {};
+ const cutoff90D = new Date();
+ cutoff90D.setDate(cutoff90D.getDate() - 90);
+ const cutoff90Iso = toIso(cutoff90D);
+ const allPushList = Object.values(pushBalsObj)
+ .filter(pb => pb && !deletedPushMap[pb.key] && (!pb.date || pb.date >= cutoff90Iso))
+ .sort((a, b) => (b.dt || "").localeCompare(a.dt || ""));
  const isZeroOrHiddenPush = pb => !!hiddenPushMap[pb.key] || Math.abs(pb.balance) < 0.01;
  const hiddenPushCount = allPushList.filter(isZeroOrHiddenPush).length;
  const visiblePushList = uiState.showHiddenPushes ? allPushList : allPushList.filter(pb => !isZeroOrHiddenPush(pb));
@@ -4222,7 +4937,16 @@
  </button>
  </div>
  <div class="hint">На ${fmtDateRu(tIso)} • Опора: ${fmtDateRu(a.startDate)}${a.endDate ? ` • До ${fmtDateRu(a.endDate)}` : ""} • Прогноз 31.12.27: ${fmtRub(c.forecastEnd)}</div>
- ${drebExact !== null && a.drebName !== "БАНК" ? `<div class="hint" style="margin-top:2px;color:var(--blue)">По Дребеденьгам (${fmtDateRu(dBalDate)}): <strong>${fmtSignedRub(drebExact)}</strong></div>` : ""}
+ ${drebExact !== null && a.drebName !== "БАНК" ? `<div class="hint" style="margin-top:2px;color:var(--blue)">По архиву (${fmtDateRu(dBalDate)}): <strong>${fmtSignedRub(drebExact)}</strong></div>` : ""}
+ ${(() => {
+ const mp = findMatchedPushForAccount(a, allPushList);
+ if (!mp) return "";
+ const diffP = Math.round(c.balance - mp.balance);
+ return `<div style="margin-top:4px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 7px;border-radius:7px;background:var(--blue-bg);border:1px solid var(--blue-border);font-size:0.7rem">
+ <span>📱 ${escHtml(mp.label)}: <strong>${fmtRubExact(mp.balance)}</strong>${Math.abs(diffP) >= 1 ? ` (<span class="t-amber">${fmtSignedRub(diffP, true)}</span>)` : ""}</span>
+ <button type="button" class="btn btn-blue btn-sm" style="min-height:22px;padding:1px 7px;font-size:0.66rem" data-rec-by-push="${a.id}" data-push-key="${escHtml(mp.key)}">Сверить по пушу</button>
+ </div>`;
+ })()}
  ${a.linkedCat ? `<div class="hint" style="margin-top:2px;color:var(--purple)">Автосписание Дребеденег: ${escHtml(a.linkedCat)}</div>` : ""}
 
  ${hasEarn ? `
@@ -4250,9 +4974,18 @@
  <div><label class="field-lbl"><span>Название</span></label><input type="text" class="input input-sm" data-aname="${a.id}" value="${escHtml(a.name)}"></div>
  <div><label class="field-lbl"><span>Банк</span></label><input type="text" class="input input-sm" data-abank="${a.id}" value="${escHtml(a.bank || "")}"></div>
  </div>
- <div class="field">
- <label class="field-lbl"><span>Имя счёта в «Дребеденьгах» (для сверки и переводов)</span></label>
- <input type="text" class="input input-sm" data-adreb="${a.id}" value="${escHtml(a.drebName || "")}" placeholder="Например: КАРТА, БАНК, Карта Ольга, Квартира">
+ <div class="grid-2 field">
+ <div>
+ <label class="field-lbl"><span>Имя счёта в архиве</span></label>
+ <input type="text" class="input input-sm" data-adreb="${a.id}" value="${escHtml(a.drebName || "")}" placeholder="КАРТА, БАНК, Карта Ольга">
+ </div>
+ <div>
+ <label class="field-lbl"><span>Привязанный пуш банка</span></label>
+ <select class="input input-sm" data-apushkey="${a.id}">
+ <option value="">Автоподбор</option>
+ ${allPushList.map(pb => `<option value="${escHtml(pb.key)}" ${a.pushKey === pb.key ? "selected" : ""}>${escHtml(pb.label)} (${escHtml(pb.owner)})</option>`).join("")}
+ </select>
+ </div>
  </div>
  ${a.isOfz ? `
  <div class="field">
@@ -4365,10 +5098,14 @@
  <div style="display:flex;align-items:center;gap:3px">
  <span class="badge b-blue" style="font-size:0.6rem">${escHtml(pb.owner || "")}</span>
  <button type="button" class="btn btn-sm" style="min-height:22px;padding:1px 6px;font-size:0.64rem" data-toggle-hide-push="${escHtml(pb.key)}" title="${isHid ? "Вернуть карту" : "Скрыть карту"}">${isHid ? "Вернуть" : "Скрыть"}</button>
+ <button type="button" class="btn btn-danger btn-sm" style="min-height:22px;padding:1px 5px;font-size:0.64rem" data-del-push="${escHtml(pb.key)}" title="Удалить навсегда (в чёрный список)">🗑</button>
  </div>
  </div>
  <div style="font-size:1.02rem;font-weight:800;margin-top:3px" class="${pb.balance < 0 ? "t-red" : "t-green"}">${fmtRubExact(pb.balance)}</div>
- <div class="hint" style="font-size:0.66rem;margin-top:2px">Пуш от ${fmtDateRu(pb.date)} ${escHtml(pb.time || "")}</div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:3px">
+ <span class="hint" style="font-size:0.65rem">Пуш от ${fmtDateRu(pb.date)} ${escHtml(pb.time || "")}</span>
+ <button type="button" class="btn btn-blue btn-sm" style="min-height:20px;padding:1px 6px;font-size:0.63rem" data-apply-push-bal="${escHtml(pb.key)}" title="Обновить остаток привязанной карты по этому пушу">Сверить</button>
+ </div>
  </div>
  `;
  }).join("")}
@@ -4669,7 +5406,8 @@
  • Последний месяц (${escHtml(d.stats.lastMonthKey || "—")}): <strong>${d.stats.lastMonthCount || 0} оп.</strong> • Очистка: дублей пушей <strong>${d.stats.dedupPush || 0}</strong> • внутр. переводов карт <strong>${d.stats.familyTrRemoved || 0}</strong> • Сейвов/корр. <strong>${d.stats.ignoredTr || 0}</strong> • рекламы/отмен <strong>${d.stats.promoIgnored || 0}</strong> • округлений <strong>${d.stats.roundings || 0}</strong> • автокатегорий <strong>${d.stats.kwResolved || 0}</strong>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
  ${d.stats.lastMonthKey ? `<button type="button" class="btn btn-primary btn-sm" id="btnGoLastDrebMonth">Открыть ${escHtml(d.stats.lastMonthKey)} в «План / Факт» →</button>` : ""}
- <button type="button" class="btn btn-blue btn-sm" id="btnForceCloudSync">☁️ Синхронизировать с облаком</button>
+ <button type="button" class="btn btn-blue btn-sm" id="btnForceCloudSync">☁️ Отправить в облако</button>
+ <button type="button" class="btn btn-sm" id="btnForceCloudPull">⬇️ Загрузить из облака</button>
  <button type="button" class="btn btn-sm" id="btnReapplyRules">🔄 Пересчитать категории по правилам</button>
  <button type="button" class="btn btn-danger btn-sm" id="btnClearDreb">Очистить базу</button>
  </div>
@@ -4801,7 +5539,41 @@
  </div>
  `;
 
- document.getElementById("tab-import").innerHTML = `
+ const subTab = uiState.drebSubTab || "reports";
+ const qCnt = (uiState.quarantinePushes || []).filter(p => p.status !== "done").length;
+ const roleFamImp = isRoleFamily();
+ const subNavHtml = `
+ <div class="dreb-subtabs">
+ <button type="button" class="dreb-subtab ${subTab === "reports" ? "active" : ""}" data-dreb-sub="reports">📊 Отчёты</button>
+ <button type="button" class="dreb-subtab ${subTab === "monthly" ? "active" : ""}" data-dreb-sub="monthly">📅 По месяцам</button>
+ ${!roleFamImp ? `<button type="button" class="dreb-subtab ${subTab === "quarantine" ? "active" : ""}" data-dreb-sub="quarantine">📱 Пуши${qCnt ? ` (${qCnt})` : ""}</button>` : ""}
+ ${(!roleFamImp || hasUserPerm("writeFamilyState")) ? `<button type="button" class="dreb-subtab ${subTab === "rules" ? "active" : ""}" data-dreb-sub="rules">⚙️ Правила пушей</button>` : ""}
+ ${(!roleFamImp || hasUserPerm("readFamilyState")) ? `<button type="button" class="dreb-subtab ${subTab === "catalogs" ? "active" : ""}" data-dreb-sub="catalogs">📚 Справочники</button>` : ""}
+ ${!roleFamImp ? `<button type="button" class="dreb-subtab ${subTab === "import" ? "active" : ""}" data-dreb-sub="import">💾 Архив / Бэкап</button>` : ""}
+ </div>
+ `;
+ if (subTab === "reports") {
+ document.getElementById("tab-import").innerHTML = subNavHtml + renderDrebedengiReportsView(s);
+ return;
+ }
+ if (subTab === "monthly") {
+ document.getElementById("tab-import").innerHTML = subNavHtml + renderMonthlySummaryView(s);
+ return;
+ }
+ if (subTab === "quarantine" && !roleFamImp) {
+ document.getElementById("tab-import").innerHTML = subNavHtml + renderPushQuarantineView(s);
+ return;
+ }
+ if (subTab === "rules") {
+ document.getElementById("tab-import").innerHTML = subNavHtml + renderParserRulesBuilderView(s);
+ return;
+ }
+ if (subTab === "catalogs") {
+ document.getElementById("tab-import").innerHTML = subNavHtml + renderCatalogsView(s);
+ return;
+ }
+
+ document.getElementById("tab-import").innerHTML = subNavHtml + `
  ${accBox(
  "secImpUpload",
  `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -4916,7 +5688,7 @@
 
  let owner = member || "Анатолий";
  if (cl.includes("рыбулька") || cl.includes("*5507") || cl.includes("*9082") || cl.includes("*8143") || cl.includes("*0037")) owner = "Ольга";
- else if (cl.includes("степанова софия") || cl.includes("*7675") || cl.includes("*8076")) owner = "София";
+ else if (cl.includes("софия анатольевна") || cl.includes("*7675") || cl.includes("*8076")) owner = "София";
  const ownerTag = owner === "Анатолий" ? "au" : (owner === "Ольга" ? "olya" : (owner === "София" ? "sofia" : "other"));
 
  const mCardNum = comment.match(/(?:\*|•\s*)(\d{4})\b/);
@@ -5070,6 +5842,10 @@
  const isUncat = !r.category || r.category.toLowerCase().includes("без категории");
  if (!artId && dreb.ruleAutoKw && isUncat) {
  const lCom = (r.comment || "").toLowerCase();
+ // Правка 8: высший приоритет для Ольги — ozon / ru.ozon.select -> статья «Ольга» (a4), выше одежды и продуктов
+ if (r.member === "Ольга" && (lCom.includes("ru.ozon.select") || lCom.includes("ozon"))) {
+ return "a4";
+ }
  // Спецпроверка на оператора связи «T2» отдельным словом
  if (/(?:^|[\s.,;])t2(?:$|[\s.,;])/i.test(r.comment || "")) {
  return "a17";
@@ -5127,7 +5903,8 @@
  cl.includes("перевод со счета на сумму") ||
  (cl.includes("пополнение через сбп") && cl.includes("ольга ивановна")) ||
  cl.includes("анатолий юрьевич") ||
- cl.includes("анатолий с.")
+ cl.includes("анатолий с.") ||
+ (r.kind === "expense" && cl.includes("перевод") && cl.includes("нэсп"))
  );
  const isSelfSofia = r.member === "София" && (
  cl.includes("софия анатольевна") ||
@@ -5194,7 +5971,7 @@
 
  for (let i = 0; i < records.length; i++) {
  const r = records[i];
- if (r.kind !== "expense") {
+ if (r.kind !== "expense" || r.splitGroupId) {
  kept.push(r);
  keptMeta.push(null);
  continue;
@@ -5793,24 +6570,35 @@
  ];
 
  const blob = buildZipStore(zipFiles);
+ const fname = `Lichnaya_Buhgalteriya_${todayIso()}.xlsx`;
+ if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === "function") {
+ blob.arrayBuffer().then(buf => window.AndroidBridge.saveFile(fname, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", u8ToB64(new Uint8Array(buf))));
+ } else {
  const url = URL.createObjectURL(blob);
  const a = document.createElement("a");
  a.href = url;
- a.download = `Lichnaya_Buhgalteriya_${todayIso()}.xlsx`;
+ a.download = fname;
  a.click();
  URL.revokeObjectURL(url);
+ }
  toast("Файл Excel (.xlsx) выгружен");
  }
 
  function downloadJsonBackup() {
  const fullPayload = { ...workState, dreb: { ...workState.dreb, records: drebRecords } };
- const blob = new Blob([JSON.stringify(fullPayload)], { type: "application/json" });
+ const jsonStr = JSON.stringify(fullPayload);
+ const fname = `Lichnaya_Buhgalteriya_Backup_${todayIso()}.json`;
+ if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === "function") {
+ window.AndroidBridge.saveFile(fname, "application/json", u8ToB64(new TextEncoder().encode(jsonStr)));
+ } else {
+ const blob = new Blob([jsonStr], { type: "application/json" });
  const url = URL.createObjectURL(blob);
  const a = document.createElement("a");
  a.href = url;
- a.download = `Lichnaya_Buhgalteriya_Backup_${todayIso()}.json`;
+ a.download = fname;
  a.click();
  URL.revokeObjectURL(url);
+ }
  toast(`Полная копия (.json, ${fmtInt(drebRecords.length)} оп.) скачана`);
  }
 
@@ -6699,16 +7487,16 @@
 
  if (t.dataset.salFrom) { const o = s.salaries.find(x => x.id === t.dataset.salFrom); if (o) o.from = t.value; commit(); return; }
  if (t.dataset.salAmt) { const o = s.salaries.find(x => x.id === t.dataset.salAmt); if (o) o.amount = safeNum(t.value); commit(); return; }
- if (t.dataset.vacS) { const o = s.vacations.find(x => x.id === t.dataset.vacS); if (o) o.start = t.value; commit(); return; }
- if (t.dataset.vacE) { const o = s.vacations.find(x => x.id === t.dataset.vacE); if (o) o.end = t.value; commit(); return; }
+ if (t.dataset.vacS) { const o = s.vacations.find(x => x.id === t.dataset.vacS); if (o) { o.start = t.value; if (o.end < o.start) o.end = o.start; if (o.end < todayIso()) uiState.showPastAbsences = true; } commit(); return; }
+ if (t.dataset.vacE) { const o = s.vacations.find(x => x.id === t.dataset.vacE); if (o) { o.end = t.value; if (o.end < todayIso()) uiState.showPastAbsences = true; } commit(); return; }
  if (t.dataset.vacM) { const o = s.vacations.find(x => x.id === t.dataset.vacM); if (o) o.manualGross = t.value; commit(); return; }
  if (t.dataset.trS) { const o = s.trips.find(x => x.id === t.dataset.trS); if (o) { o.start = t.value; if (o.end < o.start) o.end = o.start; if (o.end < todayIso()) uiState.showPastAbsences = true; } commit(); return; }
  if (t.dataset.trE) { const o = s.trips.find(x => x.id === t.dataset.trE); if (o) { o.end = t.value; if (o.end < todayIso()) uiState.showPastAbsences = true; } commit(); return; }
  if (t.dataset.trPd) { const o = s.trips.find(x => x.id === t.dataset.trPd); if (o) o.perDiemRate = safeNum(t.value); commit(); return; }
  if (t.dataset.trMp) { const o = s.trips.find(x => x.id === t.dataset.trMp); if (o) o.manualPay = t.value; commit(); return; }
  if (t.dataset.trTax) { const o = s.trips.find(x => x.id === t.dataset.trTax); if (o) o.perDiemTaxable = t.checked; commit(); return; }
- if (t.dataset.skS) { const o = s.sicks.find(x => x.id === t.dataset.skS); if (o) o.start = t.value; commit(); return; }
- if (t.dataset.skE) { const o = s.sicks.find(x => x.id === t.dataset.skE); if (o) o.end = t.value; commit(); return; }
+ if (t.dataset.skS) { const o = s.sicks.find(x => x.id === t.dataset.skS); if (o) { o.start = t.value; if (o.end < o.start) o.end = o.start; if (o.end < todayIso()) uiState.showPastAbsences = true; } commit(); return; }
+ if (t.dataset.skE) { const o = s.sicks.find(x => x.id === t.dataset.skE); if (o) { o.end = t.value; if (o.end < todayIso()) uiState.showPastAbsences = true; } commit(); return; }
  if (t.dataset.skB) { const o = s.sicks.find(x => x.id === t.dataset.skB); if (o) o.manualBenefit = t.value; commit(); return; }
 
  if (t.id === "inpBPct") { s.bonus.pct = safeNum(t.value); commit(); return; }
@@ -7059,6 +7847,10 @@
  }
 
  async function verifyBiometric() {
+ if (window.AndroidBridge && typeof window.AndroidBridge.requestBiometric === "function") {
+ window.AndroidBridge.requestBiometric();
+ return true;
+ }
  const credB64 = getSavedBioCred();
  if (!credB64 || !pinState.bioSupported) return false;
  try {
@@ -7293,11 +8085,14 @@
  const cleanWork = { ...workState, dreb: { ...workState.dreb, records: [] } };
  const nowTs = Date.now();
  lastCloudStateTs = nowTs;
+ if (!isRoleFamily()) {
  await fbDb.collection("users").doc(cloudUser.uid).collection("app").doc("state").set({
  payload: JSON.stringify(cleanWork),
  updatedAt: nowTs,
  deviceId: MY_DEVICE_ID
  });
+ }
+ await cloudPushV2SplitState();
  lastCloudSyncAt = new Date().toLocaleTimeString("ru-RU");
  setSyncPill("s-ok", "☁️ Онлайн");
  } catch (err) {
@@ -7383,6 +8178,10 @@
  function stopCloudSync() {
  if (unsubStateSnap) { unsubStateSnap(); unsubStateSnap = null; }
  if (unsubDrebSnap) { unsubDrebSnap(); unsubDrebSnap = null; }
+ if (unsubFamilyOps) { unsubFamilyOps(); unsubFamilyOps = null; }
+ if (unsubPrivateOps) { unsubPrivateOps(); unsubPrivateOps = null; }
+ if (unsubDevices) { unsubDevices(); unsubDevices = null; }
+ if (unsubQuarantine) { unsubQuarantine(); unsubQuarantine = null; }
  cloudStateReady = false;
  cloudUser = null;
  }
@@ -7392,6 +8191,36 @@
  cloudUser = user;
  if (!fbDb) return;
  setSyncPill("s-busy", "☁️ Синхронизация...");
+ const profile = await loadUserAccessProfile(user);
+ if (window.AndroidBridge && typeof window.AndroidBridge.onAuthState === "function") {
+ window.AndroidBridge.onAuthState(user.uid, user.email || "", profile ? profile.role : "family");
+ }
+ if (profile && profile.enabled === false) {
+ setSyncPill("s-err", "⛔ Доступ отключён");
+ toast("Учётная запись отключена администратором");
+ return;
+ }
+ if (isRoleFamily()) {
+ uiState.activeTab = "import";
+ uiState.drebSubTab = "reports";
+ try {
+ await pullFamilyV2State();
+ const mSnap = await fbDb.collection("family_archive").doc("dreb_meta").get();
+ if (mSnap.exists && (mSnap.data().count || 0) > 0) await pullArchiveFromCollection("family_archive", mSnap.data());
+ await pullLiveOpsV2();
+ startV2Listeners();
+ cloudStateReady = true;
+ lastCloudSyncAt = new Date().toLocaleTimeString("ru-RU");
+ setSyncPill("s-ok", "☁️ Семья Онлайн");
+ if (pinState.isUnlocked) renderAll();
+ } catch (e) {
+ cloudStateReady = true;
+ setSyncPill("", "☁️ Офлайн");
+ }
+ return;
+ }
+ startV2Listeners();
+ pullLiveOpsV2().catch(() => {});
  const colRef = fbDb.collection("users").doc(user.uid).collection("app");
 
  try {
@@ -7459,10 +8288,64 @@
  <div><strong>Аккаунт:</strong> ${escHtml(emailStr)}</div>
  <div class="hint" style="margin-top:3px">Статус: <strong>${escHtml(cloudStatus.text)}</strong>${lastCloudSyncAt ? ` • Обновлено: ${lastCloudSyncAt}` : ""} • Операций Дребеденег: <strong>${fmtInt(drebRecords.length)}</strong></div>
  <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
- <button type="button" class="btn btn-blue btn-sm" id="btnSecSyncNow">☁️ Синхронизировать сейчас</button>
+ <button type="button" class="btn btn-blue btn-sm" id="btnSecSyncNow">☁️ Отправить в облако</button>
+ <button type="button" class="btn btn-primary btn-sm" id="btnSecPullCloud">⬇️ Загрузить из облака</button>
  <button type="button" class="btn btn-sm" id="btnSecLock">🔒 Заблокировать сейчас</button>
+ ${!isRoleFamily() ? `<button type="button" class="btn btn-amber btn-sm" id="btnSecMigrateV2">🚀 Мигрировать базу в новую структуру</button>` : ""}
  </div>
  </div>
+
+ ${!isRoleFamily() ? `
+ <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;font-size:0.8rem">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+ <strong>👥 Пользователи и права семьи (RBAC)</strong>
+ <button type="button" class="btn btn-sm" id="btnAdmReloadUsers">🔄 Обновить список</button>
+ </div>
+ ${(uiState.adminUsersList || []).map(u => {
+ const prm = u.perms || {};
+ const isEn = u.enabled === true || u.enabled === "true";
+ const isAdm = u.role === "admin";
+ return `
+ <div style="background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:8px;margin-bottom:6px">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+ <strong>${escHtml(u.name || "Без имени")} <span class="hint">(${escHtml(u.email || "")})</span></strong>
+ <span class="badge ${isAdm ? "b-green" : "b-blue"}">${isAdm ? "Админ" : "Семья"}</span>
+ </div>
+ ${!isAdm ? `
+ <div class="perm-grid">
+ <label><input type="checkbox" data-adm-en="${escHtml(u.uid)}" ${isEn ? "checked" : ""}> Учётка включена</label>
+ <label><input type="checkbox" data-adm-perm="${escHtml(u.uid)}:readFamilyOps" ${prm.readFamilyOps ? "checked" : ""}> Чтение операций</label>
+ <label><input type="checkbox" data-adm-perm="${escHtml(u.uid)}:writeFamilyOps" ${prm.writeFamilyOps ? "checked" : ""}> Ввод и правка операций</label>
+ <label><input type="checkbox" data-adm-perm="${escHtml(u.uid)}:readFamilyState" ${prm.readFamilyState ? "checked" : ""}> Счета и План/Факт</label>
+ <label><input type="checkbox" data-adm-perm="${escHtml(u.uid)}:writeFamilyState" ${prm.writeFamilyState ? "checked" : ""}> Правка счетов и правил</label>
+ <label><input type="checkbox" data-adm-perm="${escHtml(u.uid)}:readFamilyIncome" ${prm.readFamilyIncome ? "checked" : ""}> Семейные доходы</label>
+ <label><input type="checkbox" data-adm-perm="${escHtml(u.uid)}:pushIngest" ${prm.pushIngest ? "checked" : ""}> Приём пушей APK</label>
+ </div>
+ <button type="button" class="btn btn-primary btn-sm" style="margin-top:6px" data-adm-save-user="${escHtml(u.uid)}">Сохранить права</button>
+ ` : `<div class="hint" style="margin-top:3px">Полный доступ ко всем контурам</div>`}
+ </div>
+ `;
+ }).join("") || `<div class="hint" style="margin-bottom:6px">Нажмите «Обновить список», чтобы загрузить пользователей из Firebase.</div>`}
+
+ <div style="border-top:1px dashed var(--border-strong);padding-top:8px;margin-top:8px">
+ <strong style="display:block;margin-bottom:5px">+ Добавить пользователя (Ольга, Яна, София и др.)</strong>
+ <div class="grid-3" style="gap:5px;margin-bottom:5px">
+ <input type="text" class="input input-sm" id="admNewName" placeholder="Имя (напр. Ольга)">
+ <input type="email" class="input input-sm" id="admNewEmail" placeholder="Почта для входа">
+ <input type="password" class="input input-sm" id="admNewPass" placeholder="Пароль (от 6 симв.)">
+ </div>
+ <div class="perm-grid" style="margin-bottom:6px">
+ <label><input type="checkbox" id="admP_readFamilyOps" checked> Чтение операций</label>
+ <label><input type="checkbox" id="admP_writeFamilyOps" checked> Ввод и правка операций</label>
+ <label><input type="checkbox" id="admP_readFamilyState" checked> Счета и План/Факт</label>
+ <label><input type="checkbox" id="admP_writeFamilyState"> Правка счетов и правил</label>
+ <label><input type="checkbox" id="admP_readFamilyIncome" checked> Семейные доходы</label>
+ <label><input type="checkbox" id="admP_pushIngest" checked> Приём пушей APK</label>
+ </div>
+ <button type="button" class="btn btn-blue btn-sm" id="btnAdmCreateUser">Создать учётку</button>
+ </div>
+ </div>
+ ` : ""}
 
  <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;font-size:0.82rem">
  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
@@ -7575,6 +8458,7 @@
  document.getElementById("btnSecurityModal").addEventListener("click", () => {
  renderSecurityModal();
  document.getElementById("securityModal").classList.add("open");
+ if (!isRoleFamily()) loadAdminUsersList();
  });
  document.getElementById("syncStatusPill").addEventListener("click", () => {
  renderSecurityModal();
@@ -7658,6 +8542,2089 @@
  window.addEventListener("offline", () => setSyncPill("", "☁️ Офлайн"));
  }
 
+
+ /* ========================================================================= */
+ /* ===== v5: МОДУЛИ ДРЕБЕДЕНЕГ (ОТЧЁТЫ, МЕСЯЦЫ, ПРАВИЛА, СПРАВОЧНИКИ, ВВОД, QR, КАРАНТИН) ===== */
+ /* ========================================================================= */
+
+ function getCurrencyRate(s, curCode) {
+ const c = String(curCode || "RUB").toUpperCase();
+ if (c === "RUB" || c === "₽") return 1;
+ const rMap = (s.dreb && s.dreb.rates) || {};
+ return safeNum(rMap[c], 1);
+ }
+
+ function buildParentCategoryMap(s) {
+ const map = {};
+ const cats = (s.catalogs && s.catalogs.expenseTree) || [];
+ for (const p of cats) {
+ map[p.name] = p.name;
+ for (const ch of (p.children || [])) map[ch.name] = p.name;
+ }
+ return map;
+ }
+
+ function getAllExpenseCategoryOptions(s, selectedVal) {
+ const cats = (s.catalogs && s.catalogs.expenseTree) || [];
+ const showHid = !!uiState.showHiddenCats;
+ const roleFam = isRoleFamily();
+ let out = "";
+ for (const p of cats) {
+ if (p.hidden && !showHid) continue;
+ if (roleFam && p.personal) continue;
+ out += `<option value="${escHtml(p.name)}" ${selectedVal === p.name ? "selected" : ""}>${escHtml(p.name)}</option>`;
+ for (const ch of (p.children || [])) {
+ if (ch.hidden && !showHid) continue;
+ if (roleFam && ch.personal) continue;
+ out += `<option value="${escHtml(ch.name)}" ${selectedVal === ch.name ? "selected" : ""}>↳ ${escHtml(ch.name)}</option>`;
+ }
+ }
+ if (selectedVal && !out.includes(`value="${escHtml(selectedVal)}"`)) {
+ out = `<option value="${escHtml(selectedVal)}" selected>${escHtml(selectedVal)}</option>` + out;
+ }
+ return out;
+ }
+
+ function getAllIncomeCategoryOptions(s, selectedVal) {
+ const tree = (s.catalogs && s.catalogs.incomeTree) || [];
+ let out = "";
+ for (const p of tree) {
+ out += `<option value="${escHtml(p.name)}" ${selectedVal === p.name ? "selected" : ""}>${escHtml(p.name)}</option>`;
+ for (const ch of (p.children || [])) {
+ out += `<option value="${escHtml(ch)}" ${selectedVal === ch ? "selected" : ""}>↳ ${escHtml(ch)}</option>`;
+ }
+ }
+ if (selectedVal && !out.includes(`value="${escHtml(selectedVal)}"`)) {
+ out = `<option value="${escHtml(selectedVal)}" selected>${escHtml(selectedVal)}</option>` + out;
+ }
+ return out;
+ }
+
+ function getStorageAccountOptions(s, selectedVal) {
+ const places = (s.catalogs && s.catalogs.storagePlaces) || [];
+ const roleFam = isRoleFamily();
+ const normal = places.filter(p => !p.isDebt && (!roleFam || p.group !== "personal"));
+ const debts = places.filter(p => p.isDebt);
+ let out = `<optgroup label="Счета и карты">`;
+ for (const p of normal) {
+ out += `<option value="${escHtml(p.name)}" ${selectedVal === p.name ? "selected" : ""}>${p.icon || "💳"} ${escHtml(p.name)}</option>`;
+ }
+ out += `</optgroup>`;
+ if (debts.length) {
+ out += `<optgroup label="Долговые счета">`;
+ for (const p of debts) {
+ out += `<option value="${escHtml(p.name)}" ${selectedVal === p.name ? "selected" : ""}>${p.icon || "🏛️"} ${escHtml(p.name)}</option>`;
+ }
+ out += `</optgroup>`;
+ }
+ if (selectedVal && !out.includes(`value="${escHtml(selectedVal)}"`)) {
+ out = `<option value="${escHtml(selectedVal)}" selected>${escHtml(selectedVal)}</option>` + out;
+ }
+ return out;
+ }
+
+ function applyReportPreset(preset) {
+ const rf = uiState.report;
+ rf.periodPreset = preset;
+ const now = new Date();
+ const y = now.getFullYear(), m = now.getMonth();
+ if (preset === "cur_month") {
+ rf.dateFrom = `${y}-${pad(m + 1)}-01`;
+ rf.dateTo = `${y}-${pad(m + 1)}-${pad(new Date(y, m + 1, 0).getDate())}`;
+ } else if (preset === "prev_month") {
+ const pd = new Date(y, m - 1, 1);
+ rf.dateFrom = `${pd.getFullYear()}-${pad(pd.getMonth() + 1)}-01`;
+ rf.dateTo = `${pd.getFullYear()}-${pad(pd.getMonth() + 1)}-${pad(new Date(pd.getFullYear(), pd.getMonth() + 1, 0).getDate())}`;
+ } else if (preset === "quarter") {
+ const qm = Math.floor(m / 3) * 3;
+ rf.dateFrom = `${y}-${pad(qm + 1)}-01`;
+ rf.dateTo = todayIso();
+ } else if (preset === "cur_year") {
+ rf.dateFrom = `${y}-01-01`;
+ rf.dateTo = `${y}-12-31`;
+ } else {
+ rf.dateFrom = "2015-01-01";
+ rf.dateTo = "2029-12-31";
+ }
+ }
+
+ function filterRecordsForReport(s) {
+ const rf = uiState.report;
+ const roleFam = isRoleFamily();
+ const canIncome = hasUserPerm("readFamilyIncome");
+ const parentMap = buildParentCategoryMap(s);
+ const qCom = (rf.comment || "").trim().toLowerCase();
+ const sMin = rf.sumMin !== "" ? safeNum(rf.sumMin, -1) : -1;
+ const sMax = rf.sumMax !== "" ? safeNum(rf.sumMax, -1) : -1;
+ const out = [];
+
+ for (let i = 0; i < drebRecords.length; i++) {
+ const r = drebRecords[i];
+ if (roleFam && r.isPrivate) continue;
+ if (roleFam && r.kind === "income" && !canIncome) continue;
+ if (rf.what === "expense" && r.kind !== "expense") continue;
+ if (rf.what === "income" && r.kind !== "income") continue;
+ if (rf.hideDebts && (r.kind === "debt" || (r.account || "").toLowerCase() === "втб" || (r.toAccount || "").toLowerCase() === "втб")) continue;
+ if (rf.dateFrom && r.date < rf.dateFrom) continue;
+ if (rf.dateTo && r.date > rf.dateTo) continue;
+ if (rf.member !== "all" && r.member !== rf.member) continue;
+ if (rf.account !== "all" && r.account !== rf.account && r.fromAccount !== rf.account && r.toAccount !== rf.account) continue;
+ if (rf.category !== "all") {
+ const pCat = parentMap[r.category] || r.category;
+ if (r.category !== rf.category && pCat !== rf.category) continue;
+ }
+ if (rf.tag !== "all") {
+ const rTags = Array.isArray(r.tags) ? r.tags : [];
+ if (!rTags.includes(rf.tag)) continue;
+ }
+ if (qCom && !(r.comment || "").toLowerCase().includes(qCom) && !(r.category || "").toLowerCase().includes(qCom)) continue;
+ if (sMin >= 0 && r.amountRub < sMin) continue;
+ if (sMax >= 0 && r.amountRub > sMax) continue;
+ out.push(r);
+ }
+
+ if (rf.findDupes) {
+ const counts = {};
+ for (const r of out) {
+ if (r.splitGroupId) continue;
+ const sig = `${r.date}|${Math.round(r.amountRub)}|${r.kind}`;
+ counts[sig] = (counts[sig] || 0) + 1;
+ }
+ return out.filter(r => !r.splitGroupId && counts[`${r.date}|${Math.round(r.amountRub)}|${r.kind}`] > 1);
+ }
+ return out;
+ }
+
+ function exportReportToExcel(s, recs) {
+ const rows = [["Дата", "Время", "Тип", "Категория", "Счёт", "Куда", "Сумма ₽", "Валюта", "Член семьи", "Теги", "Комментарий"]];
+ for (const r of recs) {
+ rows.push([
+ fmtDateRu(r.date), r.time || "", r.kind || "", r.category || "",
+ r.fromAccount || r.account || "", r.toAccount || "",
+ Math.round((r.amountRub || 0) * 100) / 100, r.curCode || "RUB",
+ r.member || "", Array.isArray(r.tags) ? r.tags.join(", ") : "", r.comment || ""
+ ]);
+ }
+ const zipFiles = [
+ { name: "[Content_Types].xml", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>` },
+ { name: "_rels/.rels", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+ { name: "xl/workbook.xml", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Отчёт" sheetId="1" r:id="rId1"/></sheets></workbook>` },
+ { name: "xl/_rels/workbook.xml.rels", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>` },
+ { name: "xl/worksheets/sheet1.xml", content: buildSheetXml(rows) }
+ ];
+ const blob = buildZipStore(zipFiles);
+ const fname = `Otchet_${uiState.report.dateFrom}_${uiState.report.dateTo}.xlsx`;
+ if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === "function") {
+ blob.arrayBuffer().then(buf => window.AndroidBridge.saveFile(fname, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", u8ToB64(new Uint8Array(buf))));
+ } else {
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = fname;
+ a.click();
+ URL.revokeObjectURL(url);
+ }
+ toast(`Отчёт выгружен в Excel (${recs.length} строк)`);
+ }
+
+ /* ===== МОДУЛЬ 3: ОТЧЁТЫ И ФИЛЬТРЫ (ПО КАТЕГОРИЯМ / ДЕТАЛЬНО) ===== */
+ function renderDrebedengiReportsView(s) {
+ const rf = uiState.report;
+ const recs = filterRecordsForReport(s);
+ const parentMap = buildParentCategoryMap(s);
+ const canWrite = hasUserPerm("writeFamilyOps");
+
+ const d1 = parseIso(rf.dateFrom) || new Date();
+ const d2 = parseIso(rf.dateTo) || new Date();
+ const daysSpan = Math.max(1, Math.round((d2 - d1) / 86400000) + 1);
+ const monthsSpan = Math.max(1, daysSpan / 30.4375);
+ const avgDiv = rf.average === "day" ? daysSpan : (rf.average === "month" ? monthsSpan : 1);
+ const avgSuffix = rf.average === "day" ? "/день" : (rf.average === "month" ? "/мес" : "");
+
+ let sumExp = 0, sumInc = 0, sumTr = 0;
+ for (const r of recs) {
+ if (r.kind === "expense") sumExp += r.amountRub;
+ else if (r.kind === "income") sumInc += r.amountRub;
+ else if (r.kind === "transfer") sumTr += r.amountRub;
+ }
+
+ const allPlaces = (s.catalogs && s.catalogs.storagePlaces) || [];
+ const allTags = (s.catalogs && s.catalogs.tags) || [];
+ const tpls = s.reportTemplates || [];
+
+ const paramsHtml = `
+ <div class="card" style="padding:10px 12px">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+ <strong style="font-size:0.88rem">📊 Параметры отчёта</strong>
+ <div style="display:flex;gap:5px;flex-wrap:wrap">
+ ${canWrite ? `<button type="button" class="btn btn-primary btn-sm" id="btnRepNewRec">+ Операция</button>` : ""}
+ <button type="button" class="btn btn-blue btn-sm" id="btnRepExcel">📊 Загрузить в Excel</button>
+ <button type="button" class="btn btn-sm" id="btnRepSaveTpl">⭐ Сохранить шаблон</button>
+ </div>
+ </div>
+
+ ${tpls.length ? `
+ <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
+ <span class="hint">Шаблоны:</span>
+ ${tpls.map(tp => `
+ <span class="tag-chip">
+ <span style="cursor:pointer" data-rep-load-tpl="${escHtml(tp.id)}">${escHtml(tp.name)}</span>
+ <button type="button" data-rep-del-tpl="${escHtml(tp.id)}">×</button>
+ </span>
+ `).join("")}
+ </div>
+ ` : ""}
+
+ <div class="grid-3" style="gap:7px;margin-bottom:7px">
+ <div>
+ <label class="field-lbl"><span>Что показать</span></label>
+ <select class="input input-sm" id="selRepWhat">
+ <option value="expense" ${rf.what === "expense" ? "selected" : ""}>Расходы</option>
+ <option value="income" ${rf.what === "income" ? "selected" : ""}>Доходы</option>
+ <option value="all" ${rf.what === "all" ? "selected" : ""}>Все операции</option>
+ </select>
+ </div>
+ <div>
+ <label class="field-lbl"><span>Как показать</span></label>
+ <select class="input input-sm" id="selRepHow">
+ <option value="categories" ${rf.how === "categories" ? "selected" : ""}>По категориям</option>
+ <option value="detailed" ${rf.how === "detailed" ? "selected" : ""}>Детально</option>
+ </select>
+ </div>
+ <div>
+ <label class="field-lbl"><span>За период</span></label>
+ <select class="input input-sm" id="selRepPreset">
+ <option value="cur_month" ${rf.periodPreset === "cur_month" ? "selected" : ""}>Текущий месяц</option>
+ <option value="prev_month" ${rf.periodPreset === "prev_month" ? "selected" : ""}>Прошлый месяц</option>
+ <option value="quarter" ${rf.periodPreset === "quarter" ? "selected" : ""}>Квартал</option>
+ <option value="cur_year" ${rf.periodPreset === "cur_year" ? "selected" : ""}>Текущий год</option>
+ <option value="all" ${rf.periodPreset === "all" ? "selected" : ""}>Всё время</option>
+ <option value="custom" ${rf.periodPreset === "custom" ? "selected" : ""}>Произвольный</option>
+ </select>
+ </div>
+ </div>
+
+ <div class="grid-4" style="gap:7px;margin-bottom:7px">
+ <div><label class="field-lbl"><span>С даты</span></label><input type="date" class="input input-sm" id="inpRepFrom" value="${rf.dateFrom}"></div>
+ <div><label class="field-lbl"><span>По дату</span></label><input type="date" class="input input-sm" id="inpRepTo" value="${rf.dateTo}"></div>
+ <div>
+ <label class="field-lbl"><span>Пользователи</span></label>
+ <select class="input input-sm" id="selRepMember">
+ <option value="all" ${rf.member === "all" ? "selected" : ""}>Вся семья</option>
+ ${["Анатолий", "Ольга", "София", "Яна"].map(m => `<option value="${m}" ${rf.member === m ? "selected" : ""}>${m}</option>`).join("")}
+ </select>
+ </div>
+ <div>
+ <label class="field-lbl"><span>Усреднить</span></label>
+ <select class="input input-sm" id="selRepAvg">
+ <option value="none" ${rf.average === "none" ? "selected" : ""}>Не надо</option>
+ <option value="month" ${rf.average === "month" ? "selected" : ""}>В месяц</option>
+ <option value="day" ${rf.average === "day" ? "selected" : ""}>В день</option>
+ </select>
+ </div>
+ </div>
+
+ <div class="grid-4" style="gap:7px;margin-bottom:7px">
+ <div>
+ <label class="field-lbl"><span>Счета</span></label>
+ <select class="input input-sm" id="selRepAcc">
+ <option value="all">Все счета</option>
+ ${allPlaces.map(p => `<option value="${escHtml(p.name)}" ${rf.account === p.name ? "selected" : ""}>${escHtml(p.name)}</option>`).join("")}
+ </select>
+ </div>
+ <div>
+ <label class="field-lbl"><span>Категории</span></label>
+ <select class="input input-sm" id="selRepCat">
+ <option value="all">Все категории</option>
+ ${getAllExpenseCategoryOptions(s, rf.category)}
+ </select>
+ </div>
+ <div>
+ <label class="field-lbl"><span>Теги</span></label>
+ <select class="input input-sm" id="selRepTag">
+ <option value="all">Все теги</option>
+ ${allTags.map(tg => `<option value="${escHtml(tg)}" ${rf.tag === tg ? "selected" : ""}>${escHtml(tg)}</option>`).join("")}
+ </select>
+ </div>
+ <div>
+ <label class="field-lbl"><span>Комментарий</span></label>
+ <input type="text" class="input input-sm" id="inpRepCom" value="${escHtml(rf.comment)}" placeholder="Поиск по слову...">
+ </div>
+ </div>
+
+ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:0.75rem">
+ <label><input type="checkbox" id="chkRepNoDebts" ${rf.hideDebts ? "checked" : ""}> Не показывать долги</label>
+ <label><input type="checkbox" id="chkRepConvRub" ${rf.convertRub ? "checked" : ""}> Пересчитать в ₽</label>
+ <label><input type="checkbox" id="chkRepHistRate" ${rf.useRateHistory ? "checked" : ""}> Учитывать историю курсов</label>
+ <div style="display:flex;gap:4px;align-items:center">
+ <span class="hint">Сумма:</span>
+ <input type="number" class="input input-sm" id="inpRepSMin" value="${escHtml(rf.sumMin)}" placeholder="От" style="width:74px">
+ <input type="number" class="input input-sm" id="inpRepSMax" value="${escHtml(rf.sumMax)}" placeholder="До" style="width:74px">
+ </div>
+ </div>
+ </div>
+ `;
+
+ const summaryBar = `
+ <div class="j-summary">
+ <div><div class="hint">Операций</div><strong>${fmtInt(recs.length)}</strong></div>
+ <div><div class="hint">Расходы${avgSuffix}</div><strong class="t-red">−${fmtRub(sumExp / avgDiv)}</strong></div>
+ <div><div class="hint">Доходы${avgSuffix}</div><strong class="t-green">+${fmtRub(sumInc / avgDiv)}</strong></div>
+ <div><div class="hint">Сальдо${avgSuffix}</div><strong class="${(sumInc - sumExp) >= 0 ? "t-green" : "t-red"}">${fmtSignedRub((sumInc - sumExp) / avgDiv, true)}</strong></div>
+ </div>
+ `;
+
+ let bodyHtml = "";
+ if (rf.how === "categories") {
+ const groups = {};
+ for (const r of recs) {
+ const sub = r.category || "Без категории";
+ const par = r.kind === "income" ? sub : (parentMap[sub] || sub);
+ if (!groups[par]) groups[par] = { name: par, total: 0, count: 0, subs: {} };
+ groups[par].total += r.amountRub;
+ groups[par].count++;
+ if (!groups[par].subs[sub]) groups[par].subs[sub] = { name: sub, total: 0, count: 0 };
+ groups[par].subs[sub].total += r.amountRub;
+ groups[par].subs[sub].count++;
+ }
+ const sortedGroups = Object.values(groups).sort((a, b) => b.total - a.total);
+ bodyHtml = sortedGroups.length ? sortedGroups.map(g => {
+ const isExp = !!rf.expandedGroups[g.name];
+ const subList = Object.values(g.subs).sort((a, b) => b.total - a.total);
+ const hasSubs = subList.length > 1 || (subList.length === 1 && subList[0].name !== g.name);
+ return `
+ <div class="rep-cat-group">
+ <div class="rep-cat-head" data-rep-toggle-grp="${escHtml(g.name)}">
+ <span>${hasSubs ? (isExp ? "▼ " : "▶ ") : "• "}${escHtml(g.name)} <span class="hint">(${g.count})</span></span>
+ <span>${fmtRub(g.total / avgDiv)}${avgSuffix}</span>
+ </div>
+ ${isExp && hasSubs ? subList.map(sb => `
+ <div class="rep-cat-sub" style="cursor:pointer" data-rep-drill-cat="${escHtml(sb.name)}">
+ <span>${escHtml(sb.name)} <span class="hint">(${sb.count})</span></span>
+ <strong>${fmtRub(sb.total / avgDiv)}${avgSuffix}</strong>
+ </div>
+ `).join("") : ""}
+ </div>
+ `;
+ }).join("") : `<div class="card hint">За выбранный период операций нет.</div>`;
+ } else {
+ // Отчёт «Детально»
+ const selCount = Object.values(rf.selectedKeys || {}).filter(Boolean).length;
+ const detControls = `
+ <div class="card" style="padding:8px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:0.75rem">
+ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+ <label><input type="checkbox" id="chkRepSplitDays" ${rf.splitByDays ? "checked" : ""}> Разбить по дням</label>
+ <label><input type="checkbox" id="chkRepRowBal" ${rf.showRowBalances ? "checked" : ""}> Остатки в каждой строке</label>
+ <label><input type="checkbox" id="chkRepDupes" ${rf.findDupes ? "checked" : ""}> Поиск возможных дублей</label>
+ </div>
+ ${canWrite && selCount > 0 ? `
+ <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+ <strong style="color:var(--blue)">Выбрано: ${selCount}</strong>
+ <select class="input input-sm" id="selBulkCat" style="width:auto;max-width:165px">${getAllExpenseCategoryOptions(s, "")}</select>
+ <button type="button" class="btn btn-blue btn-sm" id="btnBulkSetCat">Сменить категорию</button>
+ <button type="button" class="btn btn-danger btn-sm" id="btnBulkDel">Удалить</button>
+ </div>
+ ` : ""}
+ </div>
+ `;
+ const dayNamesShort = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
+ const slice = recs.slice(0, 150);
+ // Опциональный расчёт остатков в строках (обратный от текущего баланса счёта)
+ const curAccBal = {};
+ if (rf.showRowBalances) {
+ const dBals = (s.dreb && s.dreb.drebBalances) || {};
+ for (const k of Object.keys(dBals)) curAccBal[k] = signedNum(dBals[k], 0);
+ }
+ let lastDay = "";
+ const rowsHtml = slice.map(r => {
+ let dayHdr = "";
+ if (rf.splitByDays && r.date !== lastDay) {
+ lastDay = r.date;
+ const dd = parseIso(r.date);
+ const dLbl = dd ? `${dd.getDate()} ${MONTHS_RU[dd.getMonth()].toLowerCase()}, ${dayNamesShort[dd.getDay()]}` : r.date;
+ dayHdr = `<div class="rep-day-head">${dLbl}</div>`;
+ }
+ const rowBalTxt = rf.showRowBalances && curAccBal[r.account] !== undefined ? fmtRub(curAccBal[r.account]) : "";
+ if (rf.showRowBalances && curAccBal[r.account] !== undefined) {
+ curAccBal[r.account] += (r.kind === "expense" ? r.amountRub : (r.kind === "income" ? -r.amountRub : 0));
+ }
+ const isSel = !!(rf.selectedKeys && rf.selectedKeys[r.key]);
+ const sign = r.kind === "expense" ? "−" : (r.kind === "income" ? "+" : "⇄ ");
+ const cls = r.kind === "expense" ? "t-red" : (r.kind === "income" ? "t-green" : "t-blue");
+ return dayHdr + `
+ <div class="j-item">
+ ${canWrite ? `<input type="checkbox" style="margin-top:4px" data-rep-sel="${escHtml(r.key)}" ${isSel ? "checked" : ""}>` : ""}
+ <div style="flex:1;min-width:0;cursor:${canWrite ? "pointer" : "default"}" ${canWrite ? `data-edit-rec="${escHtml(r.key)}"` : ""}>
+ <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px">
+ <strong style="font-size:0.82rem">${escHtml(r.kind === "transfer" ? `${r.fromAccount || r.account} → ${r.toAccount || ""}` : (r.category || "Без категории"))}</strong>
+ ${r.isPrivate ? `<span class="badge b-amber">🔒 Личное</span>` : ""}
+ ${r.splitGroupId ? `<span class="badge b-purple">✂️ Разбито</span>` : ""}
+ ${(r.tags || []).map(tg => `<span class="badge b-blue">${escHtml(tg)}</span>`).join("")}
+ </div>
+ <div class="j-item-meta">
+ ${fmtDateRu(r.date)}${r.time ? " " + escHtml(r.time) : ""} • <strong>${escHtml(r.account || "—")}</strong> • ${escHtml(r.member || "")}
+ ${r.comment ? `<br>${escHtml(r.comment)}` : ""}
+ </div>
+ </div>
+ <div class="j-item-amt ${cls}">
+ <div>${sign}${fmtRub(r.amountRub)}</div>
+ ${rowBalTxt ? `<div class="hint" style="font-size:0.66rem;font-weight:600">${rowBalTxt}</div>` : ""}
+ </div>
+ </div>
+ `;
+ }).join("");
+ bodyHtml = detControls + (rowsHtml || `<div class="card hint">Операций по фильтру не найдено.</div>`) + (recs.length > 150 ? `<div class="hint" style="text-align:center;margin-top:6px">Показаны первые 150 из ${fmtInt(recs.length)} операций. Сузьте период или выгрузите в Excel.</div>` : "");
+ }
+
+ return paramsHtml + summaryBar + bodyHtml;
+ }
+
+ /* ===== МОДУЛЬ 3 (ЧАСТЬ 2): ДОХОДЫ + РАСХОДЫ ПО МЕСЯЦАМ, В ₽ ===== */
+ function renderMonthlySummaryView(s) {
+ const roleFam = isRoleFamily();
+ const canIncome = hasUserPerm("readFamilyIncome");
+ const byM = {};
+ for (const r of drebRecords) {
+ if (!r.date || (r.kind !== "expense" && r.kind !== "income")) continue;
+ if (roleFam && r.isPrivate) continue;
+ const mk = r.date.slice(0, 7);
+ if (!byM[mk]) byM[mk] = { mk, inc: 0, exp: 0 };
+ if (r.kind === "income") {
+ if (!roleFam || canIncome) byM[mk].inc += r.amountRub;
+ } else {
+ byM[mk].exp += r.amountRub;
+ }
+ }
+ const list = Object.values(byM).sort((a, b) => b.mk.localeCompare(a.mk));
+ return `
+ <div class="card" style="padding:0;overflow:hidden">
+ <div style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+ <strong style="font-size:0.9rem">📅 Доходы + расходы по месяцам, в ₽</strong>
+ <span class="hint">Клик по месяцу открывает детальный отчёт</span>
+ </div>
+ <div class="month-sum-row" style="background:var(--surface-alt);font-size:0.68rem;font-weight:700;color:var(--text-light);cursor:default">
+ <div>Месяц</div>
+ <div style="text-align:right">Сальдо</div>
+ <div style="text-align:right">Доходы</div>
+ <div style="text-align:right">Расходы</div>
+ </div>
+ ${list.length ? list.map(m => {
+ const [yy, mm] = m.mk.split("-").map(Number);
+ const saldo = m.inc - m.exp;
+ return `
+ <div class="month-sum-row" data-jump-month-rep="${m.mk}">
+ <div><strong>${MONTHS_RU[mm - 1]} ${yy}</strong></div>
+ <div style="text-align:right;font-weight:800" class="${saldo >= 0 ? "t-green" : "t-red"}">${fmtSignedRub(saldo, true)}</div>
+ <div style="text-align:right" class="t-green">+${fmtRub(m.inc)}</div>
+ <div style="text-align:right" class="t-red">−${fmtRub(m.exp)}</div>
+ </div>
+ `;
+ }).join("") : `<div style="padding:12px" class="hint">Нет данных по месяцам.</div>`}
+ </div>
+ `;
+ }
+
+ /* ===== МОДУЛЬ 2: КОНСТРУКТОР ПРАВИЛ АВТОРАЗБОРА ПУШЕЙ/SMS ===== */
+ function renderParserRulesBuilderView(s) {
+ const pr = s.parserRules || createDefaultParserRules();
+ const canEdit = hasUserPerm("writeFamilyState");
+ const actLabels = {
+ expense: "Создать трату",
+ income: "Доход",
+ transfer: "Перевод",
+ private: "Личная операция (скрыть от семьи)",
+ ignore: "Игнорировать"
+ };
+ return `
+ <div class="card">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+ <div>
+ <strong style="font-size:0.9rem">⚙️ Именованные правила авторазбора пушей/SMS (${pr.namedRules.length})</strong>
+ <div class="hint">Применяются сверху вниз к пушам Android APK и хранятся в Firebase</div>
+ </div>
+ ${canEdit ? `<button type="button" class="btn btn-primary btn-sm" id="btnAddNamedRule">+ Создать новое правило</button>` : ""}
+ </div>
+ ${pr.namedRules.map((nr, idx) => `
+ <div class="tree-parent" style="margin-bottom:8px">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap">
+ <div style="display:flex;align-items:center;gap:6px">
+ <input type="checkbox" data-nr-en="${nr.id}" ${nr.enabled ? "checked" : ""} ${canEdit ? "" : "disabled"}>
+ <input type="text" class="input input-sm" style="width:140px;font-weight:800" data-nr-name="${nr.id}" value="${escHtml(nr.name)}" ${canEdit ? "" : "disabled"}>
+ </div>
+ ${canEdit ? `
+ <div style="display:flex;gap:4px">
+ <button type="button" class="btn btn-sm" data-nr-up="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button>
+ <button type="button" class="btn btn-sm" data-nr-dn="${idx}" ${idx === pr.namedRules.length - 1 ? "disabled" : ""}>↓</button>
+ <button type="button" class="btn btn-danger btn-sm" data-nr-del="${nr.id}">✕</button>
+ </div>` : ""}
+ </div>
+ <div class="grid-3" style="gap:6px">
+ <div>
+ <label class="field-lbl"><span>Если в строке есть слова (через запятую)</span></label>
+ <input type="text" class="input input-sm" data-nr-words="${nr.id}" value="${escHtml(nr.words)}" ${canEdit ? "" : "disabled"}>
+ </div>
+ <div>
+ <label class="field-lbl"><span>Действие</span></label>
+ <select class="input input-sm" data-nr-act="${nr.id}" ${canEdit ? "" : "disabled"}>
+ ${Object.entries(actLabels).map(([k, v]) => `<option value="${k}" ${nr.action === k ? "selected" : ""}>${v}</option>`).join("")}
+ </select>
+ </div>
+ <div>
+ <label class="field-lbl"><span>Счёт по умолчанию</span></label>
+ <select class="input input-sm" data-nr-acc="${nr.id}" ${canEdit ? "" : "disabled"}>
+ ${getStorageAccountOptions(s, nr.account)}
+ </select>
+ </div>
+ </div>
+ </div>
+ `).join("")}
+ </div>
+
+ <div class="card">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+ <strong style="font-size:0.88rem">🏷️ Определение категорий расходов (${pr.catRules.length})</strong>
+ ${canEdit ? `<button type="button" class="btn btn-blue btn-sm" id="btnAddCatRule">+ Добавить пару</button>` : ""}
+ </div>
+ ${pr.catRules.map(cr => `
+ <div style="display:grid;grid-template-columns:1fr 1.2fr auto;gap:6px;margin-bottom:5px;align-items:center">
+ <input type="text" class="input input-sm" data-cr-w="${cr.id}" value="${escHtml(cr.word)}" ${canEdit ? "" : "disabled"}>
+ <select class="input input-sm" data-cr-c="${cr.id}" ${canEdit ? "" : "disabled"}>${getAllExpenseCategoryOptions(s, cr.category)}</select>
+ ${canEdit ? `<button type="button" class="btn btn-danger btn-sm" data-cr-del="${cr.id}">✕</button>` : `<span></span>`}
+ </div>
+ `).join("")}
+ </div>
+
+ <div class="card">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+ <strong style="font-size:0.88rem">🔖 Определение тегов (${pr.tagRules.length})</strong>
+ ${canEdit ? `<button type="button" class="btn btn-sm" id="btnAddTagRule">+ Тег</button>` : ""}
+ </div>
+ ${pr.tagRules.map(tr => `
+ <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:5px;align-items:center">
+ <input type="text" class="input input-sm" data-tr-w="${tr.id}" value="${escHtml(tr.word)}" placeholder="* = любое" ${canEdit ? "" : "disabled"}>
+ <input type="text" class="input input-sm" data-tr-t="${tr.id}" value="${escHtml(tr.tag)}" ${canEdit ? "" : "disabled"}>
+ ${canEdit ? `<button type="button" class="btn btn-danger btn-sm" data-tr-del="${tr.id}">✕</button>` : `<span></span>`}
+ </div>
+ `).join("")}
+ </div>
+
+ <div class="card">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+ <strong style="font-size:0.88rem">💬 Определение комментариев (${pr.commentRules.length})</strong>
+ <div style="display:flex;gap:8px;align-items:center">
+ <label style="font-size:0.75rem"><input type="checkbox" id="chkInsertRawCom" ${pr.insertRawComment ? "checked" : ""} ${canEdit ? "" : "disabled"}> Вставить исходную строку</label>
+ ${canEdit ? `<button type="button" class="btn btn-sm" id="btnAddComRule">+ Комментарий</button>` : ""}
+ </div>
+ </div>
+ ${pr.commentRules.map(cm => `
+ <div style="display:grid;grid-template-columns:1fr 1.3fr auto;gap:6px;margin-bottom:5px;align-items:center">
+ <input type="text" class="input input-sm" data-cm-w="${cm.id}" value="${escHtml(cm.word)}" ${canEdit ? "" : "disabled"}>
+ <input type="text" class="input input-sm" data-cm-t="${cm.id}" value="${escHtml(cm.comment)}" ${canEdit ? "" : "disabled"}>
+ ${canEdit ? `<button type="button" class="btn btn-danger btn-sm" data-cm-del="${cm.id}">✕</button>` : `<span></span>`}
+ </div>
+ `).join("")}
+ </div>
+
+ <div class="card">
+ <strong style="font-size:0.88rem;display:block;margin-bottom:8px">💱 Курсы 10 валют (к ₽) и банковские пакеты Android APK</strong>
+ <div class="grid-5" style="margin-bottom:10px">
+ ${CURRENCIES_10.filter(c => c !== "RUB").map(c => `
+ <div>
+ <label class="field-lbl"><span>${c}</span></label>
+ <input type="number" class="input input-sm" data-cur="${c}" value="${safeNum(s.dreb.rates[c], 1)}" step="0.1" ${canEdit ? "" : "disabled"}>
+ </div>
+ `).join("")}
+ </div>
+ <label class="field-lbl"><span>Белый список пакетов Android APK (через запятую, обновляется без пересборки APK)</span></label>
+ <input type="text" class="input input-sm" id="inpBankPackages" value="${escHtml((pr.bankPackages || []).join(", "))}" ${canEdit ? "" : "disabled"}>
+ </div>
+ `;
+ }
+
+ /* ===== МОДУЛЬ 1: СПРАВОЧНИКИ С ИЕРАРХИЕЙ И УПРАВЛЕНИЕМ ===== */
+ function renderCatalogsView(s) {
+ const cat = s.catalogs || createDefaultCatalogs();
+ const roleFam = isRoleFamily();
+ const canEdit = hasUserPerm("writeFamilyState");
+ const showHid = !!uiState.showHiddenCats;
+
+ return `
+ <div class="card">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+ <strong style="font-size:0.9rem">📂 Категории расходов (2 уровня)</strong>
+ <div style="display:flex;gap:6px;flex-wrap:wrap">
+ <button type="button" class="btn btn-sm" id="btnToggleHiddenCats">${showHid ? "Спрятать скрытые" : "Показать скрытые"}</button>
+ </div>
+ </div>
+ ${canEdit ? `
+ <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:10px">
+ <div class="grid-3" style="gap:6px;margin-bottom:6px">
+ <input type="text" class="input input-sm" id="inpNewCatName" placeholder="Название категории">
+ <select class="input input-sm" id="selNewCatParent">
+ <option value="">Корневой элемент</option>
+ ${cat.expenseTree.map(p => `<option value="${escHtml(p.id)}">Внутри: ${escHtml(p.name)}</option>`).join("")}
+ </select>
+ <input type="text" class="input input-sm" id="inpNewCatHints" placeholder="Подсказки комментариев (через запятую)">
+ </div>
+ <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:0.75rem">
+ <div style="display:flex;gap:10px">
+ ${!roleFam ? `<label><input type="checkbox" id="chkNewCatPers"> Личная категория (скрыта от семьи)</label>` : ""}
+ <label><input type="checkbox" id="chkNewCatHid"> Скрыть из списка</label>
+ </div>
+ <button type="button" class="btn btn-primary btn-sm" id="btnAddExpCat">+ Добавить категорию</button>
+ </div>
+ </div>
+ ` : ""}
+ ${cat.expenseTree.map((p, pIdx) => {
+ if (p.hidden && !showHid) return "";
+ if (roleFam && p.personal) return "";
+ const visKids = (p.children || []).filter(ch => (!ch.hidden || showHid) && (!roleFam || !ch.personal));
+ return `
+ <div class="tree-parent" style="${p.hidden ? "opacity:0.6" : ""}">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+ <div>
+ <strong style="font-size:0.83rem">${escHtml(p.name)}</strong>
+ ${p.personal ? `<span class="badge b-amber">🔒 Личная</span>` : ""}
+ ${p.hidden ? `<span class="badge b-red">скрыта</span>` : ""}
+ ${p.hints ? `<span class="hint"> • ${escHtml(p.hints)}</span>` : ""}
+ </div>
+ ${canEdit ? `
+ <div style="display:flex;gap:3px">
+ <button type="button" class="btn btn-sm" data-cat-up="${pIdx}" ${pIdx === 0 ? "disabled" : ""}>↑</button>
+ <button type="button" class="btn btn-sm" data-cat-dn="${pIdx}" ${pIdx === cat.expenseTree.length - 1 ? "disabled" : ""}>↓</button>
+ <button type="button" class="btn btn-sm" data-cat-hide="${escHtml(p.id)}">${p.hidden ? "Показать" : "Скрыть"}</button>
+ </div>` : ""}
+ </div>
+ ${visKids.map(ch => `
+ <div class="tree-child" style="${ch.hidden ? "opacity:0.6" : ""}">
+ <span>↳ ${escHtml(ch.name)}${ch.personal ? " 🔒" : ""}${ch.hidden ? " (скрыта)" : ""}</span>
+ ${canEdit ? `<button type="button" class="btn btn-sm" style="min-height:22px;padding:1px 6px" data-sub-hide="${escHtml(p.id)}" data-sub-id="${escHtml(ch.id)}">${ch.hidden ? "Показать" : "Скрыть"}</button>` : ""}
+ </div>
+ `).join("")}
+ </div>
+ `;
+ }).join("")}
+ </div>
+
+ <div class="card">
+ <strong style="font-size:0.9rem;display:block;margin-bottom:8px">💵 Источники доходов</strong>
+ ${canEdit ? `
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+ <input type="text" class="input input-sm" id="inpNewIncName" placeholder="Новый источник дохода" style="flex:1;min-width:160px">
+ <select class="input input-sm" id="selNewIncParent" style="width:auto">
+ <option value="">Корневой</option>
+ ${cat.incomeTree.map(p => `<option value="${escHtml(p.id)}">Внутри: ${escHtml(p.name)}</option>`).join("")}
+ </select>
+ <button type="button" class="btn btn-primary btn-sm" id="btnAddIncSrc">+ Добавить</button>
+ </div>
+ ` : ""}
+ ${cat.incomeTree.map(p => `
+ <div class="tree-parent">
+ <strong style="font-size:0.82rem">${escHtml(p.name)}</strong>
+ ${(p.children || []).length ? `<div class="hint" style="margin-top:3px">${p.children.map(escHtml).join(" • ")}</div>` : ""}
+ </div>
+ `).join("")}
+ </div>
+
+ <div class="card">
+ <strong style="font-size:0.9rem;display:block;margin-bottom:8px">🏦 Места хранения (счета) и Долговые счета</strong>
+ ${canEdit ? `
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+ <input type="text" class="input input-sm" id="inpNewSpName" placeholder="Название места хранения" style="flex:1;min-width:150px">
+ <select class="input input-sm" id="selNewSpType" style="width:auto">
+ <option value="family">Семейный</option>
+ ${!roleFam ? `<option value="personal">Личный (скрыт)</option>` : ""}
+ <option value="debt">Долговой счёт</option>
+ </select>
+ <button type="button" class="btn btn-primary btn-sm" id="btnAddSp">+ Добавить</button>
+ </div>
+ ` : ""}
+ <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+ ${cat.storagePlaces.filter(x => !x.isDebt && (!roleFam || x.group !== "personal")).map(p => `
+ <span class="dev-chip">${p.icon || "💳"} ${escHtml(p.name)}${p.group === "personal" ? " 🔒" : ""}</span>
+ `).join("")}
+ </div>
+ <div class="hint" style="margin-bottom:4px"><strong>Долговые счета:</strong></div>
+ <div style="display:flex;flex-wrap:wrap;gap:6px">
+ ${cat.storagePlaces.filter(x => x.isDebt).map(p => `<span class="dev-chip" style="border-color:var(--danger-border)">${p.icon || "🏛️"} ${escHtml(p.name)}</span>`).join("")}
+ </div>
+ </div>
+
+ <div class="card">
+ <strong style="font-size:0.9rem;display:block;margin-bottom:8px">🏷️ Справочник тегов</strong>
+ <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+ ${(cat.tags || []).map(tg => `
+ <span class="tag-chip">${escHtml(tg)}${canEdit ? `<button type="button" data-del-tag="${escHtml(tg)}">×</button>` : ""}</span>
+ `).join("")}
+ </div>
+ ${canEdit ? `
+ <div style="display:flex;gap:6px">
+ <input type="text" class="input input-sm" id="inpNewTagName" placeholder="Новый тег">
+ <button type="button" class="btn btn-primary btn-sm" id="btnAddTag">+ Тег</button>
+ </div>
+ ` : ""}
+ </div>
+ `;
+ }
+
+ /* ===== КАРАНТИН ПУШЕЙ АЮ, СПЛИТ ЗП (100 000 -> 75 000) И ТЕСТ ПАРСЕРА ===== */
+ function parseIncomingPushText(rawPush, s) {
+ const pr = s.parserRules || createDefaultParserRules();
+ const text = String(rawPush.text || "").trim();
+ const tl = text.toLowerCase();
+ const pkg = String(rawPush.pkg || "");
+ const owner = rawPush.owner || "Анатолий";
+ const dt = rawPush.dt || (todayIso() + " " + new Date().toTimeString().slice(0, 8));
+ const dateIso = dt.slice(0, 10);
+ const timeStr = dt.slice(11, 16);
+
+ // Извлечение суммы из текста пуша
+ const mAmt = text.match(/(?:на\s+сумму|покупка|списание|перевод|зачисление|пополнение|оплата|зарплата|аванс|\+|-)?\s*([\d\s\u00a0\u202f]+[.,]?\d*)\s*(?:₽|руб|р\.|rub)/i)
+ || text.match(/([\d\s\u00a0\u202f]+[.,]\d{2})/);
+ const amount = mAmt ? parseFloat(mAmt[1].replace(/[\s\u00a0\u202f]+/g, "").replace(",", ".")) : safeNum(rawPush.amount, 0);
+
+ // 1. Извлекаем баланс карты ДО фильтров
+ const pushMap = Object.assign({}, (s.dreb && s.dreb.pushBalances) || {});
+ extractPushBalance(text, dt, rawPush.account || "КАРТА", owner, pushMap);
+ s.dreb.pushBalances = pushMap;
+
+ // 2. Проверка OTP, рекламы, Сейвов, округления
+ if (/(?:код|пароль|никому\s+не\s+сообщайте|одноразов)/i.test(tl)) return { ignored: true, reason: "OTP-код" };
+ if (isPromoOrFailedPush(text)) return { ignored: true, reason: "Реклама/отмена" };
+ if (isSaveAutoPush(text) || (amount > 0 && amount < 100 && tl.includes("округл"))) {
+ if (amount > 0 && amount < 100) {
+ return { kind: "rounding", amount, owner, date: dateIso, time: timeStr, dt, account: owner === "Ольга" ? "Банк Оля" : "На плюшки", category: "Умное округление", comment: text, isPrivate: owner !== "Ольга" };
+ }
+ return { ignored: true, reason: "Внутренний перевод в Сейв" };
+ }
+
+ // 3. Именованные правила сверху вниз
+ let action = "expense";
+ let account = owner === "Ольга" ? "Карта Ольга" : (owner === "София" ? "София" : (owner === "Яна" ? "Яна" : "КАРТА"));
+ for (const nr of (pr.namedRules || [])) {
+ if (!nr.enabled) continue;
+ if (nr.pkgFilter && !pkg.toLowerCase().includes(nr.pkgFilter.toLowerCase())) continue;
+ const words = String(nr.words || "").split(",").map(w => w.trim().toLowerCase()).filter(Boolean);
+ if (words.some(w => tl.includes(w))) {
+ action = nr.action;
+ if (nr.account && owner === "Анатолий") account = nr.account;
+ break;
+ }
+ }
+ if (action === "ignore") return { ignored: true, reason: "Правило игнорирования" };
+
+ // 4. Определение категории по 27 парам + словарям v4
+ let category = action === "income" ? (owner === "Ольга" ? "Зарплата О.И" : "ЗП6") : "Без категории";
+ if (action === "expense") {
+ if (owner === "Ольга" && (tl.includes("ru.ozon.select") || tl.includes("ozon"))) {
+ category = "Личное Ольга";
+ } else {
+ for (const cr of (pr.catRules || [])) {
+ if (cr.word && tl.includes(cr.word.toLowerCase())) { category = cr.category; break; }
+ }
+ }
+ }
+
+ // 5. Теги и комментарии (17 пар)
+ const tags = [];
+ for (const tr of (pr.tagRules || [])) {
+ if (tr.word === "*" || (tr.word && tl.includes(tr.word.toLowerCase()))) {
+ if (tr.tag && !tags.includes(tr.tag)) tags.push(tr.tag);
+ }
+ }
+ let comment = pr.insertRawComment ? text : "";
+ for (const cm of (pr.commentRules || [])) {
+ if (cm.word && tl.includes(cm.word.toLowerCase())) {
+ comment = pr.insertRawComment ? `${cm.comment} | ${text}` : cm.comment;
+ break;
+ }
+ }
+
+ // 6. Признак личной операции или сплита ЗП/премии АЮ
+ const isPersonalAcc = /(?:пенс|плюшк|подушк|цфа\s*№?\s*2|иис|офз|вим)/i.test(tl) || action === "private";
+ const isSalaryAu = owner === "Анатолий" && action === "income" && (amount >= 30000 || /(?:зарплат|аванс|преми|зп|отпускн)/i.test(tl));
+
+ const sr = s.stashRules || createDefaultStashRules();
+ const dayNum = parseInt(dateIso.slice(8, 10), 10);
+ const stashRule = (dayNum >= 18 && dayNum <= 25) ? sr.zp21 : sr.zp6;
+ const suggestedStash = isSalaryAu ? Math.round(calcStashForNet(amount, stashRule)) : 0;
+
+ return {
+ ignored: false,
+ kind: action === "private" ? "expense" : action,
+ amount, owner, date: dateIso, time: timeStr, dt,
+ account, category, tags, comment,
+ isPrivate: isPersonalAcc,
+ isSalaryAu,
+ suggestedStash,
+ familyAmount: Math.max(0, amount - suggestedStash)
+ };
+ }
+
+ function renderPushQuarantineView(s) {
+ const qList = (uiState.quarantinePushes || []).filter(p => p.status !== "done");
+ const persAccs = s.accounts.filter(a => a.group === "personal");
+ return `
+ <div class="card">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+ <div>
+ <strong style="font-size:0.9rem">📱 Карантин пушей АЮ и очередь Android APK (${qList.length})</strong>
+ <div class="hint">Пуши с вашего телефона сначала попадают в закрытый карантин private_raw_pushes. Сплит ЗП (например, 100 000 → 75 000 в семью + 25 000 в заначку) скрывает полную сумму от семьи.</div>
+ </div>
+ </div>
+ <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin-bottom:10px">
+ <strong style="font-size:0.78rem;display:block;margin-bottom:5px">🧪 Проверка парсера пушей и сплита ЗП (симулятор до установки APK)</strong>
+ <div class="grid-3" style="gap:6px;margin-bottom:6px">
+ <select class="input input-sm" id="selTestPushOwner">
+ <option value="Анатолий">Анатолий (карантин)</option>
+ <option value="Ольга">Ольга (семейный)</option>
+ <option value="Яна">Яна (семейный)</option>
+ <option value="София">София (семейный)</option>
+ </select>
+ <input type="text" class="input input-sm" id="inpTestPushText" style="grid-column:span 2" placeholder="Например: Зачисление зарплаты 100000 ₽. Доступно 125000 ₽">
+ </div>
+ <button type="button" class="btn btn-blue btn-sm" id="btnRunTestPush">Проверить и добавить в карантин</button>
+ </div>
+ ${qList.length ? qList.map(qp => {
+ const parsed = qp.parsed || parseIncomingPushText(qp, s);
+ return `
+ <div class="tree-parent">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+ <strong style="font-size:0.82rem">${escHtml(qp.owner || "Анатолий")} • ${fmtDateRu(parsed.date)} ${escHtml(parsed.time)}</strong>
+ <span class="badge ${parsed.isSalaryAu ? "b-amber" : (parsed.isPrivate ? "b-purple" : "b-blue")}">
+ ${parsed.isSalaryAu ? "💰 Сплит ЗП / Премия" : (parsed.isPrivate ? "🔒 Личный контур" : "Семейная операция")}
+ </span>
+ </div>
+ <div class="hint" style="margin:4px 0">${escHtml(qp.text)}</div>
+ ${parsed.isSalaryAu ? `
+ <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:6px 0">
+ <div><label class="field-lbl"><span>Всего на руки (₽)</span></label><input type="number" class="input input-sm" data-qp-tot="${escHtml(qp.id)}" value="${Math.round(parsed.amount)}"></div>
+ <div><label class="field-lbl"><span>В заначку (₽)</span></label><input type="number" class="input input-sm" data-qp-stash="${escHtml(qp.id)}" value="${Math.round(parsed.suggestedStash)}"></div>
+ <div><label class="field-lbl"><span>Личный счёт</span></label><select class="input input-sm" data-qp-pacc="${escHtml(qp.id)}">${persAccs.map(a => `<option value="${a.id}">${escHtml(a.name)}</option>`).join("")}</select></div>
+ </div>
+ <div class="hint" style="margin-bottom:6px">В бюджет семьи (family_ops) уйдёт ровно: <strong class="t-green">${fmtRub(parsed.familyAmount)}</strong></div>
+ ` : `<div class="hint" style="margin-bottom:6px">Распознано: <strong>${escHtml(parsed.category)}</strong> • Счёт: <strong>${escHtml(parsed.account)}</strong> • Сумма: <strong>${fmtRub(parsed.amount)}</strong></div>`}
+ <div style="display:flex;gap:6px;flex-wrap:wrap">
+ <button type="button" class="btn btn-primary btn-sm" data-qp-approve="${escHtml(qp.id)}">✓ Провести</button>
+ <button type="button" class="btn btn-sm" data-qp-private="${escHtml(qp.id)}">🔒 Только в личное</button>
+ <button type="button" class="btn btn-danger btn-sm" data-qp-drop="${escHtml(qp.id)}">✕ Пропустить</button>
+ </div>
+ </div>
+ `;
+ }).join("") : `<div class="hint">Очередь карантина пуста. Как только подключим Android APK на Этапе 3, новые пуши появятся здесь и будут разбираться автоматически.</div>`}
+ </div>
+ `;
+ }
+
+ /* ===== МОДУЛЬ 4: КАРТОЧКА РУЧНОГО ВВОДА, РЕДАКТИРОВАНИЯ, РАЗБИВКИ И QR ЧЕКА ===== */
+ function openRecEditor(existingKey) {
+ const s = st();
+ const roleFam = isRoleFamily();
+ if (roleFam && !hasUserPerm("writeFamilyOps")) {
+ toast("У вашей учётки нет права редактирования операций");
+ return;
+ }
+ let rec = null;
+ if (existingKey) {
+ rec = drebRecords.find(r => r.key === existingKey) || null;
+ }
+ const nowTime = new Date().toTimeString().slice(0, 5);
+ const defaultOwner = (uiState.activeAuthProfile && uiState.activeAuthProfile.name) || "Анатолий";
+ const defaultAcc = defaultOwner === "Ольга" ? "Карта Ольга" : (defaultOwner === "София" ? "София" : (defaultOwner === "Яна" ? "Яна" : "КАРТА"));
+
+ uiState.editingRec = rec ? {
+ isNew: false,
+ origKey: rec.key,
+ kind: rec.kind || "expense",
+ amountOrig: rec.amountOrig || rec.amountRub || 0,
+ curCode: rec.curCode || "RUB",
+ account: rec.fromAccount || rec.account || defaultAcc,
+ toAccount: rec.toAccount || "БАНК",
+ category: rec.category || "Продукты",
+ comment: rec.comment || "",
+ tags: Array.isArray(rec.tags) ? [...rec.tags] : [],
+ date: rec.date || todayIso(),
+ time: rec.time || nowTime,
+ member: rec.member || defaultOwner,
+ isPrivate: !!rec.isPrivate,
+ splitMode: false,
+ splitAmt2: 0,
+ splitKind2: "expense",
+ splitCat2: "Проценты ипотека_23",
+ splitToAcc2: "Втб",
+ splitCom2: ""
+ } : {
+ isNew: true,
+ origKey: "",
+ kind: "expense",
+ amountOrig: "",
+ curCode: "RUB",
+ account: defaultAcc,
+ toAccount: "БАНК",
+ category: "Продукты",
+ comment: "",
+ tags: [],
+ date: todayIso(),
+ time: nowTime,
+ member: defaultOwner,
+ isPrivate: false,
+ splitMode: false,
+ splitAmt2: 0,
+ splitKind2: "expense",
+ splitCat2: "Проценты ипотека_23",
+ splitToAcc2: "Втб",
+ splitCom2: ""
+ };
+
+ document.getElementById("recEditorTitle").textContent = rec ? "Редактировать операцию" : "Новая операция";
+ renderRecEditorBody(s);
+ document.getElementById("recEditorModal").classList.add("open");
+ }
+
+ function getCommentHintsForCategory(s, catName) {
+ const tree = (s.catalogs && s.catalogs.expenseTree) || [];
+ for (const p of tree) {
+ if (p.name === catName && p.hints) return p.hints.split(",").map(x => x.trim()).filter(Boolean);
+ for (const ch of (p.children || [])) {
+ if (ch.name === catName && ch.hints) return ch.hints.split(",").map(x => x.trim()).filter(Boolean);
+ }
+ }
+ return [];
+ }
+
+ function renderRecEditorBody(s) {
+ const ed = uiState.editingRec;
+ if (!ed) return;
+ const roleFam = isRoleFamily();
+ const allTags = (s.catalogs && s.catalogs.tags) || [];
+ const isTwoAcc = ed.kind === "transfer" || ed.kind === "exchange" || ed.kind === "debt";
+ const hints = getCommentHintsForCategory(s, ed.category);
+
+ document.getElementById("recEditorBody").innerHTML = `
+ <div class="op-type-tabs">
+ ${[
+ ["expense", "Расход"], ["income", "Доход"], ["transfer", "Перемещ."], ["debt", "Долг"], ["exchange", "Обмен"]
+ ].map(([k, lbl]) => `<button type="button" class="op-type-btn ${ed.kind === k ? "active" : ""}" data-ed-kind="${k}">${lbl}</button>`).join("")}
+ </div>
+
+ <div style="display:grid;grid-template-columns:1.6fr 0.7fr;gap:8px;margin-bottom:10px">
+ <div>
+ <label class="field-lbl"><span>Сумма</span></label>
+ <input type="number" step="0.01" class="input" id="edAmount" value="${ed.amountOrig}" placeholder="0" style="font-size:1.15rem;font-weight:800">
+ </div>
+ <div>
+ <label class="field-lbl"><span>Валюта</span></label>
+ <select class="input" id="edCurrency">
+ ${CURRENCIES_10.map(c => `<option value="${c}" ${ed.curCode === c ? "selected" : ""}>${c}</option>`).join("")}
+ </select>
+ </div>
+ </div>
+
+ <div class="${isTwoAcc ? "grid-2" : ""} field">
+ <div>
+ <label class="field-lbl"><span>${isTwoAcc ? "Со счёта (Откуда)" : "Счёт / место хранения"}</span></label>
+ <select class="input" id="edAccount">${getStorageAccountOptions(s, ed.account)}</select>
+ </div>
+ ${isTwoAcc ? `
+ <div>
+ <label class="field-lbl"><span>На счёт (Куда)</span></label>
+ <select class="input" id="edToAccount">${getStorageAccountOptions(s, ed.toAccount)}</select>
+ </div>
+ ` : ""}
+ </div>
+
+ ${!isTwoAcc ? `
+ <div class="field">
+ <label class="field-lbl"><span>${ed.kind === "income" ? "Источник дохода" : "Категория"}</span></label>
+ <select class="input" id="edCategory">
+ ${ed.kind === "income" ? getAllIncomeCategoryOptions(s, ed.category) : getAllExpenseCategoryOptions(s, ed.category)}
+ </select>
+ </div>
+ ` : ""}
+
+ <div class="field">
+ <label class="field-lbl"><span>Комментарий</span></label>
+ <input type="text" class="input input-sm" id="edComment" value="${escHtml(ed.comment)}" placeholder="Магазин, описание...">
+ ${hints.length ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:5px">${hints.map(h => `<button type="button" class="hint-chip" data-ed-hint="${escHtml(h)}">${escHtml(h)}</button>`).join("")}</div>` : ""}
+ </div>
+
+ <div class="field">
+ <label class="field-lbl"><span>Теги</span></label>
+ <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center">
+ ${(ed.tags || []).map(tg => `<span class="tag-chip">${escHtml(tg)} <button type="button" data-ed-rm-tag="${escHtml(tg)}">×</button></span>`).join("")}
+ <select class="input input-sm" id="edAddTagSel" style="width:auto">
+ <option value="">+ Тег</option>
+ ${allTags.filter(t => !(ed.tags || []).includes(t)).map(tg => `<option value="${escHtml(tg)}">${escHtml(tg)}</option>`).join("")}
+ </select>
+ </div>
+ </div>
+
+ <div class="grid-2 field">
+ <div>
+ <label class="field-lbl"><span>Дата</span></label>
+ <div style="display:flex;gap:4px">
+ <button type="button" class="btn btn-sm" id="btnEdPrevDay">◀</button>
+ <input type="date" class="input input-sm" id="edDate" value="${ed.date}">
+ <button type="button" class="btn btn-sm" id="btnEdNextDay">▶</button>
+ </div>
+ </div>
+ <div class="grid-2" style="gap:5px">
+ <div><label class="field-lbl"><span>Время</span></label><input type="time" class="input input-sm" id="edTime" value="${ed.time}"></div>
+ <div>
+ <label class="field-lbl"><span>Кто</span></label>
+ <select class="input input-sm" id="edMember">
+ ${["Анатолий", "Ольга", "София", "Яна"].map(m => `<option value="${m}" ${ed.member === m ? "selected" : ""}>${m}</option>`).join("")}
+ </select>
+ </div>
+ </div>
+ </div>
+
+ ${!roleFam ? `
+ <div class="field" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+ <label style="font-size:0.78rem;font-weight:700"><input type="checkbox" id="edPrivate" ${ed.isPrivate ? "checked" : ""}> 🔒 Личная операция (скрыть от семьи)</label>
+ <button type="button" class="btn btn-sm ${ed.splitMode ? "btn-amber" : ""}" id="btnEdToggleSplit">✂️ Разбить на 2 операции</button>
+ </div>
+ ` : `
+ <div class="field">
+ <button type="button" class="btn btn-sm ${ed.splitMode ? "btn-amber" : ""}" id="btnEdToggleSplit">✂️ Разбить на 2 операции</button>
+ </div>
+ `}
+
+ ${ed.splitMode ? `
+ <div style="background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:10px;padding:10px;margin-bottom:10px">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:5px">
+ <strong style="font-size:0.8rem">✂️ Вторая часть операции (защищена от дедупликатора)</strong>
+ <button type="button" class="btn btn-blue btn-sm" id="btnEdSplitIpoteka">🏛️ Шаблон: Ипотека (Втб + %)</button>
+ </div>
+ <div class="grid-2" style="gap:6px;margin-bottom:6px">
+ <div><label class="field-lbl"><span>Сумма части 2</span></label><input type="number" step="0.01" class="input input-sm" id="edSplitAmt2" value="${ed.splitAmt2 || ""}"></div>
+ <div>
+ <label class="field-lbl"><span>Тип части 2</span></label>
+ <select class="input input-sm" id="edSplitKind2">
+ <option value="expense" ${ed.splitKind2 === "expense" ? "selected" : ""}>Расход</option>
+ <option value="transfer" ${ed.splitKind2 === "transfer" ? "selected" : ""}>Перевод (на Втб и др.)</option>
+ </select>
+ </div>
+ </div>
+ <div class="grid-2" style="gap:6px">
+ <div>
+ <label class="field-lbl"><span>${ed.splitKind2 === "transfer" ? "На счёт (Куда)" : "Категория части 2"}</span></label>
+ ${ed.splitKind2 === "transfer"
+ ? `<select class="input input-sm" id="edSplitToAcc2">${getStorageAccountOptions(s, ed.splitToAcc2)}</select>`
+ : `<select class="input input-sm" id="edSplitCat2">${getAllExpenseCategoryOptions(s, ed.splitCat2)}</select>`}
+ </div>
+ <div><label class="field-lbl"><span>Комментарий части 2</span></label><input type="text" class="input input-sm" id="edSplitCom2" value="${escHtml(ed.splitCom2 || "")}"></div>
+ </div>
+ </div>
+ ` : ""}
+
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px">
+ ${!ed.isNew ? `<button type="button" class="btn btn-danger btn-sm" id="btnEdDelete">🗑 Удалить</button>` : `<span></span>`}
+ <div style="display:flex;gap:8px">
+ <button type="button" class="btn" data-close="recEditorModal">Отмена</button>
+ <button type="button" class="btn btn-primary" id="btnEdSave">Сохранить</button>
+ </div>
+ </div>
+ `;
+ }
+
+ function syncRecEditorFromDom() {
+ const ed = uiState.editingRec;
+ if (!ed) return;
+ const g = id => document.getElementById(id);
+ if (g("edAmount")) ed.amountOrig = g("edAmount").value;
+ if (g("edCurrency")) ed.curCode = g("edCurrency").value;
+ if (g("edAccount")) ed.account = g("edAccount").value;
+ if (g("edToAccount")) ed.toAccount = g("edToAccount").value;
+ if (g("edCategory")) ed.category = g("edCategory").value;
+ if (g("edComment")) ed.comment = g("edComment").value;
+ if (g("edDate")) ed.date = g("edDate").value || todayIso();
+ if (g("edTime")) ed.time = g("edTime").value || "12:00";
+ if (g("edMember")) ed.member = g("edMember").value;
+ if (g("edPrivate")) ed.isPrivate = g("edPrivate").checked;
+ if (g("edSplitAmt2")) ed.splitAmt2 = safeNum(g("edSplitAmt2").value, 0);
+ if (g("edSplitKind2")) ed.splitKind2 = g("edSplitKind2").value;
+ if (g("edSplitCat2")) ed.splitCat2 = g("edSplitCat2").value;
+ if (g("edSplitToAcc2")) ed.splitToAcc2 = g("edSplitToAcc2").value;
+ if (g("edSplitCom2")) ed.splitCom2 = g("edSplitCom2").value;
+ }
+
+ async function saveRecEditor() {
+ const s = st();
+ syncRecEditorFromDom();
+ const ed = uiState.editingRec;
+ if (!ed) return;
+ const totalOrig = safeNum(ed.amountOrig, 0);
+ if (totalOrig <= 0) { toast("Укажите сумму больше 0"); return; }
+
+ const rate = getCurrencyRate(s, ed.curCode);
+ const dtStr = `${ed.date} ${ed.time || "12:00"}:00`;
+ const splitGrp = ed.splitMode && ed.splitAmt2 > 0 ? ("spl_" + Date.now()) : "";
+ const amt1Orig = splitGrp ? Math.max(0.01, totalOrig - ed.splitAmt2) : totalOrig;
+ const amt1Rub = amt1Orig * rate;
+
+ const prevRec = !ed.isNew ? drebRecords.find(r => r.key === ed.origKey) : null;
+ const rec1 = {
+ key: (!ed.isNew && ed.origKey) ? ed.origKey : ("op_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+ dt: dtStr, date: ed.date, time: ed.time || "12:00",
+ amountRub: amt1Rub, amountOrig: amt1Orig, curCode: ed.curCode,
+ category: (ed.kind === "transfer" || ed.kind === "exchange") ? "Перевод" : ed.category,
+ account: ed.account,
+ fromAccount: (ed.kind === "transfer" || ed.kind === "exchange" || ed.kind === "debt") ? ed.account : undefined,
+ toAccount: (ed.kind === "transfer" || ed.kind === "exchange" || ed.kind === "debt") ? ed.toAccount : undefined,
+ kind: ed.kind === "exchange" ? "transfer" : ed.kind,
+ member: ed.member,
+ artId: "",
+ comment: ed.comment.trim(),
+ tags: [...(ed.tags || [])],
+ isPrivate: !!ed.isPrivate,
+ splitGroupId: splitGrp || undefined
+ };
+ rec1.artId = resolveArticleForRecord(rec1, s.dreb);
+
+ // Автообучение правил (Советник): если категория изменена вручную и есть слово в комментарии
+ if (prevRec && prevRec.category !== rec1.category && rec1.comment && rec1.kind === "expense" && hasUserPerm("writeFamilyState")) {
+ const tok = rec1.comment.split(/[\s,;:|]+/).find(w => w.length >= 4 && !/^\d/.test(w));
+ if (tok && s.parserRules && !s.parserRules.catRules.some(cr => cr.word.toLowerCase() === tok.toLowerCase())) {
+ s.parserRules.catRules.unshift({ id: "cr_auto_" + Date.now(), word: tok, category: rec1.category });
+ toast(`Советник запомнил правило: «${tok}» → ${rec1.category}`);
+ }
+ }
+
+ if (!ed.isNew) {
+ const idx = drebRecords.findIndex(r => r.key === ed.origKey);
+ if (idx >= 0) drebRecords[idx] = rec1;
+ else drebRecords.unshift(rec1);
+ } else {
+ drebRecords.unshift(rec1);
+ }
+
+ const createdOps = [rec1];
+ if (splitGrp) {
+ const amt2Rub = ed.splitAmt2 * rate;
+ const rec2 = {
+ key: "op_" + (Date.now() + 1) + "_" + Math.random().toString(36).slice(2, 6),
+ dt: dtStr, date: ed.date, time: ed.time || "12:00",
+ amountRub: amt2Rub, amountOrig: ed.splitAmt2, curCode: ed.curCode,
+ category: ed.splitKind2 === "transfer" ? "Ипотека_23" : ed.splitCat2,
+ account: ed.account,
+ fromAccount: ed.splitKind2 === "transfer" ? ed.account : undefined,
+ toAccount: ed.splitKind2 === "transfer" ? ed.splitToAcc2 : undefined,
+ kind: ed.splitKind2 === "transfer" && (ed.splitToAcc2 || "").toLowerCase() === "втб" && s.dreb.ruleMergeIpoteka ? "expense" : ed.splitKind2,
+ member: ed.member,
+ artId: "",
+ comment: ed.splitCom2 || ed.comment,
+ tags: [...(ed.tags || [])],
+ isPrivate: !!ed.isPrivate,
+ splitGroupId: splitGrp
+ };
+ rec2.artId = resolveArticleForRecord(rec2, s.dreb);
+ drebRecords.unshift(rec2);
+ createdOps.push(rec2);
+ }
+
+ drebRecords.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ await idbSaveRecords(drebRecords);
+ for (const opObj of createdOps) await cloudSaveSingleOp(opObj);
+ document.getElementById("recEditorModal").classList.remove("open");
+ commit();
+ toast(splitGrp ? "Операция разбита и сохранена (2 части)" : "Операция сохранена");
+ }
+
+ /* ===== СКАНЕР QR ЧЕКА ФНС РФ ===== */
+ let qrStream = null;
+ let qrRafId = 0;
+
+ function stopQrScanner() {
+ if (qrRafId) { cancelAnimationFrame(qrRafId); qrRafId = 0; }
+ if (qrStream) {
+ qrStream.getTracks().forEach(t => t.stop());
+ qrStream = null;
+ }
+ const vw = document.getElementById("qrVideoWrap");
+ if (vw) vw.style.display = "none";
+ }
+
+ function parseFnsQrString(raw) {
+ const txt = String(raw || "").trim();
+ if (!txt) return null;
+ const params = {};
+ txt.split("&").forEach(pair => {
+ const [k, v] = pair.split("=");
+ if (k && v !== undefined) params[k.trim().toLowerCase()] = decodeURIComponent(v.trim());
+ });
+ const sum = params.s ? parseFloat(params.s.replace(",", ".")) : NaN;
+ let date = todayIso(), time = new Date().toTimeString().slice(0, 5);
+ if (params.t && params.t.length >= 13) {
+ const tStr = params.t;
+ date = `${tStr.slice(0, 4)}-${tStr.slice(4, 6)}-${tStr.slice(6, 8)}`;
+ time = `${tStr.slice(9, 11)}:${tStr.slice(11, 13)}`;
+ }
+ if (!Number.isFinite(sum) && !params.fn) return null;
+ return {
+ sum: Number.isFinite(sum) ? sum : 0,
+ date, time,
+ comment: params.fn ? `Чек ФНС (ФН ${params.fn.slice(-6)}, ФД ${params.i || ""})` : txt
+ };
+ }
+
+ function applyParsedQrToEditor(rawStr) {
+ const parsed = parseFnsQrString(rawStr);
+ if (!parsed) {
+ toast("Не удалось распознать QR чека ФНС");
+ return false;
+ }
+ stopQrScanner();
+ document.getElementById("qrScannerModal").classList.remove("open");
+ if (uiState.editingRec) {
+ if (parsed.sum > 0) uiState.editingRec.amountOrig = parsed.sum;
+ uiState.editingRec.date = parsed.date;
+ uiState.editingRec.time = parsed.time;
+ uiState.editingRec.comment = parsed.comment;
+ renderRecEditorBody(st());
+ }
+ toast(`Чек распознан: ${fmtRubExact(parsed.sum)} (${fmtDateRu(parsed.date)})`);
+ return true;
+ }
+
+ async function startQrCamera() {
+ const stEl = document.getElementById("qrStatusText");
+ const vw = document.getElementById("qrVideoWrap");
+ const video = document.getElementById("qrVideo");
+ if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+ stEl.textContent = "Камера недоступна в этом браузере. Используйте кнопку «Фото чека» или вставьте строку QR.";
+ return;
+ }
+ try {
+ qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+ video.srcObject = qrStream;
+ vw.style.display = "block";
+ await video.play();
+ if (typeof BarcodeDetector === "undefined") {
+ stEl.textContent = "Камера включена, но автодетектор QR не поддерживается этим браузером — вставьте строку QR вручную.";
+ return;
+ }
+ const detector = new BarcodeDetector({ formats: ["qr_code"] });
+ stEl.textContent = "Наведите камеру на QR-код чека...";
+ const tick = async () => {
+ if (!qrStream) return;
+ try {
+ const codes = await detector.detect(video);
+ if (codes && codes.length && codes[0].rawValue) {
+ if (applyParsedQrToEditor(codes[0].rawValue)) return;
+ }
+ } catch (e) {}
+ qrRafId = requestAnimationFrame(tick);
+ };
+ qrRafId = requestAnimationFrame(tick);
+ } catch (err) {
+ stEl.textContent = "Нет доступа к камере: " + (err.message || "разрешите доступ или используйте фото чека");
+ }
+ }
+
+ /* ========================================================================= */
+ /* ===== FIREBASE v2: РАЗДЕЛЕНИЕ КОНТУРОВ, RBAC, МИГРАЦИЯ И PULL ===== */
+ /* ========================================================================= */
+ let unsubFamilyOps = null;
+ let unsubPrivateOps = null;
+ let unsubDevices = null;
+ let unsubQuarantine = null;
+
+ async function loadUserAccessProfile(user) {
+ if (!fbDb || !user) return null;
+ try {
+ const snap = await fbDb.collection("access_control").doc(user.uid).get();
+ if (snap.exists) {
+ const d = snap.data() || {};
+ const enabled = d.enabled === true || d.enabled === "true";
+ uiState.activeAuthProfile = {
+ uid: user.uid,
+ role: d.role || "family",
+ name: d.name || user.email || "Пользователь",
+ email: d.email || user.email || "",
+ enabled,
+ perms: d.perms || {}
+ };
+ return uiState.activeAuthProfile;
+ }
+ } catch (e) {}
+ // Обратная совместимость до миграции: если документа в access_control ещё нет, считаем владельца admin
+ uiState.activeAuthProfile = { uid: user.uid, role: "admin", name: "Анатолий", email: user.email || "", enabled: true, perms: {} };
+ return uiState.activeAuthProfile;
+ }
+
+ async function cloudSaveSingleOp(rec) {
+ if (!fbDb || !cloudUser || !rec || !rec.key) return;
+ try {
+ const colName = rec.isPrivate ? "private_ops" : "family_ops";
+ if (rec.isPrivate && isRoleFamily()) return;
+ await fbDb.collection(colName).doc(rec.key).set({
+ ...rec,
+ updatedAt: Date.now(),
+ updatedBy: cloudUser.uid
+ });
+ } catch (e) {}
+ }
+
+ async function cloudDeleteSingleOp(rec) {
+ if (!fbDb || !cloudUser || !rec || !rec.key) return;
+ try {
+ const colName = rec.isPrivate ? "private_ops" : "family_ops";
+ if (rec.isPrivate && isRoleFamily()) return;
+ await fbDb.collection(colName).doc(rec.key).delete();
+ } catch (e) {}
+ }
+
+ async function cloudPushV2SplitState() {
+ if (!fbDb || !cloudUser || !cloudStateReady || draftState) return;
+ const nowTs = Date.now();
+ const roleFam = isRoleFamily();
+ const famAccs = workState.accounts.filter(a => a.group !== "personal");
+ const privAccs = workState.accounts.filter(a => a.group === "personal");
+
+ if (!roleFam || hasUserPerm("writeFamilyState")) {
+ await fbDb.collection("family_state").doc("accounts").set({
+ accounts: famAccs,
+ mortgage: workState.mortgage,
+ pushBalances: Object.fromEntries(Object.entries((workState.dreb && workState.dreb.pushBalances) || {}).filter(([, v]) => v && v.owner !== "Личное")),
+ updatedAt: nowTs, deviceId: MY_DEVICE_ID
+ }).catch(() => {});
+ await fbDb.collection("family_state").doc("budget").set({
+ templateVersions: workState.templateVersions,
+ articleTemplate: workState.articleTemplate,
+ monthArticleOverrides: workState.monthArticleOverrides,
+ monthExtraArticles: workState.monthExtraArticles,
+ frozenMonths: workState.frozenMonths,
+ updatedAt: nowTs, deviceId: MY_DEVICE_ID
+ }).catch(() => {});
+ await fbDb.collection("family_state").doc("catalogs").set({
+ catalogs: workState.catalogs || createDefaultCatalogs(),
+ updatedAt: nowTs, deviceId: MY_DEVICE_ID
+ }).catch(() => {});
+ await fbDb.collection("family_state").doc("parser_rules").set({
+ parserRules: workState.parserRules || createDefaultParserRules(),
+ rates: (workState.dreb && workState.dreb.rates) || {},
+ categoryMap: (workState.dreb && workState.dreb.categoryMap) || {},
+ kwRules: (workState.dreb && workState.dreb.kwRules) || [],
+ updatedAt: nowTs, deviceId: MY_DEVICE_ID
+ }).catch(() => {});
+ }
+
+ if (!roleFam) {
+ await fbDb.collection("private_state").doc("main").set({
+ accounts: privAccs,
+ salaries: workState.salaries,
+ stashMode: workState.stashMode,
+ stashDefaultVal: workState.stashDefaultVal,
+ stashRules: workState.stashRules,
+ base2026Mode: workState.base2026Mode,
+ base2026Early: workState.base2026Early,
+ base2026Manual: workState.base2026Manual,
+ manualSdzWork: workState.manualSdzWork,
+ vacations: workState.vacations,
+ trips: workState.trips,
+ sicks: workState.sicks,
+ bonus: workState.bonus,
+ customBonuses: workState.customBonuses,
+ payoutStashOverrides: workState.payoutStashOverrides,
+ frozenPayouts: workState.frozenPayouts,
+ cbKeyRateMax: workState.cbKeyRateMax,
+ pastInterestByYear: workState.pastInterestByYear,
+ taxReserve: workState.taxReserve,
+ hiddenPushKeys: workState.hiddenPushKeys || {},
+ deletedPushKeys: workState.deletedPushKeys || {},
+ operations: workState.operations || [],
+ reportTemplates: workState.reportTemplates || [],
+ updatedAt: nowTs, deviceId: MY_DEVICE_ID
+ }).catch(() => {});
+ }
+ }
+
+ async function migrateToV2Collections() {
+ if (!fbDb || !cloudUser || isRoleFamily()) {
+ toast("Миграция доступна только администратору в онлайне");
+ return;
+ }
+ try {
+ setSyncPill("s-busy", "☁️ Миграция v2...");
+ toast("Запущена миграция в раздельные контуры...");
+ cloudStateReady = true;
+ await cloudPushV2SplitState();
+
+ // Архивируем полный архив в private_archive и очищенный семейный в family_archive
+ const allRecs = drebRecords || [];
+ const famRecs = allRecs.filter(r => !r.isPrivate && r.kind !== "rounding");
+
+ const privPack = await compressRecordsToChunks(allRecs);
+ const ver = Date.now();
+ for (let i = 0; i < privPack.chunks.length; i++) {
+ await fbDb.collection("private_archive").doc("dreb_chunk_" + i).set({ data: privPack.chunks[i], version: ver });
+ }
+ await fbDb.collection("private_archive").doc("dreb_meta").set({
+ version: ver, chunks: privPack.chunks.length, count: allRecs.length, compressed: privPack.compressed, updatedAt: ver, deviceId: MY_DEVICE_ID
+ });
+
+ const famPack = await compressRecordsToChunks(famRecs);
+ for (let i = 0; i < famPack.chunks.length; i++) {
+ await fbDb.collection("family_archive").doc("dreb_chunk_" + i).set({ data: famPack.chunks[i], version: ver });
+ }
+ await fbDb.collection("family_archive").doc("dreb_meta").set({
+ version: ver, chunks: famPack.chunks.length, count: famRecs.length, compressed: famPack.compressed, updatedAt: ver, deviceId: MY_DEVICE_ID
+ });
+
+ setSyncPill("s-ok", "☁️ Онлайн (v2)");
+ toast(`Миграция завершена! Личный: ${fmtInt(allRecs.length)} оп., Семейный: ${fmtInt(famRecs.length)} оп. Старая база сохранена для отката.`);
+ } catch (err) {
+ setSyncPill("s-err", "⚠️ Ошибка миграции");
+ toast("Ошибка миграции: " + (err && err.message ? err.message : String(err)));
+ }
+ }
+
+ async function forcePullFromCloud() {
+ if (!fbDb || !cloudUser) { toast("Нет подключения к облаку"); return; }
+ try {
+ setSyncPill("s-busy", "⬇️ Загрузка из облака...");
+ const roleFam = isRoleFamily();
+ if (roleFam) {
+ await pullFamilyV2State();
+ const mSnap = await fbDb.collection("family_archive").doc("dreb_meta").get();
+ if (mSnap.exists) await pullArchiveFromCollection("family_archive", mSnap.data());
+ } else {
+ const colRef = fbDb.collection("users").doc(cloudUser.uid).collection("app");
+ const stSnap = await colRef.doc("state").get();
+ if (stSnap.exists && stSnap.data().payload) {
+ lastCloudStateTs = stSnap.data().updatedAt || Date.now();
+ applyRemoteStatePayload(stSnap.data().payload);
+ }
+ const pSnap = await fbDb.collection("private_archive").doc("dreb_meta").get();
+ if (pSnap.exists && (pSnap.data().count || 0) > 0) {
+ await pullArchiveFromCollection("private_archive", pSnap.data());
+ } else {
+ const mSnap = await colRef.doc("dreb_meta").get();
+ if (mSnap.exists) {
+ try { localStorage.removeItem(STORE_DREB_VER); } catch (e) {}
+ await cloudPullDreb(mSnap.data());
+ }
+ }
+ }
+ await pullLiveOpsV2();
+ setSyncPill("s-ok", "☁️ Онлайн");
+ renderAll();
+ toast(`Загружено из облака (${fmtInt(drebRecords.length)} оп.)`);
+ } catch (err) {
+ setSyncPill("s-err", "⚠️ Ошибка загрузки");
+ toast("Ошибка загрузки: " + (err && err.message ? err.message : String(err)));
+ }
+ }
+
+ async function pullArchiveFromCollection(colName, meta) {
+ if (!fbDb || !meta) return;
+ const chunkCnt = Math.max(1, parseInt(meta.chunks || 1, 10));
+ const parts = [];
+ for (let i = 0; i < chunkCnt; i++) {
+ const snap = await fbDb.collection(colName).doc("dreb_chunk_" + i).get();
+ if (snap.exists && snap.data().data !== undefined) parts.push(snap.data().data);
+ }
+ const recs = await decompressChunksToRecords(parts, !!meta.compressed);
+ if (Array.isArray(recs)) {
+ drebRecords = recs.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ await idbSaveRecords(drebRecords);
+ }
+ }
+
+ async function pullFamilyV2State() {
+ if (!fbDb || !cloudUser) return;
+ if (hasUserPerm("readFamilyState")) {
+ const [accS, budS, catS, prS] = await Promise.all([
+ fbDb.collection("family_state").doc("accounts").get().catch(() => null),
+ fbDb.collection("family_state").doc("budget").get().catch(() => null),
+ fbDb.collection("family_state").doc("catalogs").get().catch(() => null),
+ fbDb.collection("family_state").doc("parser_rules").get().catch(() => null)
+ ]);
+ if (accS && accS.exists) {
+ const d = accS.data();
+ if (Array.isArray(d.accounts)) workState.accounts = d.accounts;
+ if (d.mortgage) workState.mortgage = d.mortgage;
+ if (d.pushBalances) workState.dreb.pushBalances = d.pushBalances;
+ }
+ if (budS && budS.exists) {
+ const d = budS.data();
+ if (d.templateVersions) workState.templateVersions = d.templateVersions;
+ if (d.articleTemplate) workState.articleTemplate = d.articleTemplate;
+ if (d.monthArticleOverrides) workState.monthArticleOverrides = d.monthArticleOverrides;
+ if (d.monthExtraArticles) workState.monthExtraArticles = d.monthExtraArticles;
+ if (d.frozenMonths) workState.frozenMonths = d.frozenMonths;
+ }
+ if (catS && catS.exists && catS.data().catalogs) workState.catalogs = catS.data().catalogs;
+ if (prS && prS.exists) {
+ const d = prS.data();
+ if (d.parserRules) workState.parserRules = d.parserRules;
+ if (d.rates) workState.dreb.rates = Object.assign(workState.dreb.rates || {}, d.rates);
+ if (d.categoryMap) workState.dreb.categoryMap = d.categoryMap;
+ if (d.kwRules) workState.dreb.kwRules = d.kwRules;
+ }
+ migrateAccounts(workState);
+ saveStore();
+ }
+ }
+
+ async function pullLiveOpsV2() {
+ if (!fbDb || !cloudUser) return;
+ const mergeMap = new Map(drebRecords.map(r => [r.key, r]));
+ if (hasUserPerm("readFamilyOps")) {
+ const famSnap = await fbDb.collection("family_ops").get().catch(() => null);
+ if (famSnap) famSnap.forEach(doc => { const d = doc.data(); if (d && d.key) mergeMap.set(d.key, d); });
+ }
+ if (!isRoleFamily()) {
+ const privSnap = await fbDb.collection("private_ops").get().catch(() => null);
+ if (privSnap) privSnap.forEach(doc => { const d = doc.data(); if (d && d.key) mergeMap.set(d.key, d); });
+ }
+ drebRecords = Array.from(mergeMap.values()).sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ await idbSaveRecords(drebRecords);
+ }
+
+ function startV2Listeners() {
+ if (!fbDb || !cloudUser) return;
+ if (unsubDevices) { unsubDevices(); unsubDevices = null; }
+ if (unsubQuarantine) { unsubQuarantine(); unsubQuarantine = null; }
+ if (unsubFamilyOps) { unsubFamilyOps(); unsubFamilyOps = null; }
+ if (unsubPrivateOps) { unsubPrivateOps(); unsubPrivateOps = null; }
+
+ // Индикаторы Android-устройств
+ if (!isRoleFamily() || hasUserPerm("readFamilyState")) {
+ unsubDevices = fbDb.collection("devices").onSnapshot(snap => {
+ const list = [];
+ snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+ uiState.devicesList = list;
+ if (pinState.isUnlocked) renderStickyHeader(st());
+ }, () => {});
+ }
+
+ // Карантин пушей АЮ (только для Админа)
+ if (!isRoleFamily()) {
+ unsubQuarantine = fbDb.collection("private_raw_pushes").onSnapshot(snap => {
+ const list = [];
+ snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+ uiState.quarantinePushes = list.sort((a, b) => (b.dt || "").localeCompare(a.dt || ""));
+ if (pinState.isUnlocked && uiState.activeTab === "import" && uiState.drebSubTab === "quarantine") renderTabImport(st());
+ }, () => {});
+ }
+
+ // Live-синхронизация family_ops
+ if (hasUserPerm("readFamilyOps")) {
+ unsubFamilyOps = fbDb.collection("family_ops").onSnapshot(snap => {
+ let changed = false;
+ const idxMap = new Map(drebRecords.map((r, i) => [r.key, i]));
+ snap.docChanges().forEach(ch => {
+ const d = ch.doc.data();
+ if (!d || !d.key) return;
+ if (ch.type === "removed") {
+ const ix = idxMap.get(d.key);
+ if (ix !== undefined) { drebRecords.splice(ix, 1); changed = true; }
+ } else {
+ const ix = idxMap.get(d.key);
+ if (ix !== undefined) drebRecords[ix] = d;
+ else drebRecords.unshift(d);
+ changed = true;
+ }
+ });
+ if (changed) {
+ drebRecords.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ idbSaveRecords(drebRecords);
+ if (pinState.isUnlocked) renderAll();
+ }
+ }, () => {});
+ }
+ }
+
+ /* ===== ПАНЕЛЬ АДМИНИСТРАТОРА: УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ И ПРАВАМИ (RBAC) ===== */
+ async function loadAdminUsersList() {
+ if (!fbDb || isRoleFamily()) return;
+ try {
+ const snap = await fbDb.collection("access_control").get();
+ const list = [];
+ snap.forEach(doc => list.push({ uid: doc.id, ...doc.data() }));
+ uiState.adminUsersList = list;
+ renderSecurityModal();
+ } catch (e) {}
+ }
+
+ async function adminCreateNewUser() {
+ const name = (document.getElementById("admNewName")?.value || "").trim();
+ const email = (document.getElementById("admNewEmail")?.value || "").trim();
+ const pass = (document.getElementById("admNewPass")?.value || "");
+ if (!name || !email || pass.length < 6) {
+ toast("Укажите имя, email и пароль (минимум 6 символов)");
+ return;
+ }
+ const perms = {
+ readFamilyOps: !!document.getElementById("admP_readFamilyOps")?.checked,
+ writeFamilyOps: !!document.getElementById("admP_writeFamilyOps")?.checked,
+ readFamilyState: !!document.getElementById("admP_readFamilyState")?.checked,
+ writeFamilyState: !!document.getElementById("admP_writeFamilyState")?.checked,
+ readFamilyIncome: !!document.getElementById("admP_readFamilyIncome")?.checked,
+ pushIngest: !!document.getElementById("admP_pushIngest")?.checked
+ };
+ const secName = "UserCreator_" + Date.now();
+ let secApp = null;
+ try {
+ toast("Создание пользователя...");
+ secApp = firebase.initializeApp(FIREBASE_CONFIG, secName);
+ const cred = await secApp.auth().createUserWithEmailAndPassword(email, pass);
+ const newUid = cred.user.uid;
+ await secApp.auth().signOut();
+ await fbDb.collection("access_control").doc(newUid).set({
+ role: "family",
+ name, email,
+ enabled: true,
+ perms,
+ createdAt: Date.now()
+ });
+ toast(`Пользователь «${name}» создан и добавлен в access_control!`);
+ await loadAdminUsersList();
+ } catch (err) {
+ toast("Ошибка создания: " + (err && err.message ? err.message : String(err)));
+ } finally {
+ if (secApp) secApp.delete().catch(() => {});
+ }
+ }
+
+ function bindV5Events() {
+ document.getElementById("btnQuickNewRecord").addEventListener("click", () => openRecEditor(""));
+ document.getElementById("btnOpenQrScanner").addEventListener("click", () => {
+ document.getElementById("qrScannerModal").classList.add("open");
+ });
+ document.getElementById("btnCloseQrModal").addEventListener("click", () => {
+ stopQrScanner();
+ document.getElementById("qrScannerModal").classList.remove("open");
+ });
+ document.getElementById("btnCancelQr").addEventListener("click", () => {
+ stopQrScanner();
+ document.getElementById("qrScannerModal").classList.remove("open");
+ });
+ document.getElementById("btnStartQrCam").addEventListener("click", startQrCamera);
+ document.getElementById("btnApplyQrManual").addEventListener("click", () => {
+ applyParsedQrToEditor(document.getElementById("inpQrManualText").value);
+ });
+
+ document.addEventListener("click", async e => {
+ const t = e.target;
+ const s = st();
+
+ // Subtabs in Tab 4
+ if (t.dataset.drebSub) { uiState.drebSubTab = t.dataset.drebSub; renderTabImport(s); return; }
+
+ // Advisor dismiss
+ if (t.dataset.advDismiss) { uiState.advisorDismissed[t.dataset.advDismiss] = true; renderTabPlan(s); return; }
+
+ // Quick stash 1-click from Plan/Fact (Fix 9)
+ if (t.dataset.quickStashSlot) {
+ const amt = safeNum(t.dataset.amt, 0);
+ const pers = s.accounts.find(a => a.group === "personal") || s.accounts[0];
+ if (amt > 0 && pers) {
+ s.operations.push({
+ id: "op_" + Date.now(), type: "stash", date: todayIso(),
+ accountId: pers.id, amount: amt,
+ comment: `Заначка ${t.dataset.quickStashSlot}-го (${t.dataset.mk})`
+ });
+ commit();
+ toast(`Заначка +${fmtRub(amt)} зачислена на «${pers.name}»`);
+ }
+ return;
+ }
+
+ // Fix 1: Delete push card permanently
+ const delPushBtn = t.closest("[data-del-push]");
+ if (delPushBtn) {
+ const pk = delPushBtn.dataset.delPush;
+ if (!s.deletedPushKeys) s.deletedPushKeys = {};
+ s.deletedPushKeys[pk] = true;
+ commit();
+ toast("Пуш-карта удалена в чёрный список");
+ return;
+ }
+
+ // Fix 3: Reconcile account by push
+ const recPushBtn = t.closest("[data-rec-by-push]");
+ if (recPushBtn) {
+ const acc = s.accounts.find(a => a.id === recPushBtn.dataset.recByPush);
+ const pb = (s.dreb && s.dreb.pushBalances && s.dreb.pushBalances[recPushBtn.dataset.pushKey]) || null;
+ if (acc && pb) {
+ acc.startBalance = Math.round(pb.balance);
+ acc.startDate = pb.date || todayIso();
+ acc.pushKey = pb.key;
+ acc.manualReconciled = true;
+ commit();
+ toast(`«${acc.name}» сверена по пушу: ${fmtRubExact(pb.balance)}`);
+ }
+ return;
+ }
+ const applyPushBtn = t.closest("[data-apply-push-bal]");
+ if (applyPushBtn) {
+ const pb = (s.dreb && s.dreb.pushBalances && s.dreb.pushBalances[applyPushBtn.dataset.applyPushBal]) || null;
+ if (pb) {
+ const acc = s.accounts.find(a => a.pushKey === pb.key) || s.accounts.find(a => findMatchedPushForAccount(a, [pb]));
+ if (acc) {
+ acc.startBalance = Math.round(pb.balance);
+ acc.startDate = pb.date || todayIso();
+ acc.pushKey = pb.key;
+ acc.manualReconciled = true;
+ commit();
+ toast(`Остаток «${acc.name}» обновлён по пушу: ${fmtRubExact(pb.balance)}`);
+ } else {
+ toast("Привяжите этот пуш к карте в настройках счёта (⚙️)");
+ }
+ }
+ return;
+ }
+
+ // Reports actions
+ if (t.id === "btnRepNewRec") { openRecEditor(""); return; }
+ if (t.id === "btnRepExcel") { exportReportToExcel(s, filterRecordsForReport(s)); return; }
+ if (t.id === "btnRepSaveTpl") {
+ const nm = prompt("Название шаблона отчёта:", "Мой отчёт");
+ if (nm && nm.trim()) {
+ if (!Array.isArray(s.reportTemplates)) s.reportTemplates = [];
+ s.reportTemplates.push({ id: "rt_" + Date.now(), name: nm.trim(), cfg: JSON.parse(JSON.stringify(uiState.report)) });
+ commit(); toast("Шаблон отчёта сохранён");
+ }
+ return;
+ }
+ if (t.dataset.repLoadTpl) {
+ const tp = (s.reportTemplates || []).find(x => x.id === t.dataset.repLoadTpl);
+ if (tp && tp.cfg) { Object.assign(uiState.report, tp.cfg); renderTabImport(s); toast("Шаблон применён"); }
+ return;
+ }
+ if (t.dataset.repDelTpl) {
+ s.reportTemplates = (s.reportTemplates || []).filter(x => x.id !== t.dataset.repDelTpl);
+ commit(); return;
+ }
+ const grpHead = t.closest("[data-rep-toggle-grp]");
+ if (grpHead) {
+ const g = grpHead.dataset.repToggleGrp;
+ uiState.report.expandedGroups[g] = !uiState.report.expandedGroups[g];
+ renderTabImport(s); return;
+ }
+ const drillSub = t.closest("[data-rep-drill-cat]");
+ if (drillSub) {
+ uiState.report.category = drillSub.dataset.repDrillCat;
+ uiState.report.how = "detailed";
+ renderTabImport(s); return;
+ }
+ const jumpM = t.closest("[data-jump-month-rep]");
+ if (jumpM) {
+ const mk = jumpM.dataset.jumpMonthRep;
+ const [yy, mm] = mk.split("-").map(Number);
+ uiState.report.periodPreset = "custom";
+ uiState.report.dateFrom = `${mk}-01`;
+ uiState.report.dateTo = `${mk}-${pad(new Date(yy, mm, 0).getDate())}`;
+ uiState.report.how = "detailed";
+ uiState.drebSubTab = "reports";
+ renderTabImport(s); return;
+ }
+ const editRecEl = t.closest("[data-edit-rec]");
+ if (editRecEl) { openRecEditor(editRecEl.dataset.editRec); return; }
+
+ if (t.id === "btnBulkSetCat") {
+ const catVal = document.getElementById("selBulkCat")?.value;
+ const keys = Object.keys(uiState.report.selectedKeys || {}).filter(k => uiState.report.selectedKeys[k]);
+ if (catVal && keys.length) {
+ for (const k of keys) {
+ const r = drebRecords.find(x => x.key === k);
+ if (r) { r.category = catVal; r.artId = resolveArticleForRecord(r, s.dreb); cloudSaveSingleOp(r); }
+ }
+ uiState.report.selectedKeys = {};
+ await idbSaveRecords(drebRecords);
+ commit(); toast(`Категория изменена у ${keys.length} операций`);
+ }
+ return;
+ }
+ if (t.id === "btnBulkDel") {
+ const keys = Object.keys(uiState.report.selectedKeys || {}).filter(k => uiState.report.selectedKeys[k]);
+ if (keys.length) {
+ const kSet = new Set(keys);
+ for (const r of drebRecords) if (kSet.has(r.key)) cloudDeleteSingleOp(r);
+ drebRecords = drebRecords.filter(r => !kSet.has(r.key));
+ uiState.report.selectedKeys = {};
+ await idbSaveRecords(drebRecords);
+ commit(); toast(`Удалено операций: ${keys.length}`);
+ }
+ return;
+ }
+
+ // Record editor modal clicks
+ if (t.dataset.edKind) { syncRecEditorFromDom(); uiState.editingRec.kind = t.dataset.edKind; renderRecEditorBody(s); return; }
+ if (t.dataset.edHint) {
+ syncRecEditorFromDom();
+ uiState.editingRec.comment = uiState.editingRec.comment ? (uiState.editingRec.comment + " " + t.dataset.edHint) : t.dataset.edHint;
+ renderRecEditorBody(s); return;
+ }
+ if (t.dataset.edRmTag) {
+ syncRecEditorFromDom();
+ uiState.editingRec.tags = (uiState.editingRec.tags || []).filter(x => x !== t.dataset.edRmTag);
+ renderRecEditorBody(s); return;
+ }
+ if (t.id === "btnEdPrevDay" || t.id === "btnEdNextDay") {
+ syncRecEditorFromDom();
+ const d = parseIso(uiState.editingRec.date) || new Date();
+ d.setDate(d.getDate() + (t.id === "btnEdNextDay" ? 1 : -1));
+ uiState.editingRec.date = toIso(d);
+ renderRecEditorBody(s); return;
+ }
+ if (t.id === "btnEdToggleSplit") {
+ syncRecEditorFromDom();
+ uiState.editingRec.splitMode = !uiState.editingRec.splitMode;
+ renderRecEditorBody(s); return;
+ }
+ if (t.id === "btnEdSplitIpoteka") {
+ syncRecEditorFromDom();
+ uiState.editingRec.kind = "expense";
+ uiState.editingRec.category = "Проценты ипотека_23";
+ uiState.editingRec.splitKind2 = "transfer";
+ uiState.editingRec.splitToAcc2 = "Втб";
+ uiState.editingRec.splitCom2 = "Погашение тела ипотеки";
+ renderRecEditorBody(s); return;
+ }
+ if (t.id === "btnEdSave") { await saveRecEditor(); return; }
+ if (t.id === "btnEdDelete") {
+ const ed = uiState.editingRec;
+ if (ed && ed.origKey) {
+ const rec = drebRecords.find(r => r.key === ed.origKey);
+ if (rec) await cloudDeleteSingleOp(rec);
+ drebRecords = drebRecords.filter(r => r.key !== ed.origKey);
+ await idbSaveRecords(drebRecords);
+ document.getElementById("recEditorModal").classList.remove("open");
+ commit(); toast("Операция удалена");
+ }
+ return;
+ }
+
+ // Quarantine actions
+ if (t.id === "btnRunTestPush") {
+ const txt = (document.getElementById("inpTestPushText")?.value || "").trim();
+ const own = document.getElementById("selTestPushOwner")?.value || "Анатолий";
+ if (!txt) { toast("Введите текст пуша"); return; }
+ const item = { id: "qp_" + Date.now(), owner: own, text: txt, dt: todayIso() + " " + new Date().toTimeString().slice(0, 8), status: "pending" };
+ item.parsed = parseIncomingPushText(item, s);
+ if (item.parsed.ignored) { toast("Пуш отфильтрован: " + item.parsed.reason); return; }
+ uiState.quarantinePushes.unshift(item);
+ renderTabImport(s);
+ toast("Пуш разобран и добавлен в карантин");
+ return;
+ }
+ if (t.dataset.qpApprove || t.dataset.qpPrivate) {
+ const qid = t.dataset.qpApprove || t.dataset.qpPrivate;
+ const forcePriv = !!t.dataset.qpPrivate;
+ const qp = (uiState.quarantinePushes || []).find(x => x.id === qid);
+ if (!qp) return;
+ const parsed = qp.parsed || parseIncomingPushText(qp, s);
+ if (parsed.isSalaryAu && !forcePriv) {
+ const totAmt = safeNum(document.querySelector(`[data-qp-tot="${qid}"]`)?.value, parsed.amount);
+ const stAmt = safeNum(document.querySelector(`[data-qp-stash="${qid}"]`)?.value, parsed.suggestedStash);
+ const pAccId = document.querySelector(`[data-qp-pacc="${qid}"]`)?.value;
+ const famAmt = Math.max(0, totAmt - stAmt);
+ const famOp = {
+ key: "op_fam_" + Date.now(), dt: parsed.dt, date: parsed.date, time: parsed.time,
+ amountRub: famAmt, amountOrig: famAmt, curCode: "RUB",
+ category: parsed.category, account: parsed.account, kind: "income",
+ member: "Анатолий", artId: "", comment: "В бюджет семьи", tags: ["Автоввод"], isPrivate: false
+ };
+ const privOp = {
+ key: "op_priv_" + (Date.now() + 1), dt: parsed.dt, date: parsed.date, time: parsed.time,
+ amountRub: totAmt, amountOrig: totAmt, curCode: "RUB",
+ category: parsed.category, account: parsed.account, kind: "income",
+ member: "Анатолий", artId: "", comment: `Полная выплата (${fmtInt(totAmt)} ₽, заначка ${fmtInt(stAmt)} ₽)`, tags: ["Автоввод"], isPrivate: true, familyOpId: famOp.key
+ };
+ drebRecords.unshift(famOp, privOp);
+ if (stAmt > 0 && pAccId) {
+ s.operations.push({ id: "op_st_" + Date.now(), type: "stash", date: parsed.date, accountId: pAccId, amount: stAmt, comment: "Автозаначка с ЗП" });
+ }
+ await cloudSaveSingleOp(famOp);
+ await cloudSaveSingleOp(privOp);
+ toast(`Проведено: ${fmtRub(famAmt)} в семью, ${fmtRub(stAmt)} в заначку`);
+ } else {
+ const rec = {
+ key: "op_p_" + Date.now(), dt: parsed.dt, date: parsed.date, time: parsed.time,
+ amountRub: parsed.amount, amountOrig: parsed.amount, curCode: "RUB",
+ category: parsed.category, account: parsed.account, kind: parsed.kind,
+ member: parsed.owner, artId: "", comment: parsed.comment, tags: parsed.tags || [], isPrivate: forcePriv || !!parsed.isPrivate
+ };
+ rec.artId = resolveArticleForRecord(rec, s.dreb);
+ drebRecords.unshift(rec);
+ await cloudSaveSingleOp(rec);
+ toast(rec.isPrivate ? "Сохранено в личный контур" : "Сохранено в семейный журнал");
+ }
+ qp.status = "done";
+ if (fbDb && !qid.startsWith("qp_")) fbDb.collection("private_raw_pushes").doc(qid).update({ status: "done" }).catch(() => {});
+ await idbSaveRecords(drebRecords);
+ commit(); return;
+ }
+ if (t.dataset.qpDrop) {
+ const qid = t.dataset.qpDrop;
+ const qp = (uiState.quarantinePushes || []).find(x => x.id === qid);
+ if (qp) qp.status = "done";
+ if (fbDb && !qid.startsWith("qp_")) fbDb.collection("private_raw_pushes").doc(qid).delete().catch(() => {});
+ renderTabImport(s); toast("Пуш пропущен"); return;
+ }
+
+ // Parser Rules Builder buttons
+ const pr = s.parserRules || createDefaultParserRules();
+ if (t.id === "btnAddNamedRule") { pr.namedRules.push({ id: "nr_" + Date.now(), name: "Новое правило", words: "", pkgFilter: "", action: "expense", account: "КАРТА", enabled: true }); commit(); return; }
+ if (t.dataset.nrUp) { const i = parseInt(t.dataset.nrUp, 10); if (i > 0) { [pr.namedRules[i - 1], pr.namedRules[i]] = [pr.namedRules[i], pr.namedRules[i - 1]]; commit(); } return; }
+ if (t.dataset.nrDn) { const i = parseInt(t.dataset.nrDn, 10); if (i < pr.namedRules.length - 1) { [pr.namedRules[i + 1], pr.namedRules[i]] = [pr.namedRules[i], pr.namedRules[i + 1]]; commit(); } return; }
+ if (t.dataset.nrDel) { pr.namedRules = pr.namedRules.filter(x => x.id !== t.dataset.nrDel); commit(); return; }
+ if (t.id === "btnAddCatRule") { pr.catRules.unshift({ id: "cr_" + Date.now(), word: "", category: "Продукты" }); commit(); return; }
+ if (t.dataset.crDel) { pr.catRules = pr.catRules.filter(x => x.id !== t.dataset.crDel); commit(); return; }
+ if (t.id === "btnAddTagRule") { pr.tagRules.push({ id: "tr_" + Date.now(), word: "", tag: "Автоввод" }); commit(); return; }
+ if (t.dataset.trDel) { pr.tagRules = pr.tagRules.filter(x => x.id !== t.dataset.trDel); commit(); return; }
+ if (t.id === "btnAddComRule") { pr.commentRules.unshift({ id: "cm_" + Date.now(), word: "", comment: "" }); commit(); return; }
+ if (t.dataset.cmDel) { pr.commentRules = pr.commentRules.filter(x => x.id !== t.dataset.cmDel); commit(); return; }
+
+ // Catalogs buttons
+ const cat = s.catalogs || createDefaultCatalogs();
+ if (t.id === "btnToggleHiddenCats") { uiState.showHiddenCats = !uiState.showHiddenCats; renderTabImport(s); return; }
+ if (t.id === "btnAddExpCat") {
+ const nm = (document.getElementById("inpNewCatName")?.value || "").trim();
+ if (!nm) { toast("Введите название категории"); return; }
+ const parId = document.getElementById("selNewCatParent")?.value || "";
+ const hints = (document.getElementById("inpNewCatHints")?.value || "").trim();
+ const pers = !!document.getElementById("chkNewCatPers")?.checked;
+ const hid = !!document.getElementById("chkNewCatHid")?.checked;
+ if (parId) {
+ const par = cat.expenseTree.find(x => x.id === parId);
+ if (par) par.children.push({ id: "sub_" + Date.now(), name: nm, personal: pers, hidden: hid, hints });
+ } else {
+ cat.expenseTree.push({ id: "cat_" + Date.now(), name: nm, personal: pers, hidden: hid, hints, children: [] });
+ }
+ commit(); toast("Категория добавлена"); return;
+ }
+ if (t.dataset.catUp) { const i = parseInt(t.dataset.catUp, 10); if (i > 0) { [cat.expenseTree[i - 1], cat.expenseTree[i]] = [cat.expenseTree[i], cat.expenseTree[i - 1]]; commit(); } return; }
+ if (t.dataset.catDn) { const i = parseInt(t.dataset.catDn, 10); if (i < cat.expenseTree.length - 1) { [cat.expenseTree[i + 1], cat.expenseTree[i]] = [cat.expenseTree[i], cat.expenseTree[i + 1]]; commit(); } return; }
+ if (t.dataset.catHide) { const p = cat.expenseTree.find(x => x.id === t.dataset.catHide); if (p) { p.hidden = !p.hidden; commit(); } return; }
+ if (t.dataset.subHide) {
+ const p = cat.expenseTree.find(x => x.id === t.dataset.subHide);
+ const ch = p && p.children.find(x => x.id === t.dataset.subId);
+ if (ch) { ch.hidden = !ch.hidden; commit(); } return;
+ }
+ if (t.id === "btnAddIncSrc") {
+ const nm = (document.getElementById("inpNewIncName")?.value || "").trim();
+ const parId = document.getElementById("selNewIncParent")?.value || "";
+ if (!nm) return;
+ if (parId) { const p = cat.incomeTree.find(x => x.id === parId); if (p) p.children.push(nm); }
+ else cat.incomeTree.push({ id: "inc_" + Date.now(), name: nm, children: [] });
+ commit(); toast("Источник дохода добавлен"); return;
+ }
+ if (t.id === "btnAddSp") {
+ const nm = (document.getElementById("inpNewSpName")?.value || "").trim();
+ const tp = document.getElementById("selNewSpType")?.value || "family";
+ if (!nm) return;
+ cat.storagePlaces.push({ id: "sp_" + Date.now(), name: nm, icon: tp === "debt" ? "🏛️" : "💳", group: tp === "personal" ? "personal" : "family", isDebt: tp === "debt" });
+ commit(); toast("Место хранения добавлено"); return;
+ }
+ if (t.id === "btnAddTag") {
+ const nm = (document.getElementById("inpNewTagName")?.value || "").trim();
+ if (nm && !cat.tags.includes(nm)) { cat.tags.push(nm); commit(); toast("Тег добавлен"); }
+ return;
+ }
+ if (t.dataset.delTag) { cat.tags = cat.tags.filter(x => x !== t.dataset.delTag); commit(); return; }
+
+ // Cloud v2 & Admin RBAC buttons
+ if (t.id === "btnSecPullCloud" || t.id === "btnForceCloudPull") { await forcePullFromCloud(); return; }
+ if (t.id === "btnSecMigrateV2") { await migrateToV2Collections(); return; }
+ if (t.id === "btnAdmReloadUsers") { await loadAdminUsersList(); return; }
+ if (t.id === "btnAdmCreateUser") { await adminCreateNewUser(); return; }
+ if (t.dataset.admSaveUser) {
+ const uid = t.dataset.admSaveUser;
+ const uObj = (uiState.adminUsersList || []).find(x => x.uid === uid);
+ if (!uObj || !fbDb) return;
+ const en = !!document.querySelector(`[data-adm-en="${uid}"]`)?.checked;
+ const perms = {};
+ ["readFamilyOps", "writeFamilyOps", "readFamilyState", "writeFamilyState", "readFamilyIncome", "pushIngest"].forEach(pk => {
+ perms[pk] = !!document.querySelector(`[data-adm-perm="${uid}:${pk}"]`)?.checked;
+ });
+ await fbDb.collection("access_control").doc(uid).update({ enabled: en, perms });
+ toast(`Права «${uObj.name}» сохранены`);
+ await loadAdminUsersList();
+ return;
+ }
+ });
+
+ document.addEventListener("change", async e => {
+ const t = e.target;
+ const s = st();
+ const rf = uiState.report;
+ const pr = s.parserRules || createDefaultParserRules();
+
+ if (t.dataset.apushkey) { const a = s.accounts.find(x => x.id === t.dataset.apushkey); if (a) { a.pushKey = t.value; commit(); } return; }
+
+ // Report filter changes
+ if (t.id === "selRepWhat") { rf.what = t.value; renderTabImport(s); return; }
+ if (t.id === "selRepHow") { rf.how = t.value; renderTabImport(s); return; }
+ if (t.id === "selRepPreset") { applyReportPreset(t.value); renderTabImport(s); return; }
+ if (t.id === "inpRepFrom") { rf.dateFrom = t.value; rf.periodPreset = "custom"; renderTabImport(s); return; }
+ if (t.id === "inpRepTo") { rf.dateTo = t.value; rf.periodPreset = "custom"; renderTabImport(s); return; }
+ if (t.id === "selRepMember") { rf.member = t.value; renderTabImport(s); return; }
+ if (t.id === "selRepAvg") { rf.average = t.value; renderTabImport(s); return; }
+ if (t.id === "selRepAcc") { rf.account = t.value; renderTabImport(s); return; }
+ if (t.id === "selRepCat") { rf.category = t.value; renderTabImport(s); return; }
+ if (t.id === "selRepTag") { rf.tag = t.value; renderTabImport(s); return; }
+ if (t.id === "inpRepCom") { rf.comment = t.value; renderTabImport(s); return; }
+ if (t.id === "inpRepSMin") { rf.sumMin = t.value; renderTabImport(s); return; }
+ if (t.id === "inpRepSMax") { rf.sumMax = t.value; renderTabImport(s); return; }
+ if (t.id === "chkRepNoDebts") { rf.hideDebts = t.checked; renderTabImport(s); return; }
+ if (t.id === "chkRepConvRub") { rf.convertRub = t.checked; renderTabImport(s); return; }
+ if (t.id === "chkRepHistRate") { rf.useRateHistory = t.checked; renderTabImport(s); return; }
+ if (t.id === "chkRepSplitDays") { rf.splitByDays = t.checked; renderTabImport(s); return; }
+ if (t.id === "chkRepRowBal") { rf.showRowBalances = t.checked; renderTabImport(s); return; }
+ if (t.id === "chkRepDupes") { rf.findDupes = t.checked; renderTabImport(s); return; }
+ if (t.dataset.repSel) { rf.selectedKeys[t.dataset.repSel] = t.checked; renderTabImport(s); return; }
+
+ // Record editor dynamic changes
+ if (t.id === "edAddTagSel" && t.value && uiState.editingRec) {
+ syncRecEditorFromDom();
+ if (!uiState.editingRec.tags.includes(t.value)) uiState.editingRec.tags.push(t.value);
+ renderRecEditorBody(s); return;
+ }
+ if (t.id === "edCategory" && uiState.editingRec) { syncRecEditorFromDom(); renderRecEditorBody(s); return; }
+ if (t.id === "edSplitKind2" && uiState.editingRec) { syncRecEditorFromDom(); renderRecEditorBody(s); return; }
+
+ // QR photo upload fallback
+ if (t.id === "inpQrPhoto") {
+ const file = t.files && t.files[0];
+ t.value = "";
+ if (!file) return;
+ if (typeof BarcodeDetector !== "undefined" && typeof createImageBitmap === "function") {
+ try {
+ const bmp = await createImageBitmap(file);
+ const det = new BarcodeDetector({ formats: ["qr_code"] });
+ const res = await det.detect(bmp);
+ if (res && res.length && res[0].rawValue) {
+ applyParsedQrToEditor(res[0].rawValue);
+ return;
+ }
+ } catch (err) {}
+ }
+ toast("QR на фото не распознан — вставьте строку чека вручную");
+ return;
+ }
+
+ // Parser Rules field updates
+ if (t.dataset.nrEn) { const x = pr.namedRules.find(r => r.id === t.dataset.nrEn); if (x) x.enabled = t.checked; commit(); return; }
+ if (t.dataset.nrName) { const x = pr.namedRules.find(r => r.id === t.dataset.nrName); if (x) x.name = t.value; commit(); return; }
+ if (t.dataset.nrWords) { const x = pr.namedRules.find(r => r.id === t.dataset.nrWords); if (x) x.words = t.value; commit(); return; }
+ if (t.dataset.nrAct) { const x = pr.namedRules.find(r => r.id === t.dataset.nrAct); if (x) x.action = t.value; commit(); return; }
+ if (t.dataset.nrAcc) { const x = pr.namedRules.find(r => r.id === t.dataset.nrAcc); if (x) x.account = t.value; commit(); return; }
+ if (t.dataset.crW) { const x = pr.catRules.find(r => r.id === t.dataset.crW); if (x) x.word = t.value; commit(); return; }
+ if (t.dataset.crC) { const x = pr.catRules.find(r => r.id === t.dataset.crC); if (x) x.category = t.value; commit(); return; }
+ if (t.dataset.trW) { const x = pr.tagRules.find(r => r.id === t.dataset.trW); if (x) x.word = t.value; commit(); return; }
+ if (t.dataset.trT) { const x = pr.tagRules.find(r => r.id === t.dataset.trT); if (x) x.tag = t.value; commit(); return; }
+ if (t.dataset.cmW) { const x = pr.commentRules.find(r => r.id === t.dataset.cmW); if (x) x.word = t.value; commit(); return; }
+ if (t.dataset.cmT) { const x = pr.commentRules.find(r => r.id === t.dataset.cmT); if (x) x.comment = t.value; commit(); return; }
+ if (t.id === "chkInsertRawCom") { pr.insertRawComment = t.checked; commit(); return; }
+ if (t.id === "inpBankPackages") { pr.bankPackages = t.value.split(",").map(x => x.trim()).filter(Boolean); commit(); return; }
+ });
+ }
+
  /* ===== Регистрация Service Worker (PWA) с мягким обновлением оболочки ===== */
  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
  const hadController = !!navigator.serviceWorker.controller;
@@ -7682,6 +10649,7 @@
  const legacyRecs = loadStore();
  bindEvents();
  bindAuthAndSecurityEvents();
+ bindV5Events();
 
  /* Неблокирующая фоновая загрузка базы Дребеденег из IndexedDB (не тормозит старт на телефоне!) */
  async function loadIdbInBackground() {
