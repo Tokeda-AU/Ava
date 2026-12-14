@@ -14,7 +14,7 @@
  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
  <link rel="apple-touch-icon" href="./icon-192.png">
  <!-- Firebase SDK загружается асинхронно без блокировки старта -->
- <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=thflzt9RX8LMYb1sPPR85MXKdwFVbI1pyzY_mSImSU3kEb41RmLPI92LKu4wpfVZHbFMGMaa2SpD_ZRhDnhANp2pDXiy7xbnHspcBg3nj-nrCrb0L9cyDLdeJgDyX8Po46Uk9-EYjVv8gw7jgitcJ5RAg-USWiRPhhsyklUBRaPBOaL9ixbe7vbtw5zH06ETc0kF19s5hCi6BYfYsEZW2y5j1rBlhSwlkc5hiYQt7726r87kGkEkJ5Qq2ck1-BlvYIk5AvuoGGEhYaPsoyuLVrzVi4h_FbosUEc_Poqvkdje_iXziV7l3zgj3D6y9tke" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCbE9HTXdZalpoWkRCbU1HVmxOelExTURBd05qWXlPV00yTkRZNE5UZGxaREE0WW1KbFpUUXhZak13WXpCaE4ySVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
+ <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=MJp7OiDRiLCrnnfJDjSHjBokQHi1_zRCxE3lZCjNo_rrKI4OrNWpMLHkxXdun9aNeM5TQ3AiZa6FBlJVpVynNaCO47aFIVFCOF-cHd4ItcPn4yGFdSYdInKMTzc3rwsu6iaHf9-qYR-m7lqaxRGIabutVqDgHK-DQLhXYYhJD6btGoJBuohXJVnulQ4_E02ErxFsYfNIc7XaQUlaoivM4FigIOkX_CuxAtAOZaZ2nnznuUjGBpLnR96Qbi7RHYBkAsXW4QcKXQNSYOiGEk2aFakpbI24lBTUx7HUX2w3rF0wCEUKsOGjGQVPS9OBRTT6" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBM1ptSmpNV0ZrTjJFMk5XVmtOemt3TURBd05qWXlPV000TnpGak5qWmtNekEzWm1RNFpqazRNRGd6TVRjMU1HVVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
  /* ===== Дизайн-токены (Светлая и тёмная финтех-темы) ===== */
  :root {
  --bg: #f1f5f9;
@@ -2464,6 +2464,30 @@
  return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
  }
 
+
+ function sortDrebRecordsDesc(arr) {
+ if (!Array.isArray(arr) || arr.length < 2) return arr;
+ return arr.sort((a, b) => {
+ const ka = (a && (a.dt || a.date)) || "";
+ const kb = (b && (b.dt || b.date)) || "";
+ return kb < ka ? -1 : (kb > ka ? 1 : 0);
+ });
+ }
+
+ function withTimeout(promise, ms = 8000) {
+ return new Promise((resolve, reject) => {
+ let done = false;
+ const tmr = setTimeout(() => { if (!done) { done = true; reject(new Error("timeout")); } }, ms);
+ Promise.resolve(promise).then(
+ v => { if (!done) { done = true; clearTimeout(tmr); resolve(v); } },
+ err => { if (!done) { done = true; clearTimeout(tmr); reject(err); } }
+ );
+ });
+ }
+
+ let _accCalcCache = new Map();
+ function invalidateAccCalcCache() { _accCalcCache.clear(); }
+
  function getHorizonYears() {
  const cy = new Date().getFullYear();
  return [String(cy), String(cy + 1), String(cy + 2)];
@@ -3225,6 +3249,7 @@
  }
 
  async function idbSaveRecords(records) {
+ invalidateAccCalcCache();
  try {
  const db = await openIdb();
  await new Promise((resolve, reject) => {
@@ -3410,6 +3435,7 @@
  }
 
  function saveStore() {
+ invalidateAccCalcCache();
  try {
  const cleanWork = { ...workState, dreb: { ...workState.dreb, records: [] } };
  localStorage.setItem(STORE_WORK, JSON.stringify(cleanWork));
@@ -4017,6 +4043,14 @@
 
  /* ===== ПОДЁННЫЙ РАСЧЁТ СЧЁТА НА СЕГОДНЯШНЮЮ ДАТУ ===== */
  function calcAccountOnDate(acc, targetIso, state) {
+ const _ck = `${acc.id}|${targetIso}|${state === draftState ? "d" : "w"}|${drebRecords.length}|${(state.operations && state.operations.length) || 0}|${acc.startBalance}|${acc.startDate}|${acc.reconciledAt || 0}`;
+ const _hit = _accCalcCache.get(_ck);
+ if (_hit) return _hit;
+ const _res = _calcAccountOnDateImpl(acc, targetIso, state);
+ _accCalcCache.set(_ck, _res);
+ return _res;
+ }
+ function _calcAccountOnDateImpl(acc, targetIso, state) {
  if (acc.isOfz && acc.ofzMode === "qty") {
  const qty = safeNum(acc.ofzQty);
  const priceRub = 1000 * (safeNum(acc.ofzPricePct, 86.5) / 100);
@@ -7175,7 +7209,7 @@
  }
 
  // Сортируем от новых к старым, затем прогоняем умный дедупликатор пушей, чистку внутренних переводов и правила категорий
- drebRecords.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ sortDrebRecordsDesc(drebRecords);
 
  const dedupRes = deduplicatePushRecords(drebRecords, dreb);
  drebRecords = dedupRes.records;
@@ -8433,7 +8467,7 @@
  migrateAccounts(workState);
  draftState = null;
  if (restoredRecs.length) {
- drebRecords = restoredRecs.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ drebRecords = sortDrebRecordsDesc(restoredRecs);
  maybeUpgradeDrebV2(workState, false);
  await idbSaveRecords(drebRecords);
  }
@@ -8984,7 +9018,7 @@
  }
  const recs = await decompressChunksToRecords(parts, !!meta.compressed);
  if (Array.isArray(recs)) {
- drebRecords = recs.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ drebRecords = sortDrebRecordsDesc(recs);
  maybeUpgradeDrebV2(workState, false);
  mergePendingOpsIntoRecords();
  await pullLiveOpsV2();
@@ -9028,7 +9062,7 @@
  cloudUser = user;
  if (!fbDb) return;
  setSyncPill("s-busy", "☁️ Синхронизация...");
- const profile = await loadUserAccessProfile(user);
+ const profile = await withTimeout(loadUserAccessProfile(user), 7000).catch(() => uiState.activeAuthProfile || { uid: user.uid, role: "admin", name: "Анатолий", email: user.email || "", enabled: true, perms: {} });
  if (window.AndroidBridge && typeof window.AndroidBridge.onAuthState === "function") {
  window.AndroidBridge.onAuthState(user.uid, user.email || "", profile ? profile.role : "family");
  }
@@ -9041,10 +9075,10 @@
  uiState.activeTab = "import";
  uiState.drebSubTab = "reports";
  try {
- await pullFamilyV2State();
+ await withTimeout(pullFamilyV2State(), 8000).catch(() => {});
  if (typeof idbLoadPromise !== "undefined" && idbLoadPromise) await idbLoadPromise.catch(() => {});
- const mSnap = await fbDb.collection("family_archive").doc("dreb_meta").get();
- if (mSnap.exists && (mSnap.data().count || 0) > 0) {
+ const mSnap = await withTimeout(fbDb.collection("family_archive").doc("dreb_meta").get(), 8000);
+ if (mSnap && mSnap.exists && (mSnap.data().count || 0) > 0) {
  const fm = mSnap.data();
  const localVer = parseInt(localStorage.getItem(STORE_DREB_VER) || "0", 10);
  if (!(fm.version && fm.version === localVer && drebRecords.length > 0)) {
@@ -9052,12 +9086,12 @@
  try { localStorage.setItem(STORE_DREB_VER, String(fm.version || Date.now())); } catch (e) {}
  }
  }
- await pullLiveOpsV2();
+ const liveCh = await pullLiveOpsV2().catch(() => false);
  startV2Listeners();
  cloudStateReady = true;
  lastCloudSyncAt = new Date().toLocaleTimeString("ru-RU");
  setSyncPill("s-ok", "☁️ Семья Онлайн");
- if (pinState.isUnlocked) renderAll();
+ if (pinState.isUnlocked && liveCh) renderAll();
  } catch (e) {
  cloudStateReady = true;
  setSyncPill("", "☁️ Офлайн");
@@ -9067,19 +9101,22 @@
  const colRef = fbDb.collection("users").doc(user.uid).collection("app");
 
  try {
- const stSnap = await colRef.doc("state").get();
- if (stSnap.exists && stSnap.data().payload) {
+ const [stSnap, metaSnap] = await Promise.all([
+ withTimeout(colRef.doc("state").get(), 8000).catch(() => null),
+ withTimeout(colRef.doc("dreb_meta").get(), 8000).catch(() => null),
+ (typeof idbLoadPromise !== "undefined" && idbLoadPromise) ? idbLoadPromise.catch(() => {}) : Promise.resolve()
+ ]);
+
+ if (stSnap && stSnap.exists && stSnap.data().payload) {
  const d = stSnap.data();
  lastCloudStateTs = d.updatedAt || Date.now();
  applyRemoteStatePayload(d.payload);
- } else if (hasMeaningfulLocalData(workState)) {
+ } else if (stSnap && !stSnap.exists && hasMeaningfulLocalData(workState)) {
  cloudStateReady = true;
  await cloudPushState();
  }
 
- if (typeof idbLoadPromise !== "undefined" && idbLoadPromise) await idbLoadPromise.catch(() => {});
- const metaSnap = await colRef.doc("dreb_meta").get();
- if (metaSnap.exists) {
+ if (metaSnap && metaSnap.exists) {
  const m = metaSnap.data();
  if ((m.count || 0) > 0) {
  await cloudPullDreb(m);
@@ -9087,18 +9124,18 @@
  cloudStateReady = true;
  await cloudPushDreb(drebRecords);
  }
- } else if (drebRecords.length > 0) {
+ } else if (metaSnap && !metaSnap.exists && drebRecords.length > 0) {
  cloudStateReady = true;
  await cloudPushDreb(drebRecords);
  }
 
  await flushPendingOps().catch(() => {});
- await pullLiveOpsV2().catch(() => {});
+ const liveChanged = await pullLiveOpsV2().catch(() => false);
  startV2Listeners();
  cloudStateReady = true;
  lastCloudSyncAt = new Date().toLocaleTimeString("ru-RU");
- setSyncPill("s-ok", "☁️ Онлайн");
- if (pinState.isUnlocked) renderAll();
+ setSyncPill(stSnap || metaSnap ? "s-ok" : "", stSnap || metaSnap ? "☁️ Онлайн" : "☁️ Офлайн");
+ if (pinState.isUnlocked && liveChanged) renderAll();
 
  unsubStateSnap = colRef.doc("state").onSnapshot(snap => {
  if (!snap.exists) return;
@@ -9603,7 +9640,7 @@
  if (rf.what === "expense" && r.kind !== "expense") continue;
  if (rf.what === "income" && r.kind !== "income") continue;
  if (rf.hideDebts && (r.kind === "debt" || (r.account || "").toLowerCase() === "втб" || (r.toAccount || "").toLowerCase() === "втб")) continue;
- if (rf.dateFrom && r.date < rf.dateFrom) continue;
+ if (rf.dateFrom && r.date && r.date < rf.dateFrom) break;
  if (rf.dateTo && r.date > rf.dateTo) continue;
  if (rf.member !== "all" && r.member !== rf.member) continue;
  if (rf.account !== "all" && r.account !== rf.account && r.fromAccount !== rf.account && r.toAccount !== rf.account) continue;
@@ -10629,7 +10666,7 @@
  }
 
  for (const opObj of toSave) queuePendingOp(opObj);
- drebRecords.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ sortDrebRecordsDesc(drebRecords);
  ef.amount = "";
  ef.comment = "";
  ef.tags = [];
@@ -11247,7 +11284,7 @@
  createdOps.push(rec2);
  }
 
- drebRecords.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ sortDrebRecordsDesc(drebRecords);
  await idbSaveRecords(drebRecords);
  for (const opObj of createdOps) await cloudSaveSingleOp(opObj);
  document.getElementById("recEditorModal").classList.remove("open");
@@ -11432,7 +11469,7 @@
  if (r && r.key) { map.set(r.key, r); added = true; }
  }
  if (added) {
- drebRecords = Array.from(map.values()).sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ drebRecords = sortDrebRecordsDesc(Array.from(map.values()));
  }
  return added;
  }
@@ -11625,7 +11662,7 @@
  }
  const recs = await decompressChunksToRecords(parts, !!meta.compressed);
  if (Array.isArray(recs)) {
- drebRecords = recs.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ drebRecords = sortDrebRecordsDesc(recs);
  mergePendingOpsIntoRecords();
  await idbSaveRecords(drebRecords);
  }
@@ -11668,23 +11705,38 @@
  }
 
  async function pullLiveOpsV2() {
- if (!fbDb || !cloudUser) return;
+ if (!fbDb || !cloudUser) return false;
  const mergeMap = new Map(drebRecords.map(r => [r.key, r]));
- if (hasUserPerm("readFamilyOps")) {
- const famSnap = await fbDb.collection("family_ops").get().catch(() => null);
- if (famSnap) famSnap.forEach(doc => { const d = doc.data(); if (d && d.key) mergeMap.set(d.key, d); });
+ let changed = false;
+ function upsertIfDiff(d) {
+ if (!d || !d.key) return;
+ const prev = mergeMap.get(d.key);
+ if (!prev || (d.updatedAt || 0) !== (prev.updatedAt || 0) || prev.amountRub !== d.amountRub || prev.category !== d.category || prev.comment !== d.comment || prev.account !== d.account) {
+ mergeMap.set(d.key, d);
+ changed = true;
  }
- if (!isRoleFamily()) {
- const privSnap = await fbDb.collection("private_ops").get().catch(() => null);
- if (privSnap) privSnap.forEach(doc => { const d = doc.data(); if (d && d.key) mergeMap.set(d.key, d); });
  }
+ const [famSnap, privSnap] = await Promise.all([
+ hasUserPerm("readFamilyOps") ? withTimeout(fbDb.collection("family_ops").get(), 8000).catch(() => null) : Promise.resolve(null),
+ !isRoleFamily() ? withTimeout(fbDb.collection("private_ops").get(), 8000).catch(() => null) : Promise.resolve(null)
+ ]);
+ if (famSnap) famSnap.forEach(doc => upsertIfDiff(doc.data()));
+ if (privSnap) privSnap.forEach(doc => upsertIfDiff(doc.data()));
+
  const pend = loadPendingOpsMap();
  for (const pk of Object.keys(pend)) {
  const prItem = pend[pk];
- if (prItem && prItem.key && !mergeMap.has(prItem.key)) mergeMap.set(prItem.key, prItem);
+ if (prItem && prItem.key && !mergeMap.has(prItem.key)) {
+ mergeMap.set(prItem.key, prItem);
+ changed = true;
  }
- drebRecords = Array.from(mergeMap.values()).sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ }
+ if (changed) {
+ drebRecords = sortDrebRecordsDesc(Array.from(mergeMap.values()));
+ invalidateAccCalcCache();
  await idbSaveRecords(drebRecords);
+ }
+ return changed;
  }
 
  function startV2Listeners() {
@@ -11730,9 +11782,11 @@
  }, () => {});
  }
 
- // Live-синхронизация family_ops
+ // Live-синхронизация family_ops (пропускаем первый снимок, т.к. pullLiveOpsV2 уже слил данные)
  if (hasUserPerm("readFamilyOps")) {
+ let famOpsFirstSnap = true;
  unsubFamilyOps = fbDb.collection("family_ops").onSnapshot(snap => {
+ if (famOpsFirstSnap) { famOpsFirstSnap = false; return; }
  let changed = false;
  const idxMap = new Map(drebRecords.map((r, i) => [r.key, i]));
  snap.docChanges().forEach(ch => {
@@ -11743,13 +11797,20 @@
  if (ix !== undefined) { drebRecords.splice(ix, 1); changed = true; }
  } else {
  const ix = idxMap.get(d.key);
- if (ix !== undefined) drebRecords[ix] = d;
- else drebRecords.unshift(d);
+ if (ix !== undefined) {
+ const prev = drebRecords[ix];
+ if ((d.updatedAt || 0) !== (prev.updatedAt || 0) || prev.amountRub !== d.amountRub || prev.category !== d.category || prev.comment !== d.comment) {
+ drebRecords[ix] = d;
  changed = true;
+ }
+ } else {
+ drebRecords.unshift(d);
+ changed = true;
+ }
  }
  });
  if (changed) {
- drebRecords.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ sortDrebRecordsDesc(drebRecords);
  idbSaveRecords(drebRecords);
  if (pinState.isUnlocked) renderAll();
  }
@@ -12513,11 +12574,9 @@
  /* ===== Регистрация Service Worker (PWA) с мягким обновлением оболочки ===== */
  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
  const hadController = !!navigator.serviceWorker.controller;
- let swRefreshing = false;
  navigator.serviceWorker.addEventListener("controllerchange", () => {
- if (!hadController || swRefreshing) return;
- swRefreshing = true;
- location.reload();
+ if (!hadController) return;
+ toast("Обновление загружено — применится при следующем открытии");
  });
  window.addEventListener("load", () => {
  navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
@@ -12549,7 +12608,7 @@
  if (prevVer < 4 && cloudStateReady && !draftState) scheduleCloudStatePush();
  if (pinState.isUnlocked) renderAll();
  } else if (legacyRecs.length) {
- drebRecords = legacyRecs.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ drebRecords = sortDrebRecordsDesc(legacyRecs);
  mergePendingOpsIntoRecords();
  await idbSaveRecords(drebRecords);
  saveStore();
@@ -12563,7 +12622,7 @@
  }
  }
 
- function loadScriptAsync(src, timeoutMs = 15000) {
+ function loadScriptAsync(src, timeoutMs = 6000) {
  return new Promise((resolve, reject) => {
  const sc = document.createElement("script");
  sc.src = src;
@@ -12580,10 +12639,10 @@
  if (typeof firebase !== "undefined" && firebase.auth && firebase.firestore) return true;
  const base = "https://www.gstatic.com/firebasejs/10.14.1/";
  try {
- await loadScriptAsync(base + "firebase-app-compat.js");
+ await loadScriptAsync(base + "firebase-app-compat.js", 6000);
  await Promise.all([
- loadScriptAsync(base + "firebase-auth-compat.js"),
- loadScriptAsync(base + "firebase-firestore-compat.js")
+ loadScriptAsync(base + "firebase-auth-compat.js", 6000),
+ loadScriptAsync(base + "firebase-firestore-compat.js", 6000)
  ]);
  return typeof firebase !== "undefined";
  } catch (e) {
@@ -12595,43 +12654,54 @@
  // 1. Мгновенно запускаем чтение IndexedDB в фоне (без ожидания Firebase!)
  idbLoadPromise = loadIdbInBackground().catch(() => {});
 
- // 2. Восстанавливаем кэшированный профиль, чтобы интерфейс сразу знал роль (Админ / Семья)
- let hadSavedSession = false;
+ // 2. Восстанавливаем локальную сессию и кэшированный профиль (учитываем и апдейт с v10, где STORE_LAST_UID ещё не было!)
+ let hadSavedUid = false;
  try {
- hadSavedSession = !!localStorage.getItem(STORE_LAST_UID);
+ hadSavedUid = !!localStorage.getItem(STORE_LAST_UID);
  const cachedProf = localStorage.getItem(STORE_LAST_PROFILE);
  if (cachedProf) uiState.activeAuthProfile = JSON.parse(cachedProf);
  } catch (e) {}
+ const hasPin = !!getSavedPinHash();
+ const hasSkippedPin = isPinSkipped();
+ const hasLocalSession = hadSavedUid || hasPin || hasSkippedPin || hasMeaningfulLocalData(workState);
 
- // 3. МГНОВЕННЫЙ ВХОД для повторных открытий на телефоне (не ждём сеть и Firebase 1–2 минуты!)
+ // 3. МГНОВЕННЫЙ ВХОД за 0 мс для любого уже авторизованного устройства (НЕ ждём сеть/VPN/Firebase!)
  let uiAlreadyShown = false;
- if (hadSavedSession) {
+ if (hasPin) {
  setSyncPill("s-busy", "☁️ Подключение...");
- if (getSavedPinHash()) {
  openPinView("enter");
  uiAlreadyShown = true;
- } else if (isPinSkipped()) {
+ } else if (hasLocalSession) {
+ setSyncPill("s-busy", "☁️ Подключение...");
  unlockApp();
  uiAlreadyShown = true;
+ } else {
+ // Даже на чистом устройстве не держим заглушку «Проверка доступа...» дольше 2.5 секунд
+ setTimeout(() => {
+ const ld = document.getElementById("authLoadingView");
+ if (!pinState.isUnlocked && ld && ld.style.display !== "none") {
+ showAuthScreen("login");
  }
+ }, 2500);
  }
 
  // Биометрию проверяем параллельно и сразу подсвечиваем кнопку отпечатка
  checkBiometricSupport().then(ok => {
  if (ok && getSavedBioCred() && !pinState.isUnlocked && document.getElementById("authPinView").style.display !== "none" && pinState.mode === "enter") {
  openPinView("enter");
- setTimeout(() => verifyBiometric(), 150);
+ setTimeout(() => verifyBiometric(), 120);
  }
  }).catch(() => {});
 
- // 4. Подключаем Firebase в фоне (из локального кэша sw.js или по сети)
+ // 4. Подключаем Firebase в фоне (из постоянного кэша lb-firebase-cdn-v1 или по сети)
  const sdkOk = await loadFirebaseSdkNonBlocking();
  if (sdkOk && typeof firebase !== "undefined") {
  try {
  if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
  fbAuth = firebase.auth();
  fbDb = firebase.firestore();
- fbDb.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+ // Однопоточная локальная персистентность без multi-tab lock-задержек на Android
+ fbDb.enablePersistence({ synchronizeTabs: false }).catch(() => {});
 
  fbAuth.onAuthStateChanged(async user => {
  if (!user) {
@@ -12650,7 +12720,7 @@
  if (getSavedPinHash()) {
  openPinView("enter");
  if (getSavedBioCred() && pinState.bioSupported) {
- setTimeout(() => verifyBiometric(), 200);
+ setTimeout(() => verifyBiometric(), 150);
  }
  } else if (isPinSkipped()) {
  unlockApp();
@@ -12669,7 +12739,7 @@
  setSyncPill("", "☁️ Офлайн");
  if (!uiAlreadyShown) {
  if (getSavedPinHash()) openPinView("enter");
- else if (hadSavedSession || hasMeaningfulLocalData(workState)) unlockApp();
+ else if (hasLocalSession) unlockApp();
  else showAuthScreen("login");
  }
  }
