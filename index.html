@@ -13,7 +13,7 @@
  <link rel="icon" type="image/svg+xml" href="./icon.svg">
  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
  <link rel="apple-touch-icon" href="./icon-192.png">
- <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+ <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=9-wfofhwQYrIZVmaTFmTeLkqPLc2dCV8BnSghELDI3Ok2GcT5Z6JMnQvos9ZoaOzAaUpItNqJ36-kNAcKXJX-zDGe_OoM7TXZWpTq8ob9Lk5oq4tpdFoFVlKkj4DkHRkmibkCoGOkeBWM39Iu5hToPdQRX4jdYrA7MfNWUcSpSPz73-wdeZxBcJbIk8WA3wGYr_kHDNoiz4bmcgSbk4mEP5zZr-m7z1SmbIsEzxEzycTnL0fIrG4Ec_JfkbQWmqOrlddQEZFL56GKgngSfMmMHDooIjrQxT1f1SB7uc3M3DGuzOfmDoahFYDYnlIZ1AX" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBeE5EQm1OMk0xWTJZd09UQXpaRGd3TURBd05qWXlPV013TldKaFptRXpOakF6TnpNeU9HWm1ZV1V5TWpoaFpXUVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
  <style>
@@ -1647,6 +1647,205 @@
  font-size: 0.95rem;
  }
  [data-theme="dark"] .more-sub-head { background: #181d29; color: #fbbf24; }
+ /* ===== v7: Компактный Баланс, Плотные Отчёты и Вкладка «Семья» ===== */
+ .bnav-btn { position: relative; font-size: 0.62rem; padding: 4px 1px; }
+ .bnav-ico { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+ .bnav-badge {
+ position: absolute;
+ top: -4px;
+ right: -10px;
+ min-width: 15px;
+ height: 15px;
+ padding: 0 3px;
+ border-radius: 999px;
+ background: #dc2626;
+ color: #fff;
+ font-size: 0.56rem;
+ font-weight: 800;
+ line-height: 15px;
+ text-align: center;
+ }
+
+ /* Компактный построчный реестр «Остатки на сегодня» (стиль Дребеденег) */
+ .bal-panel {
+ background: #fffdf4;
+ border: 1px solid #e7e5e4;
+ border-radius: 14px;
+ overflow: hidden;
+ box-shadow: var(--shadow);
+ margin-bottom: 12px;
+ }
+ [data-theme="dark"] .bal-panel {
+ background: #141923;
+ border-color: #243047;
+ }
+ .bal-head-bar {
+ background: #3f3d38;
+ color: #f59e0b;
+ padding: 10px 12px;
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ }
+ [data-theme="dark"] .bal-head-bar {
+ background: #161b26;
+ color: #fbbf24;
+ border-bottom: 1px solid #243047;
+ }
+ .bal-head-title { font-size: 0.96rem; font-weight: 800; line-height: 1.15; }
+ .bal-head-sub { font-size: 0.7rem; color: #d6d3d1; font-weight: 600; margin-top: 2px; }
+ .bal-head-btns { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+ .bal-head-btn {
+ border: 1px solid rgba(255,255,255,0.22);
+ background: rgba(255,255,255,0.11);
+ color: #f5f5f4;
+ font-family: var(--font);
+ font-size: 0.72rem;
+ font-weight: 700;
+ padding: 4px 9px;
+ border-radius: 8px;
+ cursor: pointer;
+ min-height: 28px;
+ }
+ .bal-head-btn:hover { border-color: #f59e0b; color: #fbbf24; }
+ .bal-head-btn.is-active { background: #d97706; border-color: #d97706; color: #fff; }
+
+ .bal-grp-bar {
+ width: 100%;
+ border: none;
+ border-top: 1px solid rgba(120, 113, 108, 0.22);
+ background: rgba(120, 113, 108, 0.11);
+ color: var(--text);
+ font-family: var(--font);
+ padding: 7px 12px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ cursor: pointer;
+ text-align: left;
+ font-variant-numeric: tabular-nums;
+ }
+ [data-theme="dark"] .bal-grp-bar {
+ background: #1b2232;
+ border-top-color: #243047;
+ }
+ .bal-grp-title { font-size: 0.76rem; font-weight: 800; color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
+ .bal-grp-sum { font-size: 0.84rem; font-weight: 800; color: var(--text); white-space: nowrap; }
+
+ .bal-row-wrap { border-top: 1px solid rgba(120, 113, 108, 0.16); }
+ [data-theme="dark"] .bal-row-wrap { border-top-color: #202a3d; }
+ .bal-row-wrap.is-dimmed { opacity: 0.6; }
+ .bal-row {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ padding: 10px 12px;
+ cursor: pointer;
+ font-variant-numeric: tabular-nums;
+ transition: background 0.12s ease;
+ }
+ .bal-row:hover { background: rgba(245, 158, 11, 0.09); }
+ .bal-row-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
+ .bal-row-chev { font-size: 0.62rem; color: var(--text-light); width: 10px; flex-shrink: 0; }
+ .bal-row-ico { font-size: 1rem; line-height: 1; flex-shrink: 0; }
+ .bal-row-name { font-size: 0.87rem; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ .bal-row-rate { font-size: 0.74rem; font-weight: 700; color: var(--amber-text); white-space: nowrap; }
+ .bal-row-amt { font-size: 0.92rem; font-weight: 800; white-space: nowrap; text-align: right; color: #15803d; }
+ [data-theme="dark"] .bal-row-amt { color: #4ade80; }
+ .bal-row-amt.is-neg { color: var(--danger); }
+
+ .bal-row-detail {
+ padding: 8px 12px 11px 28px;
+ background: var(--surface-alt);
+ border-top: 1px dashed var(--border);
+ font-size: 0.76rem;
+ }
+ [data-theme="dark"] .bal-row-detail { background: #101521; }
+
+ /* Плотный список операций в Отчётах (без отдельных карточек-рамок) */
+ .rep-dense-list {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ overflow: hidden;
+ box-shadow: var(--shadow);
+ margin-bottom: 10px;
+ }
+ .rep-dense-list .rep-day-head {
+ background: #3f3d38;
+ color: #f59e0b;
+ padding: 5px 12px;
+ margin: 0;
+ border-bottom: none;
+ font-size: 0.73rem;
+ font-weight: 800;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+ [data-theme="dark"] .rep-dense-list .rep-day-head {
+ background: #181e2c;
+ color: #fbbf24;
+ }
+ .rep-dense-row {
+ display: flex;
+ align-items: flex-start;
+ gap: 8px;
+ padding: 7px 10px;
+ border-bottom: 1px solid var(--border);
+ background: var(--surface);
+ font-variant-numeric: tabular-nums;
+ }
+ .rep-dense-row:last-child { border-bottom: none; }
+ .rep-dense-row:hover { background: var(--surface-hover); }
+ .rep-dense-main { flex: 1; min-width: 0; }
+ .rep-dense-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; line-height: 1.25; }
+ .rep-dense-cat { font-size: 0.82rem; font-weight: 800; color: var(--text); }
+ .rep-dense-sub { font-size: 0.7rem; color: var(--text-light); margin-top: 1px; line-height: 1.25; word-break: break-word; }
+ .rep-dense-amt { text-align: right; white-space: nowrap; font-size: 0.84rem; font-weight: 800; line-height: 1.2; }
+
+ /* Вкладка «Семья» (аккордеоны уведомлений и SMS семьи) */
+ .fam-acc-card {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ overflow: hidden;
+ margin-bottom: 9px;
+ box-shadow: var(--shadow);
+ }
+ .fam-acc-head {
+ width: 100%;
+ border: none;
+ background: var(--surface-alt);
+ color: var(--text);
+ font-family: var(--font);
+ padding: 11px 14px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ cursor: pointer;
+ text-align: left;
+ font-weight: 800;
+ font-size: 0.88rem;
+ }
+ .fam-acc-body { border-top: 1px solid var(--border); }
+ .fam-msg-row {
+ padding: 9px 12px;
+ border-bottom: 1px solid var(--border);
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ gap: 8px;
+ }
+ .fam-msg-row:last-child { border-bottom: none; }
+ .fam-msg-meta { font-size: 0.7rem; color: var(--text-light); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 3px; }
+ .fam-msg-text { font-size: 0.8rem; color: var(--text); line-height: 1.35; word-break: break-word; }
+
  </style>
 
 
@@ -1704,6 +1903,7 @@
  <section id="tab-accounts" style="display:none"></section>
  <section id="tab-plan" style="display:none"></section>
  <section id="tab-calendar" style="display:none"></section>
+ <section id="tab-family" style="display:none"></section>
  <section id="tab-more" style="display:none"></section>
  </main>
 
@@ -1715,6 +1915,7 @@
  <button type="button" class="bnav-btn active" data-nav="import" id="bnavReports"><span class="bnav-ico">📈</span><span>Отчёты</span></button>
  <button type="button" class="bnav-btn" data-nav="plan" id="bnavPlan"><span class="bnav-ico">📊</span><span>План</span></button>
  <button type="button" class="bnav-btn" data-nav="calendar" id="bnavCal"><span class="bnav-ico">📅</span><span>Календ.</span></button>
+ <button type="button" class="bnav-btn" data-nav="family" id="bnavFamily"><span class="bnav-ico">👨‍👩‍👧<span class="bnav-badge" id="bnavFamilyBadge" style="display:none"></span></span><span>Семья</span></button>
  </nav>
 
  <!-- ===== МОДАЛКА: ВЫБОР КАТЕГОРИИ / МЕСТА ХРАНЕНИЯ В СТИЛЕ ДРЕБЕДЕНЕГ ===== -->
@@ -2017,6 +2218,7 @@
  const STORE_THEME = "lb_final_theme_v4";
  const STORE_PRIVACY = "lb_final_privacy_v1";
  const STORE_OPEN_SECS = "lb_final_open_secs_v1";
+ const STORE_PENDING_OPS = "lb_pending_ops_v1";
  const IDB_NAME = "LichnayaBuhgalteriyaDB";
  const IDB_VERSION = 1;
  const IDB_STORE = "kv";
@@ -2888,7 +3090,15 @@
  devicesList: [],
  adminUsersList: [],
  quarantinePushes: [],
- advisorDismissed: {}
+ advisorDismissed: {},
+ balanceViewMode: "list",
+ expandedBalanceRows: new Set(),
+ collapsedBalGroups: {},
+ tabHistory: [],
+ lastBackExitAt: 0,
+ familyFeed: [],
+ openFamilyMembers: { "Ольга": true },
+ familyFeedSearch: ""
  };
 
  let workState = createDefaultState();
@@ -3775,23 +3985,37 @@
  const applyTr = state.dreb.ruleApplyDrebTransfers !== false;
  const applyRnd = !!state.dreb.ruleSmartRounding;
 
+ const accNameL = (acc.name || "").trim().toLowerCase();
+ const recAtMs = acc.reconciledAt || 0;
  for (let i = 0; i < drebRecords.length; i++) {
  const r = drebRecords[i];
- if (r.date <= acc.startDate) break;
+ if (!r.date || r.date < acc.startDate) break;
  if (r.date > stopIso) continue;
+ const isSameStartDay = r.date === acc.startDate;
+ const isLiveManualOp = String(r.key || "").startsWith("op_");
+ if (isSameStartDay && !(isLiveManualOp && (!recAtMs || (r.createdAt || 0) >= recAtMs))) continue;
 
- if (applyTr && r.kind === "transfer" && dn) {
+ const rAccL = (r.account || "").trim().toLowerCase();
+ const matchSelf = (dn && rAccL === dn) || (accNameL && rAccL === accNameL);
+
+ if (applyTr && r.kind === "transfer") {
  const fL = (r.fromAccount || "").trim().toLowerCase();
  const tL = (r.toAccount || "").trim().toLowerCase();
- if (fL === dn) deltaByDate[r.date] = (deltaByDate[r.date] || 0) - r.amountRub;
- if (tL === dn) deltaByDate[r.date] = (deltaByDate[r.date] || 0) + r.amountRub;
+ if ((dn && fL === dn) || (accNameL && fL === accNameL)) deltaByDate[r.date] = (deltaByDate[r.date] || 0) - r.amountRub;
+ if ((dn && tL === dn) || (accNameL && tL === accNameL)) deltaByDate[r.date] = (deltaByDate[r.date] || 0) + r.amountRub;
  }
+
+ let deductedByCat = false;
  if (lc && r.kind === "expense") {
  const rCatL = (r.category || "").toLowerCase();
  const isRepMatch = (lc === "репетитор" || lc === "репетитор яна") && (rCatL.includes("репетитор") || r.artId === "a9");
  if (rCatL === lc || isRepMatch || (lc === "ипотека_23" && r.artId === "a12")) {
  deltaByDate[r.date] = (deltaByDate[r.date] || 0) - r.amountRub;
+ deductedByCat = true;
  }
+ }
+ if (matchSelf && (r.kind === "expense" || r.kind === "income") && !deductedByCat) {
+ deltaByDate[r.date] = (deltaByDate[r.date] || 0) + (r.kind === "income" ? r.amountRub : -r.amountRub);
  }
  if (applyRnd && r.kind === "rounding") {
  if (acc.id === "acc_plush" && r.member !== "Ольга") {
@@ -4250,16 +4474,24 @@
  const roleFam = isRoleFamily();
  const bPlan = document.getElementById("bnavPlan");
  const bCal = document.getElementById("bnavCal");
+ const bFamTab = document.getElementById("bnavFamily");
+ const bFamBadge = document.getElementById("bnavFamilyBadge");
  const btnFamTog = document.getElementById("btnPrivFamily");
  if (bPlan) bPlan.style.display = roleFam ? "none" : "flex";
  if (bCal) bCal.style.display = roleFam ? "none" : "flex";
+ if (bFamTab) bFamTab.style.display = roleFam ? "none" : "flex";
+ if (bFamBadge) {
+ const fCnt = (uiState.familyFeed || []).length;
+ bFamBadge.style.display = (!roleFam && fCnt > 0) ? "inline-block" : "none";
+ bFamBadge.textContent = fCnt > 99 ? "99+" : String(fCnt);
+ }
  if (btnFamTog) btnFamTog.style.display = roleFam ? "none" : "inline-flex";
- if (roleFam && (uiState.activeTab === "calendar" || uiState.activeTab === "plan")) {
+ if (roleFam && (uiState.activeTab === "calendar" || uiState.activeTab === "plan" || uiState.activeTab === "family")) {
  uiState.activeTab = "import";
  }
  const bNavEl = document.getElementById("bottomNavBar");
  if (bNavEl) {
- bNavEl.style.gridTemplateColumns = roleFam ? "repeat(4, 1fr)" : "repeat(6, 1fr)";
+ bNavEl.style.gridTemplateColumns = roleFam ? "repeat(4, 1fr)" : "repeat(7, 1fr)";
  bNavEl.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === uiState.activeTab));
  }
 
@@ -4281,7 +4513,7 @@
  }
 
  document.querySelectorAll(".main-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === uiState.activeTab));
- ["entry", "import", "accounts", "plan", "calendar", "more"].forEach(id => {
+ ["entry", "import", "accounts", "plan", "calendar", "family", "more"].forEach(id => {
  const el = document.getElementById("tab-" + id);
  if (el) el.style.display = uiState.activeTab === id ? "block" : "none";
  });
@@ -5520,17 +5752,167 @@
  `).join("") : `<div class="hint">Операций пока нет. Нажмите «+ Операция» или «⇄ Перевод».</div>`}
  `;
 
+ function getAccListIcon(a) {
+ const nm = (a.name || "").toLowerCase();
+ if (nm.includes("наличн")) return "💵";
+ if (nm.includes("машин") || nm.includes("авто")) return "🚗";
+ if (nm.includes("отпуск")) return "🏝️";
+ if (nm.includes("ипотек") || nm.includes("квартир")) return "🏠";
+ if (nm.includes("репетитор")) return "🎓";
+ if (nm.includes("цфа") || nm.includes("иис") || nm.includes("офз") || nm.includes("вим")) return "📈";
+ if (nm.includes("балл")) return "⭐";
+ if (a.group === "personal") return "🔒";
+ if (a.group === "cards") return "💳";
+ return "🏛️";
+ }
+
+ function renderBalListGroup(grpKey, title, list) {
+ const sumToday = list.reduce((accSum, x) => accSum + x.c.balance, 0);
+ const visibleList = uiState.showHiddenAccounts ? list : list.filter(x => !isZeroOrHiddenAcc(x));
+ const grpHiddenCnt = list.length - list.filter(x => !isZeroOrHiddenAcc(x)).length;
+ const isClosed = !!uiState.collapsedBalGroups[grpKey];
+
+ return `
+ <button type="button" class="bal-grp-bar" data-toggle-bal-grp="${grpKey}">
+ <span class="bal-grp-title">${isClosed ? "▶" : "▼"} ${title}${grpHiddenCnt > 0 ? ` <span class="hint">(скрыто/0: ${grpHiddenCnt})</span>` : ""}</span>
+ <span class="bal-grp-sum">${fmtRub(sumToday)}</span>
+ </button>
+ ${!isClosed ? (visibleList.length ? visibleList.map(({ a, c, earn }) => {
+ const isExp = uiState.expandedBalanceRows.has(a.id);
+ const isEd = uiState.editingAccounts.has(a.id);
+ const gm = grpMeta[a.group] || grpMeta.family;
+ const y27 = earn.yearStats["2027"] || { gross: 0, tax: 0, net: 0 };
+ const hasEarn = y27.gross > 0 || earn.curMonthGross > 0 || c.interest > 0;
+ const drebExact = a.drebName && dBals[a.drebName] !== undefined ? dBals[a.drebName] : null;
+ const isEndPay = a.accrual === "end" || a.accrual === "end13";
+ const isDimmed = isZeroOrHiddenAcc({ a, c });
+ const mp = findMatchedPushForAccount(a, allPushList);
+ const diffP = mp ? Math.round(c.balance - mp.balance) : 0;
+ return `
+ <div class="bal-row-wrap ${isDimmed ? "is-dimmed" : ""}">
+ <div class="bal-row" data-toggle-bal-row="${a.id}">
+ <div class="bal-row-left">
+ <span class="bal-row-chev">${isExp ? "▾" : "▸"}</span>
+ <span class="bal-row-ico">${getAccListIcon(a)}</span>
+ <span class="bal-row-name">${escHtml(a.name)}${a.hidden ? " (скрыт)" : ""}</span>
+ ${c.currentRate > 0 ? `<span class="bal-row-rate">(${fmtPct(c.currentRate)})</span>` : ""}
+ </div>
+ <div class="bal-row-amt ${c.balance < 0 ? "is-neg" : ""}">${fmtSignedRub(c.balance)}</div>
+ </div>
+ ${isExp ? `
+ <div class="bal-row-detail">
+ <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:6px">
+ <button type="button" class="btn btn-primary btn-sm" data-reconcile="${a.id}">✏️ Сверить с банком</button>
+ ${mp ? `<button type="button" class="btn btn-blue btn-sm" data-rec-by-push="${a.id}" data-push-key="${escHtml(mp.key)}">📱 По пушу (${fmtRubExact(mp.balance)})</button>` : ""}
+ ${a.isOfz ? `<button type="button" class="btn btn-blue btn-sm" id="btnFetchMoex">🔄 Мосбиржа</button>` : ""}
+ <button type="button" class="btn btn-sm ${isEd ? "btn-amber" : ""}" data-edit-acc="${a.id}">⚙️ ${isEd ? "Свернуть" : "Настройки"}</button>
+ <button type="button" class="btn btn-sm ${a.hidden ? "btn-amber" : ""}" data-toggle-hide-acc="${a.id}">${a.hidden ? "👁 Показать" : "Скрыть"}</button>
+ <button type="button" class="badge ${gm.badge}" data-toggle-grp="${a.id}" style="border:none;cursor:pointer">${gm.label} ⇄</button>
+ </div>
+ <div class="hint">Банк: <strong>${escHtml(a.bank || "Банк")}</strong> • Опора: ${fmtDateRu(a.startDate)}${a.endDate ? ` • До ${fmtDateRu(a.endDate)}` : ""} • Прогноз 31.12.27: <strong>${fmtRub(c.forecastEnd)}</strong></div>
+ ${drebExact !== null && a.drebName !== "БАНК" ? `<div class="hint" style="margin-top:2px;color:var(--blue)">По архиву (${fmtDateRu(dBalDate)}): <strong>${fmtSignedRub(drebExact)}</strong></div>` : ""}
+ ${mp && Math.abs(diffP) >= 1 ? `<div class="hint" style="margin-top:2px">Расхождение с пушем «${escHtml(mp.label)}»: <strong class="t-amber">${fmtSignedRub(diffP, true)}</strong></div>` : ""}
+ ${a.linkedCat ? `<div class="hint" style="margin-top:2px;color:var(--purple)">Автосписание: ${escHtml(a.linkedCat)}</div>` : ""}
+ ${a.isOfz ? `<div class="hint" style="margin-top:2px">ОФЗ 26248: <strong>${a.ofzPricePct}%</strong> • НКД <strong>${a.ofzNkd} ₽</strong>${a.ofzUpdated ? ` (${escHtml(a.ofzUpdated)})` : ""}</div>` : ""}
+ ${hasEarn ? `
+ <div class="acc-earn-box" style="margin-top:6px">
+ ${isEndPay
+ ? `<div><strong>Накопилось до выплаты${a.endDate ? ` (${fmtDateRu(a.endDate)})` : ""}:</strong> +${fmtRub(c.pendingInterestToday)}</div>`
+ : `<div><strong>Набежало после сверки (${fmtDateRu(a.startDate)}):</strong> <strong class="t-green">+${fmtRub(c.paidInterestToday)}</strong> • в этом мес.: +${fmtRub(earn.curMonthNet)}</div>`
+ }
+ <div>Прогноз за 2027: <strong>+${fmtRub(y27.gross)}</strong>${earn.taxClass === "iis" ? " (ИИС-3: без НДФЛ)" : (y27.tax > 0 ? ` − НДФЛ ${fmtRub(y27.tax)}` : " (лимит 363-ФЗ)")} → <strong class="t-green">+${fmtRub(y27.net)}</strong></div>
+ </div>
+ ` : ""}
+ ${isEd ? `
+ <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
+ <div class="grid-2 field">
+ <div><label class="field-lbl"><span>Название</span></label><input type="text" class="input input-sm" data-aname="${a.id}" value="${escHtml(a.name)}"></div>
+ <div><label class="field-lbl"><span>Банк</span></label><input type="text" class="input input-sm" data-abank="${a.id}" value="${escHtml(a.bank || "")}"></div>
+ </div>
+ <div class="grid-2 field">
+ <div><label class="field-lbl"><span>Имя счёта в архиве</span></label><input type="text" class="input input-sm" data-adreb="${a.id}" value="${escHtml(a.drebName || "")}" placeholder="КАРТА, БАНК"></div>
+ <div>
+ <label class="field-lbl"><span>Привязанный пуш банка</span></label>
+ <select class="input input-sm" data-apushkey="${a.id}">
+ <option value="">Автоподбор</option>
+ ${allPushList.map(pb => `<option value="${escHtml(pb.key)}" ${a.pushKey === pb.key ? "selected" : ""}>${escHtml(pb.label)} (${escHtml(pb.owner)})</option>`).join("")}
+ </select>
+ </div>
+ </div>
+ ${a.isOfz ? `
+ <div class="field">
+ <div class="segmented" style="width:100%">
+ <button type="button" class="seg-btn ${a.ofzMode !== "qty" ? "active" : ""}" data-ofz-mode="${a.id}" data-val="sum">По сумме (₽)</button>
+ <button type="button" class="seg-btn ${a.ofzMode === "qty" ? "active" : ""}" data-ofz-mode="${a.id}" data-val="qty">Штуки × Мосбиржа</button>
+ </div>
+ </div>
+ <div class="grid-3 field">
+ <div><label class="field-lbl"><span>Штук</span></label><input type="number" class="input input-sm" data-ofz-qty="${a.id}" value="${a.ofzQty || 0}"></div>
+ <div><label class="field-lbl"><span>Цена %</span></label><input type="number" class="input input-sm" data-ofz-pr="${a.id}" value="${a.ofzPricePct}" step="0.1"></div>
+ <div><label class="field-lbl"><span>НКД ₽</span></label><input type="number" class="input input-sm" data-ofz-nkd="${a.id}" value="${a.ofzNkd}" step="0.5"></div>
+ </div>
+ ` : ""}
+ <div class="field">
+ <label class="field-lbl"><span>Автосписание по категории Дребеденег</span></label>
+ <input type="text" class="input input-sm" data-alink="${a.id}" value="${escHtml(a.linkedCat || "")}" placeholder="Например: Репетитор Яна">
+ </div>
+ <div class="field">
+ <div class="field-lbl"><span>История % ставки по датам</span><button type="button" class="btn btn-sm" data-add-rate="${a.id}">+ Ставка</button></div>
+ ${(a.rates || []).map((r, ri) => `
+ <div style="display:flex;gap:5px;margin-bottom:5px;align-items:center">
+ <input type="date" class="input input-sm" data-rf="${a.id}" data-ri="${ri}" value="${r.from}">
+ <input type="number" class="input input-sm" data-rv="${a.id}" data-ri="${ri}" value="${r.rate}" step="0.5" style="width:76px">
+ <span class="hint">%</span>
+ ${a.rates.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-dr="${a.id}" data-ri="${ri}">✕</button>` : ""}
+ </div>
+ `).join("")}
+ </div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+ <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.75rem;font-weight:600;cursor:pointer">
+ <input type="checkbox" data-chk-hide-acc="${a.id}" ${a.hidden ? "checked" : ""}> Скрыть счёт (остаётся в расчёте)
+ </label>
+ <button type="button" class="btn btn-danger btn-sm" data-del-acc="${a.id}">Удалить счёт</button>
+ </div>
+ </div>
+ ` : ""}
+ </div>
+ ` : ""}
+ </div>
+ `;
+ }).join("") : `<div style="padding:10px 12px" class="hint">Все счета группы скрыты или равны 0 ₽ (участвуют в расчётах).</div>`) : ""}
+ `;
+ }
+
+ const isListMode = uiState.balanceViewMode !== "cards";
+
  document.getElementById("tab-accounts").innerHTML = `
- <!-- Панель быстрых действий -->
- <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px">
- <span class="hint">Клик по сумме — сверка с банком. Скрытые и 0 ₽ счета остаются в расчётах.</span>
- <div style="display:flex;gap:6px;flex-wrap:wrap">
- <button type="button" class="btn btn-primary btn-sm" id="btnOpenOpModal">+ Операция</button>
- <button type="button" class="btn btn-blue btn-sm" id="btnOpenTransferModal">⇄ Перевод</button>
- <button type="button" class="btn btn-sm" id="btnOpenAddAccModal">+ Счёт / карта</button>
- ${hiddenAccCount > 0 ? `<button type="button" class="btn btn-sm ${uiState.showHiddenAccounts ? "btn-amber" : ""}" id="btnToggleHiddenAccs">${uiState.showHiddenAccounts ? "Скрыть 0 ₽ / скрытые" : `👁 Скрытые / 0 ₽ (${hiddenAccCount})`}</button>` : ""}
+ <!-- Компактный реестр «Остатки на сегодня» в стиле Дребеденег -->
+ <div class="bal-panel">
+ <div class="bal-head-bar">
+ <div>
+ <div class="bal-head-title">Остатки на сегодня</div>
+ <div class="bal-head-sub">${fmtDateRu(tIso)} • Итого: <strong style="color:#fff">${fmtRub(totScopeAssets)}</strong></div>
+ </div>
+ <div class="bal-head-btns">
+ <button type="button" class="bal-head-btn ${!isListMode ? "is-active" : ""}" id="btnToggleBalView">${isListMode ? "Карточки" : "Список"}</button>
+ <button type="button" class="bal-head-btn" id="btnOpenAddAccModal">+ Счёт</button>
+ <button type="button" class="bal-head-btn" id="btnOpenOpModal">+ Оп.</button>
+ <button type="button" class="bal-head-btn" id="btnOpenTransferModal">⇄</button>
+ ${hiddenAccCount > 0 ? `<button type="button" class="bal-head-btn ${uiState.showHiddenAccounts ? "is-active" : ""}" id="btnToggleHiddenAccs">${uiState.showHiddenAccounts ? "Скрыть 0 ₽" : `👁 0 ₽ (${hiddenAccCount})`}</button>` : ""}
  </div>
  </div>
+ ${isListMode ? `
+ ${renderBalListGroup("cards", "💳 Текущие карты и наличные", cardsList)}
+ ${!famMode ? renderBalListGroup("personal", "💰 Личный капитал (заначки и Сейвы)", persList) : ""}
+ ${renderBalListGroup("family", "🏠 Семейные / целевые счета", famList)}
+ ` : ""}
+ </div>
+
+ ${!isListMode ? `
+ ${renderAccSection("secAccCards", "💳 Текущие карты и наличные", cardsList, `<button type="button" class="btn btn-sm" id="btnAddCardQuick">+ Карта / нал.</button>`)}
+ ${!famMode ? renderAccSection("secAccPersonal", "💰 Личный капитал (заначки)", persList) : ""}
+ ${renderAccSection("secAccFamily", "🏠 Семейные / целевые счета", famList)}
+ ` : ""}
 
  ${!famMode ? accBox(
  "secAccInterest",
@@ -5544,10 +5926,6 @@
  `<strong style="font-size:0.9rem">📱 Остатки по последним пушам банков (${visiblePushList.length}${hiddenPushCount ? ` / скрыто ${hiddenPushCount}` : ""})</strong>`,
  pushBody
  ) : ""}
-
- ${renderAccSection("secAccCards", "💳 Текущие карты и наличные", cardsList, `<button type="button" class="btn btn-sm" id="btnAddCardQuick">+ Карта / нал.</button>`)}
- ${!famMode ? renderAccSection("secAccPersonal", "💰 Личный капитал (заначки)", persList) : ""}
- ${renderAccSection("secAccFamily", "🏠 Семейные / целевые счета", famList)}
 
  ${accBox(
  "secAccMortgage",
@@ -6932,6 +7310,7 @@
  if (uiState.activeTab === "accounts") renderTabAccounts(s);
  if (uiState.activeTab === "import") renderTabImport(s);
  if (uiState.activeTab === "entry") renderTabEntry(s);
+ if (uiState.activeTab === "family") renderTabFamily(s);
  if (uiState.activeTab === "more") renderTabMore(s);
  }
 
@@ -7039,7 +7418,7 @@
  if (a) {
  a.startBalance = signedNum(document.getElementById("recAmount").value);
  a.startDate = document.getElementById("recDate").value || todayIso();
- a.manualReconciled = true;
+ a.manualReconciled = true; a.reconciledAt = Date.now();
  if (a.isOfz) a.ofzMode = "sum";
  document.getElementById("reconcileModal").classList.remove("open");
  commit(); toast(`Остаток «${a.name}» сверен с банком`);
@@ -8474,7 +8853,8 @@
  if (Array.isArray(recs)) {
  drebRecords = recs.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
  maybeUpgradeDrebV2(workState, false);
- await idbSaveRecords(drebRecords);
+ mergePendingOpsIntoRecords();
+ await pullLiveOpsV2();
  try { localStorage.setItem(STORE_DREB_VER, String(meta.version || Date.now())); } catch (e) {}
  if (pinState.isUnlocked) renderAll();
  }
@@ -8505,6 +8885,7 @@
  if (unsubPrivateOps) { unsubPrivateOps(); unsubPrivateOps = null; }
  if (unsubDevices) { unsubDevices(); unsubDevices = null; }
  if (unsubQuarantine) { unsubQuarantine(); unsubQuarantine = null; }
+ if (unsubFamilyFeed) { unsubFamilyFeed(); unsubFamilyFeed = null; }
  cloudStateReady = false;
  cloudUser = null;
  }
@@ -8542,8 +8923,6 @@
  }
  return;
  }
- startV2Listeners();
- pullLiveOpsV2().catch(() => {});
  const colRef = fbDb.collection("users").doc(user.uid).collection("app");
 
  try {
@@ -8571,9 +8950,13 @@
  await cloudPushDreb(drebRecords);
  }
 
+ await flushPendingOps().catch(() => {});
+ await pullLiveOpsV2().catch(() => {});
+ startV2Listeners();
  cloudStateReady = true;
  lastCloudSyncAt = new Date().toLocaleTimeString("ru-RU");
  setSyncPill("s-ok", "☁️ Онлайн");
+ if (pinState.isUnlocked) renderAll();
 
  unsubStateSnap = colRef.doc("state").onSnapshot(snap => {
  if (!snap.exists) return;
@@ -8861,7 +9244,7 @@
  }
  });
 
- window.addEventListener("online", () => { if (cloudUser) { setSyncPill("s-ok", "☁️ Онлайн"); cloudPushState(); } });
+ window.addEventListener("online", () => { if (cloudUser) { setSyncPill("s-ok", "☁️ Онлайн"); flushPendingOps().catch(() => {}); cloudPushState(); } });
  window.addEventListener("offline", () => setSyncPill("", "☁️ Офлайн"));
  }
 
@@ -8973,12 +9356,49 @@
  return out;
  }
 
+ function getDynamicStoragePlaces(s) {
+ const roleFam = isRoleFamily() || isFamilyMode();
+ const accs = Array.isArray(s.accounts) ? s.accounts : [];
+ const grpRank = { cards: 0, family: 1, personal: 2 };
+ const ordered = [...accs]
+ .filter(a => !roleFam || a.group !== "personal")
+ .sort((a, b) => (grpRank[a.group] ?? 9) - (grpRank[b.group] ?? 9));
+
+ const normal = [];
+ const seen = new Set();
+ for (const a of ordered) {
+ const nm = (a.name || "").trim();
+ if (!nm || seen.has(nm.toLowerCase())) continue;
+ seen.add(nm.toLowerCase());
+ let ico = "🏛️";
+ const nl = nm.toLowerCase();
+ if (nl.includes("наличн")) ico = "💵";
+ else if (nl.includes("машин") || nl.includes("авто")) ico = "🚗";
+ else if (nl.includes("отпуск")) ico = "🏝️";
+ else if (nl.includes("репетитор")) ico = "🎓";
+ else if (nl.includes("цфа") || nl.includes("иис") || nl.includes("офз")) ico = "📈";
+ else if (nl.includes("балл")) ico = "⭐";
+ else if (a.group === "personal") ico = "🔒";
+ else if (a.group === "cards") ico = "💳";
+ normal.push({ name: nm, icon: ico, group: a.group, isDebt: false });
+ }
+
+ const catalogPlaces = (s.catalogs && s.catalogs.storagePlaces) || [];
+ const debts = [];
+ for (const p of catalogPlaces) {
+ if (!p || !p.name) continue;
+ if (p.isDebt && !seen.has(p.name.toLowerCase())) {
+ seen.add(p.name.toLowerCase());
+ debts.push({ name: p.name, icon: p.icon || "🏛️", group: "family", isDebt: true });
+ }
+ }
+ if (!seen.has("втб")) debts.push({ name: "Втб", icon: "🏛️", group: "family", isDebt: true });
+ return { normal, debts };
+ }
+
  function getStorageAccountOptions(s, selectedVal) {
- const places = (s.catalogs && s.catalogs.storagePlaces) || [];
- const roleFam = isRoleFamily();
- const normal = places.filter(p => !p.isDebt && (!roleFam || p.group !== "personal"));
- const debts = places.filter(p => p.isDebt);
- let out = `<optgroup label="Счета и карты">`;
+ const { normal, debts } = getDynamicStoragePlaces(s);
+ let out = `<optgroup label="Счета и карты (из Баланса)">`;
  for (const p of normal) {
  out += `<option value="${escHtml(p.name)}" ${selectedVal === p.name ? "selected" : ""}>${p.icon || "💳"} ${escHtml(p.name)}</option>`;
  }
@@ -9121,7 +9541,8 @@
  else if (r.kind === "transfer") sumTr += r.amountRub;
  }
 
- const allPlaces = (s.catalogs && s.catalogs.storagePlaces) || [];
+ const dynPl = getDynamicStoragePlaces(s);
+ const allPlaces = [...dynPl.normal, ...dynPl.debts];
  const allTags = (s.catalogs && s.catalogs.tags) || [];
  const tpls = s.reportTemplates || [];
 
@@ -9312,14 +9733,19 @@
  const dBals = (s.dreb && s.dreb.drebBalances) || {};
  for (const k of Object.keys(dBals)) curAccBal[k] = signedNum(dBals[k], 0);
  }
+ const tdIsoRep = todayIso();
+ const ydD = new Date(); ydD.setDate(ydD.getDate() - 1);
+ const ydIsoRep = toIso(ydD);
  let lastDay = "";
  const rowsHtml = slice.map(r => {
  let dayHdr = "";
  if (rf.splitByDays && r.date !== lastDay) {
  lastDay = r.date;
  const dd = parseIso(r.date);
- const dLbl = dd ? `${dd.getDate()} ${MONTHS_RU[dd.getMonth()].toLowerCase()}, ${dayNamesShort[dd.getDay()]}` : r.date;
- dayHdr = `<div class="rep-day-head">${dLbl}</div>`;
+ let dLbl = dd ? `${dd.getDate()} ${MONTHS_RU[dd.getMonth()].toLowerCase()}, ${dayNamesShort[dd.getDay()]}` : r.date;
+ if (r.date === tdIsoRep && dd) dLbl = `Сегодня, ${dayNamesShort[dd.getDay()]} (${dd.getDate()} ${MONTHS_RU[dd.getMonth()].toLowerCase()})`;
+ else if (r.date === ydIsoRep && dd) dLbl = `Вчера, ${dayNamesShort[dd.getDay()]} (${dd.getDate()} ${MONTHS_RU[dd.getMonth()].toLowerCase()})`;
+ dayHdr = `<div class="rep-day-head"><span>${dLbl}</span></div>`;
  }
  const rowBalTxt = rf.showRowBalances && curAccBal[r.account] !== undefined ? fmtRub(curAccBal[r.account]) : "";
  if (rf.showRowBalances && curAccBal[r.account] !== undefined) {
@@ -9329,28 +9755,25 @@
  const sign = r.kind === "expense" ? "−" : (r.kind === "income" ? "+" : "⇄ ");
  const cls = r.kind === "expense" ? "t-red" : (r.kind === "income" ? "t-green" : "t-blue");
  return dayHdr + `
- <div class="j-item">
- ${canWrite ? `<input type="checkbox" style="margin-top:4px" data-rep-sel="${escHtml(r.key)}" ${isSel ? "checked" : ""}>` : ""}
- <div style="flex:1;min-width:0;cursor:${canWrite ? "pointer" : "default"}" ${canWrite ? `data-edit-rec="${escHtml(r.key)}"` : ""}>
- <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px">
- <strong style="font-size:0.82rem">${escHtml(r.kind === "transfer" ? `${r.fromAccount || r.account} → ${r.toAccount || ""}` : (r.category || "Без категории"))}</strong>
- ${r.isPrivate ? `<span class="badge b-amber">🔒 Личное</span>` : ""}
- ${r.splitGroupId ? `<span class="badge b-purple">✂️ Разбито</span>` : ""}
- ${(r.tags || []).map(tg => `<span class="badge b-blue">${escHtml(tg)}</span>`).join("")}
+ <div class="rep-dense-row">
+ ${canWrite ? `<input type="checkbox" style="margin-top:3px" data-rep-sel="${escHtml(r.key)}" ${isSel ? "checked" : ""}>` : ""}
+ <div class="rep-dense-main" style="cursor:${canWrite ? "pointer" : "default"}" ${canWrite ? `data-edit-rec="${escHtml(r.key)}"` : ""}>
+ <div class="rep-dense-top">
+ <span class="rep-dense-cat">${escHtml(r.kind === "transfer" ? `${r.fromAccount || r.account} → ${r.toAccount || ""}` : (r.category || "Без категории"))}</span>
+ ${r.isPrivate ? `<span class="badge b-amber" style="font-size:0.6rem;padding:0 4px">🔒</span>` : ""}
+ ${r.splitGroupId ? `<span class="badge b-purple" style="font-size:0.6rem;padding:0 4px">✂️</span>` : ""}
+ ${(r.tags || []).map(tg => `<span class="badge b-blue" style="font-size:0.6rem;padding:0 4px">${escHtml(tg)}</span>`).join("")}
  </div>
- <div class="j-item-meta">
- ${fmtDateRu(r.date)}${r.time ? " " + escHtml(r.time) : ""} • <strong>${escHtml(r.account || "—")}</strong> • ${escHtml(r.member || "")}
- ${r.comment ? `<br>${escHtml(r.comment)}` : ""}
+ <div class="rep-dense-sub">${escHtml(r.account || "—")}${r.member ? " • " + escHtml(r.member) : ""}${r.time ? " • " + escHtml(r.time) : ""}${r.comment ? " — " + escHtml(r.comment) : ""}</div>
  </div>
- </div>
- <div class="j-item-amt ${cls}">
- <div>${sign}${fmtRub(r.amountRub)}</div>
- ${rowBalTxt ? `<div class="hint" style="font-size:0.66rem;font-weight:600">${rowBalTxt}</div>` : ""}
+ <div class="rep-dense-amt ${cls}">
+ <div>${sign}${fmtRubExact(r.amountRub)}</div>
+ ${rowBalTxt ? `<div class="hint" style="font-size:0.64rem;font-weight:600">${rowBalTxt}</div>` : ""}
  </div>
  </div>
  `;
  }).join("");
- bodyHtml = detControls + (rowsHtml || `<div class="card hint">Операций по фильтру не найдено.</div>`) + (recs.length > 150 ? `<div class="hint" style="text-align:center;margin-top:6px">Показаны первые 150 из ${fmtInt(recs.length)} операций. Сузьте период или выгрузите в Excel.</div>` : "");
+ bodyHtml = detControls + (rowsHtml ? `<div class="rep-dense-list">${rowsHtml}</div>` : `<div class="card hint">Операций по фильтру не найдено.</div>`) + (recs.length > 150 ? `<div class="hint" style="text-align:center;margin-top:6px">Показаны первые 150 из ${fmtInt(recs.length)} операций. Сузьте период или выгрузите в Excel.</div>` : "");
  }
 
  return paramsHtml + summaryBar + bodyHtml;
@@ -9930,9 +10353,7 @@
 
  if (mode === "account" || mode === "toAccount") {
  titleEl.textContent = mode === "toAccount" ? "На счёт (Куда)" : "Место хранения";
- const places = (s.catalogs && s.catalogs.storagePlaces) || [];
- const normal = places.filter(p => !p.isDebt && (!roleFam || p.group !== "personal"));
- const debts = places.filter(p => p.isDebt);
+ const { normal, debts } = getDynamicStoragePlaces(s);
  bodyEl.innerHTML = normal.map(p => `
  <div class="dreb-pick-row" data-pick-val="${escHtml(p.name)}" data-pick-mode="${mode}">
  <span>${p.icon || "💳"}</span><span>${escHtml(p.name)}</span>
@@ -9965,61 +10386,75 @@
  document.getElementById("drebPickerModal").classList.add("open");
  }
 
- async function saveEntryForm() {
- const s = st();
+ function syncEntryFormFromDom() {
  const ef = uiState.entryForm;
  const amtInp = document.getElementById("efAmount");
  const comInp = document.getElementById("efComment");
  const curSel = document.getElementById("efCurrency");
  const memSel = document.getElementById("efMember");
  const privChk = document.getElementById("efPrivate");
+ const sa2 = document.getElementById("efSplitAmt2");
+ const sk2 = document.getElementById("efSplitKind2");
+ const st2 = document.getElementById("efSplitToAcc2");
+ const sc2 = document.getElementById("efSplitCat2");
  if (amtInp) ef.amount = amtInp.value;
  if (comInp) ef.comment = comInp.value;
  if (curSel) ef.curCode = curSel.value;
  if (memSel) ef.member = memSel.value;
  if (privChk) ef.isPrivate = privChk.checked;
+ if (sa2) ef.splitAmt2 = sa2.value;
+ if (sk2) ef.splitKind2 = sk2.value;
+ if (st2) ef.splitToAcc2 = st2.value;
+ if (sc2) ef.splitCat2 = sc2.value;
+ }
+
+ async function saveEntryForm() {
+ const s = st();
+ const ef = uiState.entryForm;
+ syncEntryFormFromDom();
 
  const totalOrig = safeNum(ef.amount, 0);
  if (totalOrig <= 0) { toast("Введите сумму больше 0"); return; }
  const rate = getCurrencyRate(s, ef.curCode);
+ const nowMs = Date.now();
  const dtStr = `${ef.date} ${ef.time || "12:00"}:00`;
- const splitAmt2 = ef.splitMode ? safeNum(document.getElementById("efSplitAmt2")?.value || ef.splitAmt2, 0) : 0;
- const splitGrp = ef.splitMode && splitAmt2 > 0 ? ("spl_" + Date.now()) : "";
+ const splitAmt2 = ef.splitMode ? safeNum(ef.splitAmt2, 0) : 0;
+ const splitGrp = ef.splitMode && splitAmt2 > 0 ? ("spl_" + nowMs) : "";
  const amt1Orig = splitGrp ? Math.max(0.01, totalOrig - splitAmt2) : totalOrig;
  const isTwoAcc = ef.kind === "transfer" || ef.kind === "exchange" || ef.kind === "debt";
 
- const rec1 = {
- key: "op_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+ const rec1 = sanitizeFirestoreDoc({
+ key: "op_" + nowMs + "_" + Math.random().toString(36).slice(2, 6),
+ createdAt: nowMs,
  dt: dtStr, date: ef.date, time: ef.time || "12:00",
  amountRub: amt1Orig * rate, amountOrig: amt1Orig, curCode: ef.curCode,
  category: isTwoAcc ? "Перевод" : ef.category,
  account: ef.account,
- fromAccount: isTwoAcc ? ef.account : undefined,
- toAccount: isTwoAcc ? ef.toAccount : undefined,
+ ...(isTwoAcc ? { fromAccount: ef.account, toAccount: ef.toAccount } : {}),
  kind: ef.kind === "exchange" ? "transfer" : ef.kind,
  member: ef.member,
  artId: "",
- comment: ef.comment.trim(),
+ comment: (ef.comment || "").trim(),
  tags: [...(ef.tags || [])],
  isPrivate: !!ef.isPrivate,
- splitGroupId: splitGrp || undefined
- };
+ ...(splitGrp ? { splitGroupId: splitGrp } : {})
+ });
  rec1.artId = resolveArticleForRecord(rec1, s.dreb);
  drebRecords.unshift(rec1);
  const toSave = [rec1];
 
  if (splitGrp) {
- const sk2 = document.getElementById("efSplitKind2")?.value || ef.splitKind2;
- const sc2 = document.getElementById("efSplitCat2")?.value || ef.splitCat2;
- const st2 = document.getElementById("efSplitToAcc2")?.value || ef.splitToAcc2;
- const rec2 = {
- key: "op_" + (Date.now() + 1) + "_" + Math.random().toString(36).slice(2, 6),
+ const sk2 = ef.splitKind2 || "expense";
+ const sc2 = ef.splitCat2 || "Проценты ипотека_23";
+ const st2 = ef.splitToAcc2 || "Втб";
+ const rec2 = sanitizeFirestoreDoc({
+ key: "op_" + (nowMs + 1) + "_" + Math.random().toString(36).slice(2, 6),
+ createdAt: nowMs + 1,
  dt: dtStr, date: ef.date, time: ef.time || "12:00",
  amountRub: splitAmt2 * rate, amountOrig: splitAmt2, curCode: ef.curCode,
  category: sk2 === "transfer" ? "Ипотека_23" : sc2,
  account: ef.account,
- fromAccount: sk2 === "transfer" ? ef.account : undefined,
- toAccount: sk2 === "transfer" ? st2 : undefined,
+ ...(sk2 === "transfer" ? { fromAccount: ef.account, toAccount: st2 } : {}),
  kind: sk2 === "transfer" && (st2 || "").toLowerCase() === "втб" && s.dreb.ruleMergeIpoteka ? "expense" : sk2,
  member: ef.member,
  artId: "",
@@ -10027,22 +10462,112 @@
  tags: [...(ef.tags || [])],
  isPrivate: !!ef.isPrivate,
  splitGroupId: splitGrp
- };
+ });
  rec2.artId = resolveArticleForRecord(rec2, s.dreb);
  drebRecords.unshift(rec2);
  toSave.push(rec2);
  }
 
+ for (const opObj of toSave) queuePendingOp(opObj);
  drebRecords.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
- await idbSaveRecords(drebRecords);
- for (const opObj of toSave) await cloudSaveSingleOp(opObj);
  ef.amount = "";
  ef.comment = "";
  ef.tags = [];
  ef.splitMode = false;
  ef.splitAmt2 = "";
  commit();
+ await idbSaveRecords(drebRecords);
+ for (const opObj of toSave) await cloudSaveSingleOp(opObj);
  toast("Операция сохранена");
+ }
+
+
+ /* ===== ВКЛАДКА «СЕМЬЯ» (ВСЕ SMS И PUSH ЧЛЕНОВ СЕМЬИ, ТОЛЬКО ДЛЯ АДМИНА) ===== */
+ function renderTabFamily(s) {
+ const host = document.getElementById("tab-family");
+ if (!host) return;
+ if (isRoleFamily()) { host.innerHTML = ""; return; }
+
+ const rawFeed = (uiState.familyFeed || []).filter(m => {
+ const ownL = String(m.member || m.owner || "").trim().toLowerCase();
+ return ownL !== "анатолий" && ownL !== "аю";
+ });
+ const q = (uiState.familyFeedSearch || "").trim().toLowerCase();
+ const filtered = q ? rawFeed.filter(m =>
+ String(m.text || "").toLowerCase().includes(q) ||
+ String(m.title || "").toLowerCase().includes(q) ||
+ String(m.app || m.sender || "").toLowerCase().includes(q) ||
+ String(m.member || m.owner || "").toLowerCase().includes(q)
+ ) : rawFeed;
+
+ const baseMembers = ["Ольга", "Яна", "София"];
+ const memberSet = new Set(baseMembers);
+ for (const m of filtered) {
+ const nm = String(m.member || m.owner || "Семья").trim();
+ if (nm && nm.toLowerCase() !== "анатолий") memberSet.add(nm);
+ }
+ const members = [...memberSet];
+
+ host.innerHTML = `
+ <div class="bal-panel" style="margin-bottom:10px">
+ <div class="bal-head-bar">
+ <div>
+ <div class="bal-head-title">👨‍👩‍👧 Сообщения и пуши семьи</div>
+ <div class="bal-head-sub">Всего в ленте: <strong style="color:#fff">${fmtInt(rawFeed.length)}</strong> • Ваши пуши сюда не пишутся</div>
+ </div>
+ <div class="bal-head-btns">
+ <button type="button" class="bal-head-btn" id="btnFamFeedRefresh">🔄 Обновить</button>
+ </div>
+ </div>
+ <div style="padding:8px 10px;background:var(--surface)">
+ <input type="text" class="input input-sm" id="inpFamFeedSearch" value="${escHtml(uiState.familyFeedSearch || "")}" placeholder="Поиск по тексту, отправителю или приложению...">
+ <div class="hint" style="margin-top:5px">Сообщения и уведомления поступают с телефонов семьи в закрытую коллекцию <code>family_raw_feed</code> после установки Android APK (Этап 3). Видны только Администратору.</div>
+ </div>
+ </div>
+
+ ${members.map(mem => {
+ const items = filtered.filter(m => String(m.member || m.owner || "").trim().toLowerCase() === mem.toLowerCase());
+ const isOpen = !!uiState.openFamilyMembers[mem];
+ return `
+ <div class="fam-acc-card">
+ <button type="button" class="fam-acc-head" data-toggle-fam-mem="${escHtml(mem)}">
+ <span>${isOpen ? "▼" : "▶"} ${escHtml(mem)}</span>
+ <span style="display:flex;align-items:center;gap:6px">
+ <span class="badge ${items.length ? "b-blue" : ""}">${items.length} сообщ.</span>
+ </span>
+ </button>
+ ${isOpen ? `
+ <div class="fam-acc-body">
+ ${items.length ? `
+ <div style="padding:7px 12px;background:var(--surface-alt);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:6px">
+ <span class="hint">Показаны от новых к старым</span>
+ <button type="button" class="btn btn-danger btn-sm" data-clear-fam-mem="${escHtml(mem)}">🗑 Очистить все (${items.length})</button>
+ </div>
+ ${items.map(msg => {
+ const isSms = String(msg.type || "").toLowerCase() === "sms";
+ const dtTxt = msg.dt || (msg.ts ? new Date(msg.ts).toLocaleString("ru-RU") : "");
+ return `
+ <div class="fam-msg-row">
+ <div style="flex:1;min-width:0">
+ <div class="fam-msg-meta">
+ <span class="badge ${isSms ? "b-amber" : "b-blue"}" style="font-size:0.6rem">${isSms ? "SMS" : "Push"}</span>
+ <strong>${escHtml(msg.app || msg.sender || "Уведомление")}</strong>
+ <span>• ${escHtml(dtTxt)}</span>
+ </div>
+ ${msg.title ? `<div style="font-size:0.8rem;font-weight:800;margin-bottom:2px">${escHtml(msg.title)}</div>` : ""}
+ <div class="fam-msg-text">${escHtml(msg.text || "")}</div>
+ </div>
+ <button type="button" class="btn btn-danger btn-sm" style="min-height:26px;padding:2px 7px;flex-shrink:0" data-del-fam-msg="${escHtml(msg.id)}" title="Удалить сообщение">✕</button>
+ </div>
+ `;
+ }).join("")}
+ ` : `<div style="padding:12px" class="hint">У «${escHtml(mem)}» пока нет сохранённых уведомлений и SMS.</div>`}
+ </div>
+ ` : ""}
+ </div>
+ `;
+ }).join("")}
+ `;
  }
 
  /* ===== ВКЛАДКА «ЕЩЁ» (1-В-1 ПО СКРИНАМ 15318, 15323, 15324, 15325, 15326, 15327) ===== */
@@ -10504,22 +11029,23 @@
  const amt1Rub = amt1Orig * rate;
 
  const prevRec = !ed.isNew ? drebRecords.find(r => r.key === ed.origKey) : null;
- const rec1 = {
+ const isTwoEd = ed.kind === "transfer" || ed.kind === "exchange" || ed.kind === "debt";
+ const rec1 = sanitizeFirestoreDoc({
  key: (!ed.isNew && ed.origKey) ? ed.origKey : ("op_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+ createdAt: (prevRec && prevRec.createdAt) || Date.now(),
  dt: dtStr, date: ed.date, time: ed.time || "12:00",
  amountRub: amt1Rub, amountOrig: amt1Orig, curCode: ed.curCode,
  category: (ed.kind === "transfer" || ed.kind === "exchange") ? "Перевод" : ed.category,
  account: ed.account,
- fromAccount: (ed.kind === "transfer" || ed.kind === "exchange" || ed.kind === "debt") ? ed.account : undefined,
- toAccount: (ed.kind === "transfer" || ed.kind === "exchange" || ed.kind === "debt") ? ed.toAccount : undefined,
+ ...(isTwoEd ? { fromAccount: ed.account, toAccount: ed.toAccount } : {}),
  kind: ed.kind === "exchange" ? "transfer" : ed.kind,
  member: ed.member,
  artId: "",
  comment: ed.comment.trim(),
  tags: [...(ed.tags || [])],
  isPrivate: !!ed.isPrivate,
- splitGroupId: splitGrp || undefined
- };
+ ...(splitGrp ? { splitGroupId: splitGrp } : {})
+ });
  rec1.artId = resolveArticleForRecord(rec1, s.dreb);
 
  // Умное автообучение по аналогии: запоминает магазин/получателя и проставляет категорию всем похожим пушам
@@ -10540,14 +11066,14 @@
  const createdOps = [rec1];
  if (splitGrp) {
  const amt2Rub = ed.splitAmt2 * rate;
- const rec2 = {
+ const rec2 = sanitizeFirestoreDoc({
  key: "op_" + (Date.now() + 1) + "_" + Math.random().toString(36).slice(2, 6),
+ createdAt: Date.now() + 1,
  dt: dtStr, date: ed.date, time: ed.time || "12:00",
  amountRub: amt2Rub, amountOrig: ed.splitAmt2, curCode: ed.curCode,
  category: ed.splitKind2 === "transfer" ? "Ипотека_23" : ed.splitCat2,
  account: ed.account,
- fromAccount: ed.splitKind2 === "transfer" ? ed.account : undefined,
- toAccount: ed.splitKind2 === "transfer" ? ed.splitToAcc2 : undefined,
+ ...(ed.splitKind2 === "transfer" ? { fromAccount: ed.account, toAccount: ed.splitToAcc2 } : {}),
  kind: ed.splitKind2 === "transfer" && (ed.splitToAcc2 || "").toLowerCase() === "втб" && s.dreb.ruleMergeIpoteka ? "expense" : ed.splitKind2,
  member: ed.member,
  artId: "",
@@ -10555,7 +11081,7 @@
  tags: [...(ed.tags || [])],
  isPrivate: !!ed.isPrivate,
  splitGroupId: splitGrp
- };
+ });
  rec2.artId = resolveArticleForRecord(rec2, s.dreb);
  drebRecords.unshift(rec2);
  createdOps.push(rec2);
@@ -10673,6 +11199,7 @@
  let unsubPrivateOps = null;
  let unsubDevices = null;
  let unsubQuarantine = null;
+ let unsubFamilyFeed = null;
 
  async function loadUserAccessProfile(user) {
  if (!fbDb || !user) return null;
@@ -10697,17 +11224,83 @@
  return uiState.activeAuthProfile;
  }
 
- async function cloudSaveSingleOp(rec) {
- if (!fbDb || !cloudUser || !rec || !rec.key) return;
+ function sanitizeFirestoreDoc(obj) {
+ if (obj === null || typeof obj !== "object") return obj;
+ if (Array.isArray(obj)) return obj.filter(v => v !== undefined).map(sanitizeFirestoreDoc);
+ const clean = {};
+ for (const k of Object.keys(obj)) {
+ const v = obj[k];
+ if (v !== undefined) clean[k] = sanitizeFirestoreDoc(v);
+ }
+ return clean;
+ }
+
+ function loadPendingOpsMap() {
  try {
- const colName = rec.isPrivate ? "private_ops" : "family_ops";
- if (rec.isPrivate && isRoleFamily()) return;
- await fbDb.collection(colName).doc(rec.key).set({
- ...rec,
+ const raw = localStorage.getItem(STORE_PENDING_OPS);
+ const parsed = raw ? JSON.parse(raw) : {};
+ return (parsed && typeof parsed === "object") ? parsed : {};
+ } catch (e) { return {}; }
+ }
+
+ function savePendingOpsMap(map) {
+ try { localStorage.setItem(STORE_PENDING_OPS, JSON.stringify(map || {})); } catch (e) {}
+ }
+
+ function queuePendingOp(rec) {
+ if (!rec || !rec.key) return;
+ const m = loadPendingOpsMap();
+ m[rec.key] = sanitizeFirestoreDoc(rec);
+ savePendingOpsMap(m);
+ }
+
+ function clearPendingOp(key) {
+ if (!key) return;
+ const m = loadPendingOpsMap();
+ if (m[key]) { delete m[key]; savePendingOpsMap(m); }
+ }
+
+ function mergePendingOpsIntoRecords() {
+ const pend = loadPendingOpsMap();
+ const keys = Object.keys(pend);
+ if (!keys.length) return false;
+ const map = new Map(drebRecords.map(r => [r.key, r]));
+ let added = false;
+ for (const k of keys) {
+ const r = pend[k];
+ if (r && r.key) { map.set(r.key, r); added = true; }
+ }
+ if (added) {
+ drebRecords = Array.from(map.values()).sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ }
+ return added;
+ }
+
+ async function flushPendingOps() {
+ if (!fbDb || !cloudUser) return;
+ const pend = loadPendingOpsMap();
+ for (const k of Object.keys(pend)) {
+ await cloudSaveSingleOp(pend[k]);
+ }
+ }
+
+ async function cloudSaveSingleOp(rec) {
+ if (!rec || !rec.key) return;
+ const cleanRec = sanitizeFirestoreDoc(rec);
+ queuePendingOp(cleanRec);
+ if (!fbDb || !cloudUser) return;
+ try {
+ const colName = cleanRec.isPrivate ? "private_ops" : "family_ops";
+ if (cleanRec.isPrivate && isRoleFamily()) return;
+ await fbDb.collection(colName).doc(cleanRec.key).set(sanitizeFirestoreDoc({
+ ...cleanRec,
  updatedAt: Date.now(),
  updatedBy: cloudUser.uid
- });
- } catch (e) {}
+ }));
+ clearPendingOp(cleanRec.key);
+ } catch (e) {
+ toast("Сохранено локально (ошибка облака: " + (e && e.message ? e.message : "нет сети") + ")");
+ }
  }
 
  async function cloudDeleteSingleOp(rec) {
@@ -10872,6 +11465,7 @@
  const recs = await decompressChunksToRecords(parts, !!meta.compressed);
  if (Array.isArray(recs)) {
  drebRecords = recs.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ mergePendingOpsIntoRecords();
  await idbSaveRecords(drebRecords);
  }
  }
@@ -10923,6 +11517,11 @@
  const privSnap = await fbDb.collection("private_ops").get().catch(() => null);
  if (privSnap) privSnap.forEach(doc => { const d = doc.data(); if (d && d.key) mergeMap.set(d.key, d); });
  }
+ const pend = loadPendingOpsMap();
+ for (const pk of Object.keys(pend)) {
+ const prItem = pend[pk];
+ if (prItem && prItem.key && !mergeMap.has(prItem.key)) mergeMap.set(prItem.key, prItem);
+ }
  drebRecords = Array.from(mergeMap.values()).sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
  await idbSaveRecords(drebRecords);
  }
@@ -10931,6 +11530,7 @@
  if (!fbDb || !cloudUser) return;
  if (unsubDevices) { unsubDevices(); unsubDevices = null; }
  if (unsubQuarantine) { unsubQuarantine(); unsubQuarantine = null; }
+ if (unsubFamilyFeed) { unsubFamilyFeed(); unsubFamilyFeed = null; }
  if (unsubFamilyOps) { unsubFamilyOps(); unsubFamilyOps = null; }
  if (unsubPrivateOps) { unsubPrivateOps(); unsubPrivateOps = null; }
 
@@ -10944,13 +11544,28 @@
  }, () => {});
  }
 
- // Карантин пушей АЮ (только для Админа)
+ // Карантин пушей АЮ и лента уведомлений/SMS семьи (только для Админа)
  if (!isRoleFamily()) {
  unsubQuarantine = fbDb.collection("private_raw_pushes").onSnapshot(snap => {
  const list = [];
  snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
  uiState.quarantinePushes = list.sort((a, b) => (b.dt || "").localeCompare(a.dt || ""));
  if (pinState.isUnlocked && uiState.activeTab === "import" && uiState.drebSubTab === "quarantine") renderTabImport(st());
+ }, () => {});
+
+ unsubFamilyFeed = fbDb.collection("family_raw_feed").onSnapshot(snap => {
+ const list = [];
+ snap.forEach(doc => {
+ const d = doc.data() || {};
+ const ownL = String(d.member || d.owner || "").trim().toLowerCase();
+ if (ownL === "анатолий" || ownL === "аю") return;
+ list.push({ id: doc.id, ...d });
+ });
+ uiState.familyFeed = list.sort((a, b) => (b.ts || 0) - (a.ts || 0) || String(b.dt || "").localeCompare(String(a.dt || "")));
+ if (pinState.isUnlocked) {
+ renderStickyHeader(st());
+ if (uiState.activeTab === "family") renderTabFamily(st());
+ }
  }, () => {});
  }
 
@@ -11056,12 +11671,88 @@
  const t = e.target;
  const s = st();
 
- // Нижняя панель навигации
+ // Нижняя панель навигации (с историей для системной кнопки «Назад» Android)
  const navBtn = t.closest("[data-nav]");
  if (navBtn) {
- uiState.activeTab = navBtn.dataset.nav;
+ const nextTab = navBtn.dataset.nav;
+ if (uiState.activeTab === "entry") syncEntryFormFromDom();
+ if (nextTab !== uiState.activeTab) {
+ uiState.tabHistory.push(uiState.activeTab);
+ if (uiState.tabHistory.length > 20) uiState.tabHistory.shift();
+ }
+ uiState.activeTab = nextTab;
  if (uiState.activeTab === "more") uiState.moreSubView = "menu";
  renderAll();
+ return;
+ }
+
+ // Компактный Баланс: переключатель Список/Карточки, сворачивание групп, раскрытие строки
+ if (t.id === "btnToggleBalView") {
+ uiState.balanceViewMode = uiState.balanceViewMode === "cards" ? "list" : "cards";
+ renderTabAccounts(s);
+ return;
+ }
+ const balGrpBtn = t.closest("[data-toggle-bal-grp]");
+ if (balGrpBtn) {
+ const gk = balGrpBtn.dataset.toggleBalGrp;
+ uiState.collapsedBalGroups[gk] = !uiState.collapsedBalGroups[gk];
+ renderTabAccounts(s);
+ return;
+ }
+ const balRowBtn = t.closest("[data-toggle-bal-row]");
+ if (balRowBtn) {
+ const aid = balRowBtn.dataset.toggleBalRow;
+ if (uiState.expandedBalanceRows.has(aid)) uiState.expandedBalanceRows.delete(aid);
+ else uiState.expandedBalanceRows.add(aid);
+ renderTabAccounts(s);
+ return;
+ }
+
+ // Вкладка «Семья»: аккордеоны, удаление сообщения, очистка, обновление
+ const famMemBtn = t.closest("[data-toggle-fam-mem]");
+ if (famMemBtn) {
+ const mn = famMemBtn.dataset.toggleFamMem;
+ uiState.openFamilyMembers[mn] = !uiState.openFamilyMembers[mn];
+ renderTabFamily(s);
+ return;
+ }
+ const delFamMsg = t.closest("[data-del-fam-msg]");
+ if (delFamMsg && !isRoleFamily()) {
+ const mid = delFamMsg.dataset.delFamMsg;
+ uiState.familyFeed = (uiState.familyFeed || []).filter(x => x.id !== mid);
+ renderTabFamily(s);
+ renderStickyHeader(s);
+ if (fbDb) fbDb.collection("family_raw_feed").doc(mid).delete().catch(() => {});
+ toast("Сообщение удалено");
+ return;
+ }
+ const clrFamMem = t.closest("[data-clear-fam-mem]");
+ if (clrFamMem && !isRoleFamily()) {
+ const mn = clrFamMem.dataset.clearFamMem;
+ const toDel = (uiState.familyFeed || []).filter(x => String(x.member || x.owner || "").trim().toLowerCase() === mn.toLowerCase());
+ uiState.familyFeed = (uiState.familyFeed || []).filter(x => String(x.member || x.owner || "").trim().toLowerCase() !== mn.toLowerCase());
+ renderTabFamily(s);
+ renderStickyHeader(s);
+ if (fbDb) {
+ for (const item of toDel) fbDb.collection("family_raw_feed").doc(item.id).delete().catch(() => {});
+ }
+ toast(`Очищено сообщений (${mn}): ${toDel.length}`);
+ return;
+ }
+ if (t.id === "btnFamFeedRefresh" && fbDb && !isRoleFamily()) {
+ fbDb.collection("family_raw_feed").get().then(snap => {
+ const list = [];
+ snap.forEach(doc => {
+ const d = doc.data() || {};
+ const ownL = String(d.member || d.owner || "").trim().toLowerCase();
+ if (ownL === "анатолий" || ownL === "аю") return;
+ list.push({ id: doc.id, ...d });
+ });
+ uiState.familyFeed = list.sort((a, b) => (b.ts || 0) - (a.ts || 0) || String(b.dt || "").localeCompare(String(a.dt || "")));
+ renderTabFamily(s);
+ renderStickyHeader(s);
+ toast(`Обновлено: ${list.length} сообщ.`);
+ }).catch(() => toast("Не удалось обновить ленту семьи"));
  return;
  }
 
@@ -11107,18 +11798,20 @@
  return;
  }
 
- // Вкладка «Ввод»
- if (t.dataset.efKind) { uiState.entryForm.kind = t.dataset.efKind; renderTabEntry(s); return; }
- if (t.id === "btnEfPickAcc") { openDrebPicker("account"); return; }
- if (t.id === "btnEfPickToAcc") { openDrebPicker("toAccount"); return; }
- if (t.id === "btnEfPickCat") { openDrebPicker("category"); return; }
+ // Вкладка «Ввод» (всегда сохраняем введённую сумму и комментарий перед любым пикером/перерисовкой!)
+ if (t.dataset.efKind) { syncEntryFormFromDom(); uiState.entryForm.kind = t.dataset.efKind; renderTabEntry(s); return; }
+ if (t.id === "btnEfPickAcc") { syncEntryFormFromDom(); openDrebPicker("account"); return; }
+ if (t.id === "btnEfPickToAcc") { syncEntryFormFromDom(); openDrebPicker("toAccount"); return; }
+ if (t.id === "btnEfPickCat") { syncEntryFormFromDom(); openDrebPicker("category"); return; }
  if (t.id === "btnEfQr") {
+ syncEntryFormFromDom();
  uiState.editingRec = uiState.entryForm;
  document.getElementById("qrScannerModal").classList.add("open");
  return;
  }
  const pickRow = t.closest("[data-pick-val]");
  if (pickRow) {
+ syncEntryFormFromDom();
  const pm = pickRow.dataset.pickMode;
  const pv = pickRow.dataset.pickVal;
  if (pm === "account") uiState.entryForm.account = pv;
@@ -11129,18 +11822,20 @@
  return;
  }
  if (t.dataset.efHint) {
- const inp = document.getElementById("efComment");
- const cur = inp ? inp.value : uiState.entryForm.comment;
+ syncEntryFormFromDom();
+ const cur = uiState.entryForm.comment || "";
  uiState.entryForm.comment = cur ? (cur + " " + t.dataset.efHint) : t.dataset.efHint;
  renderTabEntry(s);
  return;
  }
  if (t.dataset.efRmTag) {
+ syncEntryFormFromDom();
  uiState.entryForm.tags = (uiState.entryForm.tags || []).filter(x => x !== t.dataset.efRmTag);
  renderTabEntry(s);
  return;
  }
  if (t.id === "btnEfPrevDay" || t.id === "btnEfNextDay") {
+ syncEntryFormFromDom();
  const d = parseIso(uiState.entryForm.date) || new Date();
  d.setDate(d.getDate() + (t.id === "btnEfNextDay" ? 1 : -1));
  uiState.entryForm.date = toIso(d);
@@ -11148,11 +11843,13 @@
  return;
  }
  if (t.id === "btnEfToggleSplit") {
+ syncEntryFormFromDom();
  uiState.entryForm.splitMode = !uiState.entryForm.splitMode;
  renderTabEntry(s);
  return;
  }
  if (t.id === "btnEfSplitIpot") {
+ syncEntryFormFromDom();
  uiState.entryForm.kind = "expense";
  uiState.entryForm.category = "Проценты ипотека_23";
  uiState.entryForm.splitKind2 = "transfer";
@@ -11209,7 +11906,7 @@
  acc.startBalance = Math.round(pb.balance);
  acc.startDate = pb.date || todayIso();
  acc.pushKey = pb.key;
- acc.manualReconciled = true;
+ acc.manualReconciled = true; acc.reconciledAt = Date.now();
  commit();
  toast(`«${acc.name}» сверена по пушу: ${fmtRubExact(pb.balance)}`);
  }
@@ -11224,7 +11921,7 @@
  acc.startBalance = Math.round(pb.balance);
  acc.startDate = pb.date || todayIso();
  acc.pushKey = pb.key;
- acc.manualReconciled = true;
+ acc.manualReconciled = true; acc.reconciledAt = Date.now();
  commit();
  toast(`Остаток «${acc.name}» обновлён по пушу: ${fmtRubExact(pb.balance)}`);
  } else {
@@ -11537,9 +12234,16 @@
 
  // Record editor dynamic changes
  if (t.id === "efTagSel" && t.value) {
+ syncEntryFormFromDom();
  if (!uiState.entryForm.tags.includes(t.value)) uiState.entryForm.tags.push(t.value);
  renderTabEntry(s); return;
  }
+ if (t.id === "efCurrency") { uiState.entryForm.curCode = t.value; return; }
+ if (t.id === "efMember") { uiState.entryForm.member = t.value; return; }
+ if (t.id === "efPrivate") { uiState.entryForm.isPrivate = t.checked; return; }
+ if (t.id === "efSplitKind2") { syncEntryFormFromDom(); renderTabEntry(s); return; }
+ if (t.id === "efSplitToAcc2") { uiState.entryForm.splitToAcc2 = t.value; return; }
+ if (t.id === "efSplitCat2") { uiState.entryForm.splitCat2 = t.value; return; }
  if (t.id === "edAddTagSel" && t.value && uiState.editingRec) {
  syncRecEditorFromDom();
  if (!uiState.editingRec.tags.includes(t.value)) uiState.editingRec.tags.push(t.value);
@@ -11583,6 +12287,66 @@
  if (t.id === "chkInsertRawCom") { pr.insertRawComment = t.checked; commit(); return; }
  if (t.id === "inpBankPackages") { pr.bankPackages = t.value.split(",").map(x => x.trim()).filter(Boolean); commit(); return; }
  });
+
+ // Фиксация суммы и комментария на лету без перерисовки DOM (не сбивает фокус и порядок ввода)
+ document.addEventListener("input", e => {
+ const t = e.target;
+ if (!t || !t.id) return;
+ if (t.id === "efAmount") { uiState.entryForm.amount = t.value; return; }
+ if (t.id === "efComment") { uiState.entryForm.comment = t.value; return; }
+ if (t.id === "efSplitAmt2") { uiState.entryForm.splitAmt2 = t.value; return; }
+ if (t.id === "inpFamFeedSearch") {
+ uiState.familyFeedSearch = t.value;
+ const pos = t.selectionStart;
+ renderTabFamily(st());
+ const el = document.getElementById("inpFamFeedSearch");
+ if (el) { el.focus(); if (pos !== null) try { el.setSelectionRange(pos, pos); } catch (err) {} }
+ }
+ });
+
+ // Системная кнопка «Назад» (треугольник внизу Android): закрывает окна/подэкраны/вкладки вместо мгновенного выхода
+ try {
+ history.replaceState({ appRoot: true }, "");
+ history.pushState({ appGuard: true }, "");
+ window.addEventListener("popstate", () => {
+ const openModals = Array.from(document.querySelectorAll(".modal-bg.open"));
+ if (openModals.length > 0) {
+ const topM = openModals[openModals.length - 1];
+ if (topM.id === "qrScannerModal") stopQrScanner();
+ topM.classList.remove("open");
+ history.pushState({ appGuard: true }, "");
+ return;
+ }
+ if (uiState.activeTab === "more" && uiState.moreSubView !== "menu") {
+ uiState.moreSubView = "menu";
+ renderTabMore(st());
+ history.pushState({ appGuard: true }, "");
+ return;
+ }
+ if (uiState.tabHistory && uiState.tabHistory.length > 0) {
+ if (uiState.activeTab === "entry") syncEntryFormFromDom();
+ uiState.activeTab = uiState.tabHistory.pop();
+ renderAll();
+ history.pushState({ appGuard: true }, "");
+ return;
+ }
+ if (uiState.activeTab !== "import") {
+ if (uiState.activeTab === "entry") syncEntryFormFromDom();
+ uiState.activeTab = "import";
+ renderAll();
+ history.pushState({ appGuard: true }, "");
+ return;
+ }
+ const now = Date.now();
+ if (now - (uiState.lastBackExitAt || 0) > 2200) {
+ uiState.lastBackExitAt = now;
+ toast("Нажмите «Назад» ещё раз для выхода");
+ history.pushState({ appGuard: true }, "");
+ } else {
+ history.back();
+ }
+ });
+ } catch (e) {}
  }
 
  /* ===== Регистрация Service Worker (PWA) с мягким обновлением оболочки ===== */
@@ -11619,14 +12383,20 @@
  uiState.idbReady = true;
  const prevVer = (workState.dreb && workState.dreb.appliedCleanupVer) || 0;
  maybeUpgradeDrebV2(workState, true);
+ if (mergePendingOpsIntoRecords()) await idbSaveRecords(drebRecords);
  if (prevVer < 4 && cloudStateReady && !draftState) scheduleCloudStatePush();
  if (pinState.isUnlocked) renderAll();
  } else if (legacyRecs.length) {
  drebRecords = legacyRecs.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ mergePendingOpsIntoRecords();
  await idbSaveRecords(drebRecords);
  saveStore();
  if (pinState.isUnlocked) renderAll();
  } else {
+ if (mergePendingOpsIntoRecords()) {
+ await idbSaveRecords(drebRecords);
+ if (pinState.isUnlocked) renderAll();
+ }
  uiState.idbReady = !uiState.idbError;
  }
  }
