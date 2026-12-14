@@ -1,54 +1,60 @@
-const CACHE_NAME = "lb-pwa-v13";
+const CACHE_NAME = "lb-pwa-v14";
 const CDN_CACHE_NAME = "lb-firebase-cdn-v1";
-const CORE_ASSETS = [
- "./",
- "./index.html",
+const HTML_KEY = new URL("./index.html", self.location.href).href;
+const EXTRA_ASSETS = [
  "./manifest.json",
  "./icon.svg",
- "./icon-192.png"
+ "./icon-192.png",
+ "./icon-512.png"
 ];
 
-function fetchWithTimeout(req, ms) {
- return new Promise((resolve, reject) => {
- const timer = setTimeout(() => reject(new Error("timeout")), ms);
- fetch(req).then(res => {
- clearTimeout(timer);
- resolve(res);
- }, err => {
- clearTimeout(timer);
- reject(err);
- });
- });
-}
-
 self.addEventListener("install", event => {
- // Мгновенная активация без ожидания внешних CDN (никакого gstatic.com в install!)
- self.skipWaiting();
  event.waitUntil(
- caches.open(CACHE_NAME).then(cache =>
- Promise.all(
- CORE_ASSETS.map(url =>
- fetchWithTimeout(new Request(url, { cache: "no-cache" }), 3500)
- .then(resp => {
- if (resp && resp.ok) return cache.put(url, resp);
- })
+ caches.open(CACHE_NAME).then(async cache => {
+ // 1. Главный файл index.html качаем ОДИН раз без короткого таймаута.
+ // Если сеть недоступна — установка прервётся, а старый рабочий кэш останется цел!
+ const resp = await fetch(new Request(HTML_KEY, { cache: "reload" }));
+ if (!resp || !resp.ok) throw new Error("Failed to cache index.html");
+ await cache.put(HTML_KEY, resp);
+
+ // 2. Мелкие иконки и манифест докэшируем параллельно (ошибка иконки не срывает установку)
+ await Promise.all(
+ EXTRA_ASSETS.map(url =>
+ fetch(new Request(url, { cache: "no-cache" }))
+ .then(r => (r && r.ok ? cache.put(new URL(url, self.location.href).href, r) : null))
  .catch(() => {})
  )
- )
- )
+ );
+ }).then(() => self.skipWaiting())
  );
 });
 
 self.addEventListener("activate", event => {
  event.waitUntil(
- caches.keys()
- .then(keys => Promise.all(
+ caches.open(CACHE_NAME).then(async cache => {
+ const hasHtml = await cache.match(HTML_KEY);
+ if (hasHtml) {
+ const keys = await caches.keys();
+ await Promise.all(
  keys
  .filter(k => k !== CACHE_NAME && k !== CDN_CACHE_NAME)
  .map(k => caches.delete(k))
- ))
- .then(() => self.clients.claim())
  );
+ }
+ }).then(() => self.clients.claim())
+ );
+});
+
+self.addEventListener("message", event => {
+ if (event.data && event.data.type === "REFRESH_HTML") {
+ event.waitUntil(
+ caches.open(CACHE_NAME).then(cache =>
+ fetch(new Request(HTML_KEY, { cache: "no-cache" }))
+ .then(resp => (resp && resp.ok ? cache.put(HTML_KEY, resp) : null))
+ .catch(() => {})
+ )
+ );
+ }
 });
 
 self.addEventListener("fetch", event => {
@@ -76,7 +82,7 @@ self.addEventListener("fetch", event => {
  if (cached) return cached;
  return fetch(req).then(resp => {
  if (resp && (resp.ok || resp.type === "opaque")) {
- cache.put(req, resp.clone());
+ event.waitUntil(cache.put(req, resp.clone()));
  }
  return resp;
  });
@@ -88,30 +94,22 @@ self.addEventListener("fetch", event => {
 
  if (url.origin !== self.location.origin) return;
 
- // 2. HTML (./ и ./index.html): МГНОВЕННАЯ выдача из кэша (< 10 мс) + тихое фоновое обновление
+ // 2. HTML (./ и ./index.html): ЧИСТЫЙ CACHE-FIRST — 0 сетевых запросов при запуске!
  const isHtml = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
  if (isHtml) {
  event.respondWith(
  caches.open(CACHE_NAME).then(cache =>
- cache.match("./index.html")
- .then(c => c || cache.match("./"))
- .then(c => c || caches.match("./index.html"))
- .then(cached => {
- const bgUpdate = fetchWithTimeout(new Request("./index.html", { cache: "no-cache" }), 8000)
- .then(resp => {
+ cache.match(HTML_KEY).then(cached => {
+ if (cached) return cached;
+ return caches.match(HTML_KEY).then(anyCached => {
+ if (anyCached) return anyCached;
+ return fetch(new Request(HTML_KEY, { cache: "no-cache" })).then(resp => {
  if (resp && resp.ok) {
- cache.put("./index.html", resp.clone());
- cache.put("./", resp.clone());
+ event.waitUntil(cache.put(HTML_KEY, resp.clone()));
  }
  return resp;
- })
- .catch(() => null);
-
- if (cached) {
- event.waitUntil(bgUpdate);
- return cached;
- }
- return bgUpdate.then(resp => resp || new Response("Офлайн — обновите страницу при появлении сети", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }));
+ });
+ });
  })
  )
  );
@@ -121,10 +119,15 @@ self.addEventListener("fetch", event => {
  // 3. Остальные статические файлы (манифест, иконки) — строго Cache-First
  event.respondWith(
  caches.open(CACHE_NAME).then(cache =>
- cache.match(req).then(cached => cached || fetch(req).then(resp => {
- if (resp && resp.ok) cache.put(req, resp.clone());
+ cache.match(url.href).then(cached => {
+ if (cached) return cached;
+ return fetch(req).then(resp => {
+ if (resp && resp.ok) {
+ event.waitUntil(cache.put(url.href, resp.clone()));
+ }
  return resp;
- }))
+ });
+ })
  )
  );
 });

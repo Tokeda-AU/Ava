@@ -14,7 +14,7 @@
  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
  <link rel="apple-touch-icon" href="./icon-192.png">
  <!-- Firebase SDK загружается асинхронно без блокировки старта -->
- <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=k-hQlbG757BF5sb2C8A3XK1-MiSLzHxIExYZ8O2ugsR9-mHNy4543UisxbfHMKlMb6EFMwfl3buDqcB6M5GVYGSkVvyHv-8JEXn8QOEjUe1KIkm38q_dIg47n4KGGjlx6lc5v8atKkOrIdndBduynvNFofwHEovH0qrZfOf2sJ1HLn1S24mWIP71ieH6qDKmuGDyRt0l-nTbSm61-sO1DhyV9KRPgl_R2PLlQl4-vRNa8TpC7wtpk4K1l7FnOg92rTmoM2o_YRB11gYYWLQfnKrSru2ME85jRG2rzSCdvn86zcn9sa7gxY0NO9wdaXFC" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMlpXSmxZV1ZpTkdFd09UazFPVGt5TURBd05qWXlPV05qWmpka1ltWTVZVEF4TnpVelltWTJaamd3TlRaa01UQVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
+ <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=U8UasJT3SjKXqesuFvM1X8Pq--PoiZiyWdySd9D6wCtXpxC6wFGFS93YnPFTZfsiVygfaANG0mGGk0fcxifnYeL9o8UQxtewk7hns8wll_9PFBjn-Ku80Tpm1SvB6sv0qcFtNLnb-ORuduX6lN-SyaYx-UoxVJmtniD5thREQ0ZKqES2AZ-edanXN7xZLGHrbaLFrLinXzDFC98YQuGUCObg894Peit1aIjKBscpVM-d679o1-hd192WgBoC2hn-NOT6fb53RQPbrxXHtcr5b6CGi7XKsf29qP4MZ3VSQdoNI-0Fkp4UeZdi_xzZRQIt" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCa056WTFNekV3WldReE5qVmlNR0ZqTURBd05qWXlPV1F4TVRVMk5HWmhOakEzWm1RNU1EUmhNelF4T0RZNU5UWVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
  /* ===== Дизайн-токены (Светлая и тёмная финтех-темы) ===== */
  :root {
  --bg: #f1f5f9;
@@ -2173,7 +2173,7 @@
  <button type="button" class="link-btn" id="btnPinCancelSetup" style="display:none">Отмена</button>
  </div>
  </div>
- <div class="hint" style="margin-top:10px;font-size:0.65rem;opacity:0.55">v13</div>
+ <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v14</div>
  </div>
  </div>
 
@@ -12382,7 +12382,14 @@
  navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
  .then(reg => { if (reg && typeof reg.update === "function") reg.update().catch(() => {}); })
  .catch(() => {});
- }, 5000);
+ }, 1000);
+ setTimeout(() => {
+ try {
+ if (navigator.serviceWorker.controller) {
+ navigator.serviceWorker.controller.postMessage({ type: "REFRESH_HTML" });
+ }
+ } catch (e) {}
+ }, 15000);
  });
  }
 
@@ -12481,6 +12488,18 @@
  }
  }, 2500);
  }
+
+ // Замер реального времени старта (чтобы видеть: кэш или сеть, сколько мс занял старт)
+ try {
+ const diagEl = document.getElementById("bootDiagLabel");
+ if (diagEl) {
+ const nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || null;
+ const respSec = nav && nav.responseEnd ? (nav.responseEnd / 1000).toFixed(2) : "?";
+ const jsSec = (performance.now() / 1000).toFixed(2);
+ const swTag = (navigator.serviceWorker && navigator.serviceWorker.controller) ? "SW" : "нет-SW";
+ diagEl.textContent = `v14 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
+ }
+ } catch (e) {}
 
  // 3. Биометрию поднимаем сразу, не дожидаясь ни IndexedDB, ни Firebase
  checkBiometricSupport().then(ok => {
