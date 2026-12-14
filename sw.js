@@ -1,4 +1,4 @@
-const CACHE_NAME = "lb-pwa-v14";
+const CACHE_NAME = "lb-pwa-v15";
 const CDN_CACHE_NAME = "lb-firebase-cdn-v1";
 const HTML_KEY = new URL("./index.html", self.location.href).href;
 const EXTRA_ASSETS = [
@@ -61,6 +61,18 @@ self.addEventListener("fetch", event => {
  const req = event.request;
  if (req.method !== "GET") return;
  const url = new URL(req.url);
+
+ // 0. Страховка: мгновенно глушим инжекты Касперского за 0 мс (чтобы телефон никогда не висел 30с!)
+ if (url.hostname.includes("kaspersky-labs.com")) {
+ const isCss = url.pathname.endsWith(".css");
+ event.respondWith(
+ new Response("", {
+ status: 200,
+ headers: { "Content-Type": isCss ? "text/css; charset=utf-8" : "application/javascript; charset=utf-8" }
+ })
+ );
+ return;
+ }
 
  // Никогда не перехватываем живые API Firebase / Auth / Мосбиржу / календарь
  if (
