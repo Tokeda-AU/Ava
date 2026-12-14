@@ -1403,7 +1403,252 @@
  .perm-grid { grid-template-columns: 1fr; }
  .month-sum-row { grid-template-columns: 1fr 1fr; }
  }
+
+ /* ===== v6: Дизайн «Дребеденег» (нижняя панель 6/4 вкладок, кремовые/тёмные списки, тёмная тема) ===== */
+ body { padding: 0 0 78px !important; }
+ .sticky-header {
+ background: #3f3d38;
+ color: #f5f5f4;
+ border-bottom: 1px solid #292524;
+ padding: 7px 12px 8px;
+ }
+ [data-theme="dark"] .sticky-header {
+ background: #161922;
+ border-bottom: 1px solid #262c3a;
+ }
+ .sticky-header .brand-title { color: #f59e0b; font-size: 1.02rem; }
+ .sticky-header .btn-sm {
+ background: rgba(255,255,255,0.1);
+ border-color: rgba(255,255,255,0.18);
+ color: #f1f5f9;
+ }
+ .sticky-header .btn-sm:hover { border-color: #f59e0b; color: #fbbf24; }
+ .sticky-header .btn-amber { background: #d97706; border-color: #d97706; color: #fff; }
+ .sticky-header .btn-blue { background: #2563eb; border-color: #2563eb; color: #fff; }
+ .main-tabs { display: none !important; }
+
+ /* Нижняя закреплённая панель навигации (как в Дребеденьгах) */
+ .bottom-nav {
+ position: fixed;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ z-index: 600;
+ background: #33312d;
+ border-top: 1px solid #1c1917;
+ display: grid;
+ grid-template-columns: repeat(6, 1fr);
+ padding: 4px 2px calc(4px + env(safe-area-inset-bottom, 0px));
+ box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+ }
+ [data-theme="dark"] .bottom-nav {
+ background: #11151f;
+ border-top: 1px solid #232a3b;
+ }
+ body.app-locked .bottom-nav { display: none !important; }
+ .bnav-btn {
+ border: none;
+ background: transparent;
+ color: #d6d3d1;
+ font-family: var(--font);
+ font-size: 0.68rem;
+ font-weight: 700;
+ padding: 4px 2px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 2px;
+ cursor: pointer;
+ transition: color 0.14s ease, transform 0.1s ease;
+ }
+ .bnav-btn:active { transform: scale(0.95); }
+ .bnav-btn .bnav-ico { font-size: 1.15rem; line-height: 1.1; }
+ .bnav-btn.active { color: #f59e0b; }
+ [data-theme="dark"] .bnav-btn.active { color: #fbbf24; }
+
+ /* Экран Ввода операций (1-в-1 как на скрине 15319.jpg) */
+ .entry-type-bar {
+ display: flex;
+ overflow-x: auto;
+ gap: 4px;
+ background: #3f3d38;
+ border-radius: 12px 12px 0 0;
+ padding: 6px 8px 0;
+ }
+ [data-theme="dark"] .entry-type-bar { background: #181d29; }
+ .entry-type-tab {
+ flex: 1 0 auto;
+ border: none;
+ background: transparent;
+ color: #d6d3d1;
+ font-family: var(--font);
+ font-size: 0.78rem;
+ font-weight: 700;
+ padding: 7px 8px 8px;
+ border-bottom: 3px solid transparent;
+ cursor: pointer;
+ white-space: nowrap;
+ }
+ .entry-type-tab.active { color: #f59e0b; border-bottom-color: #f59e0b; }
+ .entry-gold-box {
+ background: linear-gradient(135deg, #f5b82e 0%, #eab308 100%);
+ padding: 12px 14px;
+ display: grid;
+ grid-template-columns: 1fr 88px;
+ gap: 10px;
+ align-items: center;
+ }
+ [data-theme="dark"] .entry-gold-box {
+ background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+ }
+ .entry-gold-inp {
+ width: 100%;
+ border: none;
+ border-bottom: 2px solid rgba(255,255,255,0.75);
+ background: transparent;
+ color: #ffffff;
+ font-family: var(--font);
+ font-size: 1.55rem;
+ font-weight: 800;
+ padding: 2px 4px;
+ outline: none;
+ font-variant-numeric: tabular-nums;
+ }
+ .entry-gold-inp::placeholder { color: rgba(255,255,255,0.82); }
+ .entry-gold-cur {
+ border: none;
+ border-bottom: 2px solid rgba(255,255,255,0.75);
+ background: transparent;
+ color: #ffffff;
+ font-family: var(--font);
+ font-size: 1rem;
+ font-weight: 800;
+ padding: 6px 4px;
+ outline: none;
+ }
+ .entry-gold-cur option { color: #0f172a; background: #fff; }
+ .entry-row {
+ display: grid;
+ grid-template-columns: 1fr auto;
+ gap: 8px;
+ align-items: center;
+ padding: 10px 12px;
+ border-bottom: 1px solid var(--border);
+ background: var(--surface);
+ }
+ .entry-picker-btn {
+ width: 100%;
+ text-align: left;
+ border: none;
+ border-bottom: 1px solid var(--border-strong);
+ background: transparent;
+ color: var(--text);
+ font-family: var(--font);
+ font-size: 0.9rem;
+ font-weight: 700;
+ padding: 5px 4px;
+ cursor: pointer;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+ .entry-picker-btn::after { content: "◢"; font-size: 0.62rem; color: var(--text-light); }
+
+ /* Кремовый (и тёмный) выпадающий справочник как на скринах 15310 и 15311 */
+ .dreb-picker-card {
+ background: #fefce8;
+ color: #1c1917;
+ border: 1px solid #fde047;
+ border-radius: 14px;
+ width: 100%;
+ max-width: 460px;
+ max-height: 84vh;
+ overflow-y: auto;
+ box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+ }
+ [data-theme="dark"] .dreb-picker-card {
+ background: #181d29;
+ color: #f1f5f9;
+ border-color: #334155;
+ }
+ .dreb-picker-head {
+ position: sticky;
+ top: 0;
+ z-index: 5;
+ background: #3f3d38;
+ color: #f59e0b;
+ padding: 12px 14px;
+ font-size: 0.92rem;
+ font-weight: 800;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+ [data-theme="dark"] .dreb-picker-head { background: #0f131c; color: #fbbf24; }
+ .dreb-pick-row {
+ padding: 11px 14px;
+ border-bottom: 1px solid rgba(120, 113, 108, 0.2);
+ font-size: 0.88rem;
+ font-weight: 700;
+ cursor: pointer;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ }
+ .dreb-pick-row:hover { background: rgba(245, 158, 11, 0.16); }
+ .dreb-pick-row.is-sub { padding-left: 30px; font-weight: 600; font-size: 0.85rem; }
+ .dreb-pick-sec {
+ padding: 7px 14px;
+ font-size: 0.74rem;
+ font-weight: 800;
+ color: #78716c;
+ background: rgba(120, 113, 108, 0.1);
+ }
+
+ /* Меню раздела «Ещё» (как на скрине 15318.jpg) */
+ .more-menu-list {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ overflow: hidden;
+ box-shadow: var(--shadow);
+ margin-bottom: 12px;
+ }
+ .more-menu-item {
+ width: 100%;
+ text-align: left;
+ border: none;
+ border-bottom: 1px solid var(--border);
+ background: var(--surface);
+ color: var(--text);
+ font-family: var(--font);
+ font-size: 0.92rem;
+ font-weight: 700;
+ padding: 14px 16px;
+ cursor: pointer;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 8px;
+ }
+ .more-menu-item:last-child { border-bottom: none; }
+ .more-menu-item:hover { background: var(--surface-hover); }
+ .more-sub-head {
+ background: #3f3d38;
+ color: #f59e0b;
+ padding: 10px 14px;
+ border-radius: 12px;
+ margin-bottom: 10px;
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ font-weight: 800;
+ font-size: 0.95rem;
+ }
+ [data-theme="dark"] .more-sub-head { background: #181d29; color: #fbbf24; }
  </style>
+
 
 </head>
 <body class="app-locked">
@@ -1418,16 +1663,13 @@
  <div class="brand-title">Личная бухгалтерия</div>
  </div>
  <div class="top-actions">
- <button type="button" class="btn btn-primary btn-sm" id="btnQuickNewRecord" title="Добавить расход, доход, перевод или отсканировать QR чек">➕ Запись</button>
  <button type="button" class="sync-pill" id="syncStatusPill" title="Облачная синхронизация и доступ">☁️ Облако</button>
- <button type="button" class="btn btn-sm" id="btnPrivMask" title="Скрыть все суммы (•••• ₽)">👁 Скрыть</button>
+ <button type="button" class="btn btn-sm" id="btnPrivMask" title="Скрыть все суммы (•••• ₽)">👁</button>
  <button type="button" class="btn btn-sm" id="btnPrivFamily" title="Семейный режим: скрывает оклад, премии и личные заначки">👨‍👩‍👧 Семья</button>
- <button type="button" class="btn btn-sm" id="btnCollapseAll" title="Свернуть или развернуть все блоки на вкладке">⊟ Свернуть</button>
+ <button type="button" class="btn btn-sm" id="btnCollapseAll" title="Свернуть или развернуть все блоки на вкладке">⊟</button>
  <button type="button" class="btn btn-sm" id="btnLockNow" title="Заблокировать экран">🔒</button>
- <button type="button" class="btn btn-sm" id="btnSecurityModal">🛡️ Доступ</button>
- <button type="button" class="btn btn-sm" id="btnToggleDraft">🧪 Черновик</button>
- <button type="button" class="btn btn-sm" id="btnTopBackup">⬇ Бэкап</button>
- <button type="button" class="btn btn-sm" id="btnTheme" title="Сменить тему">🌙</button>
+ <span style="display:none"><button type="button" id="btnQuickNewRecord"></button><button type="button" id="btnSecurityModal"></button><button type="button" id="btnToggleDraft"></button><button type="button" id="btnTopBackup"></button></span>
+ <button type="button" class="btn btn-sm" id="btnTheme" title="Сменить тему (Светлая / Тёмная)">🌙</button>
  </div>
  </div>
 
@@ -1437,12 +1679,12 @@
  <!-- Компактная сводка активов на сегодняшнюю дату (сворачиваемая) -->
  <div class="assets-strip-wrap" id="stickyAssetsWrap"></div>
 
- <!-- 4 вкладки в строгом порядке (для роли family вкладка Календарь скрыта) -->
- <nav class="main-tabs" id="mainTabsNav" role="tablist">
- <button type="button" class="main-tab active" data-tab="calendar" id="tabBtnCalendar">📅 Календарь и Доходы</button>
- <button type="button" class="main-tab" data-tab="plan" id="tabBtnPlan">📊 План / Факт</button>
- <button type="button" class="main-tab" data-tab="accounts" id="tabBtnAccounts">🏦 Счета и Капитал</button>
- <button type="button" class="main-tab" data-tab="import" id="tabBtnImport">📒 Операции и Отчёты</button>
+ <!-- Скрытые совместимые переключатели -->
+ <nav class="main-tabs" id="mainTabsNav" role="tablist" style="display:none">
+ <button type="button" class="main-tab" data-tab="calendar" id="tabBtnCalendar">Календарь</button>
+ <button type="button" class="main-tab" data-tab="plan" id="tabBtnPlan">План</button>
+ <button type="button" class="main-tab" data-tab="accounts" id="tabBtnAccounts">Баланс</button>
+ <button type="button" class="main-tab active" data-tab="import" id="tabBtnImport">Отчёты</button>
  </nav>
 
  <!-- Баннер Черновика -->
@@ -1457,11 +1699,34 @@
  </header>
 
  <main class="app-main">
- <section id="tab-calendar"></section>
- <section id="tab-plan" style="display:none"></section>
+ <section id="tab-entry" style="display:none"></section>
+ <section id="tab-import"></section>
  <section id="tab-accounts" style="display:none"></section>
- <section id="tab-import" style="display:none"></section>
+ <section id="tab-plan" style="display:none"></section>
+ <section id="tab-calendar" style="display:none"></section>
+ <section id="tab-more" style="display:none"></section>
  </main>
+
+ <!-- ===== НИЖНЯЯ ЗАКРЕПЛЁННАЯ ПАНЕЛЬ НАВИГАЦИИ (КАК В ДРЕБЕДЕНЬГАХ) ===== -->
+ <nav class="bottom-nav" id="bottomNavBar">
+ <button type="button" class="bnav-btn" data-nav="more" id="bnavMore"><span class="bnav-ico">•••</span><span>Ещё</span></button>
+ <button type="button" class="bnav-btn" data-nav="entry" id="bnavEntry"><span class="bnav-ico">＋</span><span>Ввод</span></button>
+ <button type="button" class="bnav-btn" data-nav="accounts" id="bnavAccounts"><span class="bnav-ico">💳</span><span>Баланс</span></button>
+ <button type="button" class="bnav-btn active" data-nav="import" id="bnavReports"><span class="bnav-ico">📈</span><span>Отчёты</span></button>
+ <button type="button" class="bnav-btn" data-nav="plan" id="bnavPlan"><span class="bnav-ico">📊</span><span>План</span></button>
+ <button type="button" class="bnav-btn" data-nav="calendar" id="bnavCal"><span class="bnav-ico">📅</span><span>Календ.</span></button>
+ </nav>
+
+ <!-- ===== МОДАЛКА: ВЫБОР КАТЕГОРИИ / МЕСТА ХРАНЕНИЯ В СТИЛЕ ДРЕБЕДЕНЕГ ===== -->
+ <div class="modal-bg" id="drebPickerModal">
+ <div class="dreb-picker-card">
+ <div class="dreb-picker-head">
+ <span id="drebPickerTitle">Выбор</span>
+ <button type="button" class="btn btn-sm" data-close="drebPickerModal">✕</button>
+ </div>
+ <div id="drebPickerBody"></div>
+ </div>
+ </div>
 
  <!-- ===== МОДАЛКА: ПОДРОБНАЯ КАРТОЧКА ВЫПЛАТЫ ===== -->
  <div class="modal-bg" id="payDetailModal">
@@ -2259,6 +2524,60 @@
  }
  }
 
+ // 4. Безопасный дневной лимит трат до следующей выплаты (6-го или 21-го)
+ if (mk === curMk) {
+ const curDay = parseInt(tIso.slice(8, 10), 10);
+ const nextPayDay = curDay < 6 ? 6 : (curDay < 21 ? 21 : daysInMonth + 6);
+ const daysToPay = Math.max(1, nextPayDay - curDay);
+ const remReg = Math.max(0, (articles.reduce((acc, a) => acc + safeNum(a.p6) + safeNum(a.p21), 0)) - Object.values(dm.byArt).reduce((acc, o) => acc + o.sum, 0));
+ const safePerDay = Math.round(remReg / daysToPay);
+ const foodArt = articles.find(a => a.id === "a1");
+ const foodSpent = (dm.byArt["a1"] && dm.byArt["a1"].sum) || 0;
+ const foodRem = foodArt ? Math.max(0, (safeNum(foodArt.p6) + safeNum(foodArt.p21)) - foodSpent) : 0;
+ alerts.push({
+ id: "daily_lim_" + mk,
+ sev: safePerDay < 1500 ? "warn" : "ok",
+ title: `Безопасный лимит до ${nextPayDay <= daysInMonth ? nextPayDay + "-го числа" : "6-го числа"} (${daysToPay} дн.): ${fmtRub(safePerDay)}/день`,
+ desc: `Остаток регулярного бюджета: ${fmtRub(remReg)}${foodArt ? ` • На «Продукты» осталось: ${fmtRub(foodRem)} (${fmtRub(Math.round(foodRem / daysToPay))}/день)` : ""}.`
+ });
+ }
+
+ // 5. Детектор повторяющихся мелких трат (утечки в пересчёте на год)
+ const smallCounts = {};
+ const smallSums = {};
+ for (const op of monthExps) {
+ if (op.amountRub >= 100 && op.amountRub <= 1200 && op.category && op.category !== "Общественный транспорт" && op.category !== "Продукты") {
+ smallCounts[op.category] = (smallCounts[op.category] || 0) + 1;
+ smallSums[op.category] = (smallSums[op.category] || 0) + op.amountRub;
+ }
+ }
+ for (const [catN, cnt] of Object.entries(smallCounts)) {
+ if (cnt >= 5 && smallSums[catN] >= 2500) {
+ const yrProj = Math.round(smallSums[catN] * 12);
+ alerts.push({
+ id: "leak_" + mk + "_" + catN,
+ sev: "warn",
+ title: `Повторяющиеся траты «${catN}»: ${cnt} раз на ${fmtRub(smallSums[catN])}`,
+ desc: `В пересчёте на год такие регулярные чеки забирают ~${fmtRub(yrProj)}.`
+ });
+ break;
+ }
+ }
+
+ // 6. Радар капитала и налогов (свободные остатки без %, пороги НДФЛ и ЦФА)
+ const idleCardsSum = (s.accounts || [])
+ .filter(a => a.group === "cards" && a.accrual === "none")
+ .reduce((acc, a) => acc + calcAccountOnDate(a, tIso, s).balance, 0);
+ if (idleCardsSum >= 120000) {
+ const lostMonth = Math.round(idleCardsSum * 0.13 / 12);
+ alerts.push({
+ id: "idle_cards_" + mk,
+ sev: "warn",
+ title: `На картах без процентов лежит ${fmtRub(idleCardsSum)}`,
+ desc: `Перевод излишка на накопительный Сейв (13%) принесёт дополнительно ~${fmtRub(lostMonth)}/мес.`
+ });
+ }
+
  const visible = alerts.filter(x => !uiState.advisorDismissed[x.id]);
  const body = visible.length ? visible.map(al => `
  <div class="adv-item adv-${al.sev}">
@@ -2502,7 +2821,7 @@
  };
 
  const uiState = {
- activeTab: "calendar",
+ activeTab: "import",
  privacyMode: loadPrivacyMode(),
  calViewMode: "all", // 'all' | 'one'
  calSingleMonth: new Date().getMonth(),
@@ -2535,12 +2854,16 @@
  page: 1,
  pageSize: 50
  },
- drebSubTab: "reports", // 'reports' | 'monthly' | 'rules' | 'catalogs' | 'quarantine' | 'import'
+ drebSubTab: "detailed", // 'detailed' | 'categories' | 'monthly'
+ moreSubView: "menu", // 'menu' | 'sync' | 'push' | 'rules' | 'catalogs' | 'revizor' | 'settings'
+ pushSubTab: "settings",
+ entryForm: { kind: "expense", amount: "", curCode: "RUB", account: "КАРТА", toAccount: "БАНК", category: "Продукты", tags: [], comment: "", date: todayIso(), time: new Date().toTimeString().slice(0, 5), member: "Анатолий", isPrivate: false, splitMode: false, splitAmt2: "", splitKind2: "expense", splitCat2: "Проценты ипотека_23", splitToAcc2: "Втб", splitCom2: "" },
  showHiddenCats: false,
  report: {
- what: "expense", // 'expense' | 'income' | 'all'
- hideDebts: true,
- how: "categories", // 'categories' | 'detailed'
+ what: "all", // 'expense' | 'income' | 'all'
+ hideDebts: false,
+ how: "detailed", // 'categories' | 'detailed'
+ showFilters: false,
  periodPreset: "cur_month",
  dateFrom: todayIso().slice(0, 7) + "-01",
  dateTo: todayIso(),
@@ -3923,25 +4246,21 @@
  const isDraft = !!draftState;
  document.getElementById("draftBanner").classList.toggle("show", isDraft);
  document.getElementById("btnToggleDraft").classList.toggle("btn-amber", isDraft);
- // Ролевой интерфейс (Админ vs Семья)
+ // Ролевой интерфейс (Админ: 6 вкладок внизу; Ольга/Яна/София: строго 4 вкладки — Ещё, Ввод, Баланс, Отчёты)
  const roleFam = isRoleFamily();
- const btnCal = document.getElementById("tabBtnCalendar");
- const btnPlan = document.getElementById("tabBtnPlan");
- const btnAccs = document.getElementById("tabBtnAccounts");
- const btnDraft = document.getElementById("btnToggleDraft");
+ const bPlan = document.getElementById("bnavPlan");
+ const bCal = document.getElementById("bnavCal");
  const btnFamTog = document.getElementById("btnPrivFamily");
- const btnQuickAdd = document.getElementById("btnQuickNewRecord");
- if (btnCal) btnCal.style.display = roleFam ? "none" : "flex";
- if (btnPlan) btnPlan.style.display = (!roleFam || hasUserPerm("readFamilyState")) ? "flex" : "none";
- if (btnAccs) btnAccs.style.display = (!roleFam || hasUserPerm("readFamilyState")) ? "flex" : "none";
- if (btnDraft) btnDraft.style.display = roleFam ? "none" : "inline-flex";
+ if (bPlan) bPlan.style.display = roleFam ? "none" : "flex";
+ if (bCal) bCal.style.display = roleFam ? "none" : "flex";
  if (btnFamTog) btnFamTog.style.display = roleFam ? "none" : "inline-flex";
- if (btnQuickAdd) btnQuickAdd.style.display = (!roleFam || hasUserPerm("writeFamilyOps")) ? "inline-flex" : "none";
- if (roleFam && uiState.activeTab === "calendar") uiState.activeTab = "import";
- const navEl = document.getElementById("mainTabsNav");
- if (navEl) {
- const visCnt = Array.from(navEl.querySelectorAll(".main-tab")).filter(b => b.style.display !== "none").length;
- navEl.style.gridTemplateColumns = `repeat(${Math.max(1, visCnt)}, 1fr)`;
+ if (roleFam && (uiState.activeTab === "calendar" || uiState.activeTab === "plan")) {
+ uiState.activeTab = "import";
+ }
+ const bNavEl = document.getElementById("bottomNavBar");
+ if (bNavEl) {
+ bNavEl.style.gridTemplateColumns = roleFam ? "repeat(4, 1fr)" : "repeat(6, 1fr)";
+ bNavEl.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === uiState.activeTab));
  }
 
  // Индикатор подключённых Android-устройств (heartbeat из Firestore devices)
@@ -3962,8 +4281,9 @@
  }
 
  document.querySelectorAll(".main-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === uiState.activeTab));
- ["calendar", "plan", "accounts", "import"].forEach(id => {
- document.getElementById("tab-" + id).style.display = uiState.activeTab === id ? "block" : "none";
+ ["entry", "import", "accounts", "plan", "calendar", "more"].forEach(id => {
+ const el = document.getElementById("tab-" + id);
+ if (el) el.style.display = uiState.activeTab === id ? "block" : "none";
  });
  }
 
@@ -5539,39 +5859,23 @@
  </div>
  `;
 
- const subTab = uiState.drebSubTab || "reports";
- const qCnt = (uiState.quarantinePushes || []).filter(p => p.status !== "done").length;
- const roleFamImp = isRoleFamily();
+ const subTab = uiState.drebSubTab || "detailed";
+ if (subTab === "detailed" || subTab === "categories") {
+ uiState.report.how = subTab;
+ }
  const subNavHtml = `
- <div class="dreb-subtabs">
- <button type="button" class="dreb-subtab ${subTab === "reports" ? "active" : ""}" data-dreb-sub="reports">📊 Отчёты</button>
- <button type="button" class="dreb-subtab ${subTab === "monthly" ? "active" : ""}" data-dreb-sub="monthly">📅 По месяцам</button>
- ${!roleFamImp ? `<button type="button" class="dreb-subtab ${subTab === "quarantine" ? "active" : ""}" data-dreb-sub="quarantine">📱 Пуши${qCnt ? ` (${qCnt})` : ""}</button>` : ""}
- ${(!roleFamImp || hasUserPerm("writeFamilyState")) ? `<button type="button" class="dreb-subtab ${subTab === "rules" ? "active" : ""}" data-dreb-sub="rules">⚙️ Правила пушей</button>` : ""}
- ${(!roleFamImp || hasUserPerm("readFamilyState")) ? `<button type="button" class="dreb-subtab ${subTab === "catalogs" ? "active" : ""}" data-dreb-sub="catalogs">📚 Справочники</button>` : ""}
- ${!roleFamImp ? `<button type="button" class="dreb-subtab ${subTab === "import" ? "active" : ""}" data-dreb-sub="import">💾 Архив / Бэкап</button>` : ""}
+ <div class="entry-type-bar" style="border-radius:12px;margin-bottom:10px">
+ <button type="button" class="entry-type-tab ${subTab === "detailed" ? "active" : ""}" data-dreb-sub="detailed">Журнал операций</button>
+ <button type="button" class="entry-type-tab ${subTab === "categories" ? "active" : ""}" data-dreb-sub="categories">Сводка</button>
+ <button type="button" class="entry-type-tab ${subTab === "monthly" ? "active" : ""}" data-dreb-sub="monthly">По месяцам</button>
  </div>
  `;
- if (subTab === "reports") {
- document.getElementById("tab-import").innerHTML = subNavHtml + renderDrebedengiReportsView(s);
- return;
- }
  if (subTab === "monthly") {
  document.getElementById("tab-import").innerHTML = subNavHtml + renderMonthlySummaryView(s);
  return;
  }
- if (subTab === "quarantine" && !roleFamImp) {
- document.getElementById("tab-import").innerHTML = subNavHtml + renderPushQuarantineView(s);
+ document.getElementById("tab-import").innerHTML = subNavHtml + renderDrebedengiReportsView(s);
  return;
- }
- if (subTab === "rules") {
- document.getElementById("tab-import").innerHTML = subNavHtml + renderParserRulesBuilderView(s);
- return;
- }
- if (subTab === "catalogs") {
- document.getElementById("tab-import").innerHTML = subNavHtml + renderCatalogsView(s);
- return;
- }
 
  document.getElementById("tab-import").innerHTML = subNavHtml + `
  ${accBox(
@@ -5687,7 +5991,7 @@
  if (cl.includes("корректировка баланса") || cl.includes("не упускайте кешбэк") || cl.includes("для получения кешбэка")) return;
 
  let owner = member || "Анатолий";
- if (cl.includes("рыбулька") || cl.includes("*5507") || cl.includes("*9082") || cl.includes("*8143") || cl.includes("*0037")) owner = "Ольга";
+ if (cl.includes("рыбулька") || cl.includes("*3123") || cl.includes("*5507") || cl.includes("*9082") || cl.includes("*8143") || cl.includes("*0037")) owner = "Ольга";
  else if (cl.includes("софия анатольевна") || cl.includes("*7675") || cl.includes("*8076")) owner = "София";
  const ownerTag = owner === "Анатолий" ? "au" : (owner === "Ольга" ? "olya" : (owner === "София" ? "sofia" : "other"));
 
@@ -6113,6 +6417,18 @@
  continue;
  }
  if (dreb.ruleIgnoreTransfers && r.kind !== "transfer" && r.kind !== "rounding" && isSaveAutoPush(r.comment)) {
+ const clR = (r.comment || "").toLowerCase();
+ if (r.amountRub < 100 && dreb.ruleSmartRounding && r.kind === "income" && (clR.includes("на счёт в сейвах") || clR.includes("на счет в сейвах"))) {
+ const isOlgaRnd = r.member === "Ольга" || clR.includes("рыбулька") || clR.includes("*3123") || clR.includes("*8143");
+ r.kind = "transfer";
+ r.category = "Умное округление";
+ r.account = isOlgaRnd ? "Карта Ольга" : "КАРТА";
+ r.fromAccount = r.account;
+ r.toAccount = isOlgaRnd ? "Банк Оля" : "На плюшки";
+ r.isPrivate = !isOlgaRnd;
+ r.artId = "";
+ cleanList.push(r);
+ }
  continue;
  }
  cleanList.push(r);
@@ -6307,18 +6623,23 @@
  continue;
  }
 
- // 4. АВТОФИЛЬТР СПИСАНИЙ НА СЕЙВЫ / УМНОЕ ОКРУГЛЕНИЕ ЯНДЕКС БАНКА (п. 16)
+ // 4. АВТОФИЛЬТР СПИСАНИЙ НА СЕЙВЫ / УМНОЕ ОКРУГЛЕНИЕ ЯНДЕКС БАНКА (склейка в перевод Карта Ольга -> Банк Оля / КАРТА -> На плюшки)
  if (isSaveAutoPush(comment) || (amountRub < 100 && comLow.includes("округл"))) {
- if (amountRub < 100 && dreb.ruleSmartRounding && rawSum > 0) {
- const key = `${dtStr}|${Math.round(amountRub * 100)}|rounding|${accName}|${member}`;
+ if (amountRub < 100 && dreb.ruleSmartRounding && rawSum > 0 && (comLow.includes("на счёт в сейвах") || comLow.includes("на счет в сейвах") || comLow.includes("округл"))) {
+ const isOlgaRnd = member === "Ольга" || comLow.includes("рыбулька") || comLow.includes("*3123") || comLow.includes("*8143");
+ const fromA = isOlgaRnd ? "Карта Ольга" : "КАРТА";
+ const toA = isOlgaRnd ? "Банк Оля" : "На плюшки";
+ const key = `${dtStr}|${Math.round(amountRub * 100)}|${fromA}|${toA}|transfer`;
  if (!existingKeys.has(key)) {
  existingKeys.add(key);
  roundings++;
  drebRecords.push({
  key, dt: dtStr, date: dateIso, time: timeStr,
  amountRub, amountOrig, curCode,
- category: "Умное округление", account: accName,
- kind: "rounding", member, artId: "", comment
+ category: "Умное округление", account: fromA, fromAccount: fromA, toAccount: toA,
+ kind: "transfer", member: isOlgaRnd ? "Ольга" : "Анатолий", artId: "",
+ isPrivate: !isOlgaRnd,
+ comment: comment || `Умное округление (${fromA} → ${toA})`
  });
  }
  } else {
@@ -6610,6 +6931,8 @@
  if (uiState.activeTab === "plan") renderTabPlan(s);
  if (uiState.activeTab === "accounts") renderTabAccounts(s);
  if (uiState.activeTab === "import") renderTabImport(s);
+ if (uiState.activeTab === "entry") renderTabEntry(s);
+ if (uiState.activeTab === "more") renderTabMore(s);
  }
 
  function commit() { saveStore(); renderAll(); if (!draftState) scheduleCloudStatePush(); }
@@ -8554,6 +8877,56 @@
  return safeNum(rMap[c], 1);
  }
 
+
+ function extractCleanMerchantToken(comment) {
+ if (!comment) return "";
+ let s = String(comment)
+ .replace(/\[[^\]]+\]/g, " ")
+ .replace(/\(Кто-то\)/gi, " ")
+ .replace(/\b\d{2}\.\d{2}\.\d{4}\b/g, " ")
+ .replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g, " ")
+ .replace(/(?:Сумма|Покупка\s+на|Оплата\s+покупки|Оплата\s+на\s+сумму|Доступно|Баланс(?:\s+карты)?|Перевод|Списание|Зачисление|Пополнение|Сейчас)[:\s]*[\d\s\u00a0\u202f.,]+(?:₽|руб|р\.|rub)?/gi, " ")
+ .replace(/(?:Карта|Mir|Мир|Пэй|СБП|SBP|C2C|Spisanie|Рыбулька|com\.yandex\.bank|ru\.nspk\.mirpay|gazprombank|ozon\s*банк|tinkoff|sber|vtb)\b/gi, " ")
+ .replace(/[*•]\s*\d{4}/g, " ")
+ .replace(/\s+/g, " ")
+ .trim();
+ if (s.length < 3 || /^\d+([.,]\d+)?$/.test(s)) return "";
+ return s.slice(0, 42);
+ }
+
+ async function learnCategoryByAnalogy(s, rec, newCategory) {
+ if (!rec || !newCategory || newCategory === "Без категории" || rec.kind !== "expense") return 0;
+ const token = extractCleanMerchantToken(rec.comment);
+ if (!token) return 0;
+ const pr = s.parserRules || createDefaultParserRules();
+ const exists = (pr.catRules || []).some(cr => cr.word && cr.word.toLowerCase() === token.toLowerCase());
+ if (!exists) {
+ pr.catRules.unshift({ id: "cr_learn_" + Date.now(), word: token, category: newCategory });
+ s.parserRules = pr;
+ }
+ const artId = s.dreb.categoryMap[newCategory] || "";
+ if (artId && Array.isArray(s.dreb.kwRules)) {
+ const kwRule = s.dreb.kwRules.find(k => k.artId === artId);
+ if (kwRule && !kwRule.words.toLowerCase().includes(token.toLowerCase())) {
+ kwRule.words += ", " + token.toLowerCase();
+ }
+ }
+ // Применяем по аналогии ко всем остальным «Без категории» операциям в базе
+ let appliedCount = 0;
+ const tokLow = token.toLowerCase();
+ for (const r of drebRecords) {
+ if (r.key === rec.key || r.kind !== "expense") continue;
+ const isUncat = !r.category || r.category === "Без категории";
+ if (isUncat && (r.comment || "").toLowerCase().includes(tokLow)) {
+ r.category = newCategory;
+ r.artId = artId || resolveArticleForRecord(r, s.dreb);
+ appliedCount++;
+ cloudSaveSingleOp(r);
+ }
+ }
+ return appliedCount;
+ }
+
  function buildParentCategoryMap(s) {
  const map = {};
  const cats = (s.catalogs && s.catalogs.expenseTree) || [];
@@ -8752,15 +9125,28 @@
  const allTags = (s.catalogs && s.catalogs.tags) || [];
  const tpls = s.reportTemplates || [];
 
+ const fOpen = !!rf.showFilters;
  const paramsHtml = `
- <div class="card" style="padding:10px 12px">
- <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">
- <strong style="font-size:0.88rem">📊 Параметры отчёта</strong>
- <div style="display:flex;gap:5px;flex-wrap:wrap">
- ${canWrite ? `<button type="button" class="btn btn-primary btn-sm" id="btnRepNewRec">+ Операция</button>` : ""}
- <button type="button" class="btn btn-blue btn-sm" id="btnRepExcel">📊 Загрузить в Excel</button>
- <button type="button" class="btn btn-sm" id="btnRepSaveTpl">⭐ Сохранить шаблон</button>
+ <div class="card" style="padding:8px 12px;margin-bottom:8px">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+ <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+ <select class="input input-sm" id="selRepPreset" style="width:auto">
+ <option value="cur_month" ${rf.periodPreset === "cur_month" ? "selected" : ""}>Текущий месяц</option>
+ <option value="prev_month" ${rf.periodPreset === "prev_month" ? "selected" : ""}>Прошлый месяц</option>
+ <option value="quarter" ${rf.periodPreset === "quarter" ? "selected" : ""}>Квартал</option>
+ <option value="cur_year" ${rf.periodPreset === "cur_year" ? "selected" : ""}>Текущий год</option>
+ <option value="all" ${rf.periodPreset === "all" ? "selected" : ""}>Всё время</option>
+ <option value="custom" ${rf.periodPreset === "custom" ? "selected" : ""}>Произвольный</option>
+ </select>
+ <button type="button" class="btn btn-sm ${fOpen ? "btn-amber" : ""}" id="btnToggleRepFilters">🔍 Фильтры ${fOpen ? "▲" : "▼"}</button>
  </div>
+ <div style="display:flex;gap:5px;flex-wrap:wrap">
+ <button type="button" class="btn btn-blue btn-sm" id="btnRepExcel">📊 Excel</button>
+ </div>
+ </div>
+ <div style="display:${fOpen ? "block" : "none"};margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
+ <div style="display:flex;justify-content:flex-end;gap:5px;margin-bottom:6px">
+ <button type="button" class="btn btn-sm" id="btnRepSaveTpl">⭐ Сохранить шаблон</button>
  </div>
 
  ${tpls.length ? `
@@ -8791,17 +9177,7 @@
  <option value="detailed" ${rf.how === "detailed" ? "selected" : ""}>Детально</option>
  </select>
  </div>
- <div>
- <label class="field-lbl"><span>За период</span></label>
- <select class="input input-sm" id="selRepPreset">
- <option value="cur_month" ${rf.periodPreset === "cur_month" ? "selected" : ""}>Текущий месяц</option>
- <option value="prev_month" ${rf.periodPreset === "prev_month" ? "selected" : ""}>Прошлый месяц</option>
- <option value="quarter" ${rf.periodPreset === "quarter" ? "selected" : ""}>Квартал</option>
- <option value="cur_year" ${rf.periodPreset === "cur_year" ? "selected" : ""}>Текущий год</option>
- <option value="all" ${rf.periodPreset === "all" ? "selected" : ""}>Всё время</option>
- <option value="custom" ${rf.periodPreset === "custom" ? "selected" : ""}>Произвольный</option>
- </select>
- </div>
+
  </div>
 
  <div class="grid-4" style="gap:7px;margin-bottom:7px">
@@ -8860,6 +9236,7 @@
  <span class="hint">Сумма:</span>
  <input type="number" class="input input-sm" id="inpRepSMin" value="${escHtml(rf.sumMin)}" placeholder="От" style="width:74px">
  <input type="number" class="input input-sm" id="inpRepSMax" value="${escHtml(rf.sumMax)}" placeholder="До" style="width:74px">
+ </div>
  </div>
  </div>
  </div>
@@ -9416,6 +9793,469 @@
  `;
  }
 
+
+ /* ===== ВКЛАДКА «ВВОД» (1-В-1 ПО СКРИНАМ 15319, 15311, 15310) ===== */
+ function renderTabEntry(s) {
+ const ef = uiState.entryForm;
+ const roleFam = isRoleFamily();
+ const canWrite = hasUserPerm("writeFamilyOps");
+ const isTwoAcc = ef.kind === "transfer" || ef.kind === "exchange" || ef.kind === "debt";
+ const allTags = (s.catalogs && s.catalogs.tags) || [];
+ const hints = getCommentHintsForCategory(s, ef.category);
+
+ const dayNamesShort = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
+ const dObj = parseIso(ef.date) || new Date();
+ const isTd = ef.date === todayIso();
+ const dateBadge = `${isTd ? "Сегодня" : fmtDateRu(ef.date)}, ${dayNamesShort[dObj.getDay()]} ${ef.time || "12:00"}`;
+
+ // Список операций за выбранную дату прямо под формой (как на скрине 15319.jpg)
+ const dayOps = drebRecords.filter(r => r.date === ef.date && (!roleFam || !r.isPrivate));
+ const dayTotal = dayOps.reduce((acc, r) => acc + (r.kind === "expense" ? -r.amountRub : (r.kind === "income" ? r.amountRub : 0)), 0);
+
+ document.getElementById("tab-entry").innerHTML = `
+ <div class="card" style="padding:0;overflow:hidden">
+ <div class="entry-type-bar">
+ ${[
+ ["transfer", "Перемещения"], ["expense", "Расходы"], ["income", "Доходы"], ["debt", "Долги"], ["exchange", "Обмен"]
+ ].map(([k, lbl]) => `<button type="button" class="entry-type-tab ${ef.kind === k ? "active" : ""}" data-ef-kind="${k}">${lbl}</button>`).join("")}
+ </div>
+
+ <div class="entry-gold-box">
+ <input type="number" step="0.01" class="entry-gold-inp" id="efAmount" value="${escHtml(ef.amount)}" placeholder="Сумма" ${canWrite ? "" : "disabled"}>
+ <select class="entry-gold-cur" id="efCurrency" ${canWrite ? "" : "disabled"}>
+ ${CURRENCIES_10.map(c => `<option value="${c}" ${ef.curCode === c ? "selected" : ""}>${c === "RUB" ? "₽" : c}</option>`).join("")}
+ </select>
+ </div>
+
+ <div class="entry-row">
+ <button type="button" class="entry-picker-btn" id="btnEfPickAcc">${isTwoAcc ? "Откуда: " : "🏦 "}${escHtml(ef.account)}</button>
+ <button type="button" class="btn btn-sm" id="btnEfQr" style="border:none;font-weight:800;color:var(--text-muted)">QR чек 📷</button>
+ </div>
+
+ ${isTwoAcc ? `
+ <div class="entry-row">
+ <button type="button" class="entry-picker-btn" id="btnEfPickToAcc">Куда: ${escHtml(ef.toAccount)}</button>
+ <span></span>
+ </div>
+ ` : `
+ <div class="entry-row" style="grid-template-columns:1.4fr 0.8fr">
+ <button type="button" class="entry-picker-btn" id="btnEfPickCat">${escHtml(ef.category)}</button>
+ <select class="input input-sm" id="efTagSel" style="border:none;border-bottom:1px solid var(--border-strong);border-radius:0;background:transparent">
+ <option value="">Теги</option>
+ ${allTags.map(tg => `<option value="${escHtml(tg)}">+ ${escHtml(tg)}</option>`).join("")}
+ </select>
+ </div>
+ `}
+
+ ${(ef.tags && ef.tags.length) ? `
+ <div style="padding:6px 12px;display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--border)">
+ ${ef.tags.map(tg => `<span class="tag-chip">${escHtml(tg)} <button type="button" data-ef-rm-tag="${escHtml(tg)}">×</button></span>`).join("")}
+ </div>
+ ` : ""}
+
+ <div class="entry-row">
+ <div>
+ <input type="text" class="input input-sm" id="efComment" value="${escHtml(ef.comment)}" placeholder="Комментарий" style="border:none;border-bottom:1px solid var(--border-strong);border-radius:0;background:transparent;padding-left:2px">
+ ${hints.length ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${hints.map(h => `<button type="button" class="hint-chip" data-ef-hint="${escHtml(h)}">${escHtml(h)}</button>`).join("")}</div>` : ""}
+ </div>
+ <button type="button" class="btn btn-primary" id="btnEfSave" ${canWrite ? "" : "disabled"}>Сохранить</button>
+ </div>
+
+ <div style="padding:8px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:var(--surface-alt)">
+ <div style="display:flex;align-items:center;gap:8px">
+ <button type="button" class="btn btn-sm" id="btnEfPrevDay">◀</button>
+ <strong style="font-size:0.82rem">${dateBadge}</strong>
+ <button type="button" class="btn btn-sm" id="btnEfNextDay">▶</button>
+ </div>
+ <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+ <select class="input input-sm" id="efMember" style="width:auto">
+ ${["Анатолий", "Ольга", "София", "Яна"].map(m => `<option value="${m}" ${ef.member === m ? "selected" : ""}>${m}</option>`).join("")}
+ </select>
+ ${!roleFam ? `<label style="font-size:0.74rem;font-weight:700"><input type="checkbox" id="efPrivate" ${ef.isPrivate ? "checked" : ""}> 🔒 Личное</label>` : ""}
+ <button type="button" class="btn btn-sm ${ef.splitMode ? "btn-amber" : ""}" id="btnEfToggleSplit">✂️ Разбить на 2</button>
+ </div>
+ </div>
+
+ ${ef.splitMode ? `
+ <div style="padding:10px 12px;background:var(--amber-bg);border-top:1px solid var(--amber-border)">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:5px">
+ <strong style="font-size:0.78rem">✂️ Часть 2 (защищена от склейки дублей)</strong>
+ <button type="button" class="btn btn-blue btn-sm" id="btnEfSplitIpot">🏛️ Ипотека (Втб + %)</button>
+ </div>
+ <div class="grid-3" style="gap:6px">
+ <input type="number" step="0.01" class="input input-sm" id="efSplitAmt2" value="${escHtml(ef.splitAmt2)}" placeholder="Сумма части 2">
+ <select class="input input-sm" id="efSplitKind2">
+ <option value="expense" ${ef.splitKind2 === "expense" ? "selected" : ""}>Расход</option>
+ <option value="transfer" ${ef.splitKind2 === "transfer" ? "selected" : ""}>Перевод на Втб</option>
+ </select>
+ ${ef.splitKind2 === "transfer"
+ ? `<select class="input input-sm" id="efSplitToAcc2">${getStorageAccountOptions(s, ef.splitToAcc2)}</select>`
+ : `<select class="input input-sm" id="efSplitCat2">${getAllExpenseCategoryOptions(s, ef.splitCat2)}</select>`}
+ </div>
+ </div>
+ ` : ""}
+ </div>
+
+ <!-- Список операций за выбранную дату (как внизу скрина 15319.jpg) -->
+ <div class="card" style="padding:10px 12px">
+ ${dayOps.length ? dayOps.map(r => {
+ const sign = r.kind === "expense" ? "−" : (r.kind === "income" ? "+" : "⇄ ");
+ const cls = r.kind === "expense" ? "t-red" : (r.kind === "income" ? "t-green" : "t-blue");
+ return `
+ <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer" data-edit-rec="${escHtml(r.key)}">
+ <div style="min-width:0;flex:1">
+ <strong style="font-size:0.84rem">${escHtml(r.kind === "transfer" ? `${r.fromAccount || r.account} → ${r.toAccount || ""}` : (r.category || "Без категории"))}</strong>
+ <div class="hint" style="font-size:0.71rem;word-break:break-word">${escHtml(r.comment || r.account || "")}</div>
+ </div>
+ <div style="text-align:right;white-space:nowrap">
+ <strong class="${cls}" style="font-size:0.85rem">${sign}${fmtRubExact(r.amountRub)}</strong>
+ <div class="hint" style="font-size:0.66rem">${dayNamesShort[dObj.getDay()]}, ${escHtml(r.time || "")}</div>
+ </div>
+ </div>
+ `;
+ }).join("") : `<div class="hint">За ${fmtDateRu(ef.date)} операций пока нет.</div>`}
+ <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;font-weight:800;font-size:0.9rem">
+ <span>Итого</span>
+ <span class="${dayTotal >= 0 ? "t-green" : "t-red"}">${fmtSignedRub(dayTotal, true)}</span>
+ </div>
+ </div>
+ `;
+ }
+
+ function openDrebPicker(mode) {
+ const s = st();
+ const roleFam = isRoleFamily();
+ const titleEl = document.getElementById("drebPickerTitle");
+ const bodyEl = document.getElementById("drebPickerBody");
+
+ if (mode === "account" || mode === "toAccount") {
+ titleEl.textContent = mode === "toAccount" ? "На счёт (Куда)" : "Место хранения";
+ const places = (s.catalogs && s.catalogs.storagePlaces) || [];
+ const normal = places.filter(p => !p.isDebt && (!roleFam || p.group !== "personal"));
+ const debts = places.filter(p => p.isDebt);
+ bodyEl.innerHTML = normal.map(p => `
+ <div class="dreb-pick-row" data-pick-val="${escHtml(p.name)}" data-pick-mode="${mode}">
+ <span>${p.icon || "💳"}</span><span>${escHtml(p.name)}</span>
+ </div>
+ `).join("") + (debts.length ? `<div class="dreb-pick-sec">Долговые счета</div>` + debts.map(p => `
+ <div class="dreb-pick-row" data-pick-val="${escHtml(p.name)}" data-pick-mode="${mode}">
+ <span>${p.icon || "🏛️"}</span><span>${escHtml(p.name)}</span>
+ </div>
+ `).join("") : "");
+ } else {
+ const isInc = uiState.entryForm.kind === "income";
+ titleEl.textContent = isInc ? "Источник дохода" : "Категория затрат";
+ const tree = isInc ? ((s.catalogs && s.catalogs.incomeTree) || []) : ((s.catalogs && s.catalogs.expenseTree) || []);
+ let rows = "";
+ for (const p of tree) {
+ if (p.hidden && !uiState.showHiddenCats) continue;
+ if (roleFam && p.personal) continue;
+ rows += `<div class="dreb-pick-row" data-pick-val="${escHtml(p.name)}" data-pick-mode="category">${escHtml(p.name)}</div>`;
+ for (const ch of (p.children || [])) {
+ const cName = typeof ch === "string" ? ch : ch.name;
+ const cHid = typeof ch === "object" && ch.hidden;
+ const cPers = typeof ch === "object" && ch.personal;
+ if (cHid && !uiState.showHiddenCats) continue;
+ if (roleFam && cPers) continue;
+ rows += `<div class="dreb-pick-row is-sub" data-pick-val="${escHtml(cName)}" data-pick-mode="category">${escHtml(cName)}</div>`;
+ }
+ }
+ bodyEl.innerHTML = rows;
+ }
+ document.getElementById("drebPickerModal").classList.add("open");
+ }
+
+ async function saveEntryForm() {
+ const s = st();
+ const ef = uiState.entryForm;
+ const amtInp = document.getElementById("efAmount");
+ const comInp = document.getElementById("efComment");
+ const curSel = document.getElementById("efCurrency");
+ const memSel = document.getElementById("efMember");
+ const privChk = document.getElementById("efPrivate");
+ if (amtInp) ef.amount = amtInp.value;
+ if (comInp) ef.comment = comInp.value;
+ if (curSel) ef.curCode = curSel.value;
+ if (memSel) ef.member = memSel.value;
+ if (privChk) ef.isPrivate = privChk.checked;
+
+ const totalOrig = safeNum(ef.amount, 0);
+ if (totalOrig <= 0) { toast("Введите сумму больше 0"); return; }
+ const rate = getCurrencyRate(s, ef.curCode);
+ const dtStr = `${ef.date} ${ef.time || "12:00"}:00`;
+ const splitAmt2 = ef.splitMode ? safeNum(document.getElementById("efSplitAmt2")?.value || ef.splitAmt2, 0) : 0;
+ const splitGrp = ef.splitMode && splitAmt2 > 0 ? ("spl_" + Date.now()) : "";
+ const amt1Orig = splitGrp ? Math.max(0.01, totalOrig - splitAmt2) : totalOrig;
+ const isTwoAcc = ef.kind === "transfer" || ef.kind === "exchange" || ef.kind === "debt";
+
+ const rec1 = {
+ key: "op_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+ dt: dtStr, date: ef.date, time: ef.time || "12:00",
+ amountRub: amt1Orig * rate, amountOrig: amt1Orig, curCode: ef.curCode,
+ category: isTwoAcc ? "Перевод" : ef.category,
+ account: ef.account,
+ fromAccount: isTwoAcc ? ef.account : undefined,
+ toAccount: isTwoAcc ? ef.toAccount : undefined,
+ kind: ef.kind === "exchange" ? "transfer" : ef.kind,
+ member: ef.member,
+ artId: "",
+ comment: ef.comment.trim(),
+ tags: [...(ef.tags || [])],
+ isPrivate: !!ef.isPrivate,
+ splitGroupId: splitGrp || undefined
+ };
+ rec1.artId = resolveArticleForRecord(rec1, s.dreb);
+ drebRecords.unshift(rec1);
+ const toSave = [rec1];
+
+ if (splitGrp) {
+ const sk2 = document.getElementById("efSplitKind2")?.value || ef.splitKind2;
+ const sc2 = document.getElementById("efSplitCat2")?.value || ef.splitCat2;
+ const st2 = document.getElementById("efSplitToAcc2")?.value || ef.splitToAcc2;
+ const rec2 = {
+ key: "op_" + (Date.now() + 1) + "_" + Math.random().toString(36).slice(2, 6),
+ dt: dtStr, date: ef.date, time: ef.time || "12:00",
+ amountRub: splitAmt2 * rate, amountOrig: splitAmt2, curCode: ef.curCode,
+ category: sk2 === "transfer" ? "Ипотека_23" : sc2,
+ account: ef.account,
+ fromAccount: sk2 === "transfer" ? ef.account : undefined,
+ toAccount: sk2 === "transfer" ? st2 : undefined,
+ kind: sk2 === "transfer" && (st2 || "").toLowerCase() === "втб" && s.dreb.ruleMergeIpoteka ? "expense" : sk2,
+ member: ef.member,
+ artId: "",
+ comment: "Погашение тела ипотеки",
+ tags: [...(ef.tags || [])],
+ isPrivate: !!ef.isPrivate,
+ splitGroupId: splitGrp
+ };
+ rec2.artId = resolveArticleForRecord(rec2, s.dreb);
+ drebRecords.unshift(rec2);
+ toSave.push(rec2);
+ }
+
+ drebRecords.sort((a, b) => (b.dt || b.date).localeCompare(a.dt || a.date));
+ await idbSaveRecords(drebRecords);
+ for (const opObj of toSave) await cloudSaveSingleOp(opObj);
+ ef.amount = "";
+ ef.comment = "";
+ ef.tags = [];
+ ef.splitMode = false;
+ ef.splitAmt2 = "";
+ commit();
+ toast("Операция сохранена");
+ }
+
+ /* ===== ВКЛАДКА «ЕЩЁ» (1-В-1 ПО СКРИНАМ 15318, 15323, 15324, 15325, 15326, 15327) ===== */
+ const DEFAULT_ANDROID_STOP_WORDS = 'код,пароль,подтвер,parol,podtver,password,вход,vhod,vkhod,ключ,не сообщайте,kluch,code,kod,приложение "сообщения" выполняется,резервное копирование,com.oplus.games,ru.oneme.app,jp.co.omron.healthcare.omron_connect,ru.aliexpress.buyer,com.oplus.battery,ru.starlinex.app,ak.alizandro.smartaudiobookplayer,com.kaspersky.who_calls,com.numbuster.android,com.android.nfc,ru.aeroflot,ru.plus.bookmate,com.yandex.searchapp,ru.rostel,com.arjanvlek.oxygenupdater,com.garmin.android.apps.connectmobile,ru.fns.lkfl';
+
+ function renderTabMore(s) {
+ const sub = uiState.moreSubView || "menu";
+ const roleFam = isRoleFamily();
+ const qCnt = (uiState.quarantinePushes || []).filter(p => p.status !== "done").length;
+ const activeIssues = (s.dreb.auditIssues || []).filter(is => !(s.dreb.auditDismissed && s.dreb.auditDismissed[is.id]));
+
+ if (sub === "menu") {
+ document.getElementById("tab-more").innerHTML = `
+ <div class="more-menu-list">
+ <button type="button" class="more-menu-item" data-more-go="sync">
+ <span>☁️ Синхронизация</span>
+ <span class="badge ${cloudStatus.cls === "s-ok" ? "b-green" : "b-blue"}">${escHtml(cloudStatus.text)} ›</span>
+ </button>
+ <button type="button" class="more-menu-item" data-more-go="push">
+ <span>📲 Push/СМС от банков</span>
+ <span>${qCnt ? `<span class="badge b-amber">${qCnt} в очереди</span> ` : ""}›</span>
+ </button>
+ ${(!roleFam || hasUserPerm("writeFamilyState")) ? `
+ <button type="button" class="more-menu-item" data-more-go="rules">
+ <span>⚙️ Правила авторазбора и автообучение</span>
+ <span>›</span>
+ </button>` : ""}
+ <button type="button" class="more-menu-item" data-more-go="catalogs">
+ <span>📚 Справочники (категории, счета, теги)</span>
+ <span>›</span>
+ </button>
+ ${!roleFam ? `
+ <button type="button" class="more-menu-item" data-more-go="revizor">
+ <span>🛡️ Ревизор (проверка базы)</span>
+ <span>${activeIssues.length ? `<span class="badge b-red">${activeIssues.length}</span> ` : `<span class="badge b-green">✓</span> `}›</span>
+ </button>` : ""}
+ <button type="button" class="more-menu-item" id="btnMoreQr">
+ <span>📷 Чеки (сканер QR чека)</span>
+ <span>›</span>
+ </button>
+ <button type="button" class="more-menu-item" data-more-go="settings">
+ <span>🔧 Настройки, Бэкап и Доступ</span>
+ <span>›</span>
+ </button>
+ ${!roleFam ? `
+ <button type="button" class="more-menu-item" data-more-go="archive">
+ <span>💾 Импорт архива Дребеденег (.zip / .txt)</span>
+ <span class="hint">${fmtInt(drebRecords.length)} оп. ›</span>
+ </button>` : ""}
+ <button type="button" class="more-menu-item" id="btnMoreSwitchUser">
+ <span>👤 Сменить пользователя</span>
+ <span class="hint">${escHtml((uiState.activeAuthProfile && uiState.activeAuthProfile.name) || "")} ›</span>
+ </button>
+ </div>
+ `;
+ return;
+ }
+
+ const backBtn = `<div class="more-sub-head"><button type="button" class="btn btn-sm" data-more-go="menu">← Назад</button><span id="moreSubTitle">Раздел</span></div>`;
+
+ if (sub === "sync") {
+ document.getElementById("tab-more").innerHTML = backBtn + `
+ <div class="card">
+ <strong style="font-size:0.9rem;display:block;margin-bottom:6px">☁️ Облачная синхронизация Firebase</strong>
+ <div class="hint" style="margin-bottom:10px">Статус: <strong>${escHtml(cloudStatus.text)}</strong>${lastCloudSyncAt ? ` • Обновлено: ${lastCloudSyncAt}` : ""} • Операций в базе: <strong>${fmtInt(drebRecords.length)}</strong></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+ <button type="button" class="btn btn-blue btn-sm" id="btnSecSyncNow">☁️ Отправить в облако</button>
+ <button type="button" class="btn btn-primary btn-sm" id="btnSecPullCloud">⬇️ Загрузить из облака</button>
+ ${!roleFam ? `<button type="button" class="btn btn-amber btn-sm" id="btnSecMigrateV2">🚀 Мигрировать базу в новую структуру</button>` : ""}
+ </div>
+ </div>
+ `;
+ document.getElementById("moreSubTitle").textContent = "Синхронизация";
+ return;
+ }
+
+ if (sub === "push") {
+ const pTab = uiState.pushSubTab || "settings";
+ const pr = s.parserRules || createDefaultParserRules();
+ if (pr.stopWords === undefined) pr.stopWords = DEFAULT_ANDROID_STOP_WORDS;
+ if (pr.timeOffsetHours === undefined) pr.timeOffsetHours = 0;
+ if (pr.pushListenerActive === undefined) pr.pushListenerActive = true;
+ if (pr.notifClickAction === undefined) pr.notifClickAction = "qr";
+
+ document.getElementById("tab-more").innerHTML = backBtn + `
+ <div class="entry-type-bar" style="border-radius:12px;margin-bottom:10px">
+ <button type="button" class="entry-type-tab ${pTab === "settings" ? "active" : ""}" data-push-sub="settings">Настройки</button>
+ <button type="button" class="entry-type-tab ${pTab === "history" ? "active" : ""}" data-push-sub="history">История обработки${qCnt ? ` (${qCnt})` : ""}</button>
+ </div>
+ ${pTab === "settings" ? `
+ <div class="card" style="font-size:0.82rem;line-height:1.5">
+ <p style="margin-bottom:8px">Автоматическая обработка банковских СМС и Push <strong>${pr.pushListenerActive ? "активирована" : "отключена"}</strong>.</p>
+ <p class="hint" style="margin-bottom:10px">Для лучшего результата настройте собственные правила обработки и список стоп-слов. Изменения сохраняются в Firebase и применяются на всех Android-устройствах семьи.</p>
+
+ <strong style="color:var(--amber-text);display:block;margin-bottom:8px">Дополнительные параметры</strong>
+ <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:700">
+ <input type="checkbox" id="chkInsertRawCom" ${pr.insertRawComment ? "checked" : ""}> Вставить СМС в комментарий, если не нашлось правил
+ </label>
+
+ <div class="grid-2 field">
+ <div><label class="field-lbl"><span>Смещение относительно СМС (часов)</span></label><input type="number" class="input input-sm" id="inpPushOffset" value="${pr.timeOffsetHours}"></div>
+ <div>
+ <label class="field-lbl"><span>По клику на нестираемое уведомление открывать</span></label>
+ <select class="input input-sm" id="selNotifAction">
+ <option value="qr" ${pr.notifClickAction === "qr" ? "selected" : ""}>Сканер чека по QR коду</option>
+ <option value="entry" ${pr.notifClickAction === "entry" ? "selected" : ""}>Экран ввода операции</option>
+ <option value="app" ${pr.notifClickAction === "app" ? "selected" : ""}>Просто открыть приложение</option>
+ </select>
+ </div>
+ </div>
+
+ <div class="field">
+ <label class="field-lbl"><span>Стоп-слова и игнорируемые пакеты Android (через запятую)</span></label>
+ <textarea class="input" id="txtPushStopWords" rows="5" style="font-size:0.75rem;font-weight:500">${escHtml(pr.stopWords)}</textarea>
+ </div>
+
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+ <button type="button" class="btn btn-primary" id="btnSavePushSettings">Сохранить</button>
+ <button type="button" class="btn btn-danger" id="btnTogglePushListener">${pr.pushListenerActive ? "Отключить" : "Включить"}</button>
+ </div>
+ </div>
+
+ <div class="card" style="font-size:0.78rem;line-height:1.5">
+ <strong style="color:var(--amber-text);display:block;margin-bottom:6px">📌 Чтобы Android не останавливал перехват пушей в фоне:</strong>
+ 1. <strong>О приложении → ⋮ → Разрешить ограниченные настройки</strong> (разово для Android 13–16).<br>
+ 2. <strong>Доступ к уведомлениям</strong> — включить тумблер для приложения.<br>
+ 3. <strong>Батарея / Контроль активности</strong> — выбрать «Нет ограничений» и разрешить «Автозапуск / Работа в фоне».<br>
+ 4. В списке недавних приложений потянуть карточку вниз и закрыть <strong>замочек 🔒</strong>.
+ </div>
+ ` : renderPushQuarantineView(s)}
+ `;
+ document.getElementById("moreSubTitle").textContent = "Push/СМС от банков";
+ return;
+ }
+
+ if (sub === "rules") {
+ document.getElementById("tab-more").innerHTML = backBtn + renderParserRulesBuilderView(s);
+ document.getElementById("moreSubTitle").textContent = "Правила пушей";
+ return;
+ }
+ if (sub === "catalogs") {
+ document.getElementById("tab-more").innerHTML = backBtn + renderCatalogsView(s);
+ document.getElementById("moreSubTitle").textContent = "Справочники";
+ return;
+ }
+ if (sub === "revizor") {
+ const artOpts = `<option value="">— Не привязано —</option>` + s.articleTemplate.map(a => `<option value="${a.id}">${escHtml(a.name)}</option>`).join("");
+ document.getElementById("tab-more").innerHTML = backBtn + `
+ <div class="card">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+ <strong>🛡️ Ревизор базы (${activeIssues.length})</strong>
+ ${activeIssues.length ? `<button type="button" class="btn btn-sm" id="btnRevDismissAll">Оставить все как есть</button>` : ""}
+ </div>
+ ${activeIssues.length ? activeIssues.slice(0, 20).map(is => `
+ <div class="rev-item ${is.sev === "danger" ? "rev-danger" : ""}">
+ <div style="flex:1;min-width:200px"><strong>${escHtml(is.title)}</strong><div class="hint">${escHtml(is.desc)}</div></div>
+ <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+ ${is.fixType === "reconcile" ? `<button type="button" class="btn btn-primary btn-sm" data-rev-fix-rec="${escHtml(is.accId)}" data-rev-id="${escHtml(is.id)}">Сверить</button>` : ""}
+ ${is.fixType === "to_transfer" ? `<button type="button" class="btn btn-blue btn-sm" data-rev-fix-tr="${escHtml(is.recKey)}" data-rev-id="${escHtml(is.id)}">В переводы</button>` : ""}
+ ${is.fixType === "assign_art" ? `<select class="input input-sm" style="width:auto" data-rev-sel="${escHtml(is.id)}">${artOpts}</select><button type="button" class="btn btn-primary btn-sm" data-rev-fix-art="${escHtml(is.recKey)}" data-rev-id="${escHtml(is.id)}">Назначить</button>` : ""}
+ <button type="button" class="btn btn-sm" data-rev-dismiss="${escHtml(is.id)}">Ок</button>
+ </div>
+ </div>
+ `).join("") : `<div class="hint">✅ Замечаний и расхождений не обнаружено.</div>`}
+ </div>
+ `;
+ document.getElementById("moreSubTitle").textContent = "Ревизор";
+ return;
+ }
+
+ if (sub === "archive") {
+ document.getElementById("tab-more").innerHTML = backBtn + `
+ <div class="card">
+ <input type="file" id="drebFileInput" accept=".zip,.txt,application/zip,text/plain" style="display:none">
+ <label class="drop-zone" id="drebDropZone" for="drebFileInput">
+ <div style="font-size:1.4rem;margin-bottom:4px">📂</div>
+ <strong style="font-size:0.86rem;display:block">Нажмите сюда или перетащите .zip архив / .txt файл из «Дребеденег»</strong>
+ <span class="btn btn-primary btn-sm" style="margin-top:10px;pointer-events:none">Выбрать файл (.zip / .txt)</span>
+ </label>
+ ${uiState.importStatus ? `<div style="margin-top:8px" class="hint">⏳ ${escHtml(uiState.importStatus)}</div>` : ""}
+ ${uiState.importError ? `<div style="margin-top:8px" class="t-red">⚠️ ${escHtml(uiState.importError)}</div>` : ""}
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+ <button type="button" class="btn btn-sm" id="btnReapplyRules">🔄 Пересчитать правила по всей базе</button>
+ </div>
+ </div>
+ `;
+ document.getElementById("moreSubTitle").textContent = "Импорт архива";
+ return;
+ }
+
+ // sub === "settings"
+ document.getElementById("tab-more").innerHTML = backBtn + `
+ <div class="card">
+ <strong style="font-size:0.9rem;display:block;margin-bottom:8px">💾 Резервная копия (.json), Excel и Черновик</strong>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+ <button type="button" class="btn btn-primary btn-sm" id="btnDlJson">⬇ Скачать копию (.json)</button>
+ <input type="file" id="inpUlJson" accept=".json" style="display:none">
+ <label for="inpUlJson" class="btn btn-sm" style="cursor:pointer">⬆ Восстановить из (.json)</label>
+ <button type="button" class="btn btn-blue btn-sm" id="btnExportXlsx">📊 Выгрузить в Excel (.xlsx)</button>
+ <button type="button" class="btn btn-sm" id="btnMoreToggleDraft">🧪 Режим «Черновик»</button>
+ </div>
+ </div>
+ <div id="moreSecurityHost"></div>
+ `;
+ document.getElementById("moreSubTitle").textContent = "Настройки и Доступ";
+ // Переиспользуем содержимое модалки доступа (PIN, отпечаток, RBAC)
+ renderSecurityModal();
+ const secHost = document.getElementById("moreSecurityHost");
+ const secBody = document.getElementById("securityModalBody");
+ if (secHost && secBody) secHost.innerHTML = secBody.innerHTML;
+ if (!roleFam) loadAdminUsersList();
+ }
+
  /* ===== МОДУЛЬ 4: КАРТОЧКА РУЧНОГО ВВОДА, РЕДАКТИРОВАНИЯ, РАЗБИВКИ И QR ЧЕКА ===== */
  function openRecEditor(existingKey) {
  const s = st();
@@ -9682,13 +10522,11 @@
  };
  rec1.artId = resolveArticleForRecord(rec1, s.dreb);
 
- // Автообучение правил (Советник): если категория изменена вручную и есть слово в комментарии
- if (prevRec && prevRec.category !== rec1.category && rec1.comment && rec1.kind === "expense" && hasUserPerm("writeFamilyState")) {
- const tok = rec1.comment.split(/[\s,;:|]+/).find(w => w.length >= 4 && !/^\d/.test(w));
- if (tok && s.parserRules && !s.parserRules.catRules.some(cr => cr.word.toLowerCase() === tok.toLowerCase())) {
- s.parserRules.catRules.unshift({ id: "cr_auto_" + Date.now(), word: tok, category: rec1.category });
- toast(`Советник запомнил правило: «${tok}» → ${rec1.category}`);
- }
+ // Умное автообучение по аналогии: запоминает магазин/получателя и проставляет категорию всем похожим пушам
+ if (prevRec && prevRec.category !== rec1.category && rec1.comment && rec1.kind === "expense") {
+ const extraCnt = await learnCategoryByAnalogy(s, rec1, rec1.category);
+ const tok = extractCleanMerchantToken(rec1.comment);
+ if (tok) toast(`Запомнил: «${tok}» → ${rec1.category}${extraCnt > 0 ? ` (+${extraCnt} по аналогии)` : ""}`);
  }
 
  if (!ed.isNew) {
@@ -9776,7 +10614,13 @@
  }
  stopQrScanner();
  document.getElementById("qrScannerModal").classList.remove("open");
- if (uiState.editingRec) {
+ if (uiState.editingRec === uiState.entryForm) {
+ if (parsed.sum > 0) uiState.entryForm.amount = String(parsed.sum);
+ uiState.entryForm.date = parsed.date;
+ uiState.entryForm.time = parsed.time;
+ uiState.entryForm.comment = parsed.comment;
+ renderTabEntry(st());
+ } else if (uiState.editingRec) {
  if (parsed.sum > 0) uiState.editingRec.amountOrig = parsed.sum;
  uiState.editingRec.date = parsed.date;
  uiState.editingRec.time = parsed.time;
@@ -10190,7 +11034,8 @@
  }
 
  function bindV5Events() {
- document.getElementById("btnQuickNewRecord").addEventListener("click", () => openRecEditor(""));
+ const qBtn = document.getElementById("btnQuickNewRecord");
+ if (qBtn) qBtn.addEventListener("click", () => openRecEditor(""));
  document.getElementById("btnOpenQrScanner").addEventListener("click", () => {
  document.getElementById("qrScannerModal").classList.add("open");
  });
@@ -10210,6 +11055,117 @@
  document.addEventListener("click", async e => {
  const t = e.target;
  const s = st();
+
+ // Нижняя панель навигации
+ const navBtn = t.closest("[data-nav]");
+ if (navBtn) {
+ uiState.activeTab = navBtn.dataset.nav;
+ if (uiState.activeTab === "more") uiState.moreSubView = "menu";
+ renderAll();
+ return;
+ }
+
+ // Навигация внутри раздела «Ещё»
+ const moreGo = t.closest("[data-more-go]");
+ if (moreGo) {
+ uiState.moreSubView = moreGo.dataset.moreGo;
+ renderTabMore(s);
+ return;
+ }
+ if (t.id === "btnMoreQr") {
+ openRecEditor("");
+ document.getElementById("qrScannerModal").classList.add("open");
+ return;
+ }
+ if (t.id === "btnMoreSwitchUser") {
+ renderSecurityModal();
+ document.getElementById("securityModal").classList.add("open");
+ return;
+ }
+ if (t.id === "btnMoreToggleDraft") {
+ document.getElementById("btnToggleDraft").click();
+ return;
+ }
+ if (t.dataset.pushSub) { uiState.pushSubTab = t.dataset.pushSub; renderTabMore(s); return; }
+ if (t.id === "btnSavePushSettings") {
+ const pr = s.parserRules || createDefaultParserRules();
+ pr.insertRawComment = !!document.getElementById("chkInsertRawCom")?.checked;
+ pr.timeOffsetHours = signedNum(document.getElementById("inpPushOffset")?.value, 0);
+ pr.notifClickAction = document.getElementById("selNotifAction")?.value || "qr";
+ pr.stopWords = (document.getElementById("txtPushStopWords")?.value || "").trim();
+ s.parserRules = pr;
+ commit();
+ toast("Настройки Push/СМС сохранены");
+ return;
+ }
+ if (t.id === "btnTogglePushListener") {
+ const pr = s.parserRules || createDefaultParserRules();
+ pr.pushListenerActive = !pr.pushListenerActive;
+ s.parserRules = pr;
+ commit();
+ toast(pr.pushListenerActive ? "Обработка пушей включена" : "Обработка пушей отключена");
+ return;
+ }
+
+ // Вкладка «Ввод»
+ if (t.dataset.efKind) { uiState.entryForm.kind = t.dataset.efKind; renderTabEntry(s); return; }
+ if (t.id === "btnEfPickAcc") { openDrebPicker("account"); return; }
+ if (t.id === "btnEfPickToAcc") { openDrebPicker("toAccount"); return; }
+ if (t.id === "btnEfPickCat") { openDrebPicker("category"); return; }
+ if (t.id === "btnEfQr") {
+ uiState.editingRec = uiState.entryForm;
+ document.getElementById("qrScannerModal").classList.add("open");
+ return;
+ }
+ const pickRow = t.closest("[data-pick-val]");
+ if (pickRow) {
+ const pm = pickRow.dataset.pickMode;
+ const pv = pickRow.dataset.pickVal;
+ if (pm === "account") uiState.entryForm.account = pv;
+ else if (pm === "toAccount") uiState.entryForm.toAccount = pv;
+ else if (pm === "category") uiState.entryForm.category = pv;
+ document.getElementById("drebPickerModal").classList.remove("open");
+ renderTabEntry(s);
+ return;
+ }
+ if (t.dataset.efHint) {
+ const inp = document.getElementById("efComment");
+ const cur = inp ? inp.value : uiState.entryForm.comment;
+ uiState.entryForm.comment = cur ? (cur + " " + t.dataset.efHint) : t.dataset.efHint;
+ renderTabEntry(s);
+ return;
+ }
+ if (t.dataset.efRmTag) {
+ uiState.entryForm.tags = (uiState.entryForm.tags || []).filter(x => x !== t.dataset.efRmTag);
+ renderTabEntry(s);
+ return;
+ }
+ if (t.id === "btnEfPrevDay" || t.id === "btnEfNextDay") {
+ const d = parseIso(uiState.entryForm.date) || new Date();
+ d.setDate(d.getDate() + (t.id === "btnEfNextDay" ? 1 : -1));
+ uiState.entryForm.date = toIso(d);
+ renderTabEntry(s);
+ return;
+ }
+ if (t.id === "btnEfToggleSplit") {
+ uiState.entryForm.splitMode = !uiState.entryForm.splitMode;
+ renderTabEntry(s);
+ return;
+ }
+ if (t.id === "btnEfSplitIpot") {
+ uiState.entryForm.kind = "expense";
+ uiState.entryForm.category = "Проценты ипотека_23";
+ uiState.entryForm.splitKind2 = "transfer";
+ uiState.entryForm.splitToAcc2 = "Втб";
+ renderTabEntry(s);
+ return;
+ }
+ if (t.id === "btnEfSave") { await saveEntryForm(); return; }
+ if (t.id === "btnToggleRepFilters") {
+ uiState.report.showFilters = !uiState.report.showFilters;
+ renderTabImport(s);
+ return;
+ }
 
  // Subtabs in Tab 4
  if (t.dataset.drebSub) { uiState.drebSubTab = t.dataset.drebSub; renderTabImport(s); return; }
@@ -10580,6 +11536,10 @@
  if (t.dataset.repSel) { rf.selectedKeys[t.dataset.repSel] = t.checked; renderTabImport(s); return; }
 
  // Record editor dynamic changes
+ if (t.id === "efTagSel" && t.value) {
+ if (!uiState.entryForm.tags.includes(t.value)) uiState.entryForm.tags.push(t.value);
+ renderTabEntry(s); return;
+ }
  if (t.id === "edAddTagSel" && t.value && uiState.editingRec) {
  syncRecEditorFromDom();
  if (!uiState.editingRec.tags.includes(t.value)) uiState.editingRec.tags.push(t.value);
