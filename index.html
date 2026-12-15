@@ -1264,27 +1264,30 @@
  }
  .dreb-subtab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
  .op-type-tabs {
- display: grid;
- grid-template-columns: repeat(5, 1fr);
- gap: 4px;
- background: var(--surface-alt);
- border: 1px solid var(--border);
+ display: flex;
+ overflow-x: auto;
+ gap: 2px;
+ background: #3f3d38;
  border-radius: 10px;
- padding: 3px;
+ padding: 4px 6px 0;
  margin-bottom: 10px;
  }
+ [data-theme="dark"] .op-type-tabs { background: #181d29; }
  .op-type-btn {
+ flex: 1 0 auto;
  border: none;
- border-radius: 8px;
- padding: 6px 2px;
+ border-bottom: 3px solid transparent;
+ border-radius: 0;
+ padding: 6px 7px 7px;
  background: transparent;
- color: var(--text-light);
+ color: #d6d3d1;
  font-family: var(--font);
- font-size: 0.71rem;
+ font-size: 0.75rem;
  font-weight: 700;
  cursor: pointer;
+ white-space: nowrap;
  }
- .op-type-btn.active { background: var(--blue); color: #fff; }
+ .op-type-btn.active { color: #f59e0b; border-bottom-color: #f59e0b; background: transparent; }
  .tag-chip {
  display: inline-flex;
  align-items: center;
@@ -1397,7 +1400,7 @@
  .qr-video-wrap video { width: 100%; height: 220px; object-fit: cover; display: block; }
  @media (max-width: 640px) {
  .def-grid { grid-template-columns: 1fr; }
- .op-type-tabs { grid-template-columns: repeat(3, 1fr); }
+ /* .op-type-tabs stays clean single row */
  .perm-grid { grid-template-columns: 1fr; }
  .month-sum-row { grid-template-columns: 1fr 1fr; }
  }
@@ -1584,18 +1587,42 @@
  align-items: center;
  }
  [data-theme="dark"] .dreb-picker-head { background: #0f131c; color: #fbbf24; }
- .dreb-pick-row {
- padding: 11px 14px;
+ #drebPickerModal { z-index: 1500; }
+ .dreb-pick-search {
+ position: sticky;
+ top: 44px;
+ z-index: 4;
+ padding: 7px 10px;
+ background: inherit;
  border-bottom: 1px solid rgba(120, 113, 108, 0.2);
- font-size: 0.88rem;
+ }
+ .dreb-pick-row {
+ padding: 8px 12px;
+ border-bottom: 1px solid rgba(120, 113, 108, 0.18);
+ font-size: 0.81rem;
  font-weight: 700;
  cursor: pointer;
  display: flex;
  align-items: center;
- gap: 8px;
+ justify-content: space-between;
+ gap: 6px;
  }
  .dreb-pick-row:hover { background: rgba(245, 158, 11, 0.16); }
- .dreb-pick-row.is-sub { padding-left: 30px; font-weight: 600; font-size: 0.85rem; }
+ .dreb-pick-row.is-active { background: rgba(245, 158, 11, 0.22); }
+ .dreb-pick-row.is-sub { padding: 7px 12px 7px 28px; font-weight: 600; font-size: 0.78rem; justify-content: flex-start; }
+ .dreb-pick-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
+ .dreb-pick-chev { width: 14px; font-size: 0.68rem; color: var(--text-light); flex-shrink: 0; text-align: center; }
+ .dreb-pick-choose {
+ border: 1px solid rgba(245, 158, 11, 0.45);
+ background: rgba(245, 158, 11, 0.12);
+ color: var(--amber-text);
+ border-radius: 6px;
+ font-size: 0.67rem;
+ font-weight: 700;
+ padding: 2px 7px;
+ cursor: pointer;
+ flex-shrink: 0;
+ }
  .dreb-pick-sec {
  padding: 7px 14px;
  font-size: 0.74rem;
@@ -2175,7 +2202,7 @@
  </div>
  </div>
  <button type="button" class="link-btn" id="btnAuthNativeSettings" style="display:none;margin-top:6px">🔧 Настройки Android APK</button>
- <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v16</div>
+ <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v17</div>
  </div>
  </div>
 
@@ -2642,33 +2669,208 @@
  { id: "nr_inc", name: "Зачисление", words: "Зачисление, Пополнение, Поступление", pkgFilter: "", action: "income", account: "КАРТА", enabled: true }
  ],
  catRules: [
- { id: "cr1", word: "MONAKH", category: "Пиво" },
- { id: "cr2", word: "CHESHSKIY", category: "Пиво" },
- { id: "cr3", word: "AZS", category: "Бензин" },
- { id: "cr4", word: "ALIEXPRESS", category: "Али экспресс" },
- { id: "cr5", word: "LENTA", category: "Продукты" },
- { id: "cr6", word: "TRIC", category: "Комунальные услуги(ТРИЦ)" },
- { id: "cr7", word: "MAGNIT", category: "Продукты" },
- { id: "cr8", word: "PYATEROCHKA", category: "Продукты" },
- { id: "cr9", word: "DACHNIK", category: "Дача" },
- { id: "cr10", word: "AVTOVOLT", category: "Ремонт автомобиля" },
- { id: "cr11", word: "YUZHNYY", category: "Хозтовары" },
- { id: "cr12", word: "PANATSEYA", category: "Лекарства" },
- { id: "cr13", word: "AUTOENERGY", category: "Обслуживание авто (работы)" },
- { id: "cr14", word: "EKSIST", category: "Обслуживание авто (работы)" },
- { id: "cr15", word: "ZHNK", category: "Комунальные услуги(Цивилизация)" },
- { id: "cr16", word: "STYLE", category: "Парикхмахерская АЮ" },
- { id: "cr17", word: "ZHKH", category: "Комунальные услуги(Цивилизация)" },
- { id: "cr18", word: "VIZIT", category: "Продукты" },
- { id: "cr19", word: "BANI", category: "Баня" },
- { id: "cr20", word: "AL-DENTIS", category: "Исправление прикуса" },
- { id: "cr21", word: "LAZERSINEMA", category: "Кино и театр" },
- { id: "cr22", word: "MARAFET", category: "Парикхмахерская ОИ" },
- { id: "cr23", word: "TTS", category: "Общественный транспорт" },
- { id: "cr24", word: "Metro", category: "Общественный транспорт" },
- { id: "cr25", word: "tochka", category: "Точка" },
- { id: "cr26", word: "APTEKA", category: "Лекарства" },
- { id: "cr27", word: "TELE2", category: "Сотовая связь" }
+ { id: "cr_apt1", word: "АПТЕК", category: "Лекарства" },
+ { id: "cr_apt2", word: "APTEKA", category: "Лекарства" },
+ { id: "cr_apt3", word: "SBPAPT", category: "Лекарства" },
+ { id: "cr_apt4", word: "PANATSEYA", category: "Лекарства" },
+ { id: "cr_apt5", word: "ПАНАЦЕЯ", category: "Лекарства" },
+ { id: "cr_apt6", word: "РИГЛА", category: "Лекарства" },
+ { id: "cr_apt7", word: "RIGLA", category: "Лекарства" },
+ { id: "cr_apt8", word: "MELODIYA ZDOROVYA", category: "Лекарства" },
+ { id: "cr_apt9", word: "МЕЛОДИЯ ЗДОРОВЬЯ", category: "Лекарства" },
+ { id: "cr_apt10", word: "ГОРЗДРАВ", category: "Лекарства" },
+ { id: "cr_apt11", word: "СТОЛИЧКИ", category: "Лекарства" },
+ { id: "cr_apt12", word: "ЗДРАВСИТИ", category: "Лекарства" },
+ { id: "cr_apt13", word: "НЕВИС", category: "Лекарства" },
+ { id: "cr_apt14", word: "AL-DENTIS", category: "Исправление прикуса" },
+ { id: "cr_apt15", word: "DENT.PRO", category: "Исправление прикуса" },
+ { id: "cr_apt16", word: "ИНВИТРО", category: "Лечение" },
+ { id: "cr_apt17", word: "ХЕЛИКС", category: "Лечение" },
+ { id: "cr_apt18", word: "SM-CLINIC", category: "Лечение" },
+ { id: "cr_apt19", word: "GBUZ", category: "Лечение" },
+ { id: "cr_apt20", word: "ПОЛИКЛИНИК", category: "Лечение" },
+ { id: "cr_apt21", word: "АНАЛИЗЫ", category: "Лечение" },
+ { id: "cr_pr1", word: "ПЕРЕКРЕСТОК", category: "Продукты" },
+ { id: "cr_pr2", word: "ПЕРЕКРЁСТОК", category: "Продукты" },
+ { id: "cr_pr3", word: "PEREKRESTOK", category: "Продукты" },
+ { id: "cr_pr4", word: "PEREKRYOSTOK", category: "Продукты" },
+ { id: "cr_pr5", word: "ПЯТЕРОЧК", category: "Продукты" },
+ { id: "cr_pr6", word: "ПЯТЁРОЧК", category: "Продукты" },
+ { id: "cr_pr7", word: "PYATEROCHKA", category: "Продукты" },
+ { id: "cr_pr8", word: "PYATERO", category: "Продукты" },
+ { id: "cr_pr9", word: "МАГНИТ", category: "Продукты" },
+ { id: "cr_pr10", word: "MAGNIT", category: "Продукты" },
+ { id: "cr_pr11", word: "ЛЕНТА", category: "Продукты" },
+ { id: "cr_pr12", word: "LENTA", category: "Продукты" },
+ { id: "cr_pr13", word: "ДИКСИ", category: "Продукты" },
+ { id: "cr_pr14", word: "DIXY", category: "Продукты" },
+ { id: "cr_pr15", word: "ОКЕЙ", category: "Продукты" },
+ { id: "cr_pr16", word: "OKEY", category: "Продукты" },
+ { id: "cr_pr17", word: "ВКУСВИЛЛ", category: "Продукты" },
+ { id: "cr_pr18", word: "VKUSVILL", category: "Продукты" },
+ { id: "cr_pr19", word: "СВЕЖАЯ КОРЗИНА", category: "Продукты" },
+ { id: "cr_pr20", word: "SVEZHAYA KORZINA", category: "Продукты" },
+ { id: "cr_pr21", word: "KRASNOEBELOE", category: "Продукты" },
+ { id: "cr_pr22", word: "KRASNOE&BELOE", category: "Продукты" },
+ { id: "cr_pr23", word: "КРАСНОЕ И БЕЛОЕ", category: "Продукты" },
+ { id: "cr_pr24", word: "КРАСНОЕ&БЕЛОЕ", category: "Продукты" },
+ { id: "cr_pr25", word: "SPAR", category: "Продукты" },
+ { id: "cr_pr26", word: "СПАР", category: "Продукты" },
+ { id: "cr_pr27", word: "АШАН", category: "Продукты" },
+ { id: "cr_pr28", word: "AUCHAN", category: "Продукты" },
+ { id: "cr_pr29", word: "ВЕРНЫЙ", category: "Продукты" },
+ { id: "cr_pr30", word: "СВЕТОФОР", category: "Продукты" },
+ { id: "cr_pr31", word: "ЛЮДИ ЛЮБЯТ", category: "Продукты" },
+ { id: "cr_pr32", word: "LYUDI LYUBYAT", category: "Продукты" },
+ { id: "cr_pr33", word: "БУЛОЧН", category: "Продукты" },
+ { id: "cr_pr34", word: "BULOCHNAYA", category: "Продукты" },
+ { id: "cr_pr35", word: "BULOSHNAYA", category: "Продукты" },
+ { id: "cr_pr36", word: "ARTHLEB", category: "Продукты" },
+ { id: "cr_pr37", word: "SYTNYI GOSTINETS", category: "Продукты" },
+ { id: "cr_pr38", word: "SHOKOLOVEKA", category: "Продукты" },
+ { id: "cr_pr39", word: "MAGIYA VKUSA", category: "Продукты" },
+ { id: "cr_pr40", word: "KOLKHOZ", category: "Продукты" },
+ { id: "cr_pr41", word: "PLOVDIV", category: "Продукты" },
+ { id: "cr_pr42", word: "MYASO PTITSY", category: "Продукты" },
+ { id: "cr_pr43", word: "МЕТРОПОЛИС", category: "Продукты" },
+ { id: "cr_pr44", word: "VIZIT", category: "Продукты" },
+ { id: "cr_pr45", word: "ХЛЕБНИК", category: "Продукты" },
+ { id: "cr_pr46", word: "ВОЛЬЧЕК", category: "Продукты" },
+ { id: "cr_pr47", word: "ЦЕХ 85", category: "Продукты" },
+ { id: "cr_beer1", word: "MONAKH", category: "Пиво" },
+ { id: "cr_beer2", word: "CHESHSKIY", category: "Пиво" },
+ { id: "cr_beer3", word: "ЧЕШСКИЙ ДВОРИК", category: "Пиво" },
+ { id: "cr_fd1", word: "ВКУСНО И ТОЧКА", category: "Точка" },
+ { id: "cr_fd2", word: "TOCHKA", category: "Точка" },
+ { id: "cr_fd3", word: "САБВЭЙ", category: "Сабвэй" },
+ { id: "cr_fd4", word: "SUBWAY", category: "Сабвэй" },
+ { id: "cr_fd5", word: "TOKYO CITY", category: "Суши" },
+ { id: "cr_fd6", word: "ТОКИО СИТИ", category: "Суши" },
+ { id: "cr_fd7", word: "СУШИ", category: "Суши" },
+ { id: "cr_fd8", word: "ROSTICS", category: "Обеды, перекусы" },
+ { id: "cr_fd9", word: "РОСТИКС", category: "Обеды, перекусы" },
+ { id: "cr_fd10", word: "KFC", category: "Обеды, перекусы" },
+ { id: "cr_fd11", word: "BURGER KING", category: "Обеды, перекусы" },
+ { id: "cr_fd12", word: "БУРГЕР КИНГ", category: "Обеды, перекусы" },
+ { id: "cr_fd13", word: "DODO PIZZA", category: "Обеды, перекусы" },
+ { id: "cr_fd14", word: "ДОДО ПИЦЦА", category: "Обеды, перекусы" },
+ { id: "cr_fd15", word: "PEKARNYA", category: "Обеды, перекусы" },
+ { id: "cr_fd16", word: "ПЕКАРН", category: "Обеды, перекусы" },
+ { id: "cr_fd17", word: "БУШЕ", category: "Обеды, перекусы" },
+ { id: "cr_fd18", word: "COFIX", category: "Обеды, перекусы" },
+ { id: "cr_fd19", word: "КОФЕ", category: "Обеды, перекусы" },
+ { id: "cr_fd20", word: "СТОЛОВАЯ", category: "Обеды, перекусы" },
+ { id: "cr_fd21", word: "КАФЕ", category: "Обеды, перекусы" },
+ { id: "cr_fd22", word: "ШАВЕРМ", category: "Обеды, перекусы" },
+ { id: "cr_fd23", word: "ТЕРЕМОК", category: "Обеды, перекусы" },
+ { id: "cr_fd24", word: "QSR ", category: "Обеды, перекусы" },
+ { id: "cr_fd25", word: "VENDING", category: "Обеды, перекусы" },
+ { id: "cr_fd26", word: "YUVENKO", category: "Обеды, перекусы" },
+ { id: "cr_tel1", word: "T2", category: "Сотовая связь" },
+ { id: "cr_tel2", word: "TELE2", category: "Сотовая связь" },
+ { id: "cr_tel3", word: "T2_SBP", category: "Сотовая связь" },
+ { id: "cr_tel4", word: "МЕГАФОН", category: "Сотовая связь" },
+ { id: "cr_tel5", word: "MEGAFON", category: "Сотовая связь" },
+ { id: "cr_tel6", word: "БИЛАЙН", category: "Сотовая связь" },
+ { id: "cr_tel7", word: "MTU", category: "Интернет и телевидение" },
+ { id: "cr_tel8", word: "РОСТЕЛЕКОМ", category: "Интернет и телевидение" },
+ { id: "cr_tr1", word: "GORELECTROTRANS", category: "Общественный транспорт" },
+ { id: "cr_tr2", word: "GOREHLEKTROTRANS", category: "Общественный транспорт" },
+ { id: "cr_tr3", word: "ГОРЭЛЕКТРОТРАНС", category: "Общественный транспорт" },
+ { id: "cr_tr4", word: "PASSAZHIRAVTOTRANS", category: "Общественный транспорт" },
+ { id: "cr_tr5", word: "AVTOBUSNYJ PARK", category: "Общественный транспорт" },
+ { id: "cr_tr6", word: "METRO", category: "Общественный транспорт" },
+ { id: "cr_tr7", word: "МЕТРО", category: "Общественный транспорт" },
+ { id: "cr_tr8", word: "BILET.NSPK", category: "Общественный транспорт" },
+ { id: "cr_tr9", word: "TYUMENBILET", category: "Общественный транспорт" },
+ { id: "cr_tr10", word: "OAO-TTS", category: "Общественный транспорт" },
+ { id: "cr_tr11", word: "TTS", category: "Общественный транспорт" },
+ { id: "cr_tr12", word: "INFORMSETI.RU", category: "Общественный транспорт" },
+ { id: "cr_tr13", word: "TRANSKOM", category: "Общественный транспорт" },
+ { id: "cr_tr14", word: "ПОДОРОЖНИК", category: "Общественный транспорт" },
+ { id: "cr_tr15", word: "РЖД", category: "Общественный транспорт" },
+ { id: "cr_tr16", word: "RUSSIAN RAILWAYS", category: "Общественный транспорт" },
+ { id: "cr_tr17", word: "ЯНДЕКС ГО", category: "Такси" },
+ { id: "cr_tr18", word: "YANDEX GO", category: "Такси" },
+ { id: "cr_tr19", word: "ТАКСИ", category: "Такси" },
+ { id: "cr_tr20", word: "АЗС", category: "Бензин" },
+ { id: "cr_tr21", word: "AZS", category: "Бензин" },
+ { id: "cr_tr22", word: "ЛУКОЙЛ", category: "Бензин" },
+ { id: "cr_tr23", word: "LUKOIL", category: "Бензин" },
+ { id: "cr_tr24", word: "ГАЗПРОМНЕФТЬ", category: "Бензин" },
+ { id: "cr_tr25", word: "GAZPROMNEFT", category: "Бензин" },
+ { id: "cr_tr26", word: "РОСНЕФТЬ", category: "Бензин" },
+ { id: "cr_tr27", word: "ТАТНЕФТЬ", category: "Бензин" },
+ { id: "cr_tr28", word: "ТЕБОЙЛ", category: "Бензин" },
+ { id: "cr_tr29", word: "TEBOIL", category: "Бензин" },
+ { id: "cr_tr30", word: "ЗСД", category: "Транспорт" },
+ { id: "cr_tr31", word: "АВТОДОР", category: "Транспорт" },
+ { id: "cr_tr32", word: "МОЙК", category: "Мойка" },
+ { id: "cr_tr33", word: "AVTOVOLT", category: "Ремонт автомобиля" },
+ { id: "cr_tr34", word: "AUTOENERGY", category: "Обслуживание авто (работы)" },
+ { id: "cr_tr35", word: "EKSIST", category: "Обслуживание авто (работы)" },
+ { id: "cr_tr36", word: "ГИБДД", category: "Штрафы" },
+ { id: "cr_jk1", word: "ТРИЦ", category: "Комунальные услуги(ТРИЦ)" },
+ { id: "cr_jk2", word: "TRIC", category: "Комунальные услуги(ТРИЦ)" },
+ { id: "cr_jk3", word: "АЙВАЗОВСКИЙ", category: "Комунальные услуги(Айвазовский)" },
+ { id: "cr_jk4", word: "КОМФОРТНАЯ ЖИЗНЬ", category: "Комунальные услуги(Европейский)" },
+ { id: "cr_jk5", word: "ЖКХ", category: "Комунальные услуги(Цивилизация)" },
+ { id: "cr_jk6", word: "ZHKH", category: "Комунальные услуги(Цивилизация)" },
+ { id: "cr_jk7", word: "ZHNK", category: "Комунальные услуги(Цивилизация)" },
+ { id: "cr_jk8", word: "ПЕТРОЭЛЕКТРОСБЫТ", category: "Комунальные услуги(Цивилизация)" },
+ { id: "cr_jk9", word: "ЭНЕРГОСБЫТ", category: "Комунальные услуги(Цивилизация)" },
+ { id: "cr_b1", word: "БАНИ", category: "Баня" },
+ { id: "cr_b2", word: "БАНЯ", category: "Баня" },
+ { id: "cr_b3", word: "BANI", category: "Баня" },
+ { id: "cr_b4", word: "TSARSKIY", category: "Баня" },
+ { id: "cr_b5", word: "PORA PODSTRICHSYA", category: "Парикхмахерская ОИ" },
+ { id: "cr_b6", word: "STYLE MASTER", category: "Парикхмахерская ОИ" },
+ { id: "cr_b7", word: "MARAFET", category: "Парикхмахерская ОИ" },
+ { id: "cr_b8", word: "STYLE", category: "Парикхмахерская АЮ" },
+ { id: "cr_b9", word: "ULYBKA RADUGI", category: "Косметика ОИ" },
+ { id: "cr_b10", word: "УЛЫБКА РАДУГИ", category: "Косметика ОИ" },
+ { id: "cr_b11", word: "RIVE GAUCHE", category: "Косметика ОИ" },
+ { id: "cr_b12", word: "РИВ ГОШ", category: "Косметика ОИ" },
+ { id: "cr_b13", word: "ЛЕТУАЛЬ", category: "Косметика ОИ" },
+ { id: "cr_b14", word: "ЗОЛОТОЕ ЯБЛОКО", category: "Косметика ОИ" },
+ { id: "cr_b15", word: "ПОДРУЖКА", category: "Косметика ОИ" },
+ { id: "cr_b16", word: "ПИЛКИ", category: "Маникюр ОИ" },
+ { id: "cr_m1", word: "COPYCENTR", category: "Концелярия" },
+ { id: "cr_m2", word: "KANCELYARIYA", category: "Концелярия" },
+ { id: "cr_m3", word: "KAN-TERRIYA", category: "Концелярия" },
+ { id: "cr_m4", word: "БУКВОЕД", category: "Концелярия" },
+ { id: "cr_m5", word: "ЧИТАЙ-ГОРОД", category: "Концелярия" },
+ { id: "cr_m6", word: "GETCOURSE", category: "Образование" },
+ { id: "cr_m7", word: "GETKURS", category: "Образование" },
+ { id: "cr_m8", word: "ESCC", category: "Образование" },
+ { id: "cr_m9", word: "STORYTELLERS", category: "Образование" },
+ { id: "cr_m10", word: "ZAPOVEDNIK", category: "Еда питомцам" },
+ { id: "cr_m11", word: "PETSHOP", category: "Еда питомцам" },
+ { id: "cr_m12", word: "ZOORAY", category: "Еда питомцам" },
+ { id: "cr_m13", word: "ZHIVAYA PLANET", category: "Еда питомцам" },
+ { id: "cr_m14", word: "ЧЕТЫРЕ ЛАПЫ", category: "Еда питомцам" },
+ { id: "cr_m15", word: "ALIEXPRESS", category: "Али экспресс" },
+ { id: "cr_m16", word: "DACHNIK", category: "Дача" },
+ { id: "cr_m17", word: "YUZHNYY", category: "Хозтовары" },
+ { id: "cr_m18", word: "ATLANTTEX", category: "Хозтовары" },
+ { id: "cr_m19", word: "ATLANTTEKS", category: "Хозтовары" },
+ { id: "cr_m20", word: "ЛЕМАНА", category: "Хозтовары" },
+ { id: "cr_m21", word: "ПЕТРОВИЧ", category: "Хозтовары" },
+ { id: "cr_m22", word: "МАКСИДОМ", category: "Хозтовары" },
+ { id: "cr_m23", word: "FIX PRICE", category: "Хозтовары" },
+ { id: "cr_m24", word: "ФИКС ПРАЙС", category: "Хозтовары" },
+ { id: "cr_m25", word: "OODJI", category: "Одежда" },
+ { id: "cr_m26", word: "LAMODA", category: "Одежда" },
+ { id: "cr_m27", word: "СПОРТМАСТЕР", category: "Одежда" },
+ { id: "cr_m28", word: "ДЕТСКИЙ МИР", category: "Одежда" },
+ { id: "cr_m29", word: "WB*", category: "Одежда" },
+ { id: "cr_m30", word: "WILDBERRIES", category: "Одежда" },
+ { id: "cr_m31", word: "LAZERSINEMA", category: "Кино и театр" },
+ { id: "cr_m32", word: "KARO", category: "Кино и театр" },
+ { id: "cr_m33", word: "КАРО", category: "Кино и театр" },
+ { id: "cr_m34", word: "USY LISY", category: "Личное София" },
+ { id: "cr_m35", word: "DNS", category: "Техника и электронника" },
+ { id: "cr_m36", word: "СИТИЛИНК", category: "Техника и электронника" }
  ],
  tagRules: [
  { id: "tr1", word: "*", tag: "Автоввод" },
@@ -2699,6 +2901,18 @@
  "ru.alfabank.mobile.android", "ru.bspb", "ru.nspk.mirpay", "com.google.android.apps.messaging"
  ]
  };
+ }
+
+ function isPersonalPushBalance(pb) {
+ if (!pb || typeof pb !== "object") return false;
+ const k = String(pb.key || "").toLowerCase();
+ const lbl = String(pb.label || "").toLowerCase();
+ const own = String(pb.owner || "").trim().toLowerCase();
+ if (own === "личное") return true;
+ if (k.includes("_save_au") || k.includes("yandex_save_au")) return true;
+ if (lbl.includes("плюшк") || lbl.includes("пенц") || lbl.includes("подушк") || lbl.includes("цфа №2")) return true;
+ if ((own === "анатолий" || own === "аю") && (lbl.includes("сейв") || lbl.includes("накопительн"))) return true;
+ return false;
  }
 
  function isRoleFamily() {
@@ -3307,6 +3521,14 @@
  if (!Array.isArray(state.reportTemplates)) state.reportTemplates = [];
  if (!state.catalogs || !Array.isArray(state.catalogs.expenseTree)) state.catalogs = createDefaultCatalogs();
  if (!state.parserRules || !Array.isArray(state.parserRules.catRules)) state.parserRules = createDefaultParserRules();
+ if ((state.parserRules.catRulesVer || 0) < 2) {
+ const defPr = createDefaultParserRules();
+ const haveWords = new Set((state.parserRules.catRules || []).map(x => String(x.word || "").trim().toLowerCase()));
+ for (const nr of defPr.catRules) {
+ if (!haveWords.has(nr.word.toLowerCase())) state.parserRules.catRules.push({ ...nr });
+ }
+ state.parserRules.catRulesVer = 2;
+ }
  if (state.dreb && state.dreb.rates) {
  state.dreb.rates = Object.assign({ RUB: 1, USD: 95, EUR: 102, THB: 2.8, KZT: 0.19, CNY: 13.2, TRY: 2.8, AED: 25.8, BYN: 29.0, GBP: 120 }, state.dreb.rates);
  }
@@ -4561,7 +4783,7 @@
  wrap.innerHTML = `
  <div class="assets-strip family-cols">
  <div>
- <div class="as-item-lbl">Семейные и карты (${dateLabel})</div>
+ <div class="as-item-lbl">Семейные счета и карты (${dateLabel})</div>
  <div class="as-item-val c-sky">${fmtRub(totFam + totCards)}</div>
  <div class="as-item-sub">Сейвы ${fmtMoneyInt(totFam)} • Карты ${fmtMoneyInt(totCards)}</div>
  </div>
@@ -4580,7 +4802,7 @@
  <div class="as-item-val c-amber">${fmtRub(totPers)}</div>
  </div>
  <div>
- <div class="as-item-lbl">Семейные и карты (${dateLabel})</div>
+ <div class="as-item-lbl">Семейные счета и карты (${dateLabel})</div>
  <div class="as-item-val c-sky">${fmtRub(totFam + totCards)}</div>
  <div class="as-item-sub">Сейвы ${fmtMoneyInt(totFam)} • Карты ${fmtMoneyInt(totCards)}</div>
  </div>
@@ -5570,7 +5792,7 @@
  cutoff90D.setDate(cutoff90D.getDate() - 90);
  const cutoff90Iso = toIso(cutoff90D);
  const allPushList = Object.values(pushBalsObj)
- .filter(pb => pb && !deletedPushMap[pb.key] && (!pb.date || pb.date >= cutoff90Iso))
+ .filter(pb => pb && !deletedPushMap[pb.key] && (!pb.date || pb.date >= cutoff90Iso) && (!famMode || !isPersonalPushBalance(pb)))
  .sort((a, b) => (b.dt || "").localeCompare(a.dt || ""));
  const isZeroOrHiddenPush = pb => !!hiddenPushMap[pb.key] || Math.abs(pb.balance) < 0.01;
  const hiddenPushCount = allPushList.filter(isZeroOrHiddenPush).length;
@@ -5857,7 +6079,7 @@
  <div style="background:var(--surface-alt);padding:8px 10px;border-radius:10px;border:1px solid var(--border)">
  <div class="hint">Чистый капитал (${famMode ? "Семейные" : "Активы"} − Долг)</div>
  <div class="val-med ${netWorth >= 0 ? "t-green" : "t-red"}">${fmtSignedRub(netWorth, true)}</div>
- <div class="hint">${famMode ? "Семейные и карты" : "Активы"}: ${fmtRub(totScopeAssets)}</div>
+ <div class="hint">${famMode ? "Семейные счета и карты" : "Активы"}: ${fmtRub(totScopeAssets)}</div>
  </div>
  </div>
  <div class="bar-track" style="height:8px"><div class="bar-fill" style="width:${mgPaidPct}%;background:var(--accent)"></div></div>
@@ -6348,7 +6570,7 @@
  label = `Яндекс Сейвы (${owner})`;
  balStr = mSave[1];
  } else if (anyBal) {
- const yCard = card4 || (owner === "Ольга" ? "8143" : "");
+ const yCard = card4 || (owner === "Ольга" ? "8143" : (owner === "Анатолий" ? "2978" : ""));
  key = `yandex_pay_${ownerTag}${yCard ? "_" + yCard : ""}`;
  label = `Яндекс Пэй${yCard ? " *" + yCard : ""}`;
  balStr = anyBal[1];
@@ -6396,8 +6618,13 @@
  balStr = anyBal[1];
  }
  } else if (anyBal && (card4 || accName)) {
+ if (card4 === "2978" && owner === "Анатолий") {
+ key = "yandex_pay_au_2978";
+ label = "Яндекс Пэй *2978";
+ } else {
  key = `bank_${ownerTag}_${card4 || String(accName).toLowerCase().replace(/[^a-z0-9а-яё]+/g, "_")}`;
  label = card4 ? `${accName || "Карта"} *${card4}` : String(accName || "Счёт");
+ }
  balStr = anyBal[1];
  }
 
@@ -6460,7 +6687,10 @@
  cl.includes("пополнение со счета в сейвах") ||
  cl.includes("пополнение cо счёта в сейвах") ||
  cl.includes("перевод на карту пэй") ||
- cl.includes("пополнение с карты пэй")
+ cl.includes("пополнение с карты пэй") ||
+ cl.includes("перевод на сейв") ||
+ cl.includes("на сейв \"на плюшки\"") ||
+ cl.includes("на сейв «на плюшки»")
  );
  }
 
@@ -8313,6 +8543,11 @@
  document.addEventListener("input", e => {
  const t = e.target;
  if (!t) return;
+ if (t.id === "inpDrebPickerSearch") {
+ drebPickerState.query = t.value;
+ renderDrebPickerList();
+ return;
+ }
  if (t.id === "inpJSearch") {
  uiState.journal.search = t.value;
  uiState.journal.page = 1;
@@ -8905,12 +9140,14 @@
  try {
  await withTimeout(pullFamilyV2State(), 8000).catch(() => {});
  if (typeof idbLoadPromise !== "undefined" && idbLoadPromise) await idbLoadPromise.catch(() => {});
+ let archCh = false;
  const mSnap = await withTimeout(fbDb.collection("family_archive").doc("dreb_meta").get(), 8000);
  if (mSnap && mSnap.exists && (mSnap.data().count || 0) > 0) {
  const fm = mSnap.data();
  const localVer = parseInt(localStorage.getItem(STORE_DREB_VER) || "0", 10);
  if (!(fm.version && fm.version === localVer && drebRecords.length > 0)) {
  await pullArchiveFromCollection("family_archive", fm);
+ archCh = true;
  try { localStorage.setItem(STORE_DREB_VER, String(fm.version || Date.now())); } catch (e) {}
  }
  }
@@ -8919,7 +9156,7 @@
  cloudStateReady = true;
  lastCloudSyncAt = new Date().toLocaleTimeString("ru-RU");
  setSyncPill("s-ok", "☁️ Семья Онлайн");
- if (pinState.isUnlocked && liveCh) renderAll();
+ if (pinState.isUnlocked && (archCh || liveCh || drebRecords.length > 0)) renderAll();
  } catch (e) {
  cloudStateReady = true;
  setSyncPill("", "☁️ Офлайн");
@@ -9090,6 +9327,10 @@
  <button type="button" class="btn btn-sm" data-close="securityModal">Закрыть</button>
  </div>
  `;
+ const moreHost = document.getElementById("moreSecurityHost");
+ if (moreHost && uiState.activeTab === "more" && uiState.moreSubView === "settings") {
+ moreHost.innerHTML = document.getElementById("securityModalBody").innerHTML;
+ }
  }
 
  function translateAuthError(err) {
@@ -9645,10 +9886,7 @@
  </div>
  <div>
  <label class="field-lbl"><span>Категории</span></label>
- <select class="input input-sm" id="selRepCat">
- <option value="all">Все категории</option>
- ${getAllExpenseCategoryOptions(s, rf.category)}
- </select>
+ <button type="button" class="entry-picker-btn" id="btnRepPickCat" style="border:1px solid var(--border-strong);border-radius:8px;padding:5px 8px;font-size:0.78rem;background:var(--input-bg);min-height:30px"><span>${rf.category === "all" ? "Все категории" : escHtml(rf.category)}</span></button>
  </div>
  <div>
  <label class="field-lbl"><span>Теги</span></label>
@@ -10103,9 +10341,12 @@
  const dateIso = dt.slice(0, 10);
  const timeStr = dt.slice(11, 16);
 
- // Извлечение суммы из текста пуша
- const mAmt = text.match(/(?:на\s+сумму|покупка|списание|перевод|зачисление|пополнение|оплата|зарплата|аванс|\+|-)?\s*([\d\s\u00a0\u202f]+[.,]?\d*)\s*(?:₽|руб|р\.|rub)/i)
- || text.match(/([\d\s\u00a0\u202f]+[.,]\d{2})/);
+ // Извлечение суммы из текста пуша (даты и номера законов вроде 161-ФЗ от 27.06.2011 игнорируются!)
+ const textNoDates = text
+ .replace(/(?:сейчас\s+)?(?:доступно|баланс(?:\s+накопительного\s+сч[её]та|\s+карты|\s+сч[её]та)?|остаток)[:\s]+[\d\s\u00a0\u202f]+(?:[.,]\d+)?\s*(?:₽|руб\.?|р\.?(?![а-яё])|rub)?/gi, " ")
+ .replace(/\b\d{1,2}\.\d{2}\.\d{2,4}\b/g, " ")
+ .replace(/\b\d+-фз\b/gi, " ");
+ const mAmt = textNoDates.match(/(?:на\s+сумму|покупка(?:\s+на)?|списание(?:\s+на)?|перевод(?:\s+на)?|зачисление(?:\s+на)?|пополнение(?:\s+на)?|оплата(?:\s+на)?|зарплата|аванс|\+|-|−)?\s*([\d\s\u00a0\u202f]+(?:[.,]\d{1,2})?)\s*(?:₽|руб\.?|р\.?(?![а-яё])|rub)/i);
  const amount = mAmt ? parseFloat(mAmt[1].replace(/[\s\u00a0\u202f]+/g, "").replace(",", ".")) : safeNum(rawPush.amount, 0);
 
  // 1. Извлекаем баланс карты ДО фильтров
@@ -10117,8 +10358,12 @@
  if (/(?:код|пароль|никому\s+не\s+сообщайте|одноразов)/i.test(tl)) return { ignored: true, reason: "OTP-код" };
  if (isPromoOrFailedPush(text)) return { ignored: true, reason: "Реклама/отмена" };
  if (isSaveAutoPush(text) || (amount > 0 && amount < 100 && tl.includes("округл"))) {
+ if (tl.includes("пополнение с карты пэй") || tl.includes("пополнение со сч")) {
+ return { ignored: true, reason: "Внутренняя пара Сейва" };
+ }
  if (amount > 0 && amount < 100) {
- return { kind: "rounding", amount, owner, date: dateIso, time: timeStr, dt, account: owner === "Ольга" ? "Банк Оля" : "На плюшки", category: "Умное округление", comment: text, isPrivate: owner !== "Ольга" };
+ const isOlgaRnd = owner === "Ольга";
+ return { kind: "transfer", amount, owner, date: dateIso, time: timeStr, dt, account: isOlgaRnd ? "Карта Ольга" : "КАРТА", fromAccount: isOlgaRnd ? "Карта Ольга" : "КАРТА", toAccount: isOlgaRnd ? "Банк Оля" : "На плюшки", category: "Умное округление", comment: text, isPrivate: !isOlgaRnd };
  }
  return { ignored: true, reason: "Внутренний перевод в Сейв" };
  }
@@ -10145,7 +10390,14 @@
  category = "Личное Ольга";
  } else {
  for (const cr of (pr.catRules || [])) {
- if (cr.word && tl.includes(cr.word.toLowerCase())) { category = cr.category; break; }
+ if (!cr.word) continue;
+ const wl = cr.word.trim().toLowerCase();
+ if (!wl) continue;
+ if (wl === "t2") {
+ if (/(?:^|[\s.,:;\]])t2(?:$|[\s.,:;\[])/i.test(text)) { category = cr.category; break; }
+ } else if (tl.includes(wl)) {
+ category = cr.category; break;
+ }
  }
  }
  }
@@ -10197,8 +10449,9 @@
  <div class="hint">Пуши с вашего телефона сначала попадают в закрытый карантин private_raw_pushes. Сплит ЗП (например, 100 000 → 75 000 в семью + 25 000 в заначку) скрывает полную сумму от семьи.</div>
  </div>
  </div>
- <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin-bottom:10px">
- <strong style="font-size:0.78rem;display:block;margin-bottom:5px">🧪 Проверка парсера пушей и сплита ЗП (симулятор до установки APK)</strong>
+ <details style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:8px 11px;margin-bottom:10px">
+ <summary style="font-size:0.76rem;font-weight:700;cursor:pointer;color:var(--text-muted)">🧪 Ручной тест разбора текста пуша (при необходимости)</summary>
+ <div style="margin-top:8px">
  <div class="grid-3" style="gap:6px;margin-bottom:6px">
  <select class="input input-sm" id="selTestPushOwner">
  <option value="Анатолий">Анатолий (карантин)</option>
@@ -10206,10 +10459,11 @@
  <option value="Яна">Яна (семейный)</option>
  <option value="София">София (семейный)</option>
  </select>
- <input type="text" class="input input-sm" id="inpTestPushText" style="grid-column:span 2" placeholder="Например: Зачисление зарплаты 100000 ₽. Доступно 125000 ₽">
+ <input type="text" class="input input-sm" id="inpTestPushText" style="grid-column:span 2" placeholder="Вставьте текст СМС или пуша для проверки">
  </div>
  <button type="button" class="btn btn-blue btn-sm" id="btnRunTestPush">Проверить и добавить в карантин</button>
  </div>
+ </details>
  ${qList.length ? qList.map(qp => {
  const parsed = qp.parsed || parseIncomingPushText(qp, s);
  return `
@@ -10374,44 +10628,129 @@
  `;
  }
 
- function openDrebPicker(mode) {
+ const drebPickerState = { mode: "category", target: "entry", isInc: false, selected: "", query: "", expanded: {} };
+
+ function renderDrebPickerList() {
  const s = st();
  const roleFam = isRoleFamily();
- const titleEl = document.getElementById("drebPickerTitle");
- const bodyEl = document.getElementById("drebPickerBody");
+ const listHost = document.getElementById("drebPickerListHost");
+ if (!listHost) return;
+ const mode = drebPickerState.mode;
+ const q = (drebPickerState.query || "").trim().toLowerCase();
 
- if (mode === "account" || mode === "toAccount") {
- titleEl.textContent = mode === "toAccount" ? "На счёт (Куда)" : "Место хранения";
+ if (mode === "account" || mode === "toAccount" || mode === "splitToAcc2") {
  const { normal, debts } = getDynamicStoragePlaces(s);
- bodyEl.innerHTML = normal.map(p => `
- <div class="dreb-pick-row" data-pick-val="${escHtml(p.name)}" data-pick-mode="${mode}">
- <span>${p.icon || "💳"}</span><span>${escHtml(p.name)}</span>
+ const fNorm = normal.filter(p => !q || String(p.name || "").toLowerCase().includes(q));
+ const fDebt = debts.filter(p => !q || String(p.name || "").toLowerCase().includes(q));
+ listHost.innerHTML = fNorm.map(p => `
+ <div class="dreb-pick-row ${drebPickerState.selected === p.name ? "is-active" : ""}" data-pick-val="${escHtml(p.name)}" data-pick-mode="${mode}">
+ <div class="dreb-pick-left"><span>${p.icon || "💳"}</span><span>${escHtml(p.name)}</span></div>
  </div>
- `).join("") + (debts.length ? `<div class="dreb-pick-sec">Долговые счета</div>` + debts.map(p => `
- <div class="dreb-pick-row" data-pick-val="${escHtml(p.name)}" data-pick-mode="${mode}">
- <span>${p.icon || "🏛️"}</span><span>${escHtml(p.name)}</span>
+ `).join("") + (fDebt.length ? `<div class="dreb-pick-sec">Долговые счета</div>` + fDebt.map(p => `
+ <div class="dreb-pick-row ${drebPickerState.selected === p.name ? "is-active" : ""}" data-pick-val="${escHtml(p.name)}" data-pick-mode="${mode}">
+ <div class="dreb-pick-left"><span>${p.icon || "🏛️"}</span><span>${escHtml(p.name)}</span></div>
  </div>
  `).join("") : "");
- } else {
- const isInc = uiState.entryForm.kind === "income";
- titleEl.textContent = isInc ? "Источник дохода" : "Категория затрат";
+ return;
+ }
+
+ const isInc = !!drebPickerState.isInc;
  const tree = isInc ? ((s.catalogs && s.catalogs.incomeTree) || []) : ((s.catalogs && s.catalogs.expenseTree) || []);
  let rows = "";
+ if (drebPickerState.target === "report_filter" && !q) {
+ rows += `<div class="dreb-pick-row ${drebPickerState.selected === "all" ? "is-active" : ""}" data-pick-val="all" data-pick-mode="${mode}"><div class="dreb-pick-left"><span>📋</span><span>Все категории</span></div></div>`;
+ }
  for (const p of tree) {
  if (p.hidden && !uiState.showHiddenCats) continue;
  if (roleFam && p.personal) continue;
- rows += `<div class="dreb-pick-row" data-pick-val="${escHtml(p.name)}" data-pick-mode="category">${escHtml(p.name)}</div>`;
+ const visKids = [];
  for (const ch of (p.children || [])) {
  const cName = typeof ch === "string" ? ch : ch.name;
  const cHid = typeof ch === "object" && ch.hidden;
  const cPers = typeof ch === "object" && ch.personal;
  if (cHid && !uiState.showHiddenCats) continue;
  if (roleFam && cPers) continue;
- rows += `<div class="dreb-pick-row is-sub" data-pick-val="${escHtml(cName)}" data-pick-mode="category">${escHtml(cName)}</div>`;
+ visKids.push(cName);
+ }
+ const pMatch = !q || p.name.toLowerCase().includes(q);
+ const mKids = q ? visKids.filter(cn => cn.toLowerCase().includes(q)) : visKids;
+ if (q && !pMatch && !mKids.length) continue;
+
+ const icoObj = getOpCategoryIcon(p.name, isInc ? "income" : "expense", "");
+ const hasKids = visKids.length > 0;
+ const isExp = !!q || !!drebPickerState.expanded[p.name];
+
+ if (!hasKids) {
+ rows += `
+ <div class="dreb-pick-row ${drebPickerState.selected === p.name ? "is-active" : ""}" data-pick-val="${escHtml(p.name)}" data-pick-mode="${mode}">
+ <div class="dreb-pick-left"><span class="dreb-pick-chev"></span><span>${icoObj.ico}</span><span>${escHtml(p.name)}</span></div>
+ </div>`;
+ } else {
+ rows += `
+ <div class="dreb-pick-row ${drebPickerState.selected === p.name ? "is-active" : ""}" data-pick-toggle="${escHtml(p.name)}">
+ <div class="dreb-pick-left">
+ <span class="dreb-pick-chev">${isExp ? "▾" : "▸"}</span>
+ <span>${icoObj.ico}</span>
+ <span>${escHtml(p.name)} <span class="hint" style="font-weight:500">(${visKids.length})</span></span>
+ </div>
+ <button type="button" class="dreb-pick-choose" data-pick-val="${escHtml(p.name)}" data-pick-mode="${mode}">Выбрать</button>
+ </div>`;
+ if (isExp) {
+ const showKids = q && !pMatch ? mKids : visKids;
+ for (const cName of showKids) {
+ const cIco = getOpCategoryIcon(cName, isInc ? "income" : "expense", "");
+ rows += `
+ <div class="dreb-pick-row is-sub ${drebPickerState.selected === cName ? "is-active" : ""}" data-pick-val="${escHtml(cName)}" data-pick-mode="${mode}">
+ <span>${cIco.ico}</span><span>${escHtml(cName)}</span>
+ </div>`;
  }
  }
- bodyEl.innerHTML = rows;
  }
+ }
+ listHost.innerHTML = rows || `<div style="padding:14px" class="hint">Ничего не найдено</div>`;
+ }
+
+ function openDrebPicker(mode, target = "entry") {
+ const s = st();
+ drebPickerState.mode = mode;
+ drebPickerState.target = target;
+ drebPickerState.query = "";
+ drebPickerState.expanded = {};
+
+ if (target === "editor" && uiState.editingRec) {
+ const ed = uiState.editingRec;
+ drebPickerState.isInc = (mode === "category" && ed.kind === "income");
+ drebPickerState.selected = mode === "account" ? ed.account : (mode === "toAccount" ? ed.toAccount : (mode === "splitToAcc2" ? ed.splitToAcc2 : (mode === "splitCat2" ? ed.splitCat2 : ed.category)));
+ } else if (target === "report_filter") {
+ drebPickerState.isInc = false;
+ drebPickerState.selected = uiState.report.category || "all";
+ } else {
+ drebPickerState.isInc = (mode === "category" && uiState.entryForm.kind === "income");
+ drebPickerState.selected = mode === "account" ? uiState.entryForm.account : (mode === "toAccount" ? uiState.entryForm.toAccount : uiState.entryForm.category);
+ }
+
+ // Автораскрытие группы, внутри которой находится текущая выбранная категория
+ if (mode === "category" || mode === "splitCat2") {
+ const tree = drebPickerState.isInc ? ((s.catalogs && s.catalogs.incomeTree) || []) : ((s.catalogs && s.catalogs.expenseTree) || []);
+ for (const p of tree) {
+ const kids = (p.children || []).map(ch => typeof ch === "string" ? ch : ch.name);
+ if (kids.includes(drebPickerState.selected)) drebPickerState.expanded[p.name] = true;
+ }
+ }
+
+ const titleEl = document.getElementById("drebPickerTitle");
+ const bodyEl = document.getElementById("drebPickerBody");
+ if (mode === "toAccount" || mode === "splitToAcc2") titleEl.textContent = "На счёт (Куда)";
+ else if (mode === "account") titleEl.textContent = "Место хранения";
+ else titleEl.textContent = drebPickerState.isInc ? "Источник дохода" : "Категория затрат";
+
+ bodyEl.innerHTML = `
+ <div class="dreb-pick-search">
+ <input type="text" class="input input-sm" id="inpDrebPickerSearch" placeholder="🔍 Быстрый поиск..." value="">
+ </div>
+ <div id="drebPickerListHost"></div>
+ `;
+ renderDrebPickerList();
  document.getElementById("drebPickerModal").classList.add("open");
  }
 
@@ -10952,12 +11291,12 @@
  <div class="${isTwoAcc ? "grid-2" : ""} field">
  <div>
  <label class="field-lbl"><span>${isTwoAcc ? "Со счёта (Откуда)" : "Счёт / место хранения"}</span></label>
- <select class="input" id="edAccount">${getStorageAccountOptions(s, ed.account)}</select>
+ <button type="button" class="entry-picker-btn" id="btnEdPickAcc" style="border:1px solid var(--border-strong);border-radius:10px;padding:7px 10px;font-size:0.84rem;background:var(--input-bg)"><span>💳 ${escHtml(ed.account || "КАРТА")}</span></button>
  </div>
  ${isTwoAcc ? `
  <div>
  <label class="field-lbl"><span>На счёт (Куда)</span></label>
- <select class="input" id="edToAccount">${getStorageAccountOptions(s, ed.toAccount)}</select>
+ <button type="button" class="entry-picker-btn" id="btnEdPickToAcc" style="border:1px solid var(--border-strong);border-radius:10px;padding:7px 10px;font-size:0.84rem;background:var(--input-bg)"><span>🏦 ${escHtml(ed.toAccount || "БАНК")}</span></button>
  </div>
  ` : ""}
  </div>
@@ -10965,9 +11304,7 @@
  ${!isTwoAcc ? `
  <div class="field">
  <label class="field-lbl"><span>${ed.kind === "income" ? "Источник дохода" : "Категория"}</span></label>
- <select class="input" id="edCategory">
- ${ed.kind === "income" ? getAllIncomeCategoryOptions(s, ed.category) : getAllExpenseCategoryOptions(s, ed.category)}
- </select>
+ <button type="button" class="entry-picker-btn" id="btnEdPickCat" style="border:1px solid var(--border-strong);border-radius:10px;padding:7px 10px;font-size:0.84rem;background:var(--input-bg)"><span>${getOpCategoryIcon(ed.category, ed.kind, "").ico} ${escHtml(ed.category || "Без категории")}</span></button>
  </div>
  ` : ""}
 
@@ -11039,8 +11376,8 @@
  <div>
  <label class="field-lbl"><span>${ed.splitKind2 === "transfer" ? "На счёт (Куда)" : "Категория части 2"}</span></label>
  ${ed.splitKind2 === "transfer"
- ? `<select class="input input-sm" id="edSplitToAcc2">${getStorageAccountOptions(s, ed.splitToAcc2)}</select>`
- : `<select class="input input-sm" id="edSplitCat2">${getAllExpenseCategoryOptions(s, ed.splitCat2)}</select>`}
+ ? `<button type="button" class="entry-picker-btn" id="btnEdPickSplitToAcc2" style="border:1px solid var(--border-strong);border-radius:8px;padding:5px 8px;font-size:0.78rem;background:var(--input-bg)"><span>🏦 ${escHtml(ed.splitToAcc2 || "Втб")}</span></button>`
+ : `<button type="button" class="entry-picker-btn" id="btnEdPickSplitCat2" style="border:1px solid var(--border-strong);border-radius:8px;padding:5px 8px;font-size:0.78rem;background:var(--input-bg)"><span>${getOpCategoryIcon(ed.splitCat2, "expense", "").ico} ${escHtml(ed.splitCat2 || "Проценты ипотека_23")}</span></button>`}
  </div>
  <div><label class="field-lbl"><span>Комментарий части 2</span></label><input type="text" class="input input-sm" id="edSplitCom2" value="${escHtml(ed.splitCom2 || "")}"></div>
  </div>
@@ -11388,7 +11725,7 @@
  await fbDb.collection("family_state").doc("accounts").set({
  accounts: famAccs,
  mortgage: workState.mortgage,
- pushBalances: Object.fromEntries(Object.entries((workState.dreb && workState.dreb.pushBalances) || {}).filter(([, v]) => v && v.owner !== "Личное")),
+ pushBalances: Object.fromEntries(Object.entries((workState.dreb && workState.dreb.pushBalances) || {}).filter(([, v]) => v && !isPersonalPushBalance(v))),
  updatedAt: nowTs, deviceId: MY_DEVICE_ID
  }).catch(() => {});
  await fbDb.collection("family_state").doc("budget").set({
@@ -11548,7 +11885,7 @@
  const d = accS.data();
  if (Array.isArray(d.accounts)) workState.accounts = d.accounts;
  if (d.mortgage) workState.mortgage = d.mortgage;
- if (d.pushBalances) workState.dreb.pushBalances = d.pushBalances;
+ if (d.pushBalances) workState.dreb.pushBalances = Object.fromEntries(Object.entries(d.pushBalances).filter(([, v]) => v && (!isRoleFamily() || !isPersonalPushBalance(v))));
  }
  if (budS && budS.exists) {
  const d = budS.data();
@@ -11626,6 +11963,7 @@
  if (dv.pushBalances && typeof dv.pushBalances === "object") {
  for (const [pk, pb] of Object.entries(dv.pushBalances)) {
  if (!pb || !pb.dt) continue;
+ if (isRoleFamily() && isPersonalPushBalance(pb)) continue;
  const prev = workState.dreb.pushBalances[pk];
  if (!prev || String(pb.dt) > String(prev.dt || "")) {
  workState.dreb.pushBalances[pk] = pb;
@@ -11979,25 +12317,51 @@
 
  // Вкладка «Ввод» (всегда сохраняем введённую сумму и комментарий перед любым пикером/перерисовкой!)
  if (t.dataset.efKind) { syncEntryFormFromDom(); uiState.entryForm.kind = t.dataset.efKind; renderTabEntry(s); return; }
- if (t.id === "btnEfPickAcc") { syncEntryFormFromDom(); openDrebPicker("account"); return; }
- if (t.id === "btnEfPickToAcc") { syncEntryFormFromDom(); openDrebPicker("toAccount"); return; }
- if (t.id === "btnEfPickCat") { syncEntryFormFromDom(); openDrebPicker("category"); return; }
+ if (t.id === "btnEfPickAcc") { syncEntryFormFromDom(); openDrebPicker("account", "entry"); return; }
+ if (t.id === "btnEfPickToAcc") { syncEntryFormFromDom(); openDrebPicker("toAccount", "entry"); return; }
+ if (t.id === "btnEfPickCat") { syncEntryFormFromDom(); openDrebPicker("category", "entry"); return; }
+ if (t.closest("#btnEdPickAcc")) { syncRecEditorFromDom(); openDrebPicker("account", "editor"); return; }
+ if (t.closest("#btnEdPickToAcc")) { syncRecEditorFromDom(); openDrebPicker("toAccount", "editor"); return; }
+ if (t.closest("#btnEdPickCat")) { syncRecEditorFromDom(); openDrebPicker("category", "editor"); return; }
+ if (t.closest("#btnEdPickSplitToAcc2")) { syncRecEditorFromDom(); openDrebPicker("splitToAcc2", "editor"); return; }
+ if (t.closest("#btnEdPickSplitCat2")) { syncRecEditorFromDom(); openDrebPicker("splitCat2", "editor"); return; }
+ if (t.closest("#btnRepPickCat")) { openDrebPicker("category", "report_filter"); return; }
  if (t.id === "btnEfQr") {
  syncEntryFormFromDom();
  uiState.editingRec = uiState.entryForm;
  document.getElementById("qrScannerModal").classList.add("open");
  return;
  }
- const pickRow = t.closest("[data-pick-val]");
- if (pickRow) {
+ const pickValEl = t.closest("[data-pick-val]");
+ if (pickValEl) {
+ const pm = pickValEl.dataset.pickMode;
+ const pv = pickValEl.dataset.pickVal;
+ document.getElementById("drebPickerModal").classList.remove("open");
+ if (drebPickerState.target === "editor" && uiState.editingRec) {
+ syncRecEditorFromDom();
+ if (pm === "account") uiState.editingRec.account = pv;
+ else if (pm === "toAccount") uiState.editingRec.toAccount = pv;
+ else if (pm === "splitToAcc2") uiState.editingRec.splitToAcc2 = pv;
+ else if (pm === "splitCat2") uiState.editingRec.splitCat2 = pv;
+ else if (pm === "category") uiState.editingRec.category = pv;
+ renderRecEditorBody(s);
+ } else if (drebPickerState.target === "report_filter") {
+ uiState.report.category = pv;
+ renderTabImport(s);
+ } else {
  syncEntryFormFromDom();
- const pm = pickRow.dataset.pickMode;
- const pv = pickRow.dataset.pickVal;
  if (pm === "account") uiState.entryForm.account = pv;
  else if (pm === "toAccount") uiState.entryForm.toAccount = pv;
  else if (pm === "category") uiState.entryForm.category = pv;
- document.getElementById("drebPickerModal").classList.remove("open");
  renderTabEntry(s);
+ }
+ return;
+ }
+ const pickTog = t.closest("[data-pick-toggle]");
+ if (pickTog) {
+ const pn = pickTog.dataset.pickToggle;
+ drebPickerState.expanded[pn] = !drebPickerState.expanded[pn];
+ renderDrebPickerList();
  return;
  }
  if (t.dataset.efHint) {
@@ -12655,7 +13019,7 @@
  const respSec = nav && nav.responseEnd ? (nav.responseEnd / 1000).toFixed(2) : "?";
  const jsSec = (performance.now() / 1000).toFixed(2);
  const swTag = (navigator.serviceWorker && navigator.serviceWorker.controller) ? "SW" : "нет-SW";
- diagEl.textContent = `v16 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
+ diagEl.textContent = `v17 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
  const nBtn = document.getElementById("btnAuthNativeSettings");
  if (nBtn && hasNativeApkSettings()) nBtn.style.display = "inline-block";
  }
