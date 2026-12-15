@@ -1891,6 +1891,7 @@
  <button type="button" class="btn btn-sm" id="btnCollapseAll" title="Свернуть или развернуть все блоки на вкладке">⊟</button>
  <button type="button" class="btn btn-sm" id="btnLockNow" title="Заблокировать экран">🔒</button>
  <span style="display:none"><button type="button" id="btnQuickNewRecord"></button><button type="button" id="btnSecurityModal"></button><button type="button" id="btnToggleDraft"></button><button type="button" id="btnTopBackup"></button></span>
+ <button type="button" class="btn btn-sm" id="btnTopNativeApk" style="display:none" title="Настройки Android APK (права, SMS, лог)">🔧</button>
  <button type="button" class="btn btn-sm" id="btnTheme" title="Сменить тему (Светлая / Тёмная)">🌙</button>
  </div>
  </div>
@@ -2173,7 +2174,8 @@
  <button type="button" class="link-btn" id="btnPinCancelSetup" style="display:none">Отмена</button>
  </div>
  </div>
- <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v15</div>
+ <button type="button" class="link-btn" id="btnAuthNativeSettings" style="display:none;margin-top:6px">🔧 Настройки Android APK</button>
+ <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v16</div>
  </div>
  </div>
 
@@ -2498,7 +2500,7 @@
  }
  function getOpCategoryIcon(catName, kind, comment) {
  const k = String(kind || "expense");
- const s = (String(catName || "") + " " + String(comment || "")).toLowerCase();
+ const s = (String(catName || "") + " " + String(comment || "")).toLowerCase().replace(/\[?автоввод\]?/g, " ");
  if (k === "transfer") {
  if (s.includes("округл")) return { ico: "🪙", cls: "ic-tr" };
  return { ico: "⇄", cls: "ic-tr" };
@@ -4611,6 +4613,8 @@
  const anyOpen = tabKeys.some(k => uiState.openSections[k]);
  const bCol = document.getElementById("btnCollapseAll");
  if (bCol) bCol.textContent = anyOpen ? "⊟ Свернуть" : "⊞ Развернуть";
+ const bApk = document.getElementById("btnTopNativeApk");
+ if (bApk) bApk.style.display = (window.AndroidBridge && typeof window.AndroidBridge.openNativeSettings === "function") ? "inline-flex" : "none";
 
  const isDraft = !!draftState;
  document.getElementById("draftBanner").classList.toggle("show", isDraft);
@@ -4650,7 +4654,8 @@
  devBar.innerHTML = `<span class="hint">Устройства:</span>` + devs.map(dv => {
  const ageMin = dv.lastSeenAt ? Math.round((nowMs - dv.lastSeenAt) / 60000) : 9999;
  const dot = (dv.listenerEnabled !== false && ageMin < 180) ? "🟢" : (ageMin < 1440 ? "🟡" : "⚪");
- return `<span class="dev-chip" title="Последний сигнал: ${dv.lastSeenAt ? new Date(dv.lastSeenAt).toLocaleString("ru-RU") : "нет"}">${dot} ${escHtml(dv.ownerName || "Устройство")}</span>`;
+ const mTag = dv.dryRun === false ? "" : " [Т]";
+ return `<span class="dev-chip" data-open-dev-settings="1" style="cursor:pointer" title="Последний сигнал: ${dv.lastSeenAt ? new Date(dv.lastSeenAt).toLocaleString("ru-RU") : "нет"} • Режим: ${dv.dryRun === false ? "БОЕВОЙ" : "ТЕСТ"}">${dot} ${escHtml(dv.ownerName || "Устройство")}${mTag}</span>`;
  }).join("");
  } else {
  devBar.style.display = "none";
@@ -8447,7 +8452,22 @@
  return u8;
  }
 
+ function isNativeAndroidBio() {
+ return !!(window.AndroidBridge && typeof window.AndroidBridge.requestBiometric === "function");
+ }
+ let bioPromptBusy = false;
+ let bioPromptTimer = null;
+ window.onAndroidBiometricResult = function (ok) {
+ bioPromptBusy = false;
+ clearTimeout(bioPromptTimer);
+ if (ok) unlockApp();
+ };
+
  async function checkBiometricSupport() {
+ if (isNativeAndroidBio()) {
+ pinState.bioSupported = true;
+ return true;
+ }
  try {
  const isSecure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
  if (!isSecure || !window.PublicKeyCredential || typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable !== "function") {
@@ -8463,6 +8483,11 @@
  }
 
  async function enableBiometric() {
+ if (isNativeAndroidBio()) {
+ toast("В Android-приложении встроенный отпечаток работает автоматически");
+ renderSecurityModal();
+ return true;
+ }
  const ok = await checkBiometricSupport();
  if (!ok) {
  toast("Отпечаток доступен после публикации по HTTPS на устройстве с биометрией");
@@ -8507,7 +8532,11 @@
  }
 
  async function verifyBiometric() {
- if (window.AndroidBridge && typeof window.AndroidBridge.requestBiometric === "function") {
+ if (isNativeAndroidBio()) {
+ if (bioPromptBusy) return true;
+ bioPromptBusy = true;
+ clearTimeout(bioPromptTimer);
+ bioPromptTimer = setTimeout(() => { bioPromptBusy = false; }, 15000);
  window.AndroidBridge.requestBiometric();
  return true;
  }
@@ -8567,7 +8596,7 @@
  errEl.classList.remove("show");
  errEl.textContent = "";
 
- const hasBio = !!getSavedBioCred() && pinState.bioSupported;
+ const hasBio = isNativeAndroidBio() || (!!getSavedBioCred() && pinState.bioSupported);
  if (mode === "enter") {
  titleEl.textContent = "Введите 4-значный PIN-код";
  subEl.textContent = hasBio ? "Или приложите палец для быстрого входа" : "Быстрый вход на этом устройстве";
@@ -8872,7 +8901,7 @@
  }
  if (isRoleFamily()) {
  uiState.activeTab = "import";
- uiState.drebSubTab = "reports";
+ uiState.drebSubTab = "detailed";
  try {
  await withTimeout(pullFamilyV2State(), 8000).catch(() => {});
  if (typeof idbLoadPromise !== "undefined" && idbLoadPromise) await idbLoadPromise.catch(() => {});
@@ -8965,7 +8994,8 @@
 
  function renderSecurityModal() {
  const hasPin = !!getSavedPinHash();
- const hasBio = !!getSavedBioCred();
+ const isNativeBio = isNativeAndroidBio();
+ const hasBio = isNativeBio || !!getSavedBioCred();
  const emailStr = cloudUser ? cloudUser.email : "Не авторизован";
  document.getElementById("securityModalBody").innerHTML = `
  <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;font-size:0.82rem">
@@ -9046,12 +9076,12 @@
  <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;font-size:0.82rem">
  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
  <strong>Отпечаток пальца / Face ID</strong>
- <span class="badge ${hasBio ? "b-green" : "b-blue"}">${hasBio ? "Подключён" : (pinState.bioSupported ? "Доступен" : "Нужен HTTPS")}</span>
+ <span class="badge ${hasBio ? "b-green" : "b-blue"}">${isNativeBio ? "Встроен (APK)" : (hasBio ? "Подключён" : (pinState.bioSupported ? "Доступен" : "Нужен HTTPS"))}</span>
  </div>
- <div class="hint" style="margin-bottom:8px">${pinState.bioSupported ? "Позволяет снимать блокировку одним прикосновением пальца." : "Биометрия заработает сразу после открытия приложения по вашему адресу https://..."}</div>
+ <div class="hint" style="margin-bottom:8px">${isNativeBio ? "Используется системный сканер отпечатка Android." : (pinState.bioSupported ? "Позволяет снимать блокировку одним прикосновением пальца." : "Биометрия заработает сразу после открытия приложения по вашему адресу https://...")}</div>
  <div style="display:flex;gap:6px;flex-wrap:wrap">
- ${pinState.bioSupported ? `<button type="button" class="btn btn-blue btn-sm" id="btnSecEnableBio">${hasBio ? "Перепривязать отпечаток" : "👆 Подключить отпечаток"}</button>` : ""}
- ${hasBio ? `<button type="button" class="btn btn-danger btn-sm" id="btnSecDelBio">Отключить отпечаток</button>` : ""}
+ ${!isNativeBio && pinState.bioSupported ? `<button type="button" class="btn btn-blue btn-sm" id="btnSecEnableBio">${hasBio ? "Перепривязать отпечаток" : "👆 Подключить отпечаток"}</button>` : ""}
+ ${!isNativeBio && hasBio ? `<button type="button" class="btn btn-danger btn-sm" id="btnSecDelBio">Отключить отпечаток</button>` : ""}
  </div>
  </div>
 
@@ -9221,6 +9251,9 @@
  if (Date.now() - pinState.lastHiddenAt > AUTO_LOCK_MS) {
  pinState.isUnlocked = false;
  openPinView("enter");
+ if (isNativeAndroidBio() || (getSavedBioCred() && pinState.bioSupported)) {
+ setTimeout(() => verifyBiometric(), 180);
+ }
  }
  }
  });
@@ -10569,6 +10602,39 @@
  /* ===== ВКЛАДКА «ЕЩЁ» (1-В-1 ПО СКРИНАМ 15318, 15323, 15324, 15325, 15326, 15327) ===== */
  const DEFAULT_ANDROID_STOP_WORDS = 'код,пароль,подтвер,parol,podtver,password,вход,vhod,vkhod,ключ,не сообщайте,kluch,code,kod,приложение "сообщения" выполняется,резервное копирование,com.oplus.games,ru.oneme.app,jp.co.omron.healthcare.omron_connect,ru.aliexpress.buyer,com.oplus.battery,ru.starlinex.app,ak.alizandro.smartaudiobookplayer,com.kaspersky.who_calls,com.numbuster.android,com.android.nfc,ru.aeroflot,ru.plus.bookmate,com.yandex.searchapp,ru.rostel,com.arjanvlek.oxygenupdater,com.garmin.android.apps.connectmobile,ru.fns.lkfl';
 
+ function hasNativeApkSettings() {
+ return !!(window.AndroidBridge && typeof window.AndroidBridge.openNativeSettings === "function");
+ }
+
+ function renderDevicesDryRunCard(roleFam) {
+ let out = "";
+ if (hasNativeApkSettings()) {
+ out += '<div class="card" style="padding:10px 12px"><button type="button" class="btn btn-blue" id="btnPushOpenNativeApk" style="width:100%">🔧 Открыть настройки Android APK (вход, права SMS/пушей, лог)</button></div>';
+ }
+ if (roleFam) return out;
+ const devs = uiState.devicesList || [];
+ let rows = "";
+ if (devs.length) {
+ for (let i = 0; i < devs.length; i++) {
+ const dv = devs[i];
+ const ageMin = dv.lastSeenAt ? Math.round((Date.now() - dv.lastSeenAt) / 60000) : 9999;
+ const dot = (dv.listenerEnabled !== false && ageMin < 180) ? "🟢" : (ageMin < 1440 ? "🟡" : "⚪");
+ const isTest = dv.dryRun !== false;
+ const lastStr = dv.lastSeenAt ? new Date(dv.lastSeenAt).toLocaleString("ru-RU") : "нет данных";
+ const badgeCls = isTest ? "b-amber" : "b-green";
+ const badgeTxt = isTest ? "ТЕСТ" : "БОЕВОЙ";
+ const btnCls = isTest ? "btn-primary" : "btn-amber";
+ const btnTxt = isTest ? "Включить БОЕВОЙ" : "Вернуть в ТЕСТ";
+ const listTxt = dv.listenerEnabled === false ? "⚠️ Нет прав уведомл." : "Пуши ВКЛ";
+ rows += '<div class="tree-parent" style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><div><strong>' + dot + ' ' + escHtml(dv.ownerName || "Устройство") + '</strong> <span class="badge ' + badgeCls + '" style="margin-left:4px">' + badgeTxt + '</span><div class="hint">' + escHtml(dv.model || dv.id) + ' • v' + escHtml(dv.appVersion || "1.0") + ' • ' + listTxt + ' • ' + escHtml(lastStr) + '</div></div><div style="display:flex;gap:5px;align-items:center"><button type="button" class="btn btn-sm ' + btnCls + '" data-toggle-dev-dryrun="' + escHtml(dv.id) + '">' + btnTxt + '</button><button type="button" class="btn btn-danger btn-sm" data-del-dev="' + escHtml(dv.id) + '" title="Удалить устройство">🗑</button></div></div></div>';
+ }
+ } else {
+ rows = '<div class="hint">Подключённых устройств пока нет. Нажмите синюю кнопку выше и выполните вход в фоновую службу.</div>';
+ }
+ out += '<div class="card" style="font-size:0.8rem"><strong style="color:var(--amber-text);display:block;margin-bottom:6px">📱 Подключённые телефоны (режим ТЕСТ / БОЕВОЙ)</strong><div class="hint" style="margin-bottom:8px">В режиме <strong>ТЕСТ</strong> банковские пуши и СМС идут только в карантин/ленту и не попадают в бюджет. В режиме <strong>БОЕВОЙ</strong> операции пишутся автоматически.</div>' + rows + '</div>';
+ return out;
+ }
+
  function renderTabMore(s) {
  const sub = uiState.moreSubView || "menu";
  const roleFam = isRoleFamily();
@@ -10578,6 +10644,7 @@
  if (sub === "menu") {
  document.getElementById("tab-more").innerHTML = `
  <div class="more-menu-list">
+ ${hasNativeApkSettings() ? `<button type="button" class="more-menu-item" id="btnMoreNativeApk"><span>🔧 Настройки Android APK (вход, права SMS/пушей, лог)</span><span>›</span></button>` : ""}
  <button type="button" class="more-menu-item" data-more-go="sync">
  <span>☁️ Синхронизация</span>
  <span class="badge ${cloudStatus.cls === "s-ok" ? "b-green" : "b-blue"}">${escHtml(cloudStatus.text)} ›</span>
@@ -10686,6 +10753,7 @@
  </div>
  </div>
 
+ ${renderDevicesDryRunCard(roleFam)}
  <div class="card" style="font-size:0.78rem;line-height:1.5">
  <strong style="color:var(--amber-text);display:block;margin-bottom:6px">📌 Чтобы Android не останавливал перехват пушей в фоне:</strong>
  1. <strong>О приложении → ⋮ → Разрешить ограниченные настройки</strong> (разово для Android 13–16).<br>
@@ -11552,7 +11620,26 @@
  const list = [];
  snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
  uiState.devicesList = list;
- if (pinState.isUnlocked) renderStickyHeader(st());
+ let pushBalUpdated = false;
+ if (!workState.dreb.pushBalances) workState.dreb.pushBalances = {};
+ for (const dv of list) {
+ if (dv.pushBalances && typeof dv.pushBalances === "object") {
+ for (const [pk, pb] of Object.entries(dv.pushBalances)) {
+ if (!pb || !pb.dt) continue;
+ const prev = workState.dreb.pushBalances[pk];
+ if (!prev || String(pb.dt) > String(prev.dt || "")) {
+ workState.dreb.pushBalances[pk] = pb;
+ pushBalUpdated = true;
+ }
+ }
+ }
+ }
+ if (pushBalUpdated) saveStore();
+ if (pinState.isUnlocked) {
+ renderStickyHeader(st());
+ if (uiState.activeTab === "more" && uiState.moreSubView === "push") renderTabMore(st());
+ if (pushBalUpdated && uiState.activeTab === "accounts") renderTabAccounts(st());
+ }
  }, () => {});
  }
 
@@ -11562,7 +11649,7 @@
  const list = [];
  snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
  uiState.quarantinePushes = list.sort((a, b) => (b.dt || "").localeCompare(a.dt || ""));
- if (pinState.isUnlocked && uiState.activeTab === "import" && uiState.drebSubTab === "quarantine") renderTabImport(st());
+ if (pinState.isUnlocked && uiState.activeTab === "more" && (uiState.moreSubView === "push" || uiState.moreSubView === "menu")) renderTabMore(st());
  }, () => {});
 
  unsubFamilyFeed = fbDb.collection("family_raw_feed").onSnapshot(snap => {
@@ -11586,6 +11673,41 @@
  let famOpsFirstSnap = true;
  unsubFamilyOps = fbDb.collection("family_ops").onSnapshot(snap => {
  if (famOpsFirstSnap) { famOpsFirstSnap = false; return; }
+ let changed = false;
+ const idxMap = new Map(drebRecords.map((r, i) => [r.key, i]));
+ snap.docChanges().forEach(ch => {
+ const d = ch.doc.data();
+ if (!d || !d.key) return;
+ if (ch.type === "removed") {
+ const ix = idxMap.get(d.key);
+ if (ix !== undefined) { drebRecords.splice(ix, 1); changed = true; }
+ } else {
+ const ix = idxMap.get(d.key);
+ if (ix !== undefined) {
+ const prev = drebRecords[ix];
+ if ((d.updatedAt || 0) !== (prev.updatedAt || 0) || prev.amountRub !== d.amountRub || prev.category !== d.category || prev.comment !== d.comment) {
+ drebRecords[ix] = d;
+ changed = true;
+ }
+ } else {
+ drebRecords.unshift(d);
+ changed = true;
+ }
+ }
+ });
+ if (changed) {
+ sortDrebRecordsDesc(drebRecords);
+ idbSaveRecords(drebRecords);
+  if (pinState.isUnlocked) renderAll();
+ }
+ }, () => {});
+ }
+
+ // Live-синхронизация private_ops (только для Админа)
+ if (!isRoleFamily()) {
+ let privOpsFirstSnap = true;
+ unsubPrivateOps = fbDb.collection("private_ops").onSnapshot(snap => {
+ if (privOpsFirstSnap) { privOpsFirstSnap = false; return; }
  let changed = false;
  const idxMap = new Map(drebRecords.map((r, i) => [r.key, i]));
  snap.docChanges().forEach(ch => {
@@ -11794,8 +11916,44 @@
  document.getElementById("securityModal").classList.add("open");
  return;
  }
- if (t.id === "btnMoreToggleDraft") {
+  if (t.id === "btnMoreToggleDraft") {
  document.getElementById("btnToggleDraft").click();
+ return;
+ }
+ if (t.closest("#btnTopNativeApk, #btnMoreNativeApk, #btnPushOpenNativeApk, #btnAuthNativeSettings")) {
+ if (hasNativeApkSettings()) window.AndroidBridge.openNativeSettings();
+ return;
+ }
+ const devChipOpen = t.closest("[data-open-dev-settings]");
+ if (devChipOpen && !isRoleFamily()) {
+ uiState.activeTab = "more";
+ uiState.moreSubView = "push";
+ uiState.pushSubTab = "settings";
+ renderAll();
+ return;
+ }
+ const dryRunBtn = t.closest("[data-toggle-dev-dryrun]");
+ if (dryRunBtn && !isRoleFamily() && fbDb) {
+ const devId = dryRunBtn.dataset.toggleDevDryrun;
+ const dv = (uiState.devicesList || []).find(x => x.id === devId);
+ if (dv) {
+ const nextVal = dv.dryRun === false ? true : false;
+ dv.dryRun = nextVal;
+ fbDb.collection("devices").doc(devId).update({ dryRun: nextVal }).then(() => {
+ toast(`${dv.ownerName || "Телефон"}: включён режим ${nextVal ? "ТЕСТ" : "БОЕВОЙ"}`);
+ renderAll();
+ }).catch(err => toast("Ошибка переключения: " + (err && err.message ? err.message : "нет сети")));
+ }
+ return;
+ }
+ const delDevBtn = t.closest("[data-del-dev]");
+ if (delDevBtn && !isRoleFamily() && fbDb) {
+ const devId = delDevBtn.dataset.delDev;
+ fbDb.collection("devices").doc(devId).delete().then(() => {
+ uiState.devicesList = (uiState.devicesList || []).filter(x => x.id !== devId);
+ renderAll();
+ toast("Устройство удалено из списка");
+ }).catch(() => toast("Не удалось удалить устройство"));
  return;
  }
  if (t.dataset.pushSub) { uiState.pushSubTab = t.dataset.pushSub; renderTabMore(s); return; }
@@ -11993,7 +12151,7 @@
  uiState.report.dateFrom = `${mk}-01`;
  uiState.report.dateTo = `${mk}-${pad(new Date(yy, mm, 0).getDate())}`;
  uiState.report.how = "detailed";
- uiState.drebSubTab = "reports";
+ uiState.drebSubTab = "detailed";
  renderTabImport(s); return;
  }
  const editRecEl = t.closest("[data-edit-rec]");
@@ -12082,7 +12240,7 @@
  item.parsed = parseIncomingPushText(item, s);
  if (item.parsed.ignored) { toast("Пуш отфильтрован: " + item.parsed.reason); return; }
  uiState.quarantinePushes.unshift(item);
- renderTabImport(s);
+ if (uiState.activeTab === "more") renderTabMore(s); else renderTabImport(s);
  toast("Пуш разобран и добавлен в карантин");
  return;
  }
@@ -12138,7 +12296,7 @@
  const qp = (uiState.quarantinePushes || []).find(x => x.id === qid);
  if (qp) qp.status = "done";
  if (fbDb && !qid.startsWith("qp_")) fbDb.collection("private_raw_pushes").doc(qid).delete().catch(() => {});
- renderTabImport(s); toast("Пуш пропущен"); return;
+ if (uiState.activeTab === "more") renderTabMore(s); else renderTabImport(s); toast("Пуш пропущен"); return;
  }
 
  // Parser Rules Builder buttons
@@ -12497,13 +12655,15 @@
  const respSec = nav && nav.responseEnd ? (nav.responseEnd / 1000).toFixed(2) : "?";
  const jsSec = (performance.now() / 1000).toFixed(2);
  const swTag = (navigator.serviceWorker && navigator.serviceWorker.controller) ? "SW" : "нет-SW";
- diagEl.textContent = `v15 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
+ diagEl.textContent = `v16 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
+ const nBtn = document.getElementById("btnAuthNativeSettings");
+ if (nBtn && hasNativeApkSettings()) nBtn.style.display = "inline-block";
  }
  } catch (e) {}
 
  // 3. Биометрию поднимаем сразу, не дожидаясь ни IndexedDB, ни Firebase
  checkBiometricSupport().then(ok => {
- if (ok && getSavedBioCred() && !pinState.isUnlocked && document.getElementById("authPinView").style.display !== "none" && pinState.mode === "enter") {
+ if ((isNativeAndroidBio() || (ok && getSavedBioCred())) && !pinState.isUnlocked && document.getElementById("authPinView").style.display !== "none" && pinState.mode === "enter") {
  openPinView("enter");
  verifyBiometric();
  }
@@ -12546,7 +12706,7 @@
  }
  if (getSavedPinHash()) {
  openPinView("enter");
- if (getSavedBioCred() && pinState.bioSupported) {
+ if (isNativeAndroidBio() || (getSavedBioCred() && pinState.bioSupported)) {
  setTimeout(() => verifyBiometric(), 150);
  }
  } else if (isPinSkipped()) {
