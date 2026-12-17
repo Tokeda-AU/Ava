@@ -1406,7 +1406,7 @@
  }
 
  /* ===== v6: Дизайн «Дребеденег» (нижняя панель 6/4 вкладок, кремовые/тёмные списки, тёмная тема) ===== */
- body { padding: 0 0 78px !important; }
+ body { padding: 0 0 60px !important; }
  .sticky-header {
  background: #3f3d38;
  color: #f5f5f4;
@@ -1439,7 +1439,7 @@
  border-top: 1px solid #1c1917;
  display: grid;
  grid-template-columns: repeat(6, 1fr);
- padding: 4px 2px calc(4px + env(safe-area-inset-bottom, 0px));
+ padding: 3px 2px 4px;
  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
  }
  [data-theme="dark"] .bottom-nav {
@@ -1896,6 +1896,127 @@
  .op-ico-badge.ic-tr { background: rgba(14, 165, 233, 0.14); border-color: rgba(14, 165, 233, 0.35); }
  .op-ico-badge.ic-sm { width: 22px; height: 22px; border-radius: 6px; font-size: 0.76rem; margin-top: 0; }
 
+
+ /* ===== v18: Калькулятор, SVG-графики, быстрый разбор, метки источника, свод Плана ===== */
+ .calc-bar {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 5px;
+ padding: 6px 10px;
+ background: var(--surface-alt);
+ border-bottom: 1px solid var(--border);
+ }
+ .calc-bar.in-modal {
+ border: 1px solid var(--border);
+ border-radius: 9px;
+ margin-top: 5px;
+ padding: 5px 7px;
+ }
+ .calc-btn {
+ min-width: 34px;
+ height: 30px;
+ border: 1px solid var(--border-strong);
+ background: var(--surface);
+ color: var(--text);
+ border-radius: 7px;
+ font-family: var(--font);
+ font-size: 0.92rem;
+ font-weight: 800;
+ cursor: pointer;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ padding: 0 7px;
+ }
+ .calc-btn:active { transform: scale(0.94); background: var(--amber-bg); }
+ .calc-btn.calc-eq { background: var(--accent); border-color: var(--accent); color: #fff; }
+ .calc-btn.calc-clr { color: var(--danger); border-color: var(--danger-border); }
+ .calc-prev {
+ margin-left: auto;
+ font-size: 0.78rem;
+ font-weight: 800;
+ color: var(--blue);
+ font-variant-numeric: tabular-nums;
+ }
+ .op-src-tag {
+ display: inline-flex;
+ align-items: center;
+ font-size: 0.58rem;
+ font-weight: 700;
+ padding: 0 5px;
+ border-radius: 5px;
+ border: 1px solid var(--border);
+ background: var(--surface-alt);
+ color: var(--text-light);
+ line-height: 1.45;
+ white-space: nowrap;
+ }
+ .op-src-tag.src-apk { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent-strong); }
+ .op-src-tag.src-dreb { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+ .op-src-tag.src-man { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue); }
+ .plan-top-box {
+ background: var(--hero-bg);
+ color: var(--hero-text);
+ padding: 8px 10px;
+ border-bottom: 1px solid rgba(255,255,255,0.14);
+ font-variant-numeric: tabular-nums;
+ }
+ .plan-top-row {
+ display: grid;
+ grid-template-columns: minmax(110px, 1.15fr) 82px 82px 84px 92px 92px 26px;
+ gap: 5px;
+ align-items: center;
+ padding: 4px 0;
+ font-size: 0.76rem;
+ border-bottom: 1px solid rgba(255,255,255,0.1);
+ }
+ .plan-top-row:last-child { border-bottom: none; }
+ .plan-top-r { text-align: right; font-weight: 800; white-space: nowrap; }
+ @media (max-width: 820px) {
+ .plan-top-row {
+ grid-template-columns: repeat(3, 1fr);
+ gap: 4px 6px;
+ padding: 6px 2px;
+ }
+ .plan-top-row .pt-lbl { grid-column: 1 / 4; font-size: 0.74rem; color: var(--hero-muted); }
+ .plan-top-r { text-align: left; font-size: 0.78rem; }
+ .plan-top-row .pt-mob { display: block; font-size: 0.6rem; color: var(--hero-muted); font-weight: 600; }
+ }
+ @media (min-width: 821px) {
+ .plan-top-row .pt-mob { display: none; }
+ }
+ .svg-chart-wrap {
+ width: 100%;
+ overflow-x: auto;
+ padding: 6px 4px 2px;
+ }
+ .svg-chart-wrap svg { display: block; width: 100%; height: auto; }
+ .uncat-row {
+ padding: 9px 10px;
+ border-bottom: 1px solid var(--border);
+ }
+ .uncat-row:last-child { border-bottom: none; }
+ .uncat-qbtns {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 5px;
+ margin-top: 6px;
+ }
+ .uncat-qbtn {
+ border: 1px solid var(--border-strong);
+ background: var(--surface-alt);
+ color: var(--text);
+ border-radius: 8px;
+ padding: 4px 8px;
+ font-family: var(--font);
+ font-size: 0.72rem;
+ font-weight: 700;
+ cursor: pointer;
+ }
+ .uncat-qbtn:active { transform: scale(0.96); background: var(--accent-bg); border-color: var(--accent); }
+ [data-edit-rec] { -webkit-user-select: none; user-select: none; }
+
  </style>
 
 
@@ -1913,6 +2034,7 @@
  </div>
  <div class="top-actions">
  <button type="button" class="sync-pill" id="syncStatusPill" title="Облачная синхронизация и доступ">☁️ Облако</button>
+ <button type="button" class="sync-pill s-err" id="pendingOpsPill" style="display:none" title="Нажмите, чтобы отправить ожидающие операции в облако">⏳ 0</button>
  <button type="button" class="btn btn-sm" id="btnPrivMask" title="Скрыть все суммы (•••• ₽)">👁</button>
  <button type="button" class="btn btn-sm" id="btnPrivFamily" title="Семейный режим: скрывает оклад, премии и личные заначки">👨‍👩‍👧 Семья</button>
  <button type="button" class="btn btn-sm" id="btnCollapseAll" title="Свернуть или развернуть все блоки на вкладке">⊟</button>
@@ -2041,10 +2163,10 @@
  <button type="button" class="btn btn-sm" data-close="reconcileModal">✕</button>
  </div>
  <div class="hint" style="margin-bottom:10px">
- Введите реальный остаток из приложения банка. Программа установит новую опорную точку на выбранную дату — прошлая история не сломается, а проценты пойдут от новой суммы.
+ Введите реальный остаток из приложения банка (можно с копейками). Программа установит новую точку сверки на выбранную дату — прошлая история не сломается, а проценты пойдут от новой суммы.
  </div>
  <div class="grid-2 field">
- <div><label class="field-lbl"><span>Реальная сумма (₽)</span></label><input type="number" class="input" id="recAmount" step="1"></div>
+ <div><label class="field-lbl"><span>Реальная сумма (₽)</span></label><input type="number" class="input" id="recAmount" step="0.01"></div>
  <div><label class="field-lbl"><span>На дату</span></label><input type="date" class="input" id="recDate"></div>
  </div>
  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
@@ -2089,14 +2211,16 @@
  <div>
  <label class="field-lbl"><span>Начисление %</span></label>
  <select class="input" id="naAccrual">
- <option value="daily">Ежедн. капитализация</option>
- <option value="end">В конце срока</option>
+ <option value="daily">Ежедневная капитализация</option>
+ <option value="monthly">Ежемесячная капитализация</option>
+ <option value="end">В конце срока (вклад)</option>
+ <option value="end13">В конце срока (ЦФА)</option>
  <option value="none">Без процентов</option>
  </select>
  </div>
  </div>
  <div class="grid-2 field">
- <div><label class="field-lbl"><span>Остаток на сегодня (₽)</span></label><input type="number" class="input" id="naBal" value="0"></div>
+ <div><label class="field-lbl"><span>Остаток на сегодня (₽)</span></label><input type="number" class="input" id="naBal" value="0" step="0.01"></div>
  <div><label class="field-lbl"><span>Ставка (% годовых)</span></label><input type="number" class="input" id="naRate" value="0" step="0.5"></div>
  </div>
  <div class="field">
@@ -2202,7 +2326,7 @@
  </div>
  </div>
  <button type="button" class="link-btn" id="btnAuthNativeSettings" style="display:none;margin-top:6px">🔧 Настройки Android APK</button>
- <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v17</div>
+ <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v18.1</div>
  </div>
  </div>
 
@@ -2259,6 +2383,72 @@
  </div>
  </div>
 
+ 
+ <!-- ===== МОДАЛКА: РЕДАКТИРОВАНИЕ / ДОБАВЛЕНИЕ ИПОТЕКИ (v18) ===== -->
+ <div class="modal-bg" id="mortgageModal">
+ <div class="modal-card" style="max-width:500px">
+ <div class="modal-head">
+ <h3 style="font-size:0.98rem;font-weight:800" id="mgModalTitle">🏛️ Настройки ипотеки</h3>
+ <button type="button" class="btn btn-sm" data-close="mortgageModal">✕</button>
+ </div>
+ <div class="field"><label class="field-lbl"><span>Название</span></label><input type="text" class="input input-sm" id="mgName" placeholder="Например: Ипотека ВТБ"></div>
+ <div class="grid-2 field">
+ <div><label class="field-lbl"><span>Сколько взял (₽)</span></label><input type="number" step="0.01" class="input input-sm" id="mgInitial"></div>
+ <div><label class="field-lbl"><span>Текущий остаток долга (₽)</span></label><input type="number" step="0.01" class="input input-sm" id="mgCurrent"></div>
+ </div>
+ <div class="grid-3 field">
+ <div><label class="field-lbl"><span>Когда взял</span></label><input type="date" class="input input-sm" id="mgStart"></div>
+ <div><label class="field-lbl"><span>Срок (лет)</span></label><input type="number" step="1" min="0" class="input input-sm" id="mgTerm"></div>
+ <div><label class="field-lbl"><span>Ставка (%)</span></label><input type="number" step="0.1" min="0" class="input input-sm" id="mgRate"></div>
+ </div>
+ <div class="grid-3 field">
+ <div><label class="field-lbl"><span>Платёж в мес. (₽)</span></label><input type="number" step="1" min="0" class="input input-sm" id="mgPay"></div>
+ <div><label class="field-lbl"><span>Проценты всего (₽)</span></label><input type="number" step="1" min="0" class="input input-sm" id="mgIntAll"></div>
+ <div><label class="field-lbl"><span>Проценты за год (₽)</span></label><input type="number" step="1" min="0" class="input input-sm" id="mgIntYear"></div>
+ </div>
+ <div class="field">
+ <label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:600">
+ <input type="checkbox" id="mgAutoDreb"> Обновлять остаток автоматически из архива (счёт «Втб»)
+ </label>
+ </div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px">
+ <button type="button" class="btn btn-danger btn-sm" id="btnMgDelete" style="display:none">🗑 Удалить</button>
+ <div style="display:flex;gap:8px;margin-left:auto">
+ <button type="button" class="btn" data-close="mortgageModal">Отмена</button>
+ <button type="button" class="btn btn-primary" id="btnMgSave">Сохранить</button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- ===== МОДАЛКА: БЫСТРЫЙ РАЗБОР «БЕЗ КАТЕГОРИИ» В 1 КЛИК (v18) ===== -->
+ <div class="modal-bg" id="uncatQuickModal">
+ <div class="modal-card" style="max-width:560px">
+ <div class="modal-head">
+ <h3 style="font-size:0.96rem;font-weight:800" id="uncatModalTitle">❓ Разбор «Без категории»</h3>
+ <button type="button" class="btn btn-sm" data-close="uncatQuickModal">✕</button>
+ </div>
+ <div class="hint" style="margin-bottom:8px">Нажмите нужную категорию прямо в строке — операция сразу перенесётся и запомнит правило.</div>
+ <div id="uncatModalBody"></div>
+ </div>
+ </div>
+
+ <!-- ===== МОДАЛКА: МЕНЮ ПО УДЕРЖАНИЮ НА ОПЕРАЦИИ (v18) ===== -->
+ <div class="modal-bg" id="opContextModal">
+ <div class="modal-card" style="max-width:360px">
+ <div class="modal-head">
+ <h3 style="font-size:0.94rem;font-weight:800">Действие с операцией</h3>
+ <button type="button" class="btn btn-sm" data-close="opContextModal">✕</button>
+ </div>
+ <div id="opContextInfo" style="margin-bottom:12px;font-size:0.82rem"></div>
+ <div style="display:flex;flex-direction:column;gap:8px">
+ <button type="button" class="btn btn-danger" id="btnCtxDeleteOp" style="min-height:40px;font-size:0.86rem">🗑 Удалить операцию</button>
+ <button type="button" class="btn btn-blue" id="btnCtxEditOp" style="min-height:38px">✏️ Редактировать</button>
+ <button type="button" class="btn" data-close="opContextModal">Отмена</button>
+ </div>
+ </div>
+ </div>
+
  <div class="toast" id="toast"></div>
 
  <script>
@@ -2272,6 +2462,7 @@
  const STORE_PRIVACY = "lb_final_privacy_v1";
  const STORE_OPEN_SECS = "lb_final_open_secs_v1";
  const STORE_PENDING_OPS = "lb_pending_ops_v1";
+ const STORE_ADVISOR_DISMISSED = "lb_advisor_dismissed_v1";
  const IDB_NAME = "LichnayaBuhgalteriyaDB";
  const IDB_VERSION = 1;
  const IDB_STORE = "kv";
@@ -2440,6 +2631,263 @@
  const n = parseFloat(String(v || "").replace(/\s+/g, "").replace(",", "."));
  return Number.isFinite(n) && n >= 0 ? n : fb;
  }
+ 
+ function roundKop(v) {
+ return Math.round((Number.isFinite(v) ? v : 0) * 100) / 100;
+ }
+ function loadAdvisorDismissed() {
+ try {
+ const raw = localStorage.getItem(STORE_ADVISOR_DISMISSED);
+ const p = raw ? JSON.parse(raw) : {};
+ return (p && typeof p === "object") ? p : {};
+ } catch (e) { return {}; }
+ }
+ function saveAdvisorDismissed(map) {
+ try { localStorage.setItem(STORE_ADVISOR_DISMISSED, JSON.stringify(map || {})); } catch (e) {}
+ }
+ /* Безопасный калькулятор выражений (+ − × ÷ скобки), строго без eval */
+ function evalMathExpr(rawStr) {
+ const s = String(rawStr ?? "").trim()
+ .replace(/\s+/g, "")
+ .replace(/,/g, ".")
+ .replace(/[−–—]/g, "-")
+ .replace(/[×хХ]/g, "*")
+ .replace(/[÷:]/g, "/");
+ if (!s) return { ok: false, value: 0, isExpr: false };
+ const isExpr = /[+\-*/()]/.test(s.replace(/^-/, ""));
+ const tokens = [];
+ let i = 0;
+ while (i < s.length) {
+ const ch = s[i];
+ if ((ch >= "0" && ch <= "9") || ch === ".") {
+ let num = "";
+ let dots = 0;
+ while (i < s.length && ((s[i] >= "0" && s[i] <= "9") || s[i] === ".")) {
+ if (s[i] === ".") dots++;
+ if (dots > 1) return { ok: false, value: 0, isExpr };
+ num += s[i++];
+ }
+ const v = parseFloat(num);
+ if (!Number.isFinite(v)) return { ok: false, value: 0, isExpr };
+ tokens.push({ t: "n", v });
+ } else if ("+-*/()".includes(ch)) {
+ tokens.push({ t: "o", v: ch });
+ i++;
+ } else {
+ return { ok: false, value: 0, isExpr };
+ }
+ }
+ if (!tokens.length) return { ok: false, value: 0, isExpr };
+ let pos = 0;
+ function parseExpr() {
+ let left = parseTerm();
+ while (pos < tokens.length && tokens[pos].t === "o" && (tokens[pos].v === "+" || tokens[pos].v === "-")) {
+ const op = tokens[pos++].v;
+ const right = parseTerm();
+ left = op === "+" ? left + right : left - right;
+ }
+ return left;
+ }
+ function parseTerm() {
+ let left = parseFactor();
+ while (pos < tokens.length && tokens[pos].t === "o" && (tokens[pos].v === "*" || tokens[pos].v === "/")) {
+ const op = tokens[pos++].v;
+ const right = parseFactor();
+ if (op === "/") {
+ if (Math.abs(right) < 1e-12) throw new Error("div0");
+ left = left / right;
+ } else {
+ left = left * right;
+ }
+ }
+ return left;
+ }
+ function parseFactor() {
+ if (pos >= tokens.length) throw new Error("eof");
+ const tk = tokens[pos];
+ if (tk.t === "o" && tk.v === "+") { pos++; return parseFactor(); }
+ if (tk.t === "o" && tk.v === "-") { pos++; return -parseFactor(); }
+ if (tk.t === "o" && tk.v === "(") {
+ pos++;
+ const val = parseExpr();
+ if (pos >= tokens.length || tokens[pos].v !== ")") throw new Error("paren");
+ pos++;
+ return val;
+ }
+ if (tk.t === "n") { pos++; return tk.v; }
+ throw new Error("tok");
+ }
+ try {
+ const val = parseExpr();
+ if (pos !== tokens.length || !Number.isFinite(val)) return { ok: false, value: 0, isExpr };
+ return { ok: true, value: roundKop(val), isExpr };
+ } catch (e) {
+ return { ok: false, value: 0, isExpr };
+ }
+ }
+ function parseAmountOrExpr(rawStr, fb = 0) {
+ const r = evalMathExpr(rawStr);
+ if (r.ok && r.value >= 0) return r.value;
+ return safeNum(rawStr, fb);
+ }
+ function updateCalcPreview(inputId, previewId) {
+ const inp = document.getElementById(inputId);
+ const prev = document.getElementById(previewId);
+ if (!inp || !prev) return;
+ const r = evalMathExpr(inp.value);
+ if (r.ok && r.isExpr) {
+ prev.textContent = "= " + fmtRubExact(Math.max(0, r.value));
+ prev.style.color = r.value < 0 ? "var(--danger)" : "var(--blue)";
+ } else if (!r.ok && inp.value.trim() && /[+\-−*×/÷]/.test(inp.value)) {
+ prev.textContent = "…";
+ prev.style.color = "var(--text-light)";
+ } else {
+ prev.textContent = "";
+ }
+ }
+ function getOpSourceBadge(r) {
+ if (!r) return { lbl: "", cls: "" };
+ const src = String(r.source || "").toLowerCase();
+ const k = String(r.key || "");
+ if (src === "apk" || k.startsWith("apk_") || k.startsWith("push_")) return { lbl: "APK", cls: "src-apk" };
+ if (src === "drebedengi" || r.soapId) return { lbl: "Дреб.", cls: "src-dreb" };
+ if (src === "manual" || k.startsWith("op_")) return { lbl: "Вручную", cls: "src-man" };
+ if (Array.isArray(r.tags) && r.tags.includes("Автоввод")) return { lbl: "APK", cls: "src-apk" };
+ return { lbl: "Дреб.", cls: "src-dreb" };
+ }
+ function dedupFamilyFeedItems(items) {
+ const out = [];
+ const norm = s => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+ for (const m of (items || [])) {
+ const sig = [
+ norm(m.member || m.owner),
+ norm(m.type),
+ norm(m.app || m.sender),
+ norm(m.title),
+ norm(m.text)
+ ].join("|");
+ const ts = Number(m.ts) || fastTs(m.dt || "") || 0;
+ let merged = false;
+ for (let j = Math.max(0, out.length - 12); j < out.length; j++) {
+ const ex = out[j];
+ if (ex._sig === sig && Math.abs((ex._ts || 0) - ts) <= 120000) {
+ ex._dupIds.push(m.id);
+ merged = true;
+ break;
+ }
+ }
+ if (!merged) {
+ out.push({ ...m, _sig: sig, _ts: ts, _dupIds: [m.id] });
+ }
+ }
+ return out;
+ }
+ function ensureMortgagesArray(state) {
+ if (!state) return [];
+ if (!Array.isArray(state.mortgages) || !state.mortgages.length) {
+ const base = state.mortgage || createDefaultState().mortgage;
+ state.mortgages = [{
+ id: "mg_vtb",
+ name: "Ипотека ВТБ",
+ initialDebt: safeNum(base.initialDebt),
+ currentDebt: safeNum(base.currentDebt),
+ startDate: base.startDate || "",
+ lastDate: base.lastDate || "",
+ termYears: safeNum(base.termYears, 0),
+ ratePct: safeNum(base.ratePct, 5.3),
+ monthlyPay: safeNum(base.monthlyPay, 0),
+ paidPrincipal: safeNum(base.paidPrincipal, Math.max(0, safeNum(base.initialDebt) - safeNum(base.currentDebt))),
+ paidInterestAll: safeNum(base.paidInterestAll),
+ paidInterest2026: safeNum(base.paidInterest2026),
+ autoFromDreb: !base.manualDebt
+ }];
+ }
+ return state.mortgages;
+ }
+ function syncPrimaryMortgage(state) {
+ const list = ensureMortgagesArray(state);
+ if (list.length) {
+ const m0 = list[0];
+ state.mortgage = {
+ initialDebt: safeNum(m0.initialDebt),
+ currentDebt: safeNum(m0.currentDebt),
+ startDate: m0.startDate || "",
+ lastDate: m0.lastDate || "",
+ termYears: safeNum(m0.termYears, 0),
+ ratePct: safeNum(m0.ratePct, 5.3),
+ monthlyPay: safeNum(m0.monthlyPay, 0),
+ paidPrincipal: Math.max(0, safeNum(m0.initialDebt) - safeNum(m0.currentDebt)),
+ paidInterestAll: safeNum(m0.paidInterestAll),
+ paidInterest2026: safeNum(m0.paidInterest2026),
+ manualDebt: !m0.autoFromDreb
+ };
+ }
+ }
+ function updatePendingOpsBadge() {
+ const el = document.getElementById("pendingOpsPill");
+ if (!el) return;
+ const cnt = Object.keys(loadPendingOpsMap()).length;
+ if (cnt > 0) {
+ el.style.display = "inline-flex";
+ el.textContent = `⏳ Не отправлено (${cnt})`;
+ } else {
+ el.style.display = "none";
+ }
+ }
+ function renderUncatQuickModal(s) {
+ const roleFam = isRoleFamily();
+ const list = drebRecords.filter(r =>
+ r.kind === "expense" &&
+ (!roleFam || !r.isPrivate) &&
+ (!r.category || r.category === "Без категории")
+ ).slice(0, 40);
+ const ttl = document.getElementById("uncatModalTitle");
+ if (ttl) ttl.textContent = `❓ Разбор «Без категории» (${list.length})`;
+ const body = document.getElementById("uncatModalBody");
+ if (!body) return;
+ if (!list.length) {
+ body.innerHTML = `<div class="adv-item adv-ok"><strong>✅ Все операции разобраны!</strong> Расходов без категории не осталось.</div>`;
+ return;
+ }
+ const quickCats = ["Продукты", "Личное Ольга", "Одежда", "Лекарства", "Обеды, перекусы", "Общественный транспорт"];
+ body.innerHTML = `<div class="rep-dense-list" style="margin-bottom:0">` + list.map(r => `
+ <div class="uncat-row">
+ <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+ <div style="min-width:0;flex:1">
+ <strong style="font-size:0.82rem">${fmtDateRu(r.date)}</strong>
+ <span class="hint">• ${escHtml(r.account || "—")} • ${escHtml(r.member || "—")}${r.time ? " • " + escHtml(r.time) : ""}</span>
+ <div class="hint" style="margin-top:2px;word-break:break-word">${escHtml(r.comment || "Без комментария")}</div>
+ </div>
+ <strong class="t-red" style="white-space:nowrap;font-size:0.86rem">−${fmtRubExact(r.amountRub)}</strong>
+ </div>
+ <div class="uncat-qbtns">
+ ${quickCats.map(qc => `<button type="button" class="uncat-qbtn" data-uncat-set="${escHtml(r.key)}" data-uncat-cat="${escHtml(qc)}">${escHtml(qc)}</button>`).join("")}
+ <button type="button" class="uncat-qbtn" style="color:var(--blue);border-color:var(--blue-border)" data-uncat-pick="${escHtml(r.key)}">Другое…</button>
+ </div>
+ </div>
+ `).join("") + `</div>`;
+ }
+ function openMortgageModal(mgId) {
+ const s = st();
+ const list = ensureMortgagesArray(s);
+ const found = mgId ? list.find(x => x.id === mgId) : null;
+ uiState.editingMortgageId = found ? found.id : "__new__";
+ document.getElementById("mgModalTitle").textContent = found ? `🏛️ Редактировать: ${found.name}` : "🏛️ Добавить ипотеку";
+ document.getElementById("mgName").value = found ? (found.name || "Ипотека") : "Новая ипотека";
+ document.getElementById("mgInitial").value = found ? roundKop(found.initialDebt || 0) : "";
+ document.getElementById("mgCurrent").value = found ? roundKop(found.currentDebt || 0) : "";
+ document.getElementById("mgStart").value = found ? (found.startDate || todayIso()) : todayIso();
+ document.getElementById("mgTerm").value = found ? (found.termYears || "") : "20";
+ document.getElementById("mgRate").value = found ? (found.ratePct || 0) : "6";
+ document.getElementById("mgPay").value = found ? (found.monthlyPay || "") : "";
+ document.getElementById("mgIntAll").value = found ? Math.round(found.paidInterestAll || 0) : "0";
+ document.getElementById("mgIntYear").value = found ? Math.round(found.paidInterest2026 || 0) : "0";
+ document.getElementById("mgAutoDreb").checked = found ? !!found.autoFromDreb : false;
+ const delBtn = document.getElementById("btnMgDelete");
+ if (delBtn) delBtn.style.display = (found && list.length > 1) ? "inline-flex" : "none";
+ document.getElementById("mortgageModal").classList.add("open");
+ }
+
  function signedNum(v, fb = 0) {
  if (typeof v === "number") return Number.isFinite(v) ? v : fb;
  const n = parseFloat(String(v || "").replace(/\s+/g, "").replace(",", "."));
@@ -2960,23 +3408,23 @@
  const elapsedDays = mk === curMk ? Math.max(1, parseInt(tIso.slice(8, 10), 10)) : (mk < curMk ? daysInMonth : 0);
  const elapsedRatio = elapsedDays / daysInMonth;
 
- // 1. Прогноз кассовых разрывов к 6-му и 21-му числу
- const gap6 = mpObj.fam6 - plan6Tot;
- const gap21 = mpObj.fam21 - plan21Tot;
+ // 1. Прогноз нехватки денег к 6-му и 21-му числу (по «На руки» минус План)
+ const gap6 = mpObj.net6 - plan6Tot;
+ const gap21 = mpObj.net21 - plan21Tot;
  if (gap6 < 0) {
  alerts.push({
  id: "gap6_" + mk,
  sev: "danger",
- title: `Кассовый разрыв на 6-е число: ${fmtSignedRub(gap6)}`,
- desc: `Поступит в бюджет ${fmtRub(mpObj.fam6)}${mpObj.carriedFromDec ? " (с учётом переноса с декабря)" : ""}, а запланировано ${fmtRub(plan6Tot)}. Потребуется перераспределить статьи или взять из резерва.`
+ title: `Нехватка денег на 6-е число: ${fmtSignedRub(gap6)}`,
+ desc: `Придёт на руки ${fmtRub(mpObj.net6)}${mpObj.carriedFromDec ? " (с учётом переноса с декабря)" : ""}, а запланировано ${fmtRub(plan6Tot)}.`
  });
  }
  if (gap21 < 0) {
  alerts.push({
  id: "gap21_" + mk,
  sev: "danger",
- title: `Кассовый разрыв на 21-е число: ${fmtSignedRub(gap21)}`,
- desc: `Аванс в бюджет ${fmtRub(mpObj.fam21)}, запланировано ${fmtRub(plan21Tot)}.`
+ title: `Нехватка денег на 21-е число: ${fmtSignedRub(gap21)}`,
+ desc: `Аванс на руки ${fmtRub(mpObj.net21)}, запланировано ${fmtRub(plan21Tot)}.`
  });
  }
 
@@ -3000,7 +3448,7 @@
  alerts.push({
  id: "burn_" + mk + "_" + a.id,
  sev: "warn",
- title: `Высокий темп трат «${a.name}»: ${Math.round(spentRatio * 100)}% за ${Math.round(elapsedRatio * 100)}% месяца`,
+ title: `Быстрые траты «${a.name}»: ${Math.round(spentRatio * 100)}% за ${Math.round(elapsedRatio * 100)}% месяца`,
  desc: `При текущем темпе к концу месяца выйдет ~${fmtRub(proj)} при плане ${fmtRub(planSum)}.`
  });
  }
@@ -3043,7 +3491,7 @@
  alerts.push({
  id: "anom_" + op.key,
  sev: "warn",
- title: `Аномальная трата: ${fmtRub(op.amountRub)} (${op.category}, ${fmtDateRu(op.date)})`,
+ title: `Необычно крупная трата: ${fmtRub(op.amountRub)} (${op.category}, ${fmtDateRu(op.date)})`,
  desc: `В ${(op.amountRub / avg).toFixed(1)}× выше среднего чека по категории (${fmtRub(avg)}).`
  });
  break;
@@ -3113,7 +3561,7 @@
  </div>
  <button type="button" class="btn btn-sm" data-adv-dismiss="${escHtml(al.id)}">Ок</button>
  </div>
- `).join("") : `<div class="adv-item adv-ok"><strong>✅ Всё в норме:</strong> кассовых разрывов, перегрева темпа трат и аномалий за ${mk} не выявлено.</div>`;
+ `).join("") : `<div class="adv-item adv-ok"><strong>✅ Всё в норме:</strong> нехватки денег, быстрых трат и необычных чеков за ${mk} не найдено.</div>`;
 
  return accBox(
  "secPlanAdvisor",
@@ -3341,8 +3789,8 @@
  }
  const TAB_SECTION_KEYS = {
  calendar: ["secCalHero", "secSalary", "secAbsences", "secBonus", "secIncomeHist", "secCalGrid"],
- plan: ["secPlanAdvisor", "secPlanIncomes", "secPlanBudget", "secPlanTotals"],
- accounts: ["secAccInterest", "secAccPush", "secAccCards", "secAccPersonal", "secAccFamily", "secAccMortgage", "secAccRecon", "secTaxRes", "secAccOps"],
+ plan: ["secPlanAdvisor", "secPlanBudget", "secPlanTotals"],
+ accounts: ["secAccInterest", "secAccPush", "secAccCards", "secAccPersonal", "secAccFamily", "secAccMortgage"],
  import: ["secImpUpload", "secImpRevizor", "secImpJournal", "secImpRules", "secKwRules", "secCatMap", "secImpBackup"]
  };
 
@@ -3414,7 +3862,13 @@
  devicesList: [],
  adminUsersList: [],
  quarantinePushes: [],
- advisorDismissed: {},
+ advisorDismissed: loadAdvisorDismissed(),
+ monthlyChart: { mode: "both", big: false, year: "all", cat: "all" },
+ drebSyncStatus: null,
+ drebSyncEnabled: true,
+ editingMortgageId: null,
+ uncatPickRecKey: "",
+ ctxOpKey: "",
  balanceViewMode: "list",
  expandedBalanceRows: new Set(),
  collapsedBalGroups: {},
@@ -3534,6 +3988,7 @@
  }
  if (state.manualSdzWork === undefined) state.manualSdzWork = "";
  if (!state.mortgage) state.mortgage = createDefaultState().mortgage;
+ ensureMortgagesArray(state);
  if (!state.cbKeyRateMax) state.cbKeyRateMax = { "2026": 16, "2027": 16, "2028": 16 };
  if (!state.pastInterestByYear) state.pastInterestByYear = { "2026": 0, "2027": 0, "2028": 0 };
 
@@ -4268,7 +4723,8 @@
 
  /* ===== ПОДЁННЫЙ РАСЧЁТ СЧЁТА НА СЕГОДНЯШНЮЮ ДАТУ ===== */
  function calcAccountOnDate(acc, targetIso, state) {
- const _ck = `${acc.id}|${targetIso}|${state === draftState ? "d" : "w"}|${drebRecords.length}|${(state.operations && state.operations.length) || 0}|${acc.startBalance}|${acc.startDate}|${acc.reconciledAt || 0}`;
+ const _ratesSig = (acc.rates || []).map(r => `${r.from}:${r.rate}`).join(",");
+ const _ck = `${acc.id}|${targetIso}|${state === draftState ? "d" : "w"}|${drebRecords.length}|${acc.startBalance}|${acc.startDate}|${acc.endDate || ""}|${acc.accrual || ""}|${_ratesSig}|${acc.reconciledAt || 0}`;
  const _hit = _accCalcCache.get(_ck);
  if (_hit) return _hit;
  const _res = _calcAccountOnDateImpl(acc, targetIso, state);
@@ -4319,16 +4775,7 @@
  }
 
  const deltaByDate = {};
- for (const op of state.operations) {
- if (op.date < acc.startDate || op.date > stopIso) continue;
- if (op.type === "transfer") {
- if (op.accountId === acc.id) deltaByDate[op.date] = (deltaByDate[op.date] || 0) - safeNum(op.amount);
- if (op.toAccountId === acc.id) deltaByDate[op.date] = (deltaByDate[op.date] || 0) + safeNum(op.amount);
- } else if (op.accountId === acc.id) {
- const sign = op.type === "expense" ? -1 : 1;
- deltaByDate[op.date] = (deltaByDate[op.date] || 0) + sign * safeNum(op.amount);
- }
- }
+ // v18: старый журнал state.operations полностью отключён от расчёта остатков
 
  if (drebRecords.length) {
  const lc = (acc.linkedCat || "").trim().toLowerCase();
@@ -4393,8 +4840,8 @@
  };
  }
 
- // Единый проход вперёд (в 3 раза быстрее прежних трёх прогонов)
- let principal = signedNum(acc.startBalance);
+ // v18: Единый проход вперёд с точностью до копеек и режимами daily / monthly / end / end13
+ let principal = roundKop(signedNum(acc.startBalance));
  let pending = 0;
  let paidInt = 0;
  let totGrossInt = 0;
@@ -4402,6 +4849,7 @@
  const byYearGross = {};
  const endIso = acc.endDate || "";
  const isEndPayout = acc.accrual === "end" || acc.accrual === "end13";
+ const isMonthly = acc.accrual === "monthly";
 
  let snapToday = (targetD && targetD < startD)
  ? { balance: 0, interest: 0, paidInterest: 0, pendingInterest: 0, grossInterest: 0 }
@@ -4412,35 +4860,54 @@
  let g = 0;
  while (cur <= stopD && g < 3000) {
  const iso = toIso(cur);
- if (deltaByDate[iso]) principal += deltaByDate[iso];
+ if (deltaByDate[iso]) principal = roundKop(principal + deltaByDate[iso]);
 
  if (iso > acc.startDate && (!endIso || iso <= endIso)) {
  const y = cur.getFullYear();
  const diy = (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 366 : 365;
  const rate = getRate(iso);
  const rawDayInt = Math.max(0, principal) * (rate / 100) / diy;
- totGrossInt += rawDayInt;
 
  if (acc.accrual === "daily") {
- principal += rawDayInt;
- paidInt += rawDayInt;
+ const dayIntKop = roundKop(rawDayInt);
+ principal = roundKop(principal + dayIntKop);
+ paidInt = roundKop(paidInt + dayIntKop);
+ totGrossInt = roundKop(totGrossInt + dayIntKop);
  const mk = iso.slice(0, 7);
  const yk = iso.slice(0, 4);
- byMonthGross[mk] = (byMonthGross[mk] || 0) + rawDayInt;
- byYearGross[yk] = (byYearGross[yk] || 0) + rawDayInt;
+ byMonthGross[mk] = roundKop((byMonthGross[mk] || 0) + dayIntKop);
+ byYearGross[yk] = roundKop((byYearGross[yk] || 0) + dayIntKop);
+ } else if (isMonthly) {
+ pending += rawDayInt;
+ totGrossInt += rawDayInt;
+ const nextDay = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1);
+ const isMonthEnd = nextDay.getMonth() !== cur.getMonth();
+ if (isMonthEnd || (endIso && iso === endIso)) {
+ const payout = roundKop(pending);
+ const mk = iso.slice(0, 7);
+ const yk = iso.slice(0, 4);
+ byMonthGross[mk] = roundKop((byMonthGross[mk] || 0) + payout);
+ byYearGross[yk] = roundKop((byYearGross[yk] || 0) + payout);
+ paidInt = roundKop(paidInt + payout);
+ principal = roundKop(principal + payout);
+ pending = 0;
+ }
  } else if (isEndPayout) {
  pending += rawDayInt;
+ totGrossInt += rawDayInt;
  if (endIso && iso === endIso) {
+ const payout = roundKop(pending);
  const mk = iso.slice(0, 7);
  const yk = iso.slice(0, 4);
- byMonthGross[mk] = (byMonthGross[mk] || 0) + pending;
- byYearGross[yk] = (byYearGross[yk] || 0) + pending;
- paidInt += pending;
- principal += pending;
+ byMonthGross[mk] = roundKop((byMonthGross[mk] || 0) + payout);
+ byYearGross[yk] = roundKop((byYearGross[yk] || 0) + payout);
+ paidInt = roundKop(paidInt + payout);
+ principal = roundKop(principal + payout);
  pending = 0;
  }
  } else {
  pending += rawDayInt;
+ totGrossInt += rawDayInt;
  const mk = iso.slice(0, 7);
  const yk = iso.slice(0, 4);
  byMonthGross[mk] = (byMonthGross[mk] || 0) + rawDayInt;
@@ -4449,11 +4916,11 @@
  }
 
  if (!snapToday && iso === targetIso) {
- const visT = (isEndPayout && endIso && targetIso < endIso) ? principal : (principal + pending);
- snapToday = { balance: visT, interest: paidInt + pending, paidInterest: paidInt, pendingInterest: pending, grossInterest: totGrossInt };
+ const visT = (isEndPayout && endIso && targetIso < endIso) ? principal : (isMonthly ? principal : roundKop(principal + pending));
+ snapToday = { balance: visT, interest: roundKop(paidInt + pending), paidInterest: roundKop(paidInt), pendingInterest: roundKop(pending), grossInterest: roundKop(totGrossInt) };
  }
  if (!snapForecast && iso === forecastIso) {
- const visF = (isEndPayout && endIso && forecastIso < endIso) ? principal : (principal + pending);
+ const visF = (isEndPayout && endIso && forecastIso < endIso) ? principal : (isMonthly ? principal : roundKop(principal + pending));
  snapForecast = { balance: visF };
  }
 
@@ -4467,7 +4934,7 @@
  byMonthGross[mk] = (byMonthGross[mk] || 0) + pending;
  byYearGross[yk] = (byYearGross[yk] || 0) + pending;
  }
- const finalVis = (isEndPayout && endIso && stopIso < endIso) ? principal : (principal + pending);
+ const finalVis = (isEndPayout && endIso && stopIso < endIso) ? principal : (isMonthly ? principal : roundKop(principal + pending));
  if (!snapToday) snapToday = { balance: finalVis, interest: paidInt + pending, paidInterest: paidInt, pendingInterest: pending, grossInterest: totGrossInt };
  if (!snapForecast) snapForecast = { balance: finalVis };
 
@@ -4720,7 +5187,7 @@
  const stash6 = calcStashForNet(t6.net, rules.zp6);
  const stash21 = calcStashForNet(t21.net, rules.zp21);
  return {
- net6: t6.net, net21: t21.net,
+ net6: t6.net, net21: t21.net, netExtra: 0,
  stash6, stash21,
  fam6: Math.max(0, t6.net - stash6),
  fam21: Math.max(0, t21.net - stash21),
@@ -4744,6 +5211,7 @@
  return {
  net6: p6Items.reduce((a, x) => a + x.net, 0),
  net21: p21Items.reduce((a, x) => a + x.net, 0),
+ netExtra: mp.filter(p => p.slot === "extra").reduce((a, x) => a + x.net, 0),
  stash6: p6Items.reduce((a, x) => a + x.stashPlan, 0),
  stash21: p21Items.reduce((a, x) => a + x.stashPlan, 0),
  fam6: p6Items.reduce((a, x) => a + x.familyAmt, 0),
@@ -4852,7 +5320,8 @@
  if (bCal) bCal.style.display = roleFam ? "none" : "flex";
  if (bFamTab) bFamTab.style.display = roleFam ? "none" : "flex";
  if (bFamBadge) {
- const fCnt = (uiState.familyFeed || []).length;
+ const fCnt = dedupFamilyFeedItems((uiState.familyFeed || []).filter(m => { const ownL = String(m.member || m.owner || "").trim().toLowerCase(); return ownL !== "анатолий" && ownL !== "аю"; })).length;
+ updatePendingOpsBadge();
  bFamBadge.style.display = (!roleFam && fCnt > 0) ? "inline-block" : "none";
  bFamBadge.textContent = fCnt > 99 ? "99+" : String(fCnt);
  }
@@ -5205,9 +5674,9 @@
  <div class="acc-body">
  ${!famMode ? `
  <div class="grid-2" style="margin-bottom:8px;align-items:end">
- <div class="hint">СДЗ отпуска: <strong>${fmtRub(m.sdzCal)}/кал.дн.</strong> • СДЗ командировки: <strong>${fmtRub(m.sdzWork)}/раб.дн.</strong> (оплата дней командировки включается в аванс 21-го или расчёт 6-го)</div>
+ <div class="hint">Средний дневной (отпуск): <strong>${fmtRub(m.sdzCal)}/кал.дн.</strong> • Средний дневной (командировка): <strong>${fmtRub(m.sdzWork)}/раб.дн.</strong> (оплата дней командировки включается в аванс 21-го или расчёт 6-го)</div>
  <div>
- <label class="field-lbl"><span>Свой СДЗ командировки (₽/раб.дн., пусто = авто)</span></label>
+ <label class="field-lbl"><span>Свой средний дневной в командировке (₽/раб.дн., пусто = авто)</span></label>
  <input type="number" class="input input-sm" id="inpManualSdzWork" value="${escHtml(s.manualSdzWork || "")}" placeholder="Авто: ${fmtInt(m.sdzWork)} ₽">
  </div>
  </div>
@@ -5251,7 +5720,7 @@
  <div><label class="field-lbl"><span>Конец</span></label><input type="date" class="input input-sm" data-tr-e="${tr.id}" value="${tr.end}"></div>
  ${!famMode ? `
  <div><label class="field-lbl"><span>Суточные/дн (₽)</span></label><input type="number" class="input input-sm" data-tr-pd="${tr.id}" value="${tr.perDiemRate}"></div>
- <div><label class="field-lbl"><span>Оплата дней (₽)</span></label><input type="number" class="input input-sm" data-tr-mp="${tr.id}" value="${tr.manualPay}" placeholder="Авто СДЗ"></div>
+ <div><label class="field-lbl"><span>Оплата дней (₽)</span></label><input type="number" class="input input-sm" data-tr-mp="${tr.id}" value="${tr.manualPay}" placeholder="Авто"></div>
  ` : ""}
  </div>
  ${!famMode ? `
@@ -5416,7 +5885,6 @@
 
  const periodLabel = `${MONTHS_RU[mNum - 1]} ${yNum}`;
  const mpObj = getMonthPlanPayouts(s, mk);
- const { fam6, fam21, famExtra, stash6, stash21 } = mpObj;
  const carryNote = mpObj.carriedFromDec ? ` (перенос с ${fmtDateRu(mpObj.carriedFromDec.date)})` : "";
  const isFrozen = !!s.frozenMonths[mk];
  const activeTplVer = getTemplateVersionForMonth(s, mk);
@@ -5442,33 +5910,18 @@
  const diffRegTot = planMonthTot - factArtTot;
  const diffMonthTot = planMonthTot - factMonthTot;
 
- const rem6Plan = fam6 - plan6Tot;
- const rem21Plan = fam21 - plan21Tot;
- const remMonthPlan = (fam6 + fam21 + famExtra) - planMonthTot;
+ const net6Val = safeNum(mpObj.net6, 0);
+ const net21Val = safeNum(mpObj.net21, 0);
+ const netExtraVal = safeNum(mpObj.netExtra, 0);
+ const netMonthTot = net6Val + net21Val;
+ const diffNet6 = net6Val - plan6Tot;
+ const diffNet21 = net21Val - plan21Tot;
+ const diffNetTot = netMonthTot - planMonthTot;
+ const remMonthPlan = (netMonthTot + netExtraVal) - planMonthTot;
  const factIncomeTot = dm.inc6 + dm.inc21 + dm.incOlya + dm.incOther;
- const baseIncomeFact = factIncomeTot > 0 ? factIncomeTot : (fam6 + fam21 + famExtra + dm.incOlya);
+ const baseIncomeFact = factIncomeTot > 0 ? factIncomeTot : (netMonthTot + netExtraVal + dm.incOlya);
  const remRegFact = baseIncomeFact - factArtTot;
  const remMonthFact = baseIncomeFact - factMonthTot;
-
- const famMode = isFamilyMode();
- const planIncomesBody = `
- <div class="grid-3" style="gap:6px">
- <div style="background:var(--surface-alt);padding:6px 9px;border-radius:8px;border:1px solid var(--border)">
- <div class="hint">6-е${carryNote} (в семью${!famMode ? `, заначка −${fmtMoneyInt(stash6)}` : ""}): <strong class="t-green">${fmtRub(fam6)}</strong></div>
- <div class="hint">Факт: <strong>${fmtRub(dm.inc6)}</strong> (сверка с «В бюджет семьи»${dm.inc6 > 0 ? `: ${fmtSignedRub(dm.inc6 - fam6, true)}` : ""}) • Вилка: <strong class="${rem6Plan >= 0 ? "t-green" : "t-red"}">${fmtSignedRub(rem6Plan, true)}</strong></div>
- ${!famMode && stash6 > 0 ? `<button type="button" class="btn btn-sm" style="margin-top:4px;min-height:24px" data-quick-stash-slot="6" data-mk="${mk}" data-amt="${Math.round(stash6)}">💰 Зачислить заначку ${fmtMoneyInt(stash6)} ₽ в 1 клик</button>` : ""}
- </div>
- <div style="background:var(--surface-alt);padding:6px 9px;border-radius:8px;border:1px solid var(--border)">
- <div class="hint">21-е (в семью${!famMode ? `, заначка −${fmtMoneyInt(stash21)}` : ""}): <strong class="t-green">${fmtRub(fam21)}</strong></div>
- <div class="hint">Факт: <strong>${fmtRub(dm.inc21)}</strong> (сверка с «В бюджет семьи»${dm.inc21 > 0 ? `: ${fmtSignedRub(dm.inc21 - fam21, true)}` : ""}) • Вилка: <strong class="${rem21Plan >= 0 ? "t-green" : "t-red"}">${fmtSignedRub(rem21Plan, true)}</strong></div>
- ${!famMode && stash21 > 0 ? `<button type="button" class="btn btn-sm" style="margin-top:4px;min-height:24px" data-quick-stash-slot="21" data-mk="${mk}" data-amt="${Math.round(stash21)}">💰 Зачислить заначку ${fmtMoneyInt(stash21)} ₽ в 1 клик</button>` : ""}
- </div>
- <div style="background:var(--surface-alt);padding:6px 9px;border-radius:8px;border:1px solid var(--border)">
- <div class="hint">${famMode ? "Поступления Ольги и прочие" : "Премии / Ольга"}: <strong class="t-blue">${fmtRub(famMode ? (dm.incOlya + dm.incOther) : (famExtra + dm.incOlya))}</strong></div>
- <div class="hint">Ольга (факт): <strong>${fmtRub(dm.incOlya)}</strong> • Прочие: ${fmtRub(dm.incOther)}</div>
- </div>
- </div>
- `;
 
  const planBudgetBody = `
  <div style="padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:6px">
@@ -5476,6 +5929,35 @@
  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
  ${!isFrozen ? `<button type="button" class="btn btn-blue btn-sm" id="btnAddMonthArt">+ Строка</button>` : ""}
  ${!isFrozen && hiddenCount > 0 ? `<button type="button" class="btn btn-sm" id="btnRestoreHiddenArts">↺ Вернуть скрытые (${hiddenCount})</button>` : ""}
+ </div>
+ </div>
+ <div class="plan-top-box">
+ <div class="plan-top-row">
+ <div class="pt-lbl"><strong>💵 На руки (календарь${carryNote})</strong></div>
+ <div class="plan-top-r c-sky"><span class="pt-mob">6-го на руки</span>${fmtRub(net6Val)}</div>
+ <div class="plan-top-r c-sky"><span class="pt-mob">21-го на руки</span>${fmtRub(net21Val)}</div>
+ <div class="plan-top-r c-green"><span class="pt-mob">На руки итого</span>${fmtRub(netMonthTot)}</div>
+ <div class="plan-top-r"><span class="pt-mob">Факт трат</span>${fmtRub(factArtTot)}</div>
+ <div class="plan-top-r ${diffRegTot >= 0 ? "c-green" : "c-red"}"><span class="pt-mob">План − Факт</span>${fmtSignedRub(diffRegTot, true)}</div>
+ <div></div>
+ </div>
+ <div class="plan-top-row">
+ <div class="pt-lbl"><strong>📋 Итого регулярный бюджет (План)</strong></div>
+ <div class="plan-top-r"><span class="pt-mob">План 6-го</span>${fmtRub(plan6Tot)}</div>
+ <div class="plan-top-r"><span class="pt-mob">План 21-го</span>${fmtRub(plan21Tot)}</div>
+ <div class="plan-top-r"><span class="pt-mob">План итого</span>${fmtRub(planMonthTot)}</div>
+ <div class="plan-top-r ${factArtTot > planMonthTot ? "c-red" : "c-green"}"><span class="pt-mob">Факт по плану</span>${fmtRub(factArtTot)}</div>
+ <div class="plan-top-r ${diffRegTot >= 0 ? "c-green" : "c-red"}"><span class="pt-mob">Разница</span>${diffRegTot >= 0 ? "✓ " : "⚠️ "}${fmtSignedRub(diffRegTot, true)}</div>
+ <div></div>
+ </div>
+ <div class="plan-top-row">
+ <div class="pt-lbl"><strong>⚖️ Разница (На руки − План)</strong></div>
+ <div class="plan-top-r ${diffNet6 >= 0 ? "c-green" : "c-red"}"><span class="pt-mob">Остаток 6-го</span>${fmtSignedRub(diffNet6, true)}</div>
+ <div class="plan-top-r ${diffNet21 >= 0 ? "c-green" : "c-red"}"><span class="pt-mob">Остаток 21-го</span>${fmtSignedRub(diffNet21, true)}</div>
+ <div class="plan-top-r ${diffNetTot >= 0 ? "c-green" : "c-red"}"><span class="pt-mob">Остаток мес.</span>${fmtSignedRub(diffNetTot, true)}</div>
+ <div class="plan-top-r" style="color:var(--hero-muted)"><span class="pt-mob">Ольга (факт)</span>${dm.incOlya > 0 ? "+" + fmtRub(dm.incOlya) : "—"}</div>
+ <div class="plan-top-r" style="color:var(--hero-muted)"><span class="pt-mob">Разовые</span>${otherTot > 0 ? "−" + fmtRub(otherTot) : "0 ₽"}</div>
+ <div></div>
  </div>
  </div>
  <div class="art-card-row art-head">
@@ -5549,7 +6031,7 @@
  ${otherTot > 0 ? `
  <div class="art-card-row" style="background:var(--amber-bg);border-left-color:var(--amber)">
  <div class="art-col-name">
- <strong style="font-size:0.8rem">Внебюджетные / разовые траты (вне плана)</strong>
+ <strong style="font-size:0.8rem">Разовые траты (вне плана)</strong>
  <div class="art-note-txt">Техника, отпуск, налоги, подарки и статьи вне шаблона</div>
  </div>
  <div class="art-num-r hint">—</div>
@@ -5573,48 +6055,21 @@
  ` : ""}
  `;
 
- const hasDeficit = rem6Plan < 0 || rem21Plan < 0 || remMonthPlan < 0;
- const deficitTriggerHtml = `
- <div class="deficit-trigger ${hasDeficit ? "is-deficit" : ""}">
- <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
- <strong style="font-size:0.84rem;color:${hasDeficit ? "var(--danger)" : "var(--accent-strong)"}">
- ${hasDeficit ? "🚨 Дефицит бюджета" : "✅ Профицит бюджета"} — ${periodLabel}
- </strong>
- <span class="hint">${carryNote ? "Учтён новогодний перенос 6-го" : "Сверка «В бюджет семьи» минус план"}</span>
- </div>
- <div class="def-grid">
- <div class="def-cell ${rem6Plan < 0 ? "bad" : "ok"}">
- <div class="hint">На 6-е число${carryNote}</div>
- <div style="font-size:0.96rem;font-weight:800" class="${rem6Plan < 0 ? "t-red" : "t-green"}">${fmtSignedRub(rem6Plan, true)}</div>
- <div class="hint">${fmtMoneyInt(fam6)} − ${fmtMoneyInt(plan6Tot)} ₽</div>
- </div>
- <div class="def-cell ${rem21Plan < 0 ? "bad" : "ok"}">
- <div class="hint">На 21-е число</div>
- <div style="font-size:0.96rem;font-weight:800" class="${rem21Plan < 0 ? "t-red" : "t-green"}">${fmtSignedRub(rem21Plan, true)}</div>
- <div class="hint">${fmtMoneyInt(fam21)} − ${fmtMoneyInt(plan21Tot)} ₽</div>
- </div>
- <div class="def-cell ${remMonthPlan < 0 ? "bad" : "ok"}">
- <div class="hint">Итого за месяц (план)</div>
- <div style="font-size:0.96rem;font-weight:800" class="${remMonthPlan < 0 ? "t-red" : "t-green"}">${fmtSignedRub(remMonthPlan, true)}</div>
- <div class="hint">${fmtMoneyInt(fam6 + fam21 + famExtra)} − ${fmtMoneyInt(planMonthTot)} ₽</div>
- </div>
- </div>
- </div>
- `;
+
 
  const advisorHtml = buildFinancialAdvisorBox(s, mk, articles, dm, mpObj, plan6Tot, plan21Tot);
 
  const planTotalsBody = `
  <div class="grid-4">
  <div style="background:rgba(255,255,255,0.07);padding:8px 10px;border-radius:10px">
- <div class="lbl">Остаток с ЗП 6-го (план)</div>
- <div class="val-med ${rem6Plan >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(rem6Plan, true)}</div>
- <div class="sub-txt">${fmtMoneyInt(fam6)} − ${fmtMoneyInt(plan6Tot)} ₽</div>
+ <div class="lbl">Остаток с ЗП 6-го (На руки − План)</div>
+ <div class="val-med ${diffNet6 >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(diffNet6, true)}</div>
+ <div class="sub-txt">${fmtMoneyInt(net6Val)} − ${fmtMoneyInt(plan6Tot)} ₽</div>
  </div>
  <div style="background:rgba(255,255,255,0.07);padding:8px 10px;border-radius:10px">
- <div class="lbl">Остаток с аванса 21-го (план)</div>
- <div class="val-med ${rem21Plan >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(rem21Plan, true)}</div>
- <div class="sub-txt">${fmtMoneyInt(fam21)} − ${fmtMoneyInt(plan21Tot)} ₽</div>
+ <div class="lbl">Остаток с аванса 21-го (На руки − План)</div>
+ <div class="val-med ${diffNet21 >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(diffNet21, true)}</div>
+ <div class="sub-txt">${fmtMoneyInt(net21Val)} − ${fmtMoneyInt(plan21Tot)} ₽</div>
  </div>
  <div style="background:rgba(255,255,255,0.07);padding:8px 10px;border-radius:10px">
  <div class="lbl">Фактический остаток месяца (регулярный)</div>
@@ -5673,10 +6128,8 @@
  ` : ""}
  </div>
 
- ${deficitTriggerHtml}
- ${advisorHtml}
- ${accBox("secPlanIncomes", `<strong>💵 Поступления и вилка (${periodLabel})</strong>`, planIncomesBody)}
  ${accBox("secPlanBudget", `<strong>📋 Бюджет ${periodLabel} (${articles.length} ст.)</strong>`, planBudgetBody, "", true)}
+ ${advisorHtml}
  ${accBox("secPlanTotals", `<strong>📊 Итоговый баланс за ${periodLabel}</strong>`, planTotalsBody, "acc-hero")}
  `;
 
@@ -5798,7 +6251,7 @@
  const hiddenPushCount = allPushList.filter(isZeroOrHiddenPush).length;
  const visiblePushList = uiState.showHiddenPushes ? allPushList : allPushList.filter(pb => !isZeroOrHiddenPush(pb));
 
- // Сверка 5 главных счетов с контуром Дребеденег
+ // Сверка 5 главных счетов с архивом Дребеденег
  const dBals = (s.dreb && s.dreb.drebBalances) || {};
  const hasDrebBals = Object.keys(dBals).length > 0;
  const dBalDate = (s.dreb && s.dreb.drebBalancesDate) || "";
@@ -5822,9 +6275,12 @@
  const reconAppTot = reconItems.reduce((a, x) => a + x.appVal, 0);
  const reconDiffTot = reconAppTot - reconDrebTot;
 
- const mg = s.mortgage || createDefaultState().mortgage;
- const mgPaidPct = mg.initialDebt > 0 ? Math.min(100, Math.max(0, (mg.paidPrincipal / mg.initialDebt) * 100)) : 0;
- const netWorth = totScopeAssets - safeNum(mg.currentDebt);
+ const mgList = ensureMortgagesArray(s);
+ const mgTotCurrent = mgList.reduce((acc, x) => acc + safeNum(x.currentDebt), 0);
+ const mgTotInitial = mgList.reduce((acc, x) => acc + safeNum(x.initialDebt), 0);
+ const mgTotPaid = mgList.reduce((acc, x) => acc + Math.max(0, safeNum(x.initialDebt) - safeNum(x.currentDebt)), 0);
+ const mgPaidPct = mgTotInitial > 0 ? Math.min(100, Math.max(0, (mgTotPaid / mgTotInitial) * 100)) : 0;
+ const netWorth = totScopeAssets - mgTotCurrent;
 
  function renderAccSection(secKey, title, list, extraBtnHtml = "") {
  // Все счета группы участвуют в суммах, даже если карточка скрыта или равна 0 ₽!
@@ -5858,6 +6314,7 @@
  const hasEarn = y27.gross > 0 || earn.curMonthGross > 0 || c.interest > 0;
  const drebExact = a.drebName && dBals[a.drebName] !== undefined ? dBals[a.drebName] : null;
  const isEndPay = a.accrual === "end" || a.accrual === "end13";
+ const isMonthlyPay = a.accrual === "monthly";
  const isDimmed = isZeroOrHiddenAcc({ a, c });
  return `
  <div class="acc-box ${gm.cls} ${isEd ? "editing" : ""} ${isDimmed ? "is-hidden-card" : ""}">
@@ -5883,7 +6340,7 @@
  <span style="font-size:0.75rem;opacity:0.65">✏️</span>
  </button>
  </div>
- <div class="hint">На ${fmtDateRu(tIso)} • Опора: ${fmtDateRu(a.startDate)}${a.endDate ? ` • До ${fmtDateRu(a.endDate)}` : ""} • Прогноз 31.12.${nextYShort}: ${fmtRub(c.forecastEnd)}</div>
+ <div class="hint">На ${fmtDateRu(tIso)} • Сверка: ${fmtDateRu(a.startDate)}${a.endDate ? ` • До ${fmtDateRu(a.endDate)}` : ""} • Прогноз 31.12.${nextYShort}: ${fmtRub(c.forecastEnd)}</div>
  ${drebExact !== null && a.drebName !== "БАНК" ? `<div class="hint" style="margin-top:2px;color:var(--blue)">По архиву (${fmtDateRu(dBalDate)}): <strong>${fmtSignedRub(drebExact)}</strong></div>` : ""}
  ${(() => {
  const mp = findMatchedPushForAccount(a, allPushList);
@@ -5900,7 +6357,9 @@
  <div class="acc-earn-box">
  ${isEndPay
  ? `<div><strong>Накопилось до выплаты${a.endDate ? ` (${fmtDateRu(a.endDate)})` : ""}:</strong> +${fmtRub(c.pendingInterestToday)} <span class="hint">(выплата в конце срока)</span></div>`
- : `<div><strong>Набежало после сверки (${fmtDateRu(a.startDate)}):</strong> <strong class="t-green">+${fmtRub(c.paidInterestToday)}</strong> • в этом мес. (план): +${fmtRub(earn.curMonthNet)}</div>`
+ : (isMonthlyPay
+ ? `<div><strong>Накопилось за мес. (к выплате в конце мес.):</strong> <strong class="t-amber">+${fmtRub(c.pendingInterestToday)}</strong>${c.paidInterestToday > 0 ? ` • выплачено после сверки: <strong class="t-green">+${fmtRub(c.paidInterestToday)}</strong>` : ""}</div>`
+ : `<div><strong>Набежало после сверки (${fmtDateRu(a.startDate)}):</strong> <strong class="t-green">+${fmtRub(c.paidInterestToday)}</strong> • в этом мес. (план): +${fmtRub(earn.curMonthNet)}</div>`)
  }
  <div>Прогноз за ${nextYStr} год: <strong>+${fmtRub(y27.gross)}</strong>${earn.taxClass === "iis" ? " (ИИС-3: без НДФЛ)" : (y27.tax > 0 ? ` − авто-НДФЛ ${fmtRub(y27.tax)}` : " (в лимите 363-ФЗ)")} → <strong class="t-green">чистыми +${fmtRub(y27.net)}</strong></div>
  </div>
@@ -5950,6 +6409,22 @@
  <div class="field">
  <label class="field-lbl"><span>Автосписание по категории Дребеденег</span></label>
  <input type="text" class="input input-sm" data-alink="${a.id}" value="${escHtml(a.linkedCat || "")}" placeholder="Например: Репетитор Яна">
+ </div>
+  <div class="grid-2 field">
+ <div>
+ <label class="field-lbl"><span>Режим начисления %</span></label>
+ <select class="input input-sm" data-aaccrual="${a.id}">
+ <option value="none" ${(a.accrual || "none") === "none" ? "selected" : ""}>Без процентов</option>
+ <option value="daily" ${a.accrual === "daily" ? "selected" : ""}>Ежедневная капитализация</option>
+ <option value="monthly" ${a.accrual === "monthly" ? "selected" : ""}>Ежемесячная капитализация</option>
+ <option value="end" ${a.accrual === "end" ? "selected" : ""}>В конце срока (вклад)</option>
+ <option value="end13" ${a.accrual === "end13" ? "selected" : ""}>В конце срока (ЦФА)</option>
+ </select>
+ </div>
+ <div>
+ <label class="field-lbl"><span>Дата окончания (для вклада/ЦФА)</span></label>
+ <input type="date" class="input input-sm" data-aend="${a.id}" value="${escHtml(a.endDate || "")}">
+ </div>
  </div>
  <div class="field">
  <div class="field-lbl">
@@ -6059,30 +6534,36 @@
  `;
 
  const mortgageBody = `
- <div class="hint" style="margin-bottom:8px">В «Дребеденьгах» ведётся на счёте «Втб» (перевод = погашение тела долга, категория «Проценты ипотека_23» = проценты)</div>
- <div class="grid-4" style="margin-bottom:8px">
- <div style="background:var(--surface-alt);padding:8px 10px;border-radius:10px;border:1px solid var(--border)">
- <div class="hint">Остаток тела долга (${fmtDateRu(mg.lastDate)})</div>
- <div class="val-med t-red">−${fmtRub(mg.currentDebt)}</div>
- <div class="hint">Исходно: ${fmtRub(mg.initialDebt)}</div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+ <div class="hint">Все деньги минус ипотека: <strong class="${netWorth >= 0 ? "t-green" : "t-red"}">${fmtSignedRub(netWorth, true)}</strong></div>
+ <button type="button" class="btn btn-blue btn-sm" id="btnAddMortgage">+ Добавить ипотеку</button>
  </div>
- <div style="background:var(--surface-alt);padding:8px 10px;border-radius:10px;border:1px solid var(--border)">
- <div class="hint">Погашено тела долга</div>
- <div class="val-med t-green">${fmtRub(mg.paidPrincipal)}</div>
- <div class="hint">С ${fmtDateRu(mg.startDate)}</div>
+ ${mgList.map(mItem => {
+ const mInit = safeNum(mItem.initialDebt);
+ const mCur = safeNum(mItem.currentDebt);
+ const mPaid = Math.max(0, mInit - mCur);
+ const mPct = mInit > 0 ? Math.min(100, Math.max(0, (mPaid / mInit) * 100)) : 0;
+ return `
+ <div style="background:var(--surface-alt);padding:10px 12px;border-radius:11px;border:1px solid var(--border);margin-bottom:8px">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+ <div>
+ <strong style="font-size:0.86rem">${escHtml(mItem.name || "Ипотека")}</strong>
+ <span class="badge b-amber" style="margin-left:4px">${mItem.ratePct || 0}%</span>
+ ${mItem.termYears ? `<span class="hint" style="margin-left:4px">${mItem.termYears} лет</span>` : ""}
+ ${mItem.autoFromDreb ? `<span class="badge b-blue" style="margin-left:4px">Авто из Втб</span>` : ""}
  </div>
- <div style="background:var(--surface-alt);padding:8px 10px;border-radius:10px;border:1px solid var(--border)">
- <div class="hint">Уплачено процентов</div>
- <div class="val-med">${fmtRub(mg.paidInterestAll)}</div>
- <div class="hint">В 2026 году: ${fmtRub(mg.paidInterest2026)}</div>
+ <button type="button" class="btn btn-sm" data-edit-mortgage="${escHtml(mItem.id)}">⚙️ Редактировать</button>
  </div>
- <div style="background:var(--surface-alt);padding:8px 10px;border-radius:10px;border:1px solid var(--border)">
- <div class="hint">Чистый капитал (${famMode ? "Семейные" : "Активы"} − Долг)</div>
- <div class="val-med ${netWorth >= 0 ? "t-green" : "t-red"}">${fmtSignedRub(netWorth, true)}</div>
- <div class="hint">${famMode ? "Семейные счета и карты" : "Активы"}: ${fmtRub(totScopeAssets)}</div>
+ <div class="grid-4" style="margin-bottom:6px;gap:6px">
+ <div><div class="hint">Остаток основного долга</div><strong class="t-red">−${fmtRub(mCur)}</strong><div class="hint">Взято: ${fmtRub(mInit)}</div></div>
+ <div><div class="hint">Погашено основного долга</div><strong class="t-green">${fmtRub(mPaid)}</strong><div class="hint">${mItem.startDate ? "С " + fmtDateRu(mItem.startDate) : "—"}</div></div>
+ <div><div class="hint">Уплачено процентов</div><strong>${fmtRub(mItem.paidInterestAll || 0)}</strong><div class="hint">За год: ${fmtRub(mItem.paidInterest2026 || 0)}</div></div>
+ <div><div class="hint">Платёж в месяц</div><strong>${mItem.monthlyPay ? fmtRub(mItem.monthlyPay) : "—"}</strong><div class="hint">Погашено ${fmtPct(mPct)}</div></div>
  </div>
+ <div class="bar-track" style="height:6px"><div class="bar-fill" style="width:${mPct}%;background:var(--accent)"></div></div>
  </div>
- <div class="bar-track" style="height:8px"><div class="bar-fill" style="width:${mgPaidPct}%;background:var(--accent)"></div></div>
+ `;
+ }).join("")}
  `;
 
  const reconBody = `
@@ -6092,7 +6573,7 @@
  </div>
  ${hasDrebBals ? `
  <div class="recon-row r-head">
- <div>Главный счёт контура</div>
+ <div>Главный счёт</div>
  <div style="text-align:right">По Дребеденьгам</div>
  <div style="text-align:right">В приложении</div>
  <div style="text-align:right">Расхождение</div>
@@ -6178,6 +6659,7 @@
  const hasEarn = y27.gross > 0 || earn.curMonthGross > 0 || c.interest > 0;
  const drebExact = a.drebName && dBals[a.drebName] !== undefined ? dBals[a.drebName] : null;
  const isEndPay = a.accrual === "end" || a.accrual === "end13";
+ const isMonthlyPay = a.accrual === "monthly";
  const isDimmed = isZeroOrHiddenAcc({ a, c });
  const mp = findMatchedPushForAccount(a, allPushList);
  const diffP = mp ? Math.round(c.balance - mp.balance) : 0;
@@ -6202,7 +6684,7 @@
  <button type="button" class="btn btn-sm ${a.hidden ? "btn-amber" : ""}" data-toggle-hide-acc="${a.id}">${a.hidden ? "👁 Показать" : "Скрыть"}</button>
  <button type="button" class="badge ${gm.badge}" data-toggle-grp="${a.id}" style="border:none;cursor:pointer">${gm.label} ⇄</button>
  </div>
- <div class="hint">Банк: <strong>${escHtml(a.bank || "Банк")}</strong> • Опора: ${fmtDateRu(a.startDate)}${a.endDate ? ` • До ${fmtDateRu(a.endDate)}` : ""} • Прогноз 31.12.${nextYShort}: <strong>${fmtRub(c.forecastEnd)}</strong></div>
+ <div class="hint">Банк: <strong>${escHtml(a.bank || "Банк")}</strong> • Сверка: ${fmtDateRu(a.startDate)}${a.endDate ? ` • До ${fmtDateRu(a.endDate)}` : ""} • Прогноз 31.12.${nextYShort}: <strong>${fmtRub(c.forecastEnd)}</strong></div>
  ${drebExact !== null && a.drebName !== "БАНК" ? `<div class="hint" style="margin-top:2px;color:var(--blue)">По архиву (${fmtDateRu(dBalDate)}): <strong>${fmtSignedRub(drebExact)}</strong></div>` : ""}
  ${mp && Math.abs(diffP) >= 1 ? `<div class="hint" style="margin-top:2px">Расхождение с пушем «${escHtml(mp.label)}»: <strong class="t-amber">${fmtSignedRub(diffP, true)}</strong></div>` : ""}
  ${a.linkedCat ? `<div class="hint" style="margin-top:2px;color:var(--purple)">Автосписание: ${escHtml(a.linkedCat)}</div>` : ""}
@@ -6211,7 +6693,9 @@
  <div class="acc-earn-box" style="margin-top:6px">
  ${isEndPay
  ? `<div><strong>Накопилось до выплаты${a.endDate ? ` (${fmtDateRu(a.endDate)})` : ""}:</strong> +${fmtRub(c.pendingInterestToday)}</div>`
- : `<div><strong>Набежало после сверки (${fmtDateRu(a.startDate)}):</strong> <strong class="t-green">+${fmtRub(c.paidInterestToday)}</strong> • в этом мес.: +${fmtRub(earn.curMonthNet)}</div>`
+ : (isMonthlyPay
+ ? `<div><strong>Накопилось за мес. (к выплате в конце мес.):</strong> <strong class="t-amber">+${fmtRub(c.pendingInterestToday)}</strong>${c.paidInterestToday > 0 ? ` • выплачено: <strong class="t-green">+${fmtRub(c.paidInterestToday)}</strong>` : ""}</div>`
+ : `<div><strong>Набежало после сверки (${fmtDateRu(a.startDate)}):</strong> <strong class="t-green">+${fmtRub(c.paidInterestToday)}</strong> • в этом мес.: +${fmtRub(earn.curMonthNet)}</div>`)
  }
  <div>Прогноз за ${nextYStr}: <strong>+${fmtRub(y27.gross)}</strong>${earn.taxClass === "iis" ? " (ИИС-3: без НДФЛ)" : (y27.tax > 0 ? ` − НДФЛ ${fmtRub(y27.tax)}` : " (лимит 363-ФЗ)")} → <strong class="t-green">+${fmtRub(y27.net)}</strong></div>
  </div>
@@ -6248,6 +6732,22 @@
  <div class="field">
  <label class="field-lbl"><span>Автосписание по категории Дребеденег</span></label>
  <input type="text" class="input input-sm" data-alink="${a.id}" value="${escHtml(a.linkedCat || "")}" placeholder="Например: Репетитор Яна">
+ </div>
+  <div class="grid-2 field">
+ <div>
+ <label class="field-lbl"><span>Режим начисления %</span></label>
+ <select class="input input-sm" data-aaccrual="${a.id}">
+ <option value="none" ${(a.accrual || "none") === "none" ? "selected" : ""}>Без процентов</option>
+ <option value="daily" ${a.accrual === "daily" ? "selected" : ""}>Ежедневная капитализация</option>
+ <option value="monthly" ${a.accrual === "monthly" ? "selected" : ""}>Ежемесячная капитализация</option>
+ <option value="end" ${a.accrual === "end" ? "selected" : ""}>В конце срока (вклад)</option>
+ <option value="end13" ${a.accrual === "end13" ? "selected" : ""}>В конце срока (ЦФА)</option>
+ </select>
+ </div>
+ <div>
+ <label class="field-lbl"><span>Дата окончания (для вклада/ЦФА)</span></label>
+ <input type="date" class="input input-sm" data-aend="${a.id}" value="${escHtml(a.endDate || "")}">
+ </div>
  </div>
  <div class="field">
  <div class="field-lbl"><span>История % ставки по датам</span><button type="button" class="btn btn-sm" data-add-rate="${a.id}">+ Ставка</button></div>
@@ -6289,8 +6789,6 @@
  <div class="bal-head-btns">
  <button type="button" class="bal-head-btn ${!isListMode ? "is-active" : ""}" id="btnToggleBalView">${isListMode ? "Карточки" : "Список"}</button>
  <button type="button" class="bal-head-btn" id="btnOpenAddAccModal">+ Счёт</button>
- <button type="button" class="bal-head-btn" id="btnOpenOpModal">+ Оп.</button>
- <button type="button" class="bal-head-btn" id="btnOpenTransferModal">⇄</button>
  ${hiddenAccCount > 0 ? `<button type="button" class="bal-head-btn ${uiState.showHiddenAccounts ? "is-active" : ""}" id="btnToggleHiddenAccs">${uiState.showHiddenAccounts ? "Скрыть 0 ₽" : `👁 0 ₽ (${hiddenAccCount})`}</button>` : ""}
  </div>
  </div>
@@ -6323,33 +6821,12 @@
  ${accBox(
  "secAccMortgage",
  `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px">
- <strong style="font-size:0.92rem">🏛️ Ипотека ВТБ (${mg.ratePct}%): −${fmtRub(mg.currentDebt)}</strong>
+ <strong style="font-size:0.92rem">🏛️ Ипотека (${mgList.length} шт.): −${fmtRub(mgTotCurrent)}</strong>
  <span class="badge b-red">Погашено ${fmtPct(mgPaidPct)}</span>
  </div>`,
  mortgageBody,
  "acc-debt"
  )}
-
- ${accBox(
- "secAccRecon",
- `<strong style="font-size:0.9rem">⚖️ Сверка с «Дребеденьгами» (без заначек и %)</strong>`,
- reconBody,
- "",
- true
- )}
-
- ${!famMode ? accBox(
- "secTaxRes",
- `<strong>🏛️ Налоговый резерв ФНС (363-ФЗ): ${fmtRub(trTot)}</strong>`,
- `<div class="hint" style="margin-bottom:8px">Поля резерва под налоги ФНС (редактируются вручную):</div>
- <div class="grid-3">
- <div><label class="field-lbl"><span>Налог на вклады 2026 (к 01.12.2027)</span></label><input type="number" class="input input-sm" id="inpTrDep" value="${s.taxReserve.deposits2026Tax}"></div>
- <div><label class="field-lbl"><span>Доплата 5% по ЦФА Ozon (в 2028)</span></label><input type="number" class="input input-sm" id="inpTrCfa" value="${s.taxReserve.cfa2027Extra}"></div>
- <div><label class="field-lbl"><span>Налог на имущество (к 01.12.2027)</span></label><input type="number" class="input input-sm" id="inpTrProp" value="${s.taxReserve.propertyTax}"></div>
- </div>`
- ) : ""}
-
- ${accBox("secAccOps", `<strong>📝 Журнал операций по счетам и картам (${ops.length})</strong>`, opsBody)}
  `;
  }
 
@@ -6965,7 +7442,7 @@
  if (!dn || bals[dn] === undefined) continue;
  if (a.id === "acc_bank") continue;
  if (forceAllCards || !a.manualReconciled) {
- a.startBalance = Math.round(bals[dn]);
+ a.startBalance = roundKop(bals[dn]);
  a.startDate = dDate;
  updated++;
  }
@@ -7298,6 +7775,17 @@
  if (vtbLastDate) state.mortgage.lastDate = vtbLastDate;
  if (ipotIntAll > 0) state.mortgage.paidInterestAll = ipotIntAll;
  if (ipotInt2026 > 0) state.mortgage.paidInterest2026 = ipotInt2026;
+ const mgArr = ensureMortgagesArray(state);
+ const autoMg = mgArr.find(x => x.autoFromDreb);
+ if (autoMg) {
+ autoMg.initialDebt = state.mortgage.initialDebt;
+ autoMg.currentDebt = state.mortgage.currentDebt;
+ autoMg.paidPrincipal = state.mortgage.paidPrincipal;
+ autoMg.startDate = state.mortgage.startDate;
+ autoMg.lastDate = state.mortgage.lastDate;
+ autoMg.paidInterestAll = state.mortgage.paidInterestAll;
+ autoMg.paidInterest2026 = state.mortgage.paidInterest2026;
+ }
  }
 
  syncAccountsFromDreb(state, false);
@@ -7607,7 +8095,7 @@
  const s = st();
  const a = s.accounts.find(x => x.id === uiState.reconcileAccId);
  if (a) {
- a.startBalance = signedNum(document.getElementById("recAmount").value);
+ a.startBalance = roundKop(signedNum(document.getElementById("recAmount").value));
  a.startDate = document.getElementById("recDate").value || todayIso();
  a.manualReconciled = true; a.reconciledAt = Date.now();
  if (a.isOfz) a.ofzMode = "sum";
@@ -7627,7 +8115,7 @@
  bank: document.getElementById("naBank").value,
  kind: document.getElementById("naKind").value,
  accrual: document.getElementById("naAccrual").value,
- startBalance: safeNum(document.getElementById("naBal").value),
+ startBalance: roundKop(safeNum(document.getElementById("naBal").value)),
  startDate: tIso, endDate: "",
  rates: [{ from: tIso, rate: safeNum(document.getElementById("naRate").value) }],
  linkedCat: "",
@@ -7700,22 +8188,19 @@
  <div></div>
  </div>
  <div class="tpl-fork-box">
- <strong style="display:block;margin-bottom:5px">⚖️ Контроль вилки (Чистая ЗП − Заначка − Шаблон, расчёт на ${refMk}):</strong>
+ <strong style="display:block;margin-bottom:5px">⚖️ Остаток по шаблону (На руки − План, расчёт на ${refMk}):</strong>
  <div class="grid-3" style="gap:6px">
  <div style="background:var(--surface);padding:6px 8px;border-radius:8px;border:1px solid var(--border)">
- <div class="hint">6-е число (в семью: ${fmtInt(pay.fam6)} ₽)</div>
- <div style="font-size:0.86rem;font-weight:800" class="${rem6 >= 0 ? "t-green" : "t-red"}">${rem6 >= 0 ? "✓ +" : "⚠️ −"}${fmtRub(Math.abs(rem6))}</div>
- <div class="hint">Заначка: −${fmtInt(pay.stash6)} ₽</div>
+ <div class="hint">6-е число (на руки: ${fmtInt(pay.net6)} ₽)</div>
+ <div style="font-size:0.86rem;font-weight:800" class="${(pay.net6 - sum6) >= 0 ? "t-green" : "t-red"}">${fmtSignedRub(pay.net6 - sum6, true)}</div>
  </div>
  <div style="background:var(--surface);padding:6px 8px;border-radius:8px;border:1px solid var(--border)">
- <div class="hint">21-е число (в семью: ${fmtInt(pay.fam21)} ₽)</div>
- <div style="font-size:0.86rem;font-weight:800" class="${rem21 >= 0 ? "t-green" : "t-red"}">${rem21 >= 0 ? "✓ +" : "⚠️ −"}${fmtRub(Math.abs(rem21))}</div>
- <div class="hint">Заначка: −${fmtInt(pay.stash21)} ₽</div>
+ <div class="hint">21-е число (на руки: ${fmtInt(pay.net21)} ₽)</div>
+ <div style="font-size:0.86rem;font-weight:800" class="${(pay.net21 - sum21) >= 0 ? "t-green" : "t-red"}">${fmtSignedRub(pay.net21 - sum21, true)}</div>
  </div>
  <div style="background:var(--surface);padding:6px 8px;border-radius:8px;border:1px solid var(--border)">
- <div class="hint">Итого за месяц (${fmtInt(pay.fam6 + pay.fam21)} ₽)</div>
- <div style="font-size:0.86rem;font-weight:800" class="${remTot >= 0 ? "t-green" : "t-red"}">${remTot >= 0 ? "✓ +" : "⚠️ −"}${fmtRub(Math.abs(remTot))}</div>
- <div class="hint">План статей: ${fmtInt(sum6 + sum21)} ₽</div>
+ <div class="hint">Итого за месяц (${fmtInt(pay.net6 + pay.net21)} ₽)</div>
+ <div style="font-size:0.86rem;font-weight:800" class="${((pay.net6 + pay.net21) - (sum6 + sum21)) >= 0 ? "t-green" : "t-red"}">${fmtSignedRub((pay.net6 + pay.net21) - (sum6 + sum21), true)}</div>
  </div>
  </div>
  </div>
@@ -7911,51 +8396,19 @@
  </div>
  `;
  }
- const rule = p.stashRule || getStashRuleForItem(p, s);
- const unit = rule.mode === "fix" ? "₽" : "%";
  return `
  <div style="background:var(--surface-alt);padding:12px;border-radius:12px;margin-bottom:10px;border:1px solid var(--border)">
  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap">
  <strong style="font-size:0.88rem">${escHtml(p.title)}</strong>
- <div style="display:flex;gap:4px">
  <span class="badge b-blue">${escHtml(p.badge)}</span>
- ${p.transferredAmt > 0 ? `<span class="badge b-green">✓ В заначку: ${fmtRub(p.transferredAmt)}</span>` : ""}
  </div>
- </div>
- <div style="font-size:0.82rem;line-height:1.65">
+ <div style="font-size:0.84rem;line-height:1.7">
  Накопленная база до выплаты: <strong>${fmtRub(p.baseBefore)}</strong><br>
  1. Начислено: <strong>${fmtRub(p.gross)}</strong>
- ${p.tripCnt > 0 ? `<div class="hint" style="padding-left:10px">• Оклад (${p.workedCnt} раб. дн.): ${fmtRub(p.salGross)}<br>• Командировка по СДЗ (${p.tripCnt} раб. дн.): ${fmtRub(p.tripGross)}</div>` : "<br>"}
- ${p.id === "2026_12_zp6" && !p.tripCnt && !p.isFrozen ? `<div class="hint" style="padding-left:10px;color:var(--blue)">ℹ️ Если 16–30 ноя была командировка — добавьте её даты за ноябрь 2026 в блок «Командировки» (или зафиксируйте факт ниже).</div>` : ""}
+ ${p.tripCnt > 0 ? `<div class="hint" style="padding-left:10px">• Оклад (${p.workedCnt} раб. дн.): ${fmtRub(p.salGross)}<br>• Командировка по среднему дневному (${p.tripCnt} раб. дн.): ${fmtRub(p.tripGross)}</div>` : "<br>"}
  2. НДФЛ (${fmtPct(p.effRate)}): <strong class="t-red">${Math.round(p.tax) > 0 ? "−" : ""}${fmtRub(p.tax)}</strong>
  ${p.breakdown && p.breakdown.length ? ` <span class="hint">(${p.breakdown.map(b => `${b.rate}%: ${fmtRub(b.tax)}`).join(" + ")})</span>` : ""}<br>
- 3. На руки всего: <strong>${fmtRub(p.net)}</strong><br>
- 4. Минус Заначка (${unit}): ${!p.isFrozen
- ? `<input type="text" inputmode="decimal" class="input input-sm" data-pstash-ov="${p.id}" data-pstash-mode="${rule.mode}" value="${p.stashOvVal}" placeholder="${rule.val}" style="width:94px;display:inline-block"> = <strong class="t-amber">${Math.round(p.stashPlan) > 0 ? "−" : ""}${fmtRub(p.stashPlan)}</strong>`
- : `<strong class="t-amber">${Math.round(p.stashPlan) > 0 ? "−" : ""}${fmtRub(p.stashPlan)}</strong>`}<br>
- 5. В бюджет семьи: <strong class="t-green">${fmtRub(p.familyAmt)}</strong>
- </div>
-
- <!-- Прямой перевод запланированной заначки на выбранный личный счёт -->
- <div style="margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border)">
- <div style="font-size:0.75rem;font-weight:700;margin-bottom:6px">💰 Перевести в заначку на личный счёт:</div>
- <div style="display:grid;grid-template-columns:1.2fr 95px auto;gap:6px;align-items:center">
- <select class="input input-sm" data-stash-acc="${p.id}">${persOpts}</select>
- <input type="text" inputmode="decimal" class="input input-sm" style="text-align:right" data-stash-sum="${p.id}" value="${Math.round(p.stashPlan)}">
- <button type="button" class="btn btn-primary btn-sm" data-do-stash-pay="${p.id}" data-pay-date="${p.date}" data-pay-title="${escHtml(p.badge)}">✓ Перевёл</button>
- </div>
- </div>
-
- <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
- ${!p.isFrozen ? `
- <div style="display:flex;align-items:center;gap:5px;flex:1;min-width:190px">
- <span class="hint" style="white-space:nowrap">Факт на руки:</span>
- <input type="number" class="input input-sm" data-freeze-net="${p.id}" value="" placeholder="${Math.round(p.net)} ₽" style="max-width:125px">
- </div>
- ` : `<span class="badge b-amber">🔒 Зафиксировано по факту</span>`}
- <button type="button" class="btn btn-sm ${p.isFrozen ? "btn-amber" : "btn-blue"}" data-freeze-pay="${p.id}">
- ${p.isFrozen ? "🔓 Снять фиксацию" : "🔒 Зафиксировать выплату"}
- </button>
+ 3. На руки всего: <strong class="t-green" style="font-size:0.96rem">${fmtRub(p.net)}</strong>
  </div>
  </div>
  `;
@@ -8166,7 +8619,7 @@
  ops = (dm.byArt[aid] && dm.byArt[aid].ops) || [];
  }
  const knownMap = getAllKnownArticlesMap(s);
- const aName = aid === "__other__" ? "Внебюджетные / разовые траты" : ((actList.find(x => x.id === aid)?.name) || knownMap[aid] || "Статья");
+ const aName = aid === "__other__" ? "Разовые траты (вне плана)" : ((actList.find(x => x.id === aid)?.name) || knownMap[aid] || "Статья");
  document.getElementById("artOpsTitle").textContent = `${aName} (${s.activeMonthKey})`;
  document.getElementById("artOpsBody").innerHTML = ops.length
  ? ops.map(o => `
@@ -8206,7 +8659,7 @@
  uiState.reconcileAccId = a.id;
  const c = calcAccountOnDate(a, todayIso(), s);
  document.getElementById("recTitle").textContent = `Сверить с банком: ${a.name}`;
- document.getElementById("recAmount").value = Math.round(c.balance);
+ document.getElementById("recAmount").value = roundKop(c.balance);
  document.getElementById("recDate").value = todayIso();
  document.getElementById("reconcileModal").classList.add("open");
  }
@@ -8258,7 +8711,7 @@
  uiState.reconcileAccId = a.id;
  const c = calcAccountOnDate(a, todayIso(), s);
  document.getElementById("recTitle").textContent = `Сверить с банком: ${a.name}`;
- document.getElementById("recAmount").value = Math.round(c.balance);
+ document.getElementById("recAmount").value = roundKop(c.balance);
  document.getElementById("recDate").value = todayIso();
  document.getElementById("reconcileModal").classList.add("open");
  }
@@ -8444,6 +8897,8 @@
  if (t.dataset.abank) { const a = s.accounts.find(x => x.id === t.dataset.abank); if (a) a.bank = t.value; commit(); return; }
  if (t.dataset.adreb) { const a = s.accounts.find(x => x.id === t.dataset.adreb); if (a) a.drebName = t.value.trim(); commit(); return; }
  if (t.dataset.alink) { const a = s.accounts.find(x => x.id === t.dataset.alink); if (a) a.linkedCat = t.value; commit(); return; }
+ if (t.dataset.aaccrual) { const a = s.accounts.find(x => x.id === t.dataset.aaccrual); if (a) { a.accrual = t.value; commit(); } return; }
+ if (t.dataset.aend) { const a = s.accounts.find(x => x.id === t.dataset.aend); if (a) { a.endDate = t.value; commit(); } return; }
  if (t.dataset.rf) { const a = s.accounts.find(x => x.id === t.dataset.rf); if (a && a.rates[t.dataset.ri]) a.rates[t.dataset.ri].from = t.value; commit(); return; }
  if (t.dataset.rv) { const a = s.accounts.find(x => x.id === t.dataset.rv); if (a && a.rates[t.dataset.ri]) a.rates[t.dataset.ri].rate = safeNum(t.value); commit(); return; }
  if (t.dataset.ofzQty) { const a = s.accounts.find(x => x.id === t.dataset.ofzQty); if (a) a.ofzQty = safeNum(t.value); commit(); return; }
@@ -9116,6 +9571,7 @@
  if (unsubDevices) { unsubDevices(); unsubDevices = null; }
  if (unsubQuarantine) { unsubQuarantine(); unsubQuarantine = null; }
  if (unsubFamilyFeed) { unsubFamilyFeed(); unsubFamilyFeed = null; }
+ if (unsubDrebSyncStatus) { unsubDrebSyncStatus(); unsubDrebSyncStatus = null; }
  cloudStateReady = false;
  cloudUser = null;
  }
@@ -9223,6 +9679,13 @@
  if (!m || m.deviceId === MY_DEVICE_ID) return;
  cloudPullDreb(m);
  });
+ unsubDrebSyncStatus = colRef.doc("dreb_sync_status").onSnapshot(snap => {
+ if (!snap.exists) return;
+ const d = snap.data() || {};
+ uiState.drebSyncStatus = d;
+ uiState.drebSyncEnabled = d.enabled !== false;
+ if (pinState.isUnlocked && uiState.activeTab === "more" && uiState.moreSubView === "sync") renderTabMore(st());
+ }, () => {});
  } catch (err) {
  cloudStateReady = true;
  setSyncPill("", "☁️ Офлайн");
@@ -9273,7 +9736,7 @@
  <label><input type="checkbox" data-adm-perm="${escHtml(u.uid)}:pushIngest" ${prm.pushIngest ? "checked" : ""}> Приём пушей APK</label>
  </div>
  <button type="button" class="btn btn-primary btn-sm" style="margin-top:6px" data-adm-save-user="${escHtml(u.uid)}">Сохранить права</button>
- ` : `<div class="hint" style="margin-top:3px">Полный доступ ко всем контурам</div>`}
+ ` : `<div class="hint" style="margin-top:3px">Полный доступ ко всем разделам</div>`}
  </div>
  `;
  }).join("") || `<div class="hint" style="margin-bottom:6px">Нажмите «Обновить список», чтобы загрузить пользователей из Firebase.</div>`}
@@ -9817,6 +10280,7 @@
  <button type="button" class="btn btn-sm ${fOpen ? "btn-amber" : ""}" id="btnToggleRepFilters">🔍 Фильтры ${fOpen ? "▲" : "▼"}</button>
  </div>
  <div style="display:flex;gap:5px;flex-wrap:wrap">
+ ${(() => { if (!canWrite) return ""; const roleF = isRoleFamily(); const uCnt = drebRecords.filter(r => r.kind === "expense" && (!roleF || !r.isPrivate) && (!r.category || r.category === "Без категории")).length; return uCnt > 0 ? `<button type="button" class="btn btn-amber btn-sm" id="btnOpenUncatQuick">❓ Без категории (${uCnt})</button>` : ""; })()}
  <button type="button" class="btn btn-blue btn-sm" id="btnRepExcel">📊 Excel</button>
  </div>
  </div>
@@ -9920,7 +10384,7 @@
  <div><div class="hint">Операций</div><strong>${fmtInt(recs.length)}</strong></div>
  <div><div class="hint">Расходы${avgSuffix}</div><strong class="t-red">−${fmtRub(sumExp / avgDiv)}</strong></div>
  <div><div class="hint">Доходы${avgSuffix}</div><strong class="t-green">+${fmtRub(sumInc / avgDiv)}</strong></div>
- <div><div class="hint">Сальдо${avgSuffix}</div><strong class="${(sumInc - sumExp) >= 0 ? "t-green" : "t-red"}">${fmtSignedRub((sumInc - sumExp) / avgDiv, true)}</strong></div>
+ <div><div class="hint">Остаток${avgSuffix}</div><strong class="${(sumInc - sumExp) >= 0 ? "t-green" : "t-red"}">${fmtSignedRub((sumInc - sumExp) / avgDiv, true)}</strong></div>
  </div>
  `;
 
@@ -10023,6 +10487,7 @@
  <div class="rep-dense-main" style="cursor:${canWrite ? "pointer" : "default"}" ${canWrite ? `data-edit-rec="${escHtml(r.key)}"` : ""}>
  <div class="rep-dense-top">
  <span class="rep-dense-cat">${escHtml(r.kind === "transfer" ? `${r.fromAccount || r.account} → ${r.toAccount || ""}` : (r.category || "Без категории"))}</span>
+ ${(() => { const sb = getOpSourceBadge(r); return sb.lbl ? `<span class="op-src-tag ${sb.cls}">${sb.lbl}</span>` : ""; })()}
  ${r.isPrivate ? `<span class="badge b-amber" style="font-size:0.6rem;padding:0 4px">🔒</span>` : ""}
  ${r.splitGroupId ? `<span class="badge b-purple" style="font-size:0.6rem;padding:0 4px">✂️</span>` : ""}
  ${(r.tags || []).map(tg => `<span class="badge b-blue" style="font-size:0.6rem;padding:0 4px">${escHtml(tg)}</span>`).join("")}
@@ -10043,13 +10508,97 @@
  }
 
  /* ===== МОДУЛЬ 3 (ЧАСТЬ 2): ДОХОДЫ + РАСХОДЫ ПО МЕСЯЦАМ, В ₽ ===== */
+ function buildMonthlySvgChart(rowsAsc, mode, isBig) {
+ if (!rowsAsc.length) return `<div class="hint" style="padding:10px">Нет данных для графика.</div>`;
+ const slice = isBig ? rowsAsc.slice(-24) : rowsAsc.slice(-12);
+ const H = isBig ? 230 : 150;
+ const padL = 44, padR = 12, padT = 18, padB = 28;
+ const colW = isBig ? 44 : 34;
+ const W = Math.max(320, padL + padR + slice.length * colW);
+ const plotH = H - padT - padB;
+
+ let maxVal = 1, minVal = 0;
+ for (const m of slice) {
+ const bal = m.inc - m.exp;
+ if (mode === "both") maxVal = Math.max(maxVal, m.inc, m.exp);
+ else if (mode === "expense") maxVal = Math.max(maxVal, m.exp);
+ else if (mode === "income") maxVal = Math.max(maxVal, m.inc);
+ else {
+ maxVal = Math.max(maxVal, bal, 0);
+ minVal = Math.min(minVal, bal, 0);
+ }
+ }
+ const span = Math.max(1, maxVal - minVal);
+ const yOf = v => padT + ((maxVal - v) / span) * plotH;
+ const zeroY = yOf(0);
+ const fmtK = v => {
+ const a = Math.abs(v);
+ if (a >= 1000000) return (v / 1000000).toFixed(1) + "м";
+ if (a >= 1000) return Math.round(v / 1000) + "к";
+ return String(Math.round(v));
+ };
+
+ let gridSvg = "";
+ const ticks = mode === "balance" ? [maxVal, 0, minVal] : [maxVal, maxVal * 0.5, 0];
+ for (const tv of ticks) {
+ const yy = yOf(tv);
+ gridSvg += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="var(--border)" stroke-dasharray="${tv === 0 ? "" : "3,3"}" stroke-width="1"/>`;
+ gridSvg += `<text x="${padL - 4}" y="${(yy + 3).toFixed(1)}" text-anchor="end" fill="var(--text-light)" font-size="9">${isMaskMode() ? "••" : fmtK(tv)}</text>`;
+ }
+
+ let barsSvg = "";
+ slice.forEach((m, idx) => {
+ const x0 = padL + idx * colW + 4;
+ const bw = colW - 8;
+ const [yy, mm] = m.mk.split("-").map(Number);
+ const xLbl = x0 + bw / 2;
+ if (mode === "both") {
+ const w2 = Math.max(6, (bw - 2) / 2);
+ const hInc = Math.max(1, zeroY - yOf(m.inc));
+ const hExp = Math.max(1, zeroY - yOf(m.exp));
+ barsSvg += `<rect x="${x0}" y="${yOf(m.inc).toFixed(1)}" width="${w2}" height="${hInc.toFixed(1)}" rx="3" fill="#10b981" style="cursor:pointer" data-jump-month-rep="${m.mk}"><title>${MONTHS_RU[mm - 1]} ${yy}: Доходы ${fmtRub(m.inc)}</title></rect>`;
+ barsSvg += `<rect x="${x0 + w2 + 2}" y="${yOf(m.exp).toFixed(1)}" width="${w2}" height="${hExp.toFixed(1)}" rx="3" fill="#ef4444" style="cursor:pointer" data-jump-month-rep="${m.mk}"><title>${MONTHS_RU[mm - 1]} ${yy}: Расходы ${fmtRub(m.exp)}</title></rect>`;
+ } else if (mode === "expense") {
+ const h = Math.max(1, zeroY - yOf(m.exp));
+ barsSvg += `<rect x="${x0 + 3}" y="${yOf(m.exp).toFixed(1)}" width="${Math.max(8, bw - 6)}" height="${h.toFixed(1)}" rx="3" fill="#ef4444" style="cursor:pointer" data-jump-month-rep="${m.mk}"><title>${MONTHS_RU[mm - 1]} ${yy}: ${fmtRub(m.exp)}</title></rect>`;
+ } else if (mode === "income") {
+ const h = Math.max(1, zeroY - yOf(m.inc));
+ barsSvg += `<rect x="${x0 + 3}" y="${yOf(m.inc).toFixed(1)}" width="${Math.max(8, bw - 6)}" height="${h.toFixed(1)}" rx="3" fill="#10b981" style="cursor:pointer" data-jump-month-rep="${m.mk}"><title>${MONTHS_RU[mm - 1]} ${yy}: ${fmtRub(m.inc)}</title></rect>`;
+ } else {
+ const bal = m.inc - m.exp;
+ const topY = bal >= 0 ? yOf(bal) : zeroY;
+ const h = Math.max(2, Math.abs(yOf(bal) - zeroY));
+ barsSvg += `<rect x="${x0 + 3}" y="${topY.toFixed(1)}" width="${Math.max(8, bw - 6)}" height="${h.toFixed(1)}" rx="3" fill="${bal >= 0 ? "#10b981" : "#ef4444"}" style="cursor:pointer" data-jump-month-rep="${m.mk}"><title>${MONTHS_RU[mm - 1]} ${yy}: ${fmtSignedRub(bal, true)}</title></rect>`;
+ }
+ barsSvg += `<text x="${xLbl.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--text-light)" font-size="9">${MONTHS_SHORT[mm - 1]}</text>`;
+ if (mm === 1 || idx === 0) {
+ barsSvg += `<text x="${xLbl.toFixed(1)}" y="${H - 2}" text-anchor="middle" fill="var(--text-light)" font-size="8">${String(yy).slice(2)}</text>`;
+ }
+ });
+
+ return `<div class="svg-chart-wrap"><svg viewBox="0 0 ${W} ${H}" style="min-width:${W}px">${gridSvg}${barsSvg}</svg></div>`;
+ }
+
  function renderMonthlySummaryView(s) {
  const roleFam = isRoleFamily();
  const canIncome = hasUserPerm("readFamilyIncome");
+ const mc = uiState.monthlyChart || (uiState.monthlyChart = { mode: "both", big: false, year: "all", cat: "all" });
+
+ const allYears = new Set();
+ const allCats = new Set();
+ for (const r of drebRecords) {
+ if (!r.date || (r.kind !== "expense" && r.kind !== "income")) continue;
+ if (roleFam && r.isPrivate) continue;
+ allYears.add(r.date.slice(0, 4));
+ if (r.category) allCats.add(r.category);
+ }
+
  const byM = {};
  for (const r of drebRecords) {
  if (!r.date || (r.kind !== "expense" && r.kind !== "income")) continue;
  if (roleFam && r.isPrivate) continue;
+ if (mc.year !== "all" && !r.date.startsWith(mc.year)) continue;
+ if (mc.cat !== "all" && r.category !== mc.cat) continue;
  const mk = r.date.slice(0, 7);
  if (!byM[mk]) byM[mk] = { mk, inc: 0, exp: 0 };
  if (r.kind === "income") {
@@ -10058,20 +10607,60 @@
  byM[mk].exp += r.amountRub;
  }
  }
- const list = Object.values(byM).sort((a, b) => b.mk.localeCompare(a.mk));
+ const listDesc = Object.values(byM).sort((a, b) => b.mk.localeCompare(a.mk));
+ const listAsc = [...listDesc].reverse();
+ const yearsSorted = [...allYears].sort((a, b) => b.localeCompare(a));
+ const catsSorted = [...allCats].sort((a, b) => a.localeCompare(b, "ru"));
+
  return `
+ <div class="card" style="padding:10px 12px;margin-bottom:10px">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+ <div style="display:flex;gap:4px;flex-wrap:wrap">
+ ${[
+ ["both", "Дох + Расх"],
+ ["expense", "Расходы"],
+ ["income", "Доходы"],
+ ["balance", "Остаток"]
+ ].map(([k, lbl]) => `<button type="button" class="btn btn-sm ${mc.mode === k ? "btn-blue" : ""}" data-mc-mode="${k}">${lbl}</button>`).join("")}
+ </div>
+ <button type="button" class="btn btn-sm ${mc.big ? "btn-amber" : ""}" id="btnToggleBigChart">${mc.big ? "📉 Компактный" : "📈 Большой график"}</button>
+ </div>
+
+ ${mc.big ? `
+ <div class="grid-2" style="gap:6px;margin-bottom:8px">
+ <div>
+ <label class="field-lbl"><span>Год</span></label>
+ <select class="input input-sm" id="selMcYear">
+ <option value="all" ${mc.year === "all" ? "selected" : ""}>Все годы (посл. 24 мес.)</option>
+ ${yearsSorted.map(yr => `<option value="${yr}" ${mc.year === yr ? "selected" : ""}>${yr}</option>`).join("")}
+ </select>
+ </div>
+ <div>
+ <label class="field-lbl"><span>Категория</span></label>
+ <select class="input input-sm" id="selMcCat">
+ <option value="all" ${mc.cat === "all" ? "selected" : ""}>Все категории</option>
+ ${catsSorted.map(c => `<option value="${escHtml(c)}" ${mc.cat === c ? "selected" : ""}>${escHtml(c)}</option>`).join("")}
+ </select>
+ </div>
+ </div>
+ ` : ""}
+
+ ${buildMonthlySvgChart(listAsc, mc.mode, mc.big)}
+ <div class="hint" style="margin-top:4px;text-align:center">Клик по столбцу или строке месяца открывает детальный отчёт</div>
+ </div>
+
  <div class="card" style="padding:0;overflow:hidden">
  <div style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
- <strong style="font-size:0.9rem">📅 Доходы + расходы по месяцам, в ₽</strong>
- <span class="hint">Клик по месяцу открывает детальный отчёт</span>
+ <strong style="font-size:0.9rem">📅 По месяцам, в ₽ (${listDesc.length})</strong>
+ <span class="hint">Клик → детали</span>
  </div>
  <div class="month-sum-row" style="background:var(--surface-alt);font-size:0.68rem;font-weight:700;color:var(--text-light);cursor:default">
  <div>Месяц</div>
- <div style="text-align:right">Сальдо</div>
+ <div style="text-align:right">Остаток</div>
  <div style="text-align:right">Доходы</div>
  <div style="text-align:right">Расходы</div>
  </div>
- ${list.length ? list.map(m => {
+ ${listDesc.length ? listDesc.map(m => {
  const [yy, mm] = m.mk.split("-").map(Number);
  const saldo = m.inc - m.exp;
  return `
@@ -10471,7 +11060,7 @@
  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
  <strong style="font-size:0.82rem">${escHtml(qp.owner || "Анатолий")} • ${fmtDateRu(parsed.date)} ${escHtml(parsed.time)}</strong>
  <span class="badge ${parsed.isSalaryAu ? "b-amber" : (parsed.isPrivate ? "b-purple" : "b-blue")}">
- ${parsed.isSalaryAu ? "💰 Сплит ЗП / Премия" : (parsed.isPrivate ? "🔒 Личный контур" : "Семейная операция")}
+ ${parsed.isSalaryAu ? "💰 Сплит ЗП / Премия" : (parsed.isPrivate ? "🔒 Личная операция" : "Семейная операция")}
  </span>
  </div>
  <div class="hint" style="margin:4px 0">${escHtml(qp.text)}</div>
@@ -10523,11 +11112,22 @@
  </div>
 
  <div class="entry-gold-box">
- <input type="number" step="0.01" class="entry-gold-inp" id="efAmount" value="${escHtml(ef.amount)}" placeholder="Сумма" ${canWrite ? "" : "disabled"}>
+ <input type="text" inputmode="decimal" class="entry-gold-inp" id="efAmount" value="${escHtml(ef.amount)}" placeholder="Сумма или 500+320" ${canWrite ? "" : "disabled"}>
  <select class="entry-gold-cur" id="efCurrency" ${canWrite ? "" : "disabled"}>
  ${CURRENCIES_10.map(c => `<option value="${c}" ${ef.curCode === c ? "selected" : ""}>${c === "RUB" ? "₽" : c}</option>`).join("")}
  </select>
  </div>
+ ${canWrite ? `
+ <div class="calc-bar" data-calc-target="efAmount" data-calc-prev="efCalcPrev">
+ <button type="button" class="calc-btn" data-calc-op="+">+</button>
+ <button type="button" class="calc-btn" data-calc-op="-">−</button>
+ <button type="button" class="calc-btn" data-calc-op="*">×</button>
+ <button type="button" class="calc-btn" data-calc-op="/">÷</button>
+ <button type="button" class="calc-btn calc-eq" data-calc-op="=">=</button>
+ <button type="button" class="calc-btn calc-clr" data-calc-op="back">⌫</button>
+ <span class="calc-prev" id="efCalcPrev"></span>
+ </div>
+ ` : ""}
 
  <div class="entry-row">
  <button type="button" class="entry-picker-btn" id="btnEfPickAcc">${isTwoAcc ? "Откуда: " : "🏦 "}${escHtml(ef.account)}</button>
@@ -10609,7 +11209,7 @@
  return `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer" data-edit-rec="${escHtml(r.key)}">
  <span class="op-ico-badge ${dIc.cls}">${dIc.ico}</span>
  <div style="min-width:0;flex:1">
- <strong style="font-size:0.84rem">${escHtml(r.kind === "transfer" ? `${r.fromAccount || r.account} → ${r.toAccount || ""}` : (r.category || "Без категории"))}</strong>`;
+ <strong style="font-size:0.84rem">${escHtml(r.kind === "transfer" ? `${r.fromAccount || r.account} → ${r.toAccount || ""}` : (r.category || "Без категории"))}</strong> ${(() => { const sb = getOpSourceBadge(r); return sb.lbl ? `<span class="op-src-tag ${sb.cls}">${sb.lbl}</span>` : ""; })()}`;
  })()}
  <div class="hint" style="font-size:0.71rem;word-break:break-word">${escHtml(r.comment || r.account || "")}</div>
  </div>
@@ -10781,7 +11381,7 @@
  const ef = uiState.entryForm;
  syncEntryFormFromDom();
 
- const totalOrig = safeNum(ef.amount, 0);
+ const totalOrig = parseAmountOrExpr(ef.amount, 0);
  if (totalOrig <= 0) { toast("Введите сумму больше 0"); return; }
  const rate = getCurrencyRate(s, ef.curCode);
  const nowMs = Date.now();
@@ -10801,6 +11401,7 @@
  ...(isTwoAcc ? { fromAccount: ef.account, toAccount: ef.toAccount } : {}),
  kind: ef.kind === "exchange" ? "transfer" : ef.kind,
  member: ef.member,
+ source: "manual",
  artId: "",
  comment: (ef.comment || "").trim(),
  tags: [...(ef.tags || [])],
@@ -10856,10 +11457,10 @@
  if (!host) return;
  if (isRoleFamily()) { host.innerHTML = ""; return; }
 
- const rawFeed = (uiState.familyFeed || []).filter(m => {
+ const rawFeed = dedupFamilyFeedItems((uiState.familyFeed || []).filter(m => {
  const ownL = String(m.member || m.owner || "").trim().toLowerCase();
  return ownL !== "анатолий" && ownL !== "аю";
- });
+ }));
  const q = (uiState.familyFeedSearch || "").trim().toLowerCase();
  const filtered = q ? rawFeed.filter(m =>
  String(m.text || "").toLowerCase().includes(q) ||
@@ -10925,7 +11526,7 @@
  ${msg.title ? `<div style="font-size:0.8rem;font-weight:800;margin-bottom:2px">${escHtml(msg.title)}</div>` : ""}
  <div class="fam-msg-text">${escHtml(msg.text || "")}</div>
  </div>
- <button type="button" class="btn btn-danger btn-sm" style="min-height:26px;padding:2px 7px;flex-shrink:0" data-del-fam-msg="${escHtml(msg.id)}" title="Удалить сообщение">✕</button>
+ <button type="button" class="btn btn-danger btn-sm" style="min-height:26px;padding:2px 7px;flex-shrink:0" data-del-fam-msg="${escHtml((msg._dupIds || [msg.id]).join(","))}" title="Удалить сообщение">✕</button>
  </div>
  `;
  }).join("")}
@@ -11031,16 +11632,32 @@
  const backBtn = `<div class="more-sub-head"><button type="button" class="btn btn-sm" data-more-go="menu">← Назад</button><span id="moreSubTitle">Раздел</span></div>`;
 
  if (sub === "sync") {
+ const ds = uiState.drebSyncStatus || {};
+ const dsOn = uiState.drebSyncEnabled !== false;
+ const pendCnt = Object.keys(loadPendingOpsMap()).length;
  document.getElementById("tab-more").innerHTML = backBtn + `
  <div class="card">
  <strong style="font-size:0.9rem;display:block;margin-bottom:6px">☁️ Облачная синхронизация Firebase</strong>
- <div class="hint" style="margin-bottom:10px">Статус: <strong>${escHtml(cloudStatus.text)}</strong>${lastCloudSyncAt ? ` • Обновлено: ${lastCloudSyncAt}` : ""} • Операций в базе: <strong>${fmtInt(drebRecords.length)}</strong></div>
+ <div class="hint" style="margin-bottom:10px">Статус: <strong>${escHtml(cloudStatus.text)}</strong>${lastCloudSyncAt ? ` • Обновлено: ${lastCloudSyncAt}` : ""} • Операций в базе: <strong>${fmtInt(drebRecords.length)}</strong>${pendCnt ? ` • <strong class="t-red">В очереди: ${pendCnt}</strong>` : ""}</div>
  <div style="display:flex;gap:8px;flex-wrap:wrap">
  <button type="button" class="btn btn-blue btn-sm" id="btnSecSyncNow">☁️ Отправить в облако</button>
  <button type="button" class="btn btn-primary btn-sm" id="btnSecPullCloud">⬇️ Загрузить из облака</button>
+ ${pendCnt ? `<button type="button" class="btn btn-amber btn-sm" id="btnFlushPendingNow">⏳ Отправить очередь (${pendCnt})</button>` : ""}
  ${!roleFam ? `<button type="button" class="btn btn-amber btn-sm" id="btnSecMigrateV2">🚀 Мигрировать базу в новую структуру</button>` : ""}
  </div>
  </div>
+ ${!roleFam ? `
+ <div class="card">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+ <strong style="font-size:0.9rem">🔄 Автосинхронизация с «Дребеденьгами» (DrebSync)</strong>
+ <button type="button" class="btn btn-sm ${dsOn ? "btn-primary" : "btn-danger"}" id="btnToggleDrebSync">${dsOn ? "🟢 Включена (отключить)" : "🔴 Отключена (включить)"}</button>
+ </div>
+ <div class="hint" style="line-height:1.5">
+ ${ds.lastRunAt ? `Последний запуск: <strong>${escHtml(ds.lastRunAt)}</strong> • Результат: <strong>${escHtml(ds.lastResult || "OK")}</strong>${ds.addedCount !== undefined ? ` (+${ds.addedCount} нов.)` : ""}${ds.revision ? ` • Ревизия: ${escHtml(String(ds.revision))}` : ""}` : "Ожидает первого запуска обновлённого скрипта DrebSync (Код.gs)."}
+ <br>При отключении скрипт DrebSync сразу завершает работу и не трогает базу.
+ </div>
+ </div>
+ ` : ""}
  `;
  document.getElementById("moreSubTitle").textContent = "Синхронизация";
  return;
@@ -11278,7 +11895,16 @@
  <div style="display:grid;grid-template-columns:1.6fr 0.7fr;gap:8px;margin-bottom:10px">
  <div>
  <label class="field-lbl"><span>Сумма</span></label>
- <input type="number" step="0.01" class="input" id="edAmount" value="${ed.amountOrig}" placeholder="0" style="font-size:1.15rem;font-weight:800">
+ <input type="text" inputmode="decimal" class="input" id="edAmount" value="${escHtml(ed.amountOrig)}" placeholder="0 или 500+320" style="font-size:1.15rem;font-weight:800">
+ <div class="calc-bar in-modal" data-calc-target="edAmount" data-calc-prev="edCalcPrev">
+ <button type="button" class="calc-btn" data-calc-op="+">+</button>
+ <button type="button" class="calc-btn" data-calc-op="-">−</button>
+ <button type="button" class="calc-btn" data-calc-op="*">×</button>
+ <button type="button" class="calc-btn" data-calc-op="/">÷</button>
+ <button type="button" class="calc-btn calc-eq" data-calc-op="=">=</button>
+ <button type="button" class="calc-btn calc-clr" data-calc-op="back">⌫</button>
+ <span class="calc-prev" id="edCalcPrev"></span>
+ </div>
  </div>
  <div>
  <label class="field-lbl"><span>Валюта</span></label>
@@ -11420,7 +12046,7 @@
  syncRecEditorFromDom();
  const ed = uiState.editingRec;
  if (!ed) return;
- const totalOrig = safeNum(ed.amountOrig, 0);
+ const totalOrig = parseAmountOrExpr(ed.amountOrig, 0);
  if (totalOrig <= 0) { toast("Укажите сумму больше 0"); return; }
 
  const rate = getCurrencyRate(s, ed.curCode);
@@ -11441,6 +12067,7 @@
  ...(isTwoEd ? { fromAccount: ed.account, toAccount: ed.toAccount } : {}),
  kind: ed.kind === "exchange" ? "transfer" : ed.kind,
  member: ed.member,
+ source: (prevRec && prevRec.source) ? prevRec.source : "manual",
  artId: "",
  comment: ed.comment.trim(),
  tags: [...(ed.tags || [])],
@@ -11601,6 +12228,7 @@
  let unsubDevices = null;
  let unsubQuarantine = null;
  let unsubFamilyFeed = null;
+ let unsubDrebSyncStatus = null;
 
  async function loadUserAccessProfile(user) {
  if (!fbDb || !user) return null;
@@ -11654,12 +12282,14 @@
  const m = loadPendingOpsMap();
  m[rec.key] = sanitizeFirestoreDoc(rec);
  savePendingOpsMap(m);
+ updatePendingOpsBadge();
  }
 
  function clearPendingOp(key) {
  if (!key) return;
  const m = loadPendingOpsMap();
  if (m[key]) { delete m[key]; savePendingOpsMap(m); }
+ updatePendingOpsBadge();
  }
 
  function mergePendingOpsIntoRecords() {
@@ -11725,6 +12355,7 @@
  await fbDb.collection("family_state").doc("accounts").set({
  accounts: famAccs,
  mortgage: workState.mortgage,
+ mortgages: ensureMortgagesArray(workState),
  pushBalances: Object.fromEntries(Object.entries((workState.dreb && workState.dreb.pushBalances) || {}).filter(([, v]) => v && !isPersonalPushBalance(v))),
  updatedAt: nowTs, deviceId: MY_DEVICE_ID
  }).catch(() => {});
@@ -11786,7 +12417,7 @@
  }
  try {
  setSyncPill("s-busy", "☁️ Миграция v2...");
- toast("Запущена миграция в раздельные контуры...");
+ toast("Запущена миграция в раздельные разделы...");
  cloudStateReady = true;
  await cloudPushV2SplitState();
 
@@ -11885,6 +12516,7 @@
  const d = accS.data();
  if (Array.isArray(d.accounts)) workState.accounts = d.accounts;
  if (d.mortgage) workState.mortgage = d.mortgage;
+ if (Array.isArray(d.mortgages) && d.mortgages.length) workState.mortgages = d.mortgages;
  if (d.pushBalances) workState.dreb.pushBalances = Object.fromEntries(Object.entries(d.pushBalances).filter(([, v]) => v && (!isRoleFamily() || !isPersonalPushBalance(v))));
  }
  if (budS && budS.exists) {
@@ -11955,11 +12587,10 @@
  if (!isRoleFamily() || hasUserPerm("readFamilyState")) {
  unsubDevices = fbDb.collection("devices").onSnapshot(snap => {
  const list = [];
- snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
- uiState.devicesList = list;
  let pushBalUpdated = false;
  if (!workState.dreb.pushBalances) workState.dreb.pushBalances = {};
- for (const dv of list) {
+ snap.forEach(doc => {
+ const dv = { id: doc.id, ...doc.data() };
  if (dv.pushBalances && typeof dv.pushBalances === "object") {
  for (const [pk, pb] of Object.entries(dv.pushBalances)) {
  if (!pb || !pb.dt) continue;
@@ -11971,7 +12602,11 @@
  }
  }
  }
+ if (dv.id !== "drebsync_gas" && !dv.isService) {
+ list.push(dv);
  }
+ });
+ uiState.devicesList = list;
  if (pushBalUpdated) saveStore();
  if (pinState.isUnlocked) {
  renderStickyHeader(st());
@@ -12199,11 +12834,14 @@
  }
  const delFamMsg = t.closest("[data-del-fam-msg]");
  if (delFamMsg && !isRoleFamily()) {
- const mid = delFamMsg.dataset.delFamMsg;
- uiState.familyFeed = (uiState.familyFeed || []).filter(x => x.id !== mid);
+ const ids = String(delFamMsg.dataset.delFamMsg || "").split(",").filter(Boolean);
+ const idSet = new Set(ids);
+ uiState.familyFeed = (uiState.familyFeed || []).filter(x => !idSet.has(x.id));
  renderTabFamily(s);
  renderStickyHeader(s);
- if (fbDb) fbDb.collection("family_raw_feed").doc(mid).delete().catch(() => {});
+ if (fbDb) {
+ for (const mid of ids) fbDb.collection("family_raw_feed").doc(mid).delete().catch(() => {});
+ }
  toast("Сообщение удалено");
  return;
  }
@@ -12348,6 +12986,19 @@
  } else if (drebPickerState.target === "report_filter") {
  uiState.report.category = pv;
  renderTabImport(s);
+ } else if (drebPickerState.target === "uncat_quick" && uiState.uncatPickRecKey) {
+ const r = drebRecords.find(x => x.key === uiState.uncatPickRecKey);
+ uiState.uncatPickRecKey = "";
+ if (r && pv && pv !== "all") {
+ r.category = pv;
+ r.artId = resolveArticleForRecord(r, s.dreb);
+ const extraCnt = await learnCategoryByAnalogy(s, r, pv);
+ await idbSaveRecords(drebRecords);
+ cloudSaveSingleOp(r);
+ commit();
+ renderUncatQuickModal(s);
+ toast(`Назначено: ${pv}${extraCnt > 0 ? ` (+${extraCnt} по аналогии)` : ""}`);
+ }
  } else {
  syncEntryFormFromDom();
  if (pm === "account") uiState.entryForm.account = pv;
@@ -12411,7 +13062,7 @@
  if (t.dataset.drebSub) { uiState.drebSubTab = t.dataset.drebSub; renderTabImport(s); return; }
 
  // Advisor dismiss
- if (t.dataset.advDismiss) { uiState.advisorDismissed[t.dataset.advDismiss] = true; renderTabPlan(s); return; }
+ if (t.dataset.advDismiss) { uiState.advisorDismissed[t.dataset.advDismiss] = true; saveAdvisorDismissed(uiState.advisorDismissed); renderTabPlan(s); return; }
 
  // Quick stash 1-click from Plan/Fact (Fix 9)
  if (t.dataset.quickStashSlot) {
@@ -12446,7 +13097,7 @@
  const acc = s.accounts.find(a => a.id === recPushBtn.dataset.recByPush);
  const pb = (s.dreb && s.dreb.pushBalances && s.dreb.pushBalances[recPushBtn.dataset.pushKey]) || null;
  if (acc && pb) {
- acc.startBalance = Math.round(pb.balance);
+ acc.startBalance = roundKop(pb.balance);
  acc.startDate = pb.date || todayIso();
  acc.pushKey = pb.key;
  acc.manualReconciled = true; acc.reconciledAt = Date.now();
@@ -12461,7 +13112,7 @@
  if (pb) {
  const acc = s.accounts.find(a => a.pushKey === pb.key) || s.accounts.find(a => findMatchedPushForAccount(a, [pb]));
  if (acc) {
- acc.startBalance = Math.round(pb.balance);
+ acc.startBalance = roundKop(pb.balance);
  acc.startDate = pb.date || todayIso();
  acc.pushKey = pb.key;
  acc.manualReconciled = true; acc.reconciledAt = Date.now();
@@ -12519,7 +13170,7 @@
  renderTabImport(s); return;
  }
  const editRecEl = t.closest("[data-edit-rec]");
- if (editRecEl) { openRecEditor(editRecEl.dataset.editRec); return; }
+ if (editRecEl) { if (Date.now() - (uiState._lastLongPressAt || 0) < 450) return; openRecEditor(editRecEl.dataset.editRec); return; }
 
  if (t.id === "btnBulkSetCat") {
  const catVal = document.getElementById("selBulkCat")?.value;
@@ -12648,7 +13299,7 @@
  rec.artId = resolveArticleForRecord(rec, s.dreb);
  drebRecords.unshift(rec);
  await cloudSaveSingleOp(rec);
- toast(rec.isPrivate ? "Сохранено в личный контур" : "Сохранено в семейный журнал");
+ toast(rec.isPrivate ? "Сохранено в личный раздел" : "Сохранено в семейный журнал");
  }
  qp.status = "done";
  if (fbDb && !qid.startsWith("qp_")) fbDb.collection("private_raw_pushes").doc(qid).update({ status: "done" }).catch(() => {});
@@ -12892,6 +13543,241 @@
  } catch (e) {}
  }
 
+
+ // ===== v18: ОБРАБОТЧИКИ КАЛЬКУЛЯТОРА, ДОЛГОГО НАЖАТИЯ, БЫСТРОГО РАЗБОРА, ГРАФИКОВ, ИПОТЕКИ И DREBSYNC =====
+ document.addEventListener("input", e => {
+ const t = e.target;
+ if (t.id === "efAmount") updateCalcPreview("efAmount", "efCalcPrev");
+ if (t.id === "edAmount") updateCalcPreview("edAmount", "edCalcPrev");
+ });
+
+ document.addEventListener("click", async e => {
+ const t = e.target;
+ const s = st();
+
+ // Кнопки калькулятора
+ const cBtn = t.closest("[data-calc-op]");
+ if (cBtn) {
+ const bar = cBtn.closest("[data-calc-target]");
+ const inp = bar ? document.getElementById(bar.dataset.calcTarget) : null;
+ if (!inp) return;
+ const op = cBtn.dataset.calcOp;
+ const prevId = bar.dataset.calcPrev;
+ if (op === "back") {
+ inp.value = inp.value.slice(0, -1);
+ } else if (op === "=") {
+ const res = evalMathExpr(inp.value);
+ if (res.ok) inp.value = String(Math.max(0, res.value));
+ else toast("Проверьте выражение");
+ } else {
+ const cur = inp.value.trim();
+ if (!cur) { inp.focus(); return; }
+ inp.value = cur.replace(/[+\-−*×/÷]+$/, "") + op;
+ }
+ updateCalcPreview(inp.id, prevId);
+ if (inp.id === "efAmount") uiState.entryForm.amount = inp.value;
+ if (inp.id === "edAmount" && uiState.editingRec) uiState.editingRec.amountOrig = inp.value;
+ inp.focus();
+ return;
+ }
+
+ // Бейдж «Не отправлено (N)»
+ if (t.id === "pendingOpsPill" || t.id === "btnFlushPendingNow") {
+ toast("Отправка ожидающих операций...");
+ await flushPendingOps();
+ updatePendingOpsBadge();
+ if (uiState.activeTab === "more" && uiState.moreSubView === "sync") renderTabMore(s);
+ toast("Очередь проверена");
+ return;
+ }
+
+ // Графики «По месяцам»
+ if (t.dataset.mcMode) {
+ uiState.monthlyChart.mode = t.dataset.mcMode;
+ renderTabImport(s);
+ return;
+ }
+ if (t.id === "btnToggleBigChart") {
+ uiState.monthlyChart.big = !uiState.monthlyChart.big;
+ renderTabImport(s);
+ return;
+ }
+
+ // Быстрый разбор «Без категории»
+ if (t.id === "btnOpenUncatQuick") {
+ renderUncatQuickModal(s);
+ document.getElementById("uncatQuickModal").classList.add("open");
+ return;
+ }
+ const uSet = t.closest("[data-uncat-set]");
+ if (uSet) {
+ const r = drebRecords.find(x => x.key === uSet.dataset.uncatSet);
+ const cat = uSet.dataset.uncatCat;
+ if (r && cat) {
+ r.category = cat;
+ r.artId = resolveArticleForRecord(r, s.dreb);
+ const extraCnt = await learnCategoryByAnalogy(s, r, cat);
+ await idbSaveRecords(drebRecords);
+ cloudSaveSingleOp(r);
+ commit();
+ renderUncatQuickModal(s);
+ toast(`Назначено: ${cat}${extraCnt > 0 ? ` (+${extraCnt} по аналогии)` : ""}`);
+ }
+ return;
+ }
+ const uPick = t.closest("[data-uncat-pick]");
+ if (uPick) {
+ uiState.uncatPickRecKey = uPick.dataset.uncatPick;
+ openDrebPicker("category", "uncat_quick");
+ return;
+ }
+
+ // Меню по удержанию на операции (удаление / редактирование)
+ if (t.id === "btnCtxDeleteOp") {
+ const key = uiState.ctxOpKey;
+ document.getElementById("opContextModal").classList.remove("open");
+ if (key) {
+ const rec = drebRecords.find(r => r.key === key);
+ if (rec) {
+ cloudDeleteSingleOp(rec);
+ clearPendingOp(rec.key);
+ drebRecords = drebRecords.filter(r => r.key !== key);
+ await idbSaveRecords(drebRecords);
+ commit();
+ toast("Операция удалена");
+ }
+ }
+ return;
+ }
+ if (t.id === "btnCtxEditOp") {
+ const key = uiState.ctxOpKey;
+ document.getElementById("opContextModal").classList.remove("open");
+ if (key) openRecEditor(key);
+ return;
+ }
+
+ // Редактирование / добавление ипотеки
+ if (t.id === "btnAddMortgage") { openMortgageModal(""); return; }
+ const edMg = t.closest("[data-edit-mortgage]");
+ if (edMg) { openMortgageModal(edMg.dataset.editMortgage); return; }
+ if (t.id === "btnMgSave") {
+ const list = ensureMortgagesArray(s);
+ const initD = roundKop(safeNum(document.getElementById("mgInitial").value, 0));
+ const curD = roundKop(safeNum(document.getElementById("mgCurrent").value, 0));
+ const obj = {
+ id: uiState.editingMortgageId === "__new__" ? ("mg_" + Date.now()) : uiState.editingMortgageId,
+ name: (document.getElementById("mgName").value || "").trim() || "Ипотека",
+ initialDebt: initD,
+ currentDebt: curD,
+ startDate: document.getElementById("mgStart").value || "",
+ lastDate: todayIso(),
+ termYears: safeNum(document.getElementById("mgTerm").value, 0),
+ ratePct: safeNum(document.getElementById("mgRate").value, 0),
+ monthlyPay: safeNum(document.getElementById("mgPay").value, 0),
+ paidPrincipal: Math.max(0, roundKop(initD - curD)),
+ paidInterestAll: safeNum(document.getElementById("mgIntAll").value, 0),
+ paidInterest2026: safeNum(document.getElementById("mgIntYear").value, 0),
+ autoFromDreb: !!document.getElementById("mgAutoDreb").checked
+ };
+ const idx = list.findIndex(x => x.id === obj.id);
+ if (idx >= 0) list[idx] = obj;
+ else list.push(obj);
+ syncPrimaryMortgage(s);
+ document.getElementById("mortgageModal").classList.remove("open");
+ commit();
+ toast("Ипотека сохранена");
+ return;
+ }
+ if (t.id === "btnMgDelete") {
+ const list = ensureMortgagesArray(s);
+ if (list.length > 1) {
+ s.mortgages = list.filter(x => x.id !== uiState.editingMortgageId);
+ syncPrimaryMortgage(s);
+ document.getElementById("mortgageModal").classList.remove("open");
+ commit();
+ toast("Ипотека удалена");
+ }
+ return;
+ }
+
+ // Тумблер Вкл/Выкл DrebSync
+ if (t.id === "btnToggleDrebSync" && !isRoleFamily()) {
+ if (!fbDb || !cloudUser) { toast("Нет связи с облаком"); return; }
+ const nextOn = !(uiState.drebSyncEnabled !== false);
+ uiState.drebSyncEnabled = nextOn;
+ try {
+ await fbDb.collection("users").doc(cloudUser.uid).collection("app").doc("dreb_sync_status").set({
+ enabled: nextOn,
+ toggledAt: new Date().toLocaleString("ru-RU"),
+ updatedAt: Date.now()
+ }, { merge: true });
+ renderTabMore(s);
+ toast(nextOn ? "Автосинхронизация DrebSync включена" : "Автосинхронизация DrebSync отключена");
+ } catch (err) {
+ toast("Ошибка переключения: " + (err && err.message ? err.message : "нет сети"));
+ }
+ return;
+ }
+ });
+
+ document.addEventListener("change", e => {
+ const t = e.target;
+ if (t.id === "selMcYear") { uiState.monthlyChart.year = t.value; renderTabImport(st()); return; }
+ if (t.id === "selMcCat") { uiState.monthlyChart.cat = t.value; renderTabImport(st()); return; }
+ });
+
+ // Долгое нажатие (~500 мс) на любой операции во «Вводе» и «Отчётах» → меню удаления
+ (function bindLongPressOps() {
+ let lpTimer = null;
+ let lpStartX = 0, lpStartY = 0;
+ function cancelLp() {
+ if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+ }
+ function startLp(ev) {
+ if (isRoleFamily() && !hasUserPerm("writeFamilyOps")) return;
+ const row = ev.target && ev.target.closest ? ev.target.closest("[data-edit-rec]") : null;
+ if (!row) return;
+ const pt = ev.touches ? ev.touches[0] : ev;
+ lpStartX = pt.clientX;
+ lpStartY = pt.clientY;
+ const key = row.dataset.editRec;
+ cancelLp();
+ lpTimer = setTimeout(() => {
+ lpTimer = null;
+ uiState._lastLongPressAt = Date.now();
+ uiState.ctxOpKey = key;
+ const r = drebRecords.find(x => x.key === key);
+ if (!r) return;
+ if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
+ const sign = r.kind === "expense" ? "−" : (r.kind === "income" ? "+" : "⇄ ");
+ const title = r.kind === "transfer" ? `${r.fromAccount || r.account} → ${r.toAccount || ""}` : (r.category || "Без категории");
+ document.getElementById("opContextInfo").innerHTML = `
+ <strong>${escHtml(title)}</strong> • <strong>${sign}${fmtRubExact(r.amountRub)}</strong>
+ <div class="hint" style="margin-top:3px">${fmtDateRu(r.date)} • ${escHtml(r.account || "—")}${r.comment ? " — " + escHtml(r.comment) : ""}</div>
+ `;
+ document.getElementById("opContextModal").classList.add("open");
+ }, 520);
+ }
+ function moveLp(ev) {
+ if (!lpTimer) return;
+ const pt = ev.touches ? ev.touches[0] : ev;
+ if (Math.abs(pt.clientX - lpStartX) > 10 || Math.abs(pt.clientY - lpStartY) > 10) cancelLp();
+ }
+ document.addEventListener("touchstart", startLp, { passive: true });
+ document.addEventListener("touchmove", moveLp, { passive: true });
+ document.addEventListener("touchend", cancelLp, { passive: true });
+ document.addEventListener("touchcancel", cancelLp, { passive: true });
+ document.addEventListener("mousedown", e => { if (e.button === 0) startLp(e); });
+ document.addEventListener("mousemove", moveLp);
+ document.addEventListener("mouseup", cancelLp);
+ document.addEventListener("contextmenu", e => {
+ const row = e.target && e.target.closest ? e.target.closest("[data-edit-rec]") : null;
+ if (row && (!isRoleFamily() || hasUserPerm("writeFamilyOps"))) {
+ e.preventDefault();
+ }
+ });
+ })();
+
  /* ===== Регистрация Service Worker (PWA) с мягким обновлением оболочки ===== */
  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
  const hadController = !!navigator.serviceWorker.controller;
@@ -13019,7 +13905,7 @@
  const respSec = nav && nav.responseEnd ? (nav.responseEnd / 1000).toFixed(2) : "?";
  const jsSec = (performance.now() / 1000).toFixed(2);
  const swTag = (navigator.serviceWorker && navigator.serviceWorker.controller) ? "SW" : "нет-SW";
- diagEl.textContent = `v17 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
+ diagEl.textContent = `v18.1 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
  const nBtn = document.getElementById("btnAuthNativeSettings");
  if (nBtn && hasNativeApkSettings()) nBtn.style.display = "inline-block";
  }

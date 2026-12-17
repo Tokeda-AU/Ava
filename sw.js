@@ -1,4 +1,4 @@
-const CACHE_NAME = "lb-pwa-v17";
+const CACHE_NAME = "lb-pwa-v18-1";
 const CDN_CACHE_NAME = "lb-firebase-cdn-v1";
 const HTML_KEY = new URL("./index.html", self.location.href).href;
 const EXTRA_ASSETS = [
