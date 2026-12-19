@@ -14,7 +14,7 @@
  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
  <link rel="apple-touch-icon" href="./icon-192.png">
  <!-- Firebase SDK загружается асинхронно без блокировки старта -->
- <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=rQh1xea6jdjM3eFM9JQ839nxveorYULXxd5S9f6wPOMdAeC_8rA6SbF9x6Fd2UJn5FCVxqHK8xzHNBC7c0Ouyw9VV69pmSILJJoJuQNIN_4_uK-Wi-fqwYIR3k7ge-536ujGl53b-MIkqZn0q5FLvjltRRPTM2LuyjF9Rhxo9TsgWc3eEDnz1jeQbrJ2xYzpyFFIygG-gakA_cBdTQCyY8fVUWHOYAzccn5OJJu52EjdeQr_BnHLeCkmHxG5ScGoCQKgM5Ydvh98Y17cUywPMYU7MgMeW2KGZMLwgu5oP8c5Eka6r0B9wxRXHAl779AiVC8uko2niZvHTzsr1ntY0Q" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCa05HUXlZMlF3TW1WbVltRTJOVGd5TURBd05qWXlabVpsTW1NM1lqVm1OREF6TnpNd01qSTVOV1l5TnpBd05USVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4X3YxOF8yLmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
+ <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=doJRYeXnwzkx9jBqT-QoqqacG4fRHdo1DkoEJ4hDmOmu3P2fsAtTiCQsROud7daCCfWsKqoU6cHdtlbQ_8uADNbTWSXM0Oy0qD_Wqumqfj-0qH8E076SzjLmz60XMQxAY-reA-jLrA01q8BmA58IF6VH7Go2Ps2tjW7Ly1toWTq8LOfhzw5q1rs8Z1YXhd3hhg6zSVQDam-ip3zyX8snYKylpdpTjNnOagAlEJSFckxo7Z48vhjKTb8iJ1FhxhP72IXM_hyEKwzUZlnmpugJo1VbI1epYS4YzA3SRKxTp9F051gjCvEjnsCXDHNDSd2lcIcAhkWi3IVg9eqcbxHHLA" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBNU5tWmtNek00WkRCaU1qQmhPVEkzTURBd05qWXpNREJsWW1SaU5tRmtZVEEzWm1RNU1HUXhaamN3WkRNMFkySVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4X3YxOF8zLmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
  /* ===== Дизайн-токены (Светлая и тёмная финтех-темы) ===== */
  :root {
  --bg: #f1f5f9;
@@ -2019,11 +2019,40 @@
  .op-user-note { font-size: 0.8rem; font-weight: 700; color: var(--text); margin-top: 2px; line-height: 1.28; word-break: break-word; }
  .op-raw-push { font-size: 0.67rem; color: var(--text-light); margin-top: 2px; line-height: 1.25; word-break: break-word; opacity: 0.88; }
  .raw-push-box { width: 100%; min-height: 52px; padding: 6px 9px; border: 1px dashed var(--border-strong); border-radius: 9px; background: var(--surface-alt); color: var(--text-muted); font-family: var(--font); font-size: 0.74rem; line-height: 1.35; resize: vertical; }
- .ai-md-out { font-size: 0.84rem; line-height: 1.5; color: var(--text); }
+ .ai-md-out { font-size: 0.84rem; line-height: 1.52; color: var(--text); }
  .ai-md-out h3, .ai-md-out h4 { font-size: 0.92rem; font-weight: 800; margin: 10px 0 5px; color: var(--text); }
  .ai-md-out p { margin: 5px 0; }
  .ai-md-out ul { margin: 5px 0 8px 18px; padding: 0; }
  .ai-md-out li { margin: 3px 0; }
+ .ai-modal-card { max-width: 780px !important; max-height: 92vh !important; padding: 14px 15px !important; }
+ .ai-tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+ .ai-tab { flex: 0 0 auto; border: 1px solid var(--border-strong); background: var(--surface-alt); color: var(--text-muted); border-radius: 9px; padding: 6px 10px; font-family: var(--font); font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+ .ai-tab.active { background: var(--hero-bg); border-color: transparent; color: #fff; }
+ .ai-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+ .ai-box-hero { background: var(--hero-bg); color: var(--hero-text); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+ .ai-box-hero .hint { color: var(--hero-sub); }
+ .ai-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+ .ai-kpi { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 8px 10px; }
+ .ai-kpi-light { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+ .ai-bar-row { margin-bottom: 7px; }
+ .ai-bar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 0.77rem; margin-bottom: 2px; }
+ .ai-bar-track { height: 7px; border-radius: 99px; background: var(--border); overflow: hidden; }
+ .ai-bar-fill { height: 100%; border-radius: 99px; }
+ .ai-slider { width: 100%; accent-color: var(--accent); cursor: pointer; margin: 4px 0; }
+ .ai-chat-log { max-height: 330px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-alt); margin-bottom: 8px; }
+ .ai-msg { max-width: 90%; padding: 9px 11px; border-radius: 12px; font-size: 0.82rem; line-height: 1.45; word-break: break-word; }
+ .ai-msg.is-user { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 4px; }
+ .ai-msg.is-bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 4px; }
+ .ai-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+ .ai-chip { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-muted); border-radius: 99px; padding: 4px 9px; font-family: var(--font); font-size: 0.71rem; font-weight: 700; cursor: pointer; }
+ .ai-chip:hover { border-color: var(--blue); color: var(--blue); }
+ .ai-goal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; }
+ .ai-list-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.78rem; }
+ .ai-list-item:last-child { border-bottom: none; }
+ @media (max-width: 640px) {
+ .ai-kpi-row { grid-template-columns: 1fr; }
+ .ai-modal-card { padding: 11px 10px !important; }
+ }
 
  </style>
 
@@ -2335,7 +2364,7 @@
  </div>
  </div>
  <button type="button" class="link-btn" id="btnAuthNativeSettings" style="display:none;margin-top:6px">🔧 Настройки Android APK</button>
- <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v18.2</div>
+ <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v18.3</div>
  </div>
  </div>
 
@@ -2458,25 +2487,25 @@
  </div>
  </div>
 
- <!-- ===== МОДАЛКА: ИИ-СВОДКА (GEMINI API ЧЕРЕЗ ПРОКСИ КОД.GS) v18.2 ===== -->
+ <!-- ===== МОДАЛКА: ИИ-АНАЛИТИК v18.3 (СВОДКА, ГРАФИКИ, КАЛЬКУЛЯТОРЫ, ЧАТ, ИНСТРУМЕНТЫ, ВВОД) ===== -->
  <div class="modal-bg" id="aiSummaryModal">
- <div class="modal-card" style="max-width:600px">
- <div class="modal-head">
- <h3 style="font-size:0.98rem;font-weight:800">🤖 ИИ-сводка по бухгалтерии</h3>
+ <div class="modal-card ai-modal-card">
+ <div class="modal-head" style="margin-bottom:8px">
+ <h3 style="font-size:0.98rem;font-weight:800">🤖 ИИ-Аналитик <span class="badge b-blue" style="margin-left:4px">v18.3</span></h3>
+ <div style="display:flex;gap:5px;align-items:center">
+ <button type="button" class="btn btn-sm" id="btnAiGoSettings" title="Настройки прокси и модели Gemini">⚙️</button>
  <button type="button" class="btn btn-sm" data-close="aiSummaryModal">✕</button>
  </div>
- <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px">
- <select class="input input-sm" id="selAiPeriod" style="width:auto;flex:1;min-width:140px">
- <option value="cur_month">Текущий месяц</option>
- <option value="prev_month">Прошлый месяц</option>
- <option value="last_3m">Последние 3 месяца</option>
- </select>
- <button type="button" class="btn btn-primary btn-sm" id="btnRunAiSummary">✨ Сформировать</button>
- <button type="button" class="btn btn-sm" id="btnCopyAiSummary">📋 Копировать</button>
- <button type="button" class="btn btn-sm" id="btnAiGoSettings" title="Настройки прокси и ключа Gemini">⚙️</button>
  </div>
- <div id="aiSummaryStatus" class="hint" style="margin-bottom:8px"></div>
- <div id="aiSummaryBody" class="ai-md-out"></div>
+ <div class="ai-tabs" id="aiTabsBar">
+ <button type="button" class="ai-tab active" data-ai-tab="summary">📊 Сводка</button>
+ <button type="button" class="ai-tab" data-ai-tab="charts">📈 Графики</button>
+ <button type="button" class="ai-tab" data-ai-tab="calc">🧮 Калькуляторы</button>
+ <button type="button" class="ai-tab" data-ai-tab="chat">💬 Чат</button>
+ <button type="button" class="ai-tab" data-ai-tab="tools">🧰 Инструменты</button>
+ <button type="button" class="ai-tab" data-ai-tab="input">🎙️ Ввод ИИ</button>
+ </div>
+ <div id="aiCockpitBody"></div>
  </div>
  </div>
 
@@ -3145,125 +3174,895 @@
  return out || `<div class="hint">Пустой ответ.</div>`;
  }
 
- function buildAiSummaryPrompt(s, periodKey) {
+ const DEFAULT_AI_MODEL = "gemini-3.5-flash-lite";
+ const AI_SYSTEM_HUMAN =
+ "Ты личный финансовый помощник владельца семейного бюджета (обращайся по делу, на «вы» или нейтрально-дружелюбно, без воды). " +
+ "Пиши простым, живым, понятным русским языком. " +
+ "СТРОГО ЗАПРЕЩЕНО использовать сухой бухгалтерский жаргон: «кассовый разрыв», «текущие ликвидные средства», «риск контроля», «финансовая дисциплина», «обязательства превышают активы». " +
+ "Вместо них говори по-человечески: «на картах осталось мало денег», «нехватку покрыли с Сейва БАНК», «потратили больше плана», «разовые крупные покупки». " +
+ "СТРОГО ЗАПРЕЩЕНЫ Markdown-таблицы (никаких |---|---|). Используй только короткие заголовки (###), маркированные списки и **жирный** шрифт для главных цифр. " +
+ "Ничего не выдумывай — опирайся строго на переданные числа. Если в блоке нет дневного лимита до выплаты (прошлый или длинный период) — НЕ придумывай его. " +
+ "Всегда учитывай реальные пополнения заначек и переводы из Сейва БАНК — не путай перевод в заначку с невыполненным расходом.";
+
+ function resolveAiPeriodRange(periodKey, customFrom, customTo) {
+ const tIso = todayIso();
+ const y = parseInt(tIso.slice(0, 4), 10);
+ const m = parseInt(tIso.slice(5, 7), 10);
+ const lastDay = (yy, mm) => `${yy}-${pad(mm)}-${pad(new Date(yy, mm, 0).getDate())}`;
+
+ if (periodKey === "cur_month") {
+ return { key: periodKey, label: `${MONTHS_RU[m - 1]} ${y}`, from: `${y}-${pad(m)}-01`, to: tIso, isCurrentMonth: true, singleMk: `${y}-${pad(m)}` };
+ }
+ if (periodKey === "prev_month") {
+ const pd = new Date(y, m - 2, 1);
+ const py = pd.getFullYear(), pm = pd.getMonth() + 1;
+ return { key: periodKey, label: `${MONTHS_RU[pm - 1]} ${py}`, from: `${py}-${pad(pm)}-01`, to: lastDay(py, pm), isCurrentMonth: false, singleMk: `${py}-${pad(pm)}` };
+ }
+ if (periodKey === "last_3m") {
+ const d0 = new Date(y, m - 3, 1);
+ return { key: periodKey, label: "Последние 3 месяца", from: `${d0.getFullYear()}-${pad(d0.getMonth() + 1)}-01`, to: tIso, isCurrentMonth: false, singleMk: "" };
+ }
+ if (periodKey === "q1" || periodKey === "q2" || periodKey === "q3" || periodKey === "q4") {
+ const q = parseInt(periodKey.slice(1), 10);
+ const m1 = (q - 1) * 3 + 1;
+ const m2 = m1 + 2;
+ return { key: periodKey, label: `${q}-й квартал ${y}`, from: `${y}-${pad(m1)}-01`, to: lastDay(y, m2), isCurrentMonth: false, singleMk: "" };
+ }
+ if (periodKey === "half_year") {
+ const d0 = new Date(y, m - 6, 1);
+ return { key: periodKey, label: "Последние 6 месяцев", from: `${d0.getFullYear()}-${pad(d0.getMonth() + 1)}-01`, to: tIso, isCurrentMonth: false, singleMk: "" };
+ }
+ if (periodKey === "ytd") {
+ return { key: periodKey, label: `С начала ${y} года`, from: `${y}-01-01`, to: tIso, isCurrentMonth: false, singleMk: "" };
+ }
+ if (periodKey === "prev_year") {
+ return { key: periodKey, label: `${y - 1} год`, from: `${y - 1}-01-01`, to: `${y - 1}-12-31`, isCurrentMonth: false, singleMk: "" };
+ }
+ if (periodKey === "all") {
+ let minD = tIso;
+ for (const r of drebRecords) if (r.date && r.date < minD) minD = r.date;
+ return { key: periodKey, label: `Весь архив (${minD.slice(0, 4)}–${y})`, from: minD, to: tIso, isCurrentMonth: false, singleMk: "" };
+ }
+ const cf = (customFrom && /^\d{4}-\d{2}-\d{2}$/.test(customFrom)) ? customFrom : `${y}-${pad(m)}-01`;
+ const ct = (customTo && /^\d{4}-\d{2}-\d{2}$/.test(customTo)) ? customTo : tIso;
+ const f1 = cf <= ct ? cf : ct;
+ const t1 = cf <= ct ? ct : cf;
+ const singleMk = f1.slice(0, 7) === t1.slice(0, 7) ? f1.slice(0, 7) : "";
+ return { key: "custom", label: `${fmtDateRu(f1)} – ${fmtDateRu(t1)}`, from: f1, to: t1, isCurrentMonth: singleMk === tIso.slice(0, 7) && t1 >= tIso, singleMk };
+ }
+
+ function shiftIsoYears(iso, deltaYears) {
+ const d = parseIso(iso);
+ if (!d) return iso;
+ const ny = d.getFullYear() + deltaYears;
+ const maxD = new Date(ny, d.getMonth() + 1, 0).getDate();
+ return `${ny}-${pad(d.getMonth() + 1)}-${pad(Math.min(d.getDate(), maxD))}`;
+ }
+
+ function computeAiAnalytics(s, range) {
  const tIso = todayIso();
  const curY = parseInt(tIso.slice(0, 4), 10);
  const curM = parseInt(tIso.slice(5, 7), 10);
- const curMk = tIso.slice(0, 7);
- const prevD = new Date(curY, curM - 2, 1);
- const prevMk = `${prevD.getFullYear()}-${pad(prevD.getMonth() + 1)}`;
+ const pi = computePortfolioInterest(s);
 
+ // 1. Остатки по счетам
  let totPers = 0, totFam = 0, totCards = 0, totEnd = 0;
- const accLines = [];
+ let weightedRateSum = 0, interestCap = 0;
+ const accDetails = [];
+ const personalNames = new Set();
+ const familySaveNames = new Set();
+ const cardNames = new Set();
+
  for (const a of (s.accounts || [])) {
- const c = calcAccountOnDate(a, tIso, s);
- if (a.group === "personal") totPers += c.balance;
- else if (a.group === "cards") totCards += c.balance;
- else totFam += c.balance;
- totEnd += c.forecastEnd;
- if (Math.abs(c.balance) >= 1) {
- accLines.push(`- ${a.name} (${a.group}, ${a.bank || ""}${c.currentRate > 0 ? ", " + c.currentRate + "%" : ""}): ${Math.round(c.balance)} ₽`);
- }
- }
-
- const mgList = ensureMortgagesArray(s);
- const mgDebt = mgList.reduce((acc, x) => acc + safeNum(x.currentDebt), 0);
-
- const targetMk = periodKey === "prev_month" ? prevMk : curMk;
- const monthList = [];
- if (periodKey === "last_3m") {
- for (let k = 0; k < 3; k++) {
- const d = new Date(curY, curM - 1 - k, 1);
- monthList.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`);
- }
+ const c = pi.perAcc[a.id] ? pi.perAcc[a.id].c : calcAccountOnDate(a, tIso, s);
+ const nmL = (a.name || "").trim().toLowerCase();
+ const dnL = (a.drebName || "").trim().toLowerCase();
+ if (a.group === "personal") {
+ totPers += c.balance;
+ if (nmL) personalNames.add(nmL);
+ if (dnL) personalNames.add(dnL);
+ } else if (a.group === "cards") {
+ totCards += c.balance;
+ if (nmL) cardNames.add(nmL);
+ if (dnL) cardNames.add(dnL);
  } else {
- monthList.push(targetMk);
+ totFam += c.balance;
+ if (nmL) familySaveNames.add(nmL);
+ if (dnL) familySaveNames.add(dnL);
  }
+ totEnd += c.forecastEnd;
+ if (c.currentRate > 0 && c.balance > 0) {
+ weightedRateSum += c.balance * c.currentRate;
+ interestCap += c.balance;
+ }
+ accDetails.push({ a, c, earn: pi.perAcc[a.id] });
+ }
+ const avgSaveRate = interestCap > 0 ? roundKop(weightedRateSum / interestCap) : 13;
 
+ // 2. Движение денег за выбранный период + источники покрытия минуса + реальные пополнения заначек
+ let totInc = 0, totExp = 0, totRegExp = 0, totOneOffExp = 0, uncatCnt = 0, uncatSum = 0;
  const catSums = {};
- let totExp = 0, totInc = 0, uncatCnt = 0;
+ const catCounts = {};
+ const saveNetFlow = {}; // положительное = забрали из Сейва на карты/расходы, отрицательное = положили в Сейв
+ let stashAddedReal = 0;
+ const byMonthMap = {};
+ const byWeekday = [0, 0, 0, 0, 0, 0, 0]; // 0=Пн .. 6=Вс
+ const byWeekdayDays = [new Set(), new Set(), new Set(), new Set(), new Set(), new Set(), new Set()];
+ let smallCount = 0, smallSum = 0;
+
  for (const r of drebRecords) {
  if (!r.date) continue;
- const rMk = r.date.slice(0, 7);
- if (!monthList.includes(rMk)) continue;
- if (r.kind === "expense") {
+ if (r.date >= range.from && r.date <= range.to) {
+ const mk = r.date.slice(0, 7);
+ if (!byMonthMap[mk]) byMonthMap[mk] = { mk, inc: 0, exp: 0, regExp: 0, oneOffExp: 0, stash: 0 };
+
+ if (r.kind === "income") {
+ totInc += r.amountRub;
+ byMonthMap[mk].inc += r.amountRub;
+ } else if (r.kind === "expense") {
  totExp += r.amountRub;
+ byMonthMap[mk].exp += r.amountRub;
  const cn = r.category || "Без категории";
  catSums[cn] = (catSums[cn] || 0) + r.amountRub;
- if (cn === "Без категории") uncatCnt++;
- } else if (r.kind === "income") {
- totInc += r.amountRub;
- }
- }
- const topCats = Object.entries(catSums).sort((a, b) => b[1] - a[1]).slice(0, 15)
- .map(([cn, v]) => `- ${cn}: ${Math.round(v)} ₽`).join("\n");
+ catCounts[cn] = (catCounts[cn] || 0) + 1;
+ if (cn === "Без категории") { uncatCnt++; uncatSum += r.amountRub; }
 
- const articles = getActiveMonthArticles(s, targetMk);
- const dm = getDrebMonthData(s, targetMk);
- const mpObj = getMonthPlanPayouts(s, targetMk);
- const planLines = [];
+ const artId = r.artId || (s.dreb && s.dreb.categoryMap && s.dreb.categoryMap[cn]) || "";
+ if (artId) {
+ totRegExp += r.amountRub;
+ byMonthMap[mk].regExp += r.amountRub;
+ } else {
+ totOneOffExp += r.amountRub;
+ byMonthMap[mk].oneOffExp += r.amountRub;
+ }
+
+ const dObj = parseIso(r.date);
+ if (dObj) {
+ const wd = (dObj.getDay() + 6) % 7;
+ byWeekday[wd] += r.amountRub;
+ byWeekdayDays[wd].add(r.date);
+ }
+ if (r.amountRub >= 50 && r.amountRub <= 1000 && cn !== "Общественный транспорт") {
+ smallCount++;
+ smallSum += r.amountRub;
+ }
+ } else if (r.kind === "transfer") {
+ const fRaw = (r.fromAccount || r.account || "").trim();
+ const tRaw = (r.toAccount || "").trim();
+ const fL = fRaw.toLowerCase();
+ const tL = tRaw.toLowerCase();
+ const fromIsSave = familySaveNames.has(fL) || personalNames.has(fL) || fL === "банк" || fL === "банк оля";
+ const toIsSave = familySaveNames.has(tL) || personalNames.has(tL) || tL === "банк" || tL === "банк оля";
+ const fromIsPers = personalNames.has(fL) || fL.includes("плюшк") || fL.includes("пенц") || fL.includes("подушк");
+ const toIsPers = personalNames.has(tL) || tL.includes("плюшк") || tL.includes("пенц") || tL.includes("подушк");
+
+ if (fromIsSave && !toIsSave) {
+ saveNetFlow[fRaw || "Сейв"] = (saveNetFlow[fRaw || "Сейв"] || 0) + r.amountRub;
+ } else if (!fromIsSave && toIsSave) {
+ saveNetFlow[tRaw || "Сейв"] = (saveNetFlow[tRaw || "Сейв"] || 0) - r.amountRub;
+ }
+ if (toIsPers && !fromIsPers) {
+ stashAddedReal += r.amountRub;
+ byMonthMap[mk].stash += r.amountRub;
+ }
+ }
+ }
+ }
+
+ // Также учитываем заначки из state.operations (type === "stash") за этот период
+ for (const op of (s.operations || [])) {
+ if (op.type === "stash" && op.date >= range.from && op.date <= range.to) {
+ stashAddedReal += safeNum(op.amount, 0);
+ }
+ }
+
+ const netDiff = totInc - totExp;
+ const coverageSources = Object.entries(saveNetFlow)
+ .filter(([, v]) => Math.abs(v) >= 100)
+ .sort((a, b) => b[1] - a[1]);
+
+ // 3. Сравнение с прошлым аналогичным периодом и средним за 3 полных месяца
+ const rangeDays = Math.max(1, Math.round(((parseIso(range.to) || new Date()) - (parseIso(range.from) || new Date())) / 86400000) + 1);
+ const prevEndD = new Date((parseIso(range.from) || new Date()).getTime() - 86400000);
+ const prevStartD = new Date(prevEndD.getTime() - (rangeDays - 1) * 86400000);
+ const prevPeriodFrom = toIso(prevStartD), prevPeriodTo = toIso(prevEndD);
+
+ const yoyFrom = shiftIsoYears(range.from, -1);
+ const yoyTo = shiftIsoYears(range.to, -1);
+
+ const prevCatSums = {};
+ const yoyCatSums = {};
+ let yoyExp = 0, yoyInc = 0;
+
+ // Последние 3 полных месяца для базы среднего и стресс-теста
+ const full3Months = [];
+ for (let k = 1; k <= 3; k++) {
+ const d = new Date(curY, curM - 1 - k, 1);
+ full3Months.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`);
+ }
+ const avg3CatSums = {};
+ let avg3RegTot = 0, avg3EssTot = 0, avg3AllTot = 0;
+ const ESS_ART_IDS = new Set(["a1", "a2", "a6", "a9", "a12", "a17", "a18"]); // Продукты, аренда, коммуналка, репетиторы, ипотека, связь, школа
+
+ // Помесячный ряд за последние 12 месяцев (для графика)
+ const last12Keys = [];
+ for (let k = 11; k >= 0; k--) {
+ const d = new Date(curY, curM - 1 - k, 1);
+ last12Keys.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`);
+ }
+ const last12Map = Object.fromEntries(last12Keys.map(k => [k, { mk: k, inc: 0, exp: 0, regExp: 0, oneOffExp: 0 }]));
+
+ for (const r of drebRecords) {
+ if (!r.date) continue;
+ const mk = r.date.slice(0, 7);
+ const cn = r.category || "Без категории";
+ if (last12Map[mk]) {
+ if (r.kind === "income") last12Map[mk].inc += r.amountRub;
+ else if (r.kind === "expense") {
+ last12Map[mk].exp += r.amountRub;
+ const aid = r.artId || (s.dreb && s.dreb.categoryMap && s.dreb.categoryMap[cn]) || "";
+ if (aid) last12Map[mk].regExp += r.amountRub;
+ else last12Map[mk].oneOffExp += r.amountRub;
+ }
+ }
+ if (r.kind === "expense") {
+ if (r.date >= prevPeriodFrom && r.date <= prevPeriodTo) {
+ prevCatSums[cn] = (prevCatSums[cn] || 0) + r.amountRub;
+ }
+ if (r.date >= yoyFrom && r.date <= yoyTo) {
+ yoyExp += r.amountRub;
+ yoyCatSums[cn] = (yoyCatSums[cn] || 0) + r.amountRub;
+ }
+ if (full3Months.includes(mk)) {
+ avg3CatSums[cn] = (avg3CatSums[cn] || 0) + r.amountRub / 3;
+ avg3AllTot += r.amountRub / 3;
+ const aid = r.artId || (s.dreb && s.dreb.categoryMap && s.dreb.categoryMap[cn]) || "";
+ if (aid) avg3RegTot += r.amountRub / 3;
+ if (ESS_ART_IDS.has(aid)) avg3EssTot += r.amountRub / 3;
+ }
+ } else if (r.kind === "income") {
+ if (r.date >= yoyFrom && r.date <= yoyTo) yoyInc += r.amountRub;
+ }
+ }
+
+ // Топ категорий с динамикой к прошлому периоду и среднему за 3 мес.
+ const topCats = Object.entries(catSums)
+ .sort((a, b) => b[1] - a[1])
+ .map(([name, sum]) => {
+ const prev = prevCatSums[name] || 0;
+ const avg3 = avg3CatSums[name] || 0;
+ const vsPrevPct = prev > 100 ? Math.round(((sum - prev) / prev) * 100) : null;
+ const vsAvgPct = avg3 > 100 ? Math.round(((sum - avg3) / avg3) * 100) : null;
+ return { name, sum, count: catCounts[name] || 0, prev, avg3, vsPrevPct, vsAvgPct };
+ });
+
+ // Факторный мост YoY (топ-5 сдвигов)
+ const allYoyCats = new Set([...Object.keys(catSums), ...Object.keys(yoyCatSums)]);
+ const yoyShifts = [...allYoyCats].map(cn => ({
+ name: cn,
+ cur: catSums[cn] || 0,
+ prev: yoyCatSums[cn] || 0,
+ diff: (catSums[cn] || 0) - (yoyCatSums[cn] || 0)
+ })).filter(x => Math.abs(x.diff) >= 500).sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff)).slice(0, 6);
+
+ // 4. План / Факт (если выбран один месяц)
+ let planSummary = null;
+ if (range.singleMk) {
+ const articles = getActiveMonthArticles(s, range.singleMk);
+ const dm = getDrebMonthData(s, range.singleMk);
+ const mpObj = getMonthPlanPayouts(s, range.singleMk);
  let planTot = 0, factPlanTot = 0;
+ const rows = [];
  for (const a of articles) {
  const p = safeNum(a.p6) + safeNum(a.p21);
  const f = (dm.byArt[a.id] && dm.byArt[a.id].sum) || 0;
+ const isStashRow = /заначк/i.test(a.name || "");
  planTot += p;
  factPlanTot += f;
  if (p > 0 || f > 0) {
- const diff = Math.round(p - f);
- planLines.push(`- ${a.name}: план ${Math.round(p)} ₽, факт ${Math.round(f)} ₽ (${diff >= 0 ? "остаток +" : "перерасход "}${diff} ₽)`);
+ rows.push({
+ id: a.id, name: a.name, plan: p,
+ fact: isStashRow ? stashAddedReal : f,
+ diff: p - (isStashRow ? stashAddedReal : f),
+ isStashRow
+ });
  }
  }
-
+ // Дневной лимит ТОЛЬКО для текущего месяца!
+ let dailyLimitObj = null;
+ if (range.isCurrentMonth) {
  const dayNum = parseInt(tIso.slice(8, 10), 10);
  const daysInM = new Date(curY, curM, 0).getDate();
  const nextPayDay = dayNum < 6 ? 6 : (dayNum < 21 ? 21 : daysInM + 6);
  const daysToPay = Math.max(1, nextPayDay - dayNum);
+ const nextPayAmt = dayNum < 6 ? mpObj.net6 : (dayNum < 21 ? mpObj.net21 : mpObj.net6);
  const remReg = Math.max(0, planTot - factPlanTot);
-
- return [
- `Дата сводки: ${fmtDateRu(tIso)}`,
- `Период анализа: ${periodKey === "last_3m" ? "последние 3 месяца (" + monthList.join(", ") + ")" : targetMk}`,
- ``,
- `КАПИТАЛ И ОСТАТКИ НА СЕГОДНЯ:`,
- `- Личный капитал: ${Math.round(totPers)} ₽`,
- `- Семейные Сейвы и цели: ${Math.round(totFam)} ₽`,
- `- Текущие карты и наличные: ${Math.round(totCards)} ₽`,
- `- Всего активов: ${Math.round(totPers + totFam + totCards)} ₽`,
- `- Ипотечный долг: ${Math.round(mgDebt)} ₽`,
- `- Чистый капитал (активы минус ипотека): ${Math.round(totPers + totFam + totCards - mgDebt)} ₽`,
- `- Прогноз активов на 31.12.${getForecastEndYear()}: ${Math.round(totEnd)} ₽`,
- ``,
- `СЧЕТА С ОСТАТКОМ:`,
- accLines.join("\n") || "- нет",
- ``,
- `ДВИЖЕНИЕ ЗА ПЕРИОД (${monthList.join(", ")}):`,
- `- Расходы всего: ${Math.round(totExp)} ₽`,
- `- Доходы всего: ${Math.round(totInc)} ₽`,
- `- Операций «Без категории»: ${uncatCnt}`,
- `ТОП КАТЕГОРИЙ РАСХОДОВ:`,
- topCats || "- нет расходов",
- ``,
- `ПЛАН / ФАКТ ЗА ${targetMk}:`,
- `- Ожидается на руки 6-го: ${Math.round(mpObj.net6)} ₽, 21-го: ${Math.round(mpObj.net21)} ₽`,
- `- План регулярного бюджета: ${Math.round(planTot)} ₽, Факт по плану: ${Math.round(factPlanTot)} ₽, Разовые вне плана: ${Math.round(dm.other.sum)} ₽`,
- `- До ближайшей выплаты (${nextPayDay <= daysInM ? nextPayDay + "-го" : "6-го"}): ${daysToPay} дн., остаток регулярного плана: ${Math.round(remReg)} ₽ (~${Math.round(remReg / daysToPay)} ₽/день)`,
- planLines.join("\n") || "- план не заполнен"
- ].join("\n");
+ dailyLimitObj = {
+ nextPayDay: nextPayDay <= daysInM ? nextPayDay : 6,
+ daysToPay,
+ nextPayAmt,
+ cardsNow: totCards,
+ perDayFromCards: Math.round(Math.max(0, totCards) / daysToPay),
+ perDayFromPlan: Math.round(remReg / daysToPay),
+ remReg
+ };
+ }
+ planSummary = { mk: range.singleMk, planTot, factPlanTot, oneOffTot: dm.other.sum, mpObj, rows, dailyLimitObj };
  }
 
- async function callGeminiProxy(s, action, promptText) {
+ // 5. Стресс-тест «Сколько проживём без дохода»
+ const burnNormal = Math.max(30000, Math.round(avg3RegTot > 20000 ? avg3RegTot : avg3AllTot));
+ const burnMin = Math.max(20000, Math.round(avg3EssTot > 15000 ? avg3EssTot : burnNormal * 0.65));
+ const famLiquid = Math.max(0, totFam + totCards);
+ const allLiquid = Math.max(0, totFam + totCards + totPers);
+ const addMonthsDate = mo => {
+ const d = new Date();
+ d.setDate(d.getDate() + Math.round(mo * 30.4));
+ return fmtDateRu(toIso(d));
+ };
+ const stressTest = {
+ burnNormal, burnMin, famLiquid, allLiquid,
+ famNormalMo: roundKop(famLiquid / burnNormal),
+ famMinMo: roundKop(famLiquid / burnMin),
+ allNormalMo: roundKop(allLiquid / burnNormal),
+ allMinMo: roundKop(allLiquid / burnMin),
+ famNormalUntil: addMonthsDate(famLiquid / burnNormal),
+ allNormalUntil: addMonthsDate(allLiquid / burnNormal),
+ allMinUntil: addMonthsDate(allLiquid / burnMin)
+ };
+
+ // 6. Налоговый радар (НДФЛ + 363-ФЗ + вычеты)
+ const curYrStr = String(curY);
+ const ym = computeYearModel(s, curY);
+ let curNdflRate = 13, nextNdflThreshold = 2400000, nextNdflRate = 15;
+ for (let i = 0; i < TAX_BRACKETS.length; i++) {
+ if (ym.ytdToday >= TAX_BRACKETS[i].from && ym.ytdToday < TAX_BRACKETS[i].to) {
+ curNdflRate = Math.round(TAX_BRACKETS[i].rate * 100);
+ nextNdflThreshold = TAX_BRACKETS[i].to;
+ nextNdflRate = TAX_BRACKETS[i + 1] ? Math.round(TAX_BRACKETS[i + 1].rate * 100) : 22;
+ break;
+ }
+ }
+ const toNextNdfl = Number.isFinite(nextNdflThreshold) ? Math.max(0, nextNdflThreshold - ym.ytdToday) : 0;
+ const nextBonusItem = (ym.items || []).find(it => it.date > tIso && it.type === "bonus") || null;
+ const yrIntObj = (pi.yearsTotals && pi.yearsTotals[curYrStr]) || { gross: 0, bankGross: 0, exemptionLimit: 160000, taxRatePct: 15, tax: 0, net: 0 };
+ const mgList = ensureMortgagesArray(s);
+ const mgDebt = mgList.reduce((acc, x) => acc + safeNum(x.currentDebt), 0);
+ const mgPaidIntAll = mgList.reduce((acc, x) => acc + safeNum(x.paidInterestAll), 0);
+ const dedUsed = safeNum(s.aiConfig && s.aiConfig.taxDeductionUsed, 0);
+ const maxMortgageIntDed = Math.min(3000000, mgPaidIntAll) * (curNdflRate / 100);
+ const estMortgageDedRem = Math.max(0, Math.round(maxMortgageIntDed - dedUsed));
+
+ const taxRadar = {
+ year: curY,
+ ytdToday: ym.ytdToday,
+ curNdflRate, nextNdflRate, toNextNdfl,
+ nextBonusItem,
+ bankInterestGross: yrIntObj.bankGross || yrIntObj.gross || 0,
+ exemptionLimit: yrIntObj.exemptionLimit || 160000,
+ interestTaxDue: Math.round(yrIntObj.tax || 0),
+ interestTaxRatePct: yrIntObj.taxRatePct || curNdflRate,
+ mgPaidIntAll, dedUsed, estMortgageDedRem
+ };
+
+ // 7. Сезонный радар следующего месяца (по прошлым годам архива)
+ const nextMD = new Date(curY, curM, 1);
+ const nextMNum = nextMD.getMonth() + 1;
+ const nextMStr = pad(nextMNum);
+ const nextMName = MONTHS_RU[nextMNum - 1];
+ const seasonalByCatYear = {};
+ const allYearCatAvg = {};
+ const yearsSeen = new Set();
+ for (const r of drebRecords) {
+ if (r.kind !== "expense" || !r.date) continue;
+ const ry = parseInt(r.date.slice(0, 4), 10);
+ if (ry >= curY || ry < curY - 4) continue;
+ yearsSeen.add(ry);
+ const cn = r.category || "Без категории";
+ allYearCatAvg[cn] = (allYearCatAvg[cn] || 0) + r.amountRub;
+ if (r.date.slice(5, 7) === nextMStr) {
+ if (!seasonalByCatYear[cn]) seasonalByCatYear[cn] = {};
+ seasonalByCatYear[cn][ry] = (seasonalByCatYear[cn][ry] || 0) + r.amountRub;
+ }
+ }
+ const histYrCnt = Math.max(1, yearsSeen.size);
+ const seasonalHits = [];
+ for (const [cn, ymObj] of Object.entries(seasonalByCatYear)) {
+ if (cn === "Без категории" || cn === "Продукты" || cn === "Аренда жилья" || cn === "Ипотека_23" || cn === "Проценты ипотека_23") continue;
+ const vals = Object.values(ymObj);
+ const avgInNextM = vals.reduce((a, b) => a + b, 0) / vals.length;
+ const avgAnyM = (allYearCatAvg[cn] || 0) / (histYrCnt * 12);
+ if (avgInNextM >= 5000 && (avgInNextM >= avgAnyM * 1.45 || vals.length >= 2)) {
+ seasonalHits.push({ category: cn, avg: Math.round(avgInNextM), yearsCount: vals.length });
+ }
+ }
+ seasonalHits.sort((a, b) => b.avg - a.avg);
+ const seasonalTotal = seasonalHits.slice(0, 6).reduce((a, x) => a + x.avg, 0);
+ const seasonalRadar = { nextMonthName: nextMName, hits: seasonalHits.slice(0, 6), totalEst: seasonalTotal };
+
+ // 8. Дни недели (среднее по активным дням) + мелкие чеки в год
+ const weekdayAvg = byWeekday.map((sum, idx) => {
+ const dc = byWeekdayDays[idx].size;
+ return { day: WEEKDAYS_RU[idx], avg: dc ? Math.round(sum / dc) : 0, sum: Math.round(sum), days: dc };
+ });
+ const smallPerMonth = Math.round(smallSum / Math.max(1, rangeDays / 30.4));
+ const smallPerYear = smallPerMonth * 12;
+
+ return {
+ range, tIso, curY, curM,
+ totPers, totFam, totCards, totAssets: totPers + totFam + totCards, totEnd,
+ mgDebt, netWorth: (totPers + totFam + totCards) - mgDebt,
+ avgSaveRate, accDetails,
+ totInc, totExp, totRegExp, totOneOffExp, netDiff,
+ uncatCnt, uncatSum, stashAddedReal, coverageSources,
+ topCats, yoyExp, yoyInc, yoyShifts,
+ last12Rows: last12Keys.map(k => last12Map[k]),
+ planSummary, stressTest, taxRadar, seasonalRadar,
+ weekdayAvg, smallCount, smallSum, smallPerMonth, smallPerYear
+ };
+ }
+
+ /* Личная инфляция по архиву с 2015 г. (рост расходов и среднего чека vs рост оклада) */
+ function computePersonalInflation(s, yearsBack) {
+ const tIso = todayIso();
+ const curY = parseInt(tIso.slice(0, 4), 10);
+ const curM = parseInt(tIso.slice(5, 7), 10);
+ // Берём полные 6-месячные окна: последние 6 полных мес. vs те же 6 мес. N лет назад
+ const endCurD = new Date(curY, curM - 1, 0);
+ const startCurD = new Date(endCurD.getFullYear(), endCurD.getMonth() - 5, 1);
+ const cFrom = toIso(startCurD), cTo = toIso(endCurD);
+ const pFrom = shiftIsoYears(cFrom, -yearsBack), pTo = shiftIsoYears(cTo, -yearsBack);
+
+ const trackGroups = [
+ { id: "food", label: "Продукты", match: c => c.includes("продукт") },
+ { id: "fuel", label: "Бензин", match: c => c.includes("бензин") },
+ { id: "jkh", label: "Коммуналка", match: c => c.includes("комунал") || c.includes("коммунал") },
+ { id: "tel", label: "Связь и интернет", match: c => c.includes("связь") || c.includes("интернет") },
+ { id: "eat", label: "Обеды и кафе", match: c => c.includes("обед") || c.includes("точка") || c.includes("кафе") || c.includes("суши") || c.includes("ресторан") },
+ { id: "rep", label: "Репетиторы и школа", match: c => c.includes("репетитор") || c.includes("школ") }
+ ];
+ const curMap = {}, prevMap = {};
+ for (const g of trackGroups) {
+ curMap[g.id] = { sum: 0, cnt: 0 };
+ prevMap[g.id] = { sum: 0, cnt: 0 };
+ }
+ let curAll = 0, prevAll = 0;
+
+ for (const r of drebRecords) {
+ if (r.kind !== "expense" || !r.date) continue;
+ const inCur = r.date >= cFrom && r.date <= cTo;
+ const inPrev = r.date >= pFrom && r.date <= pTo;
+ if (!inCur && !inPrev) continue;
+ const cl = (r.category || "").toLowerCase();
+ if (inCur) curAll += r.amountRub;
+ if (inPrev) prevAll += r.amountRub;
+ for (const g of trackGroups) {
+ if (g.match(cl)) {
+ const tgt = inCur ? curMap[g.id] : prevMap[g.id];
+ tgt.sum += r.amountRub;
+ tgt.cnt++;
+ break;
+ }
+ }
+ }
+
+ const rows = trackGroups.map(g => {
+ const cMo = curMap[g.id].sum / 6;
+ const pMo = prevMap[g.id].sum / 6;
+ const cChk = curMap[g.id].cnt ? curMap[g.id].sum / curMap[g.id].cnt : 0;
+ const pChk = prevMap[g.id].cnt ? prevMap[g.id].sum / prevMap[g.id].cnt : 0;
+ const sumPct = pMo > 200 ? Math.round(((cMo - pMo) / pMo) * 100) : null;
+ const chkPct = pChk > 50 ? Math.round(((cChk - pChk) / pChk) * 100) : null;
+ return { label: g.label, cMo: Math.round(cMo), pMo: Math.round(pMo), cChk: Math.round(cChk), pChk: Math.round(pChk), sumPct, chkPct };
+ }).filter(x => x.cMo > 0 || x.pMo > 0);
+
+ const totalPct = prevAll > 10000 ? Math.round(((curAll - prevAll) / prevAll) * 100) : null;
+ const salNow = getSalaryOn(cTo, s.salaries);
+ const salPrev = getSalaryOn(pTo, s.salaries);
+ const salPct = (salPrev > 0 && salNow > 0) ? Math.round(((salNow - salPrev) / salPrev) * 100) : null;
+ return { yearsBack, cFrom, cTo, pFrom, pTo, rows, totalPct, salNow, salPrev, salPct };
+ }
+
+ /* Симулятор ипотеки: базовый vs ускоренный с досрочками */
+ function simulateMortgagePayoff(debt, annualRatePct, monthlyPay, extraMonthly, lumpSum) {
+ const P0 = Math.max(0, Number(debt) || 0);
+ const r = Math.max(0, Number(annualRatePct) || 0) / 100 / 12;
+ if (P0 <= 0) return { ok: false };
+
+ // Если ежемесячный платёж не задан — оцениваем аннуитет на 20 лет
+ let basePay = Number(monthlyPay) || 0;
+ if (basePay <= P0 * r + 100) {
+ const nDef = 240;
+ basePay = r > 0 ? Math.ceil(P0 * (r * Math.pow(1 + r, nDef)) / (Math.pow(1 + r, nDef) - 1)) : Math.ceil(P0 / nDef);
+ }
+
+ function runSim(startDebt, pay, extra) {
+ let bal = Math.max(0, startDebt);
+ let months = 0, totInt = 0;
+ const curve = [bal];
+ while (bal > 1 && months < 480) {
+ const intr = bal * r;
+ const pmt = pay + extra;
+ if (pmt <= intr + 1) break;
+ const prin = Math.min(bal, pmt - intr);
+ bal = Math.max(0, bal - prin);
+ totInt += intr;
+ months++;
+ if (months % 12 === 0 || bal <= 1) curve.push(Math.round(bal));
+ }
+ return { months, totInt: Math.round(totInt), curve };
+ }
+
+ const base = runSim(P0, basePay, 0);
+ const fast = runSim(Math.max(0, P0 - Math.max(0, Number(lumpSum) || 0)), basePay, Math.max(0, Number(extraMonthly) || 0));
+ const savedMonths = Math.max(0, base.months - fast.months);
+ const savedInterest = Math.max(0, base.totInt - fast.totInt);
+ const fmtTerm = m => `${Math.floor(m / 12)} г. ${m % 12} мес.`;
+ return { ok: true, basePay, base, fast, savedMonths, savedInterest, fmtTerm };
+ }
+
+ /* Симулятор сбережений и сложного процента (с учётом 363-ФЗ и НДФЛ) */
+ function simulateSavingsGrowth(startCap, monthlyAdd, annualRatePct, taxRatePct, exemptionLim) {
+ const horizons = [1, 3, 5, 10];
+ let bal = Math.max(0, Number(startCap) || 0);
+ let ownContrib = bal;
+ const rate = Math.max(0, Number(annualRatePct) || 0) / 100;
+ const taxR = Math.max(0, Number(taxRatePct) || 15) / 100;
+ const exLim = Math.max(0, Number(exemptionLim) || 160000);
+ const pts = [{ yr: 0, bal: Math.round(bal), own: Math.round(ownContrib), netMonthInt: Math.round(bal * rate / 12) }];
+ const snaps = {};
+
+ for (let yr = 1; yr <= 10; yr++) {
+ let yrGrossInt = 0;
+ for (let m = 0; m < 12; m++) {
+ const mInt = bal * (rate / 12);
+ yrGrossInt += mInt;
+ bal += mInt + Math.max(0, Number(monthlyAdd) || 0);
+ ownContrib += Math.max(0, Number(monthlyAdd) || 0);
+ }
+ const yrTax = Math.max(0, yrGrossInt - exLim) * taxR;
+ bal = Math.max(0, bal - yrTax);
+ const netMonthInt = Math.round(((bal * rate) - Math.max(0, bal * rate - exLim) * taxR) / 12);
+ pts.push({ yr, bal: Math.round(bal), own: Math.round(ownContrib), netMonthInt });
+ if (horizons.includes(yr)) {
+ snaps[yr] = { bal: Math.round(bal), own: Math.round(ownContrib), profit: Math.round(bal - ownContrib), netMonthInt };
+ }
+ }
+ return { pts, snaps };
+ }
+
+ /* Арбитраж: «Досрочно в ипотеку vs Положить на Сейв/ЦФА/ОФЗ» */
+ function computeArbitrage(amount, mortgageRatePct, saveRatePct, taxClass, taxRatePct, remFreeExemption) {
+ const A = Math.max(0, Number(amount) || 0);
+ const mr = Math.max(0, Number(mortgageRatePct) || 0) / 100;
+ const sr = Math.max(0, Number(saveRatePct) || 0) / 100;
+ const tr = taxClass === "iis" ? 0 : Math.max(0, Number(taxRatePct) || 15) / 100;
+ const freeLim = taxClass === "bank" ? Math.max(0, Number(remFreeExemption) || 0) : 0;
+
+ const yr1Gross = A * sr;
+ const yr1Tax = Math.max(0, yr1Gross - freeLim) * tr;
+ const effSaveRate = A > 0 ? Math.max(0, (yr1Gross - yr1Tax) / A) : sr * (1 - tr);
+
+ const calcForYears = yrs => {
+ const saveGain = A * (Math.pow(1 + effSaveRate, yrs) - 1);
+ const mortGain = A * (Math.pow(1 + mr, yrs) - 1);
+ return { yrs, saveGain: Math.round(saveGain), mortGain: Math.round(mortGain), diff: Math.round(saveGain - mortGain) };
+ };
+ const crossoverRatePct = tr < 1 ? roundKop((mr / (1 - tr)) * 100) : roundKop(mr * 100);
+ return {
+ effSaveRatePct: roundKop(effSaveRate * 100),
+ mortgageRatePct: roundKop(mr * 100),
+ crossoverRatePct,
+ preferSave: effSaveRate > mr,
+ h1: calcForYears(1),
+ h3: calcForYears(3),
+ h5: calcForYears(5)
+ };
+ }
+
+ /* Поиск подписок, повторяющихся утечек и подорожаний */
+ function detectSubscriptionsAndPriceHikes() {
+ const tIso = todayIso();
+ const curY = parseInt(tIso.slice(0, 4), 10);
+ const curM = parseInt(tIso.slice(5, 7), 10);
+ const mKeys = [];
+ for (let k = 0; k < 4; k++) {
+ const d = new Date(curY, curM - 1 - k, 1);
+ mKeys.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`);
+ }
+ const byKey = {};
+ for (const r of drebRecords) {
+ if (r.kind !== "expense" || !r.date) continue;
+ const mk = r.date.slice(0, 7);
+ if (!mKeys.includes(mk)) continue;
+ const tok = extractCleanMerchantToken(r.rawPush || r.comment) || r.category || "";
+ if (!tok || tok === "Продукты" || tok === "Без категории" || tok === "Общественный транспорт") continue;
+ const k = tok.toLowerCase();
+ if (!byKey[k]) byKey[k] = { name: tok, category: r.category, months: {}, items: [] };
+ byKey[k].months[mk] = (byKey[k].months[mk] || 0) + r.amountRub;
+ byKey[k].items.push({ date: r.date, amount: r.amountRub, mk });
+ }
+ const found = [];
+ for (const obj of Object.values(byKey)) {
+ const ms = Object.keys(obj.months).sort();
+ if (ms.length < 2) continue;
+ const vals = ms.map(mk => obj.months[mk]);
+ const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+ const firstV = vals[0], lastV = vals[vals.length - 1];
+ const hikePct = firstV > 100 ? Math.round(((lastV - firstV) / firstV) * 100) : 0;
+ found.push({
+ name: obj.name,
+ category: obj.category || "Без категории",
+ monthsCount: ms.length,
+ avgMonth: Math.round(avg),
+ perYear: Math.round(avg * 12),
+ lastAmt: Math.round(lastV),
+ firstAmt: Math.round(firstV),
+ hikePct
+ });
+ }
+ found.sort((a, b) => b.perYear - a.perYear);
+ return found.slice(0, 15);
+ }
+
+ /* Детектор аномалий за последние 30 дней */
+ function detectRecentAnomalies() {
+ const cutoffD = new Date();
+ cutoffD.setDate(cutoffD.getDate() - 30);
+ const cutIso = toIso(cutoffD);
+ const catSum = {}, catCnt = {};
+ for (let i = 0; i < Math.min(drebRecords.length, 4000); i++) {
+ const r = drebRecords[i];
+ if (r.kind !== "expense" || !r.category || r.category === "Без категории") continue;
+ catSum[r.category] = (catSum[r.category] || 0) + r.amountRub;
+ catCnt[r.category] = (catCnt[r.category] || 0) + 1;
+ }
+ const anomalies = [];
+ for (const r of drebRecords) {
+ if (!r.date || r.date < cutIso) break;
+ if (r.kind !== "expense" || r.amountRub < 2000 || !r.category || !catCnt[r.category] || catCnt[r.category] < 4) continue;
+ const avg = catSum[r.category] / catCnt[r.category];
+ if (r.amountRub >= avg * 2.0 && r.amountRub - avg >= 1500) {
+ anomalies.push({
+ key: r.key, date: r.date, category: r.category, amount: r.amountRub,
+ avg: Math.round(avg), ratio: (r.amountRub / avg).toFixed(1),
+ note: getOpCommentParts(r).userComment || getOpCommentParts(r).rawPush || r.account
+ });
+ }
+ }
+ return anomalies.sort((a, b) => b.amount - a.amount).slice(0, 12);
+ }
+
+ /* Автоподгонка шаблона бюджета: медиана за 3 или 6 полных месяцев */
+ function computeTemplateSuggestions(s, monthsCount) {
+ const tIso = todayIso();
+ const curY = parseInt(tIso.slice(0, 4), 10);
+ const curM = parseInt(tIso.slice(5, 7), 10);
+ const mKeys = [];
+ for (let k = 1; k <= monthsCount; k++) {
+ const d = new Date(curY, curM - 1 - k, 1);
+ mKeys.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`);
+ }
+ const curVer = getTemplateVersionForMonth(s, tIso.slice(0, 7));
+ const byArtMonth = {};
+ for (const mk of mKeys) {
+ const dm = getDrebMonthData(s, mk);
+ for (const [aid, obj] of Object.entries(dm.byArt)) {
+ if (!byArtMonth[aid]) byArtMonth[aid] = [];
+ byArtMonth[aid].push(obj.sum);
+ }
+ }
+ const median = arr => {
+ if (!arr.length) return 0;
+ const sArr = [...arr].sort((a, b) => a - b);
+ const mid = Math.floor(sArr.length / 2);
+ return sArr.length % 2 ? sArr[mid] : (sArr[mid - 1] + sArr[mid]) / 2;
+ };
+ return (curVer.articles || []).map(a => {
+ const vals = byArtMonth[a.id] || [];
+ while (vals.length < monthsCount) vals.push(0);
+ const curPlan = safeNum(a.p6) + safeNum(a.p21);
+ const medRaw = median(vals);
+ const suggested = Math.round(medRaw / 500) * 500;
+ const diff = suggested - curPlan;
+ return {
+ id: a.id, name: a.name, curP6: safeNum(a.p6), curP21: safeNum(a.p21), curPlan,
+ suggested, diff,
+ changed: Math.abs(diff) >= 1000 && !/заначк|банк|ипотек/i.test(a.name || "")
+ };
+ });
+ }
+
+ /* Генератор SVG-графиков для вкладки «Графики» и «Калькуляторы» */
+ function buildAiMonthlySvg(rows) {
+ if (!rows || !rows.length) return `<div class="hint">Недостаточно данных.</div>`;
+ const W = 680, H = 170, pL = 48, pR = 12, pT = 16, pB = 26;
+ const maxV = Math.max(10000, ...rows.map(r => Math.max(r.inc, r.exp)));
+ const innerW = W - pL - pR, innerH = H - pT - pB;
+ const step = innerW / rows.length;
+ const bw = Math.max(6, Math.min(18, step * 0.34));
+ let bars = "", labels = "";
+ rows.forEach((r, i) => {
+ const cx = pL + i * step + step / 2;
+ const hInc = (r.inc / maxV) * innerH;
+ const hExp = (r.exp / maxV) * innerH;
+ bars += `<rect x="${(cx - bw - 1).toFixed(1)}" y="${(pT + innerH - hInc).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, hInc).toFixed(1)}" rx="3" fill="#10b981"><title>${r.mk}: Доходы ${fmtInt(r.inc)} ₽</title></rect>`;
+ bars += `<rect x="${(cx + 1).toFixed(1)}" y="${(pT + innerH - hExp).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, hExp).toFixed(1)}" rx="3" fill="#ef4444"><title>${r.mk}: Расходы ${fmtInt(r.exp)} ₽</title></rect>`;
+ const mLbl = MONTHS_SHORT[parseInt(r.mk.slice(5, 7), 10) - 1] + (i === 0 || r.mk.endsWith("-01") ? " " + r.mk.slice(2, 4) : "");
+ labels += `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.72">${mLbl}</text>`;
+ });
+ const grid = [0, 0.5, 1].map(f => {
+ const yPos = pT + innerH * (1 - f);
+ return `<line x1="${pL}" y1="${yPos.toFixed(1)}" x2="${W - pR}" y2="${yPos.toFixed(1)}" stroke="currentColor" opacity="0.12"/><text x="${pL - 5}" y="${(yPos + 3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="currentColor" opacity="0.65">${Math.round((maxV * f) / 1000)}к</text>`;
+ }).join("");
+ return `<div class="svg-chart-wrap"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${grid}${bars}${labels}</svg></div>`;
+ }
+
+ function buildAiWeekdaySvg(wdRows) {
+ const W = 440, H = 120, pL = 36, pR = 10, pT = 14, pB = 22;
+ const maxV = Math.max(1000, ...wdRows.map(x => x.avg));
+ const innerW = W - pL - pR, innerH = H - pT - pB;
+ const step = innerW / 7;
+ const bw = Math.min(34, step * 0.58);
+ let out = "";
+ wdRows.forEach((x, i) => {
+ const cx = pL + i * step + step / 2;
+ const bh = (x.avg / maxV) * innerH;
+ const col = i >= 5 ? "#f59e0b" : "#3b82f6";
+ out += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(pT + innerH - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2, bh).toFixed(1)}" rx="4" fill="${col}"/>`;
+ out += `<text x="${cx.toFixed(1)}" y="${Math.max(10, pT + innerH - bh - 3).toFixed(1)}" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.85">${x.avg >= 1000 ? (x.avg / 1000).toFixed(1) + "к" : x.avg}</text>`;
+ out += `<text x="${cx.toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity="0.75">${x.day}</text>`;
+ });
+ return `<div class="svg-chart-wrap"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${out}</svg></div>`;
+ }
+
+ function buildAiCurveSvg(seriesA, seriesB, labelA, labelB, colorA, colorB) {
+ const maxLen = Math.max(seriesA.length, (seriesB || []).length, 2);
+ const maxV = Math.max(1000, ...seriesA, ...(seriesB || []));
+ const W = 540, H = 135, pL = 48, pR = 12, pT = 14, pB = 22;
+ const innerW = W - pL - pR, innerH = H - pT - pB;
+ const toPts = arr => arr.map((v, i) => `${(pL + (i / Math.max(1, maxLen - 1)) * innerW).toFixed(1)},${(pT + innerH - (v / maxV) * innerH).toFixed(1)}`).join(" ");
+ const grid = [0, 0.5, 1].map(f => {
+ const yp = pT + innerH * (1 - f);
+ const valLbl = maxV >= 1000000 ? (maxV * f / 1000000).toFixed(1) + "М" : Math.round((maxV * f) / 1000) + "к";
+ return `<line x1="${pL}" y1="${yp.toFixed(1)}" x2="${W - pR}" y2="${yp.toFixed(1)}" stroke="currentColor" opacity="0.12"/><text x="${pL - 5}" y="${(yp + 3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="currentColor" opacity="0.65">${valLbl}</text>`;
+ }).join("");
+ const lineA = `<polyline fill="none" stroke="${colorA}" stroke-width="2.4" points="${toPts(seriesA)}"/>`;
+ const lineB = seriesB && seriesB.length ? `<polyline fill="none" stroke="${colorB}" stroke-width="2.6" points="${toPts(seriesB)}"/>` : "";
+ return `
+ <div class="svg-chart-wrap"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${grid}${lineA}${lineB}</svg></div>
+ <div class="hint" style="display:flex;gap:12px;flex-wrap:wrap;font-size:0.7rem">
+ <span><span style="color:${colorA}">━━</span> ${escHtml(labelA)}</span>
+ ${labelB ? `<span><span style="color:${colorB}">━━</span> ${escHtml(labelB)}</span>` : ""}
+ </div>`;
+ }
+
+ /* Сборка богатого, но компактного контекста для Gemini (сводка / факторы / чат / сценарии) */
+ function buildAiSummaryPrompt(s, range, mode, extraQuery) {
+ const an = computeAiAnalytics(s, range);
+ const covLines = an.coverageSources.length
+ ? an.coverageSources.map(([nm, v]) => v > 0 ? `- Забрали из «${nm}» на карты/расходы: ${Math.round(v)} ₽` : `- Отложили в «${nm}»: ${Math.round(Math.abs(v))} ₽`).join("\n")
+ : "- Явных переводов между Сейвами и картами за период не зафиксировано";
+
+ const goalsLines = (s.aiGoals || []).map(g => {
+ const acc = (s.accounts || []).find(a => a.id === g.accId);
+ const curBal = acc ? Math.round(calcAccountOnDate(acc, an.tIso, s).balance) : safeNum(g.saved, 0);
+ return `- Цель «${g.name}»: собрано ${curBal} ₽ из ${Math.round(safeNum(g.target, 0))} ₽ (срок: ${g.targetDate || "не задан"}, план пополнения: ${Math.round(safeNum(g.monthly, 0))} ₽/мес.)`;
+ }).join("\n");
+
+ const topCatLines = an.topCats.slice(0, 12).map(c =>
+ `- ${c.name}: ${Math.round(c.sum)} ₽ (${c.count} оп.${c.vsAvgPct !== null ? `, к средн. за 3 мес.: ${c.vsAvgPct >= 0 ? "+" : ""}${c.vsAvgPct}%` : ""})`
+ ).join("\n");
+
+ const planBlock = an.planSummary ? [
+ `ПЛАН / ФАКТ ЗА ${an.planSummary.mk}:`,
+ `- Ожидается на руки 6-го: ${Math.round(an.planSummary.mpObj.net6)} ₽, 21-го: ${Math.round(an.planSummary.mpObj.net21)} ₽`,
+ `- Регулярный план: ${Math.round(an.planSummary.planTot)} ₽, Факт по плану: ${Math.round(an.planSummary.factPlanTot)} ₽, Разовые вне плана: ${Math.round(an.planSummary.oneOffTot)} ₽`,
+ an.planSummary.dailyLimitObj
+ ? `- ТЕКУЩИЙ МЕСЯЦ — до ближайшей выплаты (${an.planSummary.dailyLimitObj.nextPayDay}-го числа) осталось ${an.planSummary.dailyLimitObj.daysToPay} дн., придёт ~${Math.round(an.planSummary.dailyLimitObj.nextPayAmt)} ₽; сейчас на картах ${Math.round(an.totCards)} ₽ (${an.planSummary.dailyLimitObj.perDayFromCards} ₽/день с карт), остаток регулярного плана ${Math.round(an.planSummary.dailyLimitObj.remReg)} ₽`
+ : `- Это НЕ текущий месяц — дневной лимит до выплаты не рассчитывается.`,
+ ...an.planSummary.rows.map(r => `- ${r.name}: план ${Math.round(r.plan)} ₽, факт ${Math.round(r.fact)} ₽ (${r.diff >= 0 ? "остаток +" : "перерасход "}${Math.round(r.diff)} ₽)${r.isStashRow ? " [реальное пополнение заначки]" : ""}`)
+ ].join("\n") : "План по конкретному месяцу не привязан (выбран многомесячный период).";
+
+ const monthlyDyn = an.last12Rows.slice(-6).map(m =>
+ `- ${m.mk}: доходы ${Math.round(m.inc)} ₽, расходы ${Math.round(m.exp)} ₽ (обычные ${Math.round(m.regExp)} + разовые ${Math.round(m.oneOffExp)}), итог ${Math.round(m.inc - m.exp)} ₽`
+ ).join("\n");
+
+ const mgList = ensureMortgagesArray(s);
+ const mgLines = mgList.map(m => `- ${m.name}: остаток ${Math.round(safeNum(m.currentDebt))} ₽ из ${Math.round(safeNum(m.initialDebt))} ₽, ставка ${m.ratePct || 0}%, платёж ${Math.round(safeNum(m.monthlyPay))} ₽/мес.`).join("\n");
+
+ const baseCtx = [
+ `Сегодня: ${fmtDateRu(an.tIso)} | Период: ${an.range.label} (${an.range.from} .. ${an.range.to})`,
+ ``,
+ `ДЕНЬГИ СЕЙЧАС:`,
+ `- Всего накоплений и карт: ${Math.round(an.totAssets)} ₽ (Личный капитал: ${Math.round(an.totPers)} ₽, Семейные Сейвы: ${Math.round(an.totFam)} ₽, Карты и наличные: ${Math.round(an.totCards)} ₽)`,
+ `- Средняя ставка на процентах: ${an.avgSaveRate}% | Прогноз активов на 31.12.${getForecastEndYear()}: ${Math.round(an.totEnd)} ₽`,
+ `- Ипотека: ${Math.round(an.mgDebt)} ₽`,
+ mgLines,
+ ``,
+ `ИТОГИ ЗА ПЕРИОД (${an.range.label}):`,
+ `- Заработано (доходы): ${Math.round(an.totInc)} ₽`,
+ `- Потрачено (расходы): ${Math.round(an.totExp)} ₽ (обычная жизнь: ${Math.round(an.totRegExp)} ₽, разовые крупные/вне плана: ${Math.round(an.totOneOffExp)} ₽)`,
+ `- Баланс периода (доходы − расходы): ${Math.round(an.netDiff)} ₽`,
+ `- Реально отложено в личные заначки за период: ${Math.round(an.stashAddedReal)} ₽`,
+ `- Операций «Без категории»: ${an.uncatCnt} шт. на ${Math.round(an.uncatSum)} ₽`,
+ `ОТКУДА ЗАКРЫЛИ МИНУС / ДВИЖЕНИЕ СЕЙВОВ:`,
+ covLines,
+ ``,
+ `ТОП КАТЕГОРИЙ РАСХОДОВ:`,
+ topCatLines || "- нет расходов",
+ ``,
+ planBlock,
+ ``,
+ `ДИНАМИКА ЗА ПОСЛЕДНИЕ 6 МЕСЯЦЕВ:`,
+ monthlyDyn,
+ ``,
+ `ЗАПАС ПРОЧНОСТИ И НАЛОГИ:`,
+ `- Без дохода на семейных Сейвах: ${an.stressTest.famNormalMo} мес. (обычная жизнь) / ${an.stressTest.famMinMo} мес. (экономия); со всем капиталом: ${an.stressTest.allNormalMo} мес. / ${an.stressTest.allMinMo} мес.`,
+ `- Налог на проценты за ${an.taxRadar.year} г. сверх лимита 363-ФЗ (${Math.round(an.taxRadar.exemptionLimit)} ₽): ~${an.taxRadar.interestTaxDue} ₽ | НДФЛ сейчас ${an.taxRadar.curNdflRate}%, до следующей ступени ${an.taxRadar.nextNdflRate}% осталось ${Math.round(an.taxRadar.toNextNdfl)} ₽`,
+ `- Сезонный радар на ${an.seasonalRadar.nextMonthName}: ориентир разовых трат ~${an.seasonalRadar.totalEst} ₽ (${an.seasonalRadar.hits.map(h => h.category + " ~" + h.avg).join(", ") || "крупных всплесков нет"})`,
+ goalsLines ? `\nЦЕЛИ:\n${goalsLines}` : ""
+ ];
+
+ if (mode === "chat" && extraQuery) {
+ const qWords = String(extraQuery).toLowerCase().split(/[^a-zа-яё0-9]+/i).filter(w => w.length >= 3);
+ const matchedOps = [];
+ let matchedSum = 0;
+ if (qWords.length) {
+ for (const r of drebRecords) {
+ const hay = ((r.category || "") + " " + (r.comment || "") + " " + (r.rawPush || "") + " " + (r.account || "") + " " + (r.member || "")).toLowerCase();
+ if (qWords.some(w => hay.includes(w))) {
+ matchedSum += (r.kind === "expense" ? r.amountRub : 0);
+ if (matchedOps.length < 25) {
+ matchedOps.push(`${r.date} | ${r.kind} | ${Math.round(r.amountRub)}₽ | ${r.category} | ${r.account} | ${r.member} | ${(getOpCommentParts(r).userComment || getOpCommentParts(r).rawPush || "").slice(0, 60)}`);
+ }
+ }
+ }
+ }
+ const recentOps = drebRecords.slice(0, 25).map(r =>
+ `${r.date} | ${r.kind} | ${Math.round(r.amountRub)}₽ | ${r.category} | ${r.account} | ${r.member} | ${(getOpCommentParts(r).userComment || getOpCommentParts(r).rawPush || "").slice(0, 55)}`
+ );
+ baseCtx.push("", "ПОСЛЕДНИЕ 25 ОПЕРАЦИЙ:", recentOps.join("\n"));
+ if (matchedOps.length) {
+ baseCtx.push("", `НАЙДЕННЫЕ ОПЕРАЦИИ ПО СЛОВАМ ВОПРОСА (расходов на ${Math.round(matchedSum)} ₽, показаны первые ${matchedOps.length}):`, matchedOps.join("\n"));
+ }
+ }
+
+ return baseCtx.join("\n");
+ }
+
+ async function callGeminiProxy(s, action, promptText, opts = {}) {
+ if (isFamilyMode()) {
+ throw new Error("ИИ-функции отключены в семейном режиме");
+ }
  const cfg = s.aiConfig || {};
  const proxyUrl = String(cfg.proxyUrl || "").trim();
  const proxySecret = String(cfg.proxySecret || "").trim();
  const apiKey = String(cfg.apiKey || "").trim();
- const model = String(cfg.model || "gemini-2.5-flash").trim() || "gemini-2.5-flash";
+ let model = String(cfg.model || DEFAULT_AI_MODEL).trim() || DEFAULT_AI_MODEL;
+ if (model === "gemini-2.5-flash" || model === "gemini-2.0-flash") model = DEFAULT_AI_MODEL;
+
+ const payload = {
+ action,
+ secret: proxySecret,
+ apiKey,
+ model,
+ prompt: promptText || "",
+ systemPrompt: opts.systemPrompt || AI_SYSTEM_HUMAN,
+ history: Array.isArray(opts.history) ? opts.history : undefined,
+ imageBase64: opts.imageBase64 || undefined,
+ imageMimeType: opts.imageMimeType || undefined,
+ responseMimeType: opts.responseMimeType || undefined,
+ maxTokens: opts.maxTokens || 4096,
+ temperature: typeof opts.temperature === "number" ? opts.temperature : 0.3
+ };
 
  if (proxyUrl) {
  const resp = await withTimeout(fetch(proxyUrl, {
  method: "POST",
  headers: { "Content-Type": "text/plain;charset=utf-8" },
- body: JSON.stringify({ action, secret: proxySecret, apiKey, model, prompt: promptText || "" })
- }), 45000);
+ body: JSON.stringify(payload)
+ }), 55000);
  const txt = await resp.text();
  let data = null;
  try { data = JSON.parse(txt); } catch (e) {
@@ -3274,21 +4073,30 @@
  }
 
  if (!apiKey) {
- throw new Error("Укажите URL прокси Код.gs (для работы без VPN) или ключ Gemini API в «Ещё → Настройки»");
+ throw new Error("Укажите URL прокси Код.gs (для работы без VPN) в «Ещё → Настройки»");
  }
- if (action === "ping") {
- return { ok: true, pong: true, hasKey: true, model };
+ if (action === "ping") return { ok: true, pong: true, hasKey: true, model };
+
+ const contents = [];
+ if (Array.isArray(opts.history)) {
+ for (const m of opts.history.slice(-14)) {
+ contents.push({ role: m.role === "model" ? "model" : "user", parts: [{ text: String(m.text || "") }] });
  }
+ }
+ const parts = [];
+ if (promptText) parts.push({ text: promptText });
+ if (opts.imageBase64) parts.push({ inlineData: { mimeType: opts.imageMimeType || "image/jpeg", data: opts.imageBase64 } });
+ contents.push({ role: "user", parts });
+
+ const genCfg = { temperature: payload.temperature, maxOutputTokens: payload.maxTokens };
+ if (opts.responseMimeType === "application/json") genCfg.responseMimeType = "application/json";
+
  const directUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
  const resp = await withTimeout(fetch(directUrl, {
  method: "POST",
  headers: { "Content-Type": "application/json" },
- body: JSON.stringify({
- systemInstruction: { parts: [{ text: "Ты личный финансовый аналитик. Отвечай строго на русском языке, кратко, конкретно, без воды и БЕЗ Markdown-таблиц (только заголовки, короткие абзацы и маркированные списки)." }] },
- contents: [{ role: "user", parts: [{ text: promptText }] }],
- generationConfig: { temperature: 0.3, maxOutputTokens: 1600 }
- })
- }), 45000);
+ body: JSON.stringify({ systemInstruction: { parts: [{ text: payload.systemPrompt }] }, contents, generationConfig: genCfg })
+ }), 55000);
  const data = await resp.json();
  if (!resp.ok) throw new Error((data && data.error && data.error.message) || ("HTTP " + resp.status));
  const outText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n").trim() || "";
@@ -3296,21 +4104,708 @@
  return { ok: true, text: outText, model };
  }
 
+ function extractJsonFromAiText(raw) {
+ const txt = String(raw || "").trim();
+ const cleaned = txt.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
+ try { return JSON.parse(cleaned); } catch (e) {}
+ const mArr = cleaned.match(/\[[\s\S]*\]/);
+ if (mArr) { try { return JSON.parse(mArr[0]); } catch (e) {} }
+ const mObj = cleaned.match(/\{[\s\S]*\}/);
+ if (mObj) { try { return JSON.parse(mObj[0]); } catch (e) {} }
+ throw new Error("ИИ вернул невалидный JSON");
+ }
+
+ function compressImageToJpegBase64(file, maxSide = 1024) {
+ return new Promise((resolve, reject) => {
+ const reader = new FileReader();
+ reader.onerror = () => reject(new Error("Не удалось прочитать файл фото"));
+ reader.onload = () => {
+ const img = new Image();
+ img.onerror = () => reject(new Error("Не удалось декодировать изображение"));
+ img.onload = () => {
+ let w = img.width, h = img.height;
+ if (Math.max(w, h) > maxSide) {
+ const k = maxSide / Math.max(w, h);
+ w = Math.round(w * k);
+ h = Math.round(h * k);
+ }
+ const cv = document.createElement("canvas");
+ cv.width = w; cv.height = h;
+ const ctx = cv.getContext("2d");
+ ctx.drawImage(img, 0, 0, w, h);
+ const dataUrl = cv.toDataURL("image/jpeg", 0.82);
+ resolve({ base64: dataUrl.split(",")[1], mimeType: "image/jpeg", previewUrl: dataUrl });
+ };
+ img.src = reader.result;
+ };
+ reader.readAsDataURL(file);
+ });
+ }
+
+ function renderAiPeriodBar(ai) {
+ const opts = [
+ ["cur_month", "Текущий месяц"],
+ ["prev_month", "Прошлый месяц"],
+ ["last_3m", "Последние 3 месяца"],
+ ["q1", "1-й квартал"],
+ ["q2", "2-й квартал"],
+ ["q3", "3-й квартал"],
+ ["q4", "4-й квартал"],
+ ["half_year", "Последние 6 месяцев"],
+ ["ytd", "С начала года"],
+ ["prev_year", "Прошлый год"],
+ ["all", "Весь архив"],
+ ["custom", "Свой период…"]
+ ];
+ return `
+ <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">
+ <select class="input input-sm" id="selAiPeriod" style="width:auto;flex:1;min-width:150px">
+ ${opts.map(([v, l]) => `<option value="${v}" ${ai.period === v ? "selected" : ""}>${l}</option>`).join("")}
+ </select>
+ ${ai.period === "custom" ? `
+ <input type="date" class="input input-sm" id="inpAiCustomFrom" value="${escHtml(ai.customFrom)}" style="width:auto">
+ <input type="date" class="input input-sm" id="inpAiCustomTo" value="${escHtml(ai.customTo)}" style="width:auto">
+ ` : ""}
+ </div>`;
+ }
+
+ function renderAiCockpit(s) {
+ const host = document.getElementById("aiCockpitBody");
+ if (!host) return;
+ if (isFamilyMode()) { host.innerHTML = `<div class="hint">ИИ-Аналитик скрыт в семейном режиме.</div>`; return; }
+
+ const ai = uiState.ai;
+ const tabsBar = document.getElementById("aiTabsBar");
+ if (tabsBar) {
+ tabsBar.querySelectorAll(".ai-tab").forEach(b => b.classList.toggle("active", b.dataset.aiTab === ai.tab));
+ }
+
+ const range = resolveAiPeriodRange(ai.period, ai.customFrom, ai.customTo);
+ const an = computeAiAnalytics(s, range);
+
+ // ===== TAB 1: СВОДКА =====
+ if (ai.tab === "summary") {
+ const cfg = s.aiConfig || {};
+ const via = cfg.proxyUrl ? "прокси Код.gs (без VPN)" : (cfg.apiKey ? "прямой ключ Gemini" : "не настроено — нажмите ⚙️");
+ const covText = an.coverageSources.length
+ ? an.coverageSources.slice(0, 3).map(([nm, v]) => v > 0
+ ? `взяли из <strong>«${escHtml(nm)}»</strong> ${fmtRub(v)}`
+ : `положили в <strong>«${escHtml(nm)}»</strong> ${fmtRub(Math.abs(v))}`).join("; ")
+ : "крупных переводов с Сейвов не было";
+ const dl = an.planSummary && an.planSummary.dailyLimitObj;
+
+ host.innerHTML = `
+ ${renderAiPeriodBar(ai)}
+
+ <div class="ai-box-hero">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+ <strong style="font-size:0.9rem">⚡ Главное за ${escHtml(range.label)}</strong>
+ <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff">${an.netDiff >= 0 ? "В плюсе" : "Расходы выше доходов"}</span>
+ </div>
+ <div class="ai-kpi-row">
+ <div class="ai-kpi">
+ <div class="lbl">Заработано / Потрачено</div>
+ <div style="font-size:0.88rem;font-weight:800"><span class="c-green">+${fmtRub(an.totInc)}</span> / <span class="c-red">−${fmtRub(an.totExp)}</span></div>
+ <div class="sub-txt">Итог: <strong class="${an.netDiff >= 0 ? "c-green" : "c-amber"}">${fmtSignedRub(an.netDiff, true)}</strong></div>
+ </div>
+ <div class="ai-kpi">
+ <div class="lbl">Обычная жизнь / Разовые</div>
+ <div style="font-size:0.88rem;font-weight:800">${fmtRub(an.totRegExp)} / <span class="c-amber">${fmtRub(an.totOneOffExp)}</span></div>
+ <div class="sub-txt">В заначки отложили: <strong class="c-green">${fmtRub(an.stashAddedReal)}</strong></div>
+ </div>
+ <div class="ai-kpi">
+ <div class="lbl">${dl ? `До выплаты ${dl.nextPayDay}-го (${dl.daysToPay} дн.)` : "Всего денег сейчас"}</div>
+ ${dl
+ ? `<div style="font-size:0.88rem;font-weight:800" class="c-sky">${fmtRub(dl.perDayFromCards)}/день <span style="font-size:0.68rem;font-weight:600">(на картах ${fmtRub(an.totCards)})</span></div><div class="sub-txt">Придёт ~${fmtRub(dl.nextPayAmt)} • по плану: ${fmtRub(dl.perDayFromPlan)}/д</div>`
+ : `<div style="font-size:0.88rem;font-weight:800" class="c-green">${fmtRub(an.totAssets)}</div><div class="sub-txt">Сейвы ${fmtMoneyInt(an.totFam)} • Личные ${fmtMoneyInt(an.totPers)}</div>`}
+ </div>
+ </div>
+ <div class="sub-txt" style="margin-top:8px">
+ <strong>Откуда закрыли разницу / движение Сейвов:</strong> ${covText}.${an.uncatCnt ? ` Не разобрано: <strong>${an.uncatCnt} оп. (${fmtRub(an.uncatSum)})</strong>.` : ""}
+ </div>
+ </div>
+
+ <div class="ai-box">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+ <div>
+ <strong style="font-size:0.88rem">🤖 Живой разбор от Gemini</strong>
+ <div class="hint" id="aiSummaryStatus">${via}${cfg.lastSummaryAt ? " • " + escHtml(cfg.lastSummaryAt) : ""}</div>
+ </div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap">
+ <button type="button" class="btn btn-primary btn-sm" id="btnRunAiSummary" ${ai.busy.summary ? "disabled" : ""}>${ai.busy.summary ? "⏳ Анализ…" : "✨ Сформировать"}</button>
+ <button type="button" class="btn btn-sm" id="btnCopyAiSummary">📋 Копировать</button>
+ </div>
+ </div>
+ <div id="aiSummaryBody" class="ai-md-out">
+ ${ai.outputs.summary || cfg.lastSummary
+ ? renderSimpleAiMarkdown(ai.outputs.summary || cfg.lastSummary)
+ : `<div class="hint">Нажмите «✨ Сформировать» — Gemini разберёт выбранный период простым человеческим языком с учётом Сейва БАНК, заначек, целей и сезонности.</div>`}
+ </div>
+ </div>
+
+ <div class="grid-2" style="gap:8px;margin-bottom:10px">
+ <div class="ai-box" style="margin-bottom:0">
+ <strong style="font-size:0.84rem;display:block;margin-bottom:5px">🛡️ Запас прочности (без дохода)</strong>
+ <div class="hint" style="margin-bottom:6px">Обычная жизнь: ~${fmtRub(an.stressTest.burnNormal)}/мес. • Режим экономии: ~${fmtRub(an.stressTest.burnMin)}/мес.</div>
+ <div style="font-size:0.78rem;line-height:1.55">
+ • Только семейные Сейвы и карты: <strong>${an.stressTest.famNormalMo} мес.</strong> (до ${an.stressTest.famNormalUntil}) / экономия: <strong>${an.stressTest.famMinMo} мес.</strong><br>
+ • Вместе с личным капиталом: <strong class="t-green">${an.stressTest.allNormalMo} мес.</strong> (до ${an.stressTest.allNormalUntil}) / экономия: <strong class="t-green">${an.stressTest.allMinMo} мес.</strong>
+ </div>
+ </div>
+
+ <div class="ai-box" style="margin-bottom:0">
+ <strong style="font-size:0.84rem;display:block;margin-bottom:5px">📅 Сезонный радар на ${escHtml(an.seasonalRadar.nextMonthName)}</strong>
+ ${an.seasonalRadar.hits.length ? `
+ <div class="hint" style="margin-bottom:5px">По прошлым годам в этом месяце часто выпадают разовые траты (~<strong>${fmtRub(an.seasonalRadar.totalEst)}</strong>):</div>
+ <div style="font-size:0.76rem;line-height:1.45">
+ ${an.seasonalRadar.hits.map(h => `• <strong>${escHtml(h.category)}</strong>: ~${fmtRub(h.avg)} <span class="hint">(${h.yearsCount} г.)</span>`).join("<br>")}
+ </div>
+ ` : `<div class="hint">По прошлым годам в месяце «${escHtml(an.seasonalRadar.nextMonthName)}» необычных сезонных всплесков не найдено.</div>`}
+ </div>
+ </div>
+
+ <div class="ai-box">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+ <strong style="font-size:0.84rem">🧾 Налоговый радар (${an.taxRadar.year} г.)</strong>
+ <span class="badge b-amber">Текущая ставка НДФЛ: ${an.taxRadar.curNdflRate}%</span>
+ </div>
+ <div style="font-size:0.78rem;line-height:1.55">
+ • <strong>Шкала НДФЛ:</strong> с начала года ~${fmtRub(an.taxRadar.ytdToday)}${an.taxRadar.toNextNdfl > 0 ? ` • до порога ${an.taxRadar.nextNdflRate}% осталось <strong>${fmtRub(an.taxRadar.toNextNdfl)}</strong>` : " • максимальная ступень"}${an.taxRadar.nextBonusItem ? ` • ближайшая премия ${fmtDateRu(an.taxRadar.nextBonusItem.date)}: НДФЛ ~${fmtRub(an.taxRadar.nextBonusItem.tax)}` : ""}.<br>
+ • <strong>Проценты и 363-ФЗ:</strong> ориентир процентов по банкам за год ${fmtRub(an.taxRadar.bankInterestGross)}, необлагаемый лимит ${fmtRub(an.taxRadar.exemptionLimit)} → налог к уплате: <strong class="${an.taxRadar.interestTaxDue > 0 ? "t-red" : "t-green"}">${fmtRub(an.taxRadar.interestTaxDue)}</strong>.<br>
+ • <strong>Ориентир вычета по процентам ипотеки:</strong> уплачено процентов ${fmtRub(an.taxRadar.mgPaidIntAll)} → потенциал остатка возврата: <strong class="t-green">~${fmtRub(an.taxRadar.estMortgageDedRem)}</strong> <span class="hint">(с учётом уже выбранного)</span>.
+ </div>
+ <div style="display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap">
+ <span class="hint">Уже выбрано по налоговому вычету (₽):</span>
+ <input type="number" class="input input-sm" id="inpAiTaxDedUsed" value="${Math.round(an.taxRadar.dedUsed)}" style="width:130px">
+ </div>
+ </div>
+ `;
+ return;
+ }
+
+ // ===== TAB 2: ГРАФИКИ И ФАКТОРЫ =====
+ if (ai.tab === "charts") {
+ const maxCat = Math.max(1, ...(an.topCats.slice(0, 10).map(c => c.sum)));
+ const regPct = an.totExp > 0 ? Math.round((an.totRegExp / an.totExp) * 100) : 0;
+ const onePct = an.totExp > 0 ? 100 - regPct : 0;
+ const infl = computePersonalInflation(s, ai.inflYears || 1);
+
+ host.innerHTML = `
+ ${renderAiPeriodBar(ai)}
+
+ <div class="ai-box">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+ <strong style="font-size:0.86rem">📊 Динамика за 12 месяцев (Доходы / Расходы)</strong>
+ <span class="hint"><span class="t-green">■ Доходы</span> • <span class="t-red">■ Расходы</span></span>
+ </div>
+ ${buildAiMonthlySvg(an.last12Rows)}
+ </div>
+
+ <div class="ai-box">
+ <strong style="font-size:0.86rem;display:block;margin-bottom:6px">⚖️ Обычная жизнь vs Разовые покупки (${escHtml(range.label)})</strong>
+ <div style="display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--border);margin-bottom:6px">
+ <div style="width:${regPct}%;background:#2563eb"></div>
+ <div style="width:${onePct}%;background:#f59e0b"></div>
+ </div>
+ <div style="display:flex;justify-content:space-between;font-size:0.78rem;flex-wrap:wrap;gap:6px">
+ <span>🔵 Обычная жизнь (по статьям плана): <strong>${fmtRub(an.totRegExp)}</strong> (${regPct}%)</span>
+ <span>🟠 Разовые / вне плана: <strong>${fmtRub(an.totOneOffExp)}</strong> (${onePct}%)</span>
+ </div>
+ </div>
+
+ <div class="ai-box">
+ <strong style="font-size:0.86rem;display:block;margin-bottom:7px">🔥 Топ категорий и сравнение со средним за 3 мес.</strong>
+ ${an.topCats.slice(0, 10).map(c => `
+ <div class="ai-bar-row">
+ <div class="ai-bar-top">
+ <span><strong>${escHtml(c.name)}</strong> <span class="hint">(${c.count} оп.)</span></span>
+ <span>
+ <strong>${fmtRub(c.sum)}</strong>
+ ${c.vsAvgPct !== null ? `<span class="badge ${c.vsAvgPct > 15 ? "b-red" : (c.vsAvgPct < -10 ? "b-green" : "b-blue")}" style="margin-left:4px">${c.vsAvgPct >= 0 ? "▲ +" : "▼ "}${c.vsAvgPct}%</span>` : ""}
+ </span>
+ </div>
+ <div class="ai-bar-track"><div class="ai-bar-fill" style="width:${Math.round((c.sum / maxCat) * 100)}%;background:${c.vsAvgPct > 25 ? "var(--danger)" : "var(--blue)"}"></div></div>
+ </div>
+ `).join("") || `<div class="hint">Нет расходов за выбранный период.</div>`}
+ </div>
+
+ <div class="grid-2" style="gap:8px;margin-bottom:10px">
+ <div class="ai-box" style="margin-bottom:0">
+ <strong style="font-size:0.84rem;display:block;margin-bottom:5px">🔁 Мост «Год к году» (YoY)</strong>
+ <div class="hint" style="margin-bottom:6px">Расходы сейчас: ${fmtRub(an.totExp)} vs год назад: ${fmtRub(an.yoyExp)} (${fmtSignedRub(an.totExp - an.yoyExp, true)})</div>
+ ${an.yoyShifts.length ? an.yoyShifts.map(x => `
+ <div class="ai-list-item">
+ <span>${escHtml(x.name)}</span>
+ <strong class="${x.diff > 0 ? "t-red" : "t-green"}">${fmtSignedRub(x.diff, true)}</strong>
+ </div>
+ `).join("") : `<div class="hint">Нет данных за аналогичный период прошлого года.</div>`}
+ </div>
+
+ <div class="ai-box" style="margin-bottom:0">
+ <strong style="font-size:0.84rem;display:block;margin-bottom:4px">📆 Траты по дням недели (среднее)</strong>
+ ${buildAiWeekdaySvg(an.weekdayAvg)}
+ <div class="hint" style="margin-top:4px">
+ Мелкие покупки до 1 000 ₽: <strong>${an.smallCount} шт.</strong> на <strong>${fmtRub(an.smallSum)}</strong> (~${fmtRub(an.smallPerMonth)}/мес. → <strong>${fmtRub(an.smallPerYear)}/год</strong>).
+ </div>
+ </div>
+ </div>
+
+ <div class="ai-box">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+ <strong style="font-size:0.86rem">🌡️ Личная инфляция (архив с 2015 г.)</strong>
+ <div class="segmented" style="grid-template-columns:repeat(3,1fr)">
+ ${[1, 3, 5].map(yr => `<button type="button" class="seg-btn ${ai.inflYears === yr ? "active" : ""}" data-ai-infl="${yr}">${yr} г.</button>`).join("")}
+ </div>
+ </div>
+ <div class="hint" style="margin-bottom:6px">
+ Сравнение последних 6 полных мес. с таким же периодом ${infl.yearsBack} г. назад: общие траты ${infl.totalPct !== null ? `<strong>${infl.totalPct >= 0 ? "+" : ""}${infl.totalPct}%</strong>` : "нет данных"} • оклад ${infl.salPct !== null ? `<strong>${infl.salPct >= 0 ? "+" : ""}${infl.salPct}%</strong>` : "не задан в прошлом"}.
+ </div>
+ ${infl.rows.length ? infl.rows.map(r => `
+ <div class="ai-list-item">
+ <div>
+ <strong>${escHtml(r.label)}</strong>
+ <div class="hint">${fmtRub(r.pMo)}/м → ${fmtRub(r.cMo)}/м • чек: ${fmtRub(r.pChk)} → ${fmtRub(r.cChk)}</div>
+ </div>
+ <div style="text-align:right">
+ ${r.sumPct !== null ? `<span class="badge ${r.sumPct > 15 ? "b-red" : (r.sumPct < 0 ? "b-green" : "b-amber")}">${r.sumPct >= 0 ? "+" : ""}${r.sumPct}%</span>` : `<span class="hint">—</span>`}
+ ${r.chkPct !== null ? `<div class="hint">чек ${r.chkPct >= 0 ? "+" : ""}${r.chkPct}%</div>` : ""}
+ </div>
+ </div>
+ `).join("") : `<div class="hint">Недостаточно истории в архиве за выбранный горизонт.</div>`}
+ </div>
+
+ <div class="ai-box">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+ <strong style="font-size:0.86rem">🤖 Факторный разбор от Gemini («почему так вышло»)</strong>
+ <button type="button" class="btn btn-primary btn-sm" id="btnRunAiFactors" ${ai.busy.charts ? "disabled" : ""}>${ai.busy.charts ? "⏳ Анализ…" : "✨ Объяснить факторы"}</button>
+ </div>
+ <div class="ai-md-out">${ai.outputs.charts ? renderSimpleAiMarkdown(ai.outputs.charts) : `<div class="hint">Нажмите кнопку — Gemini разберёт 3–5 главных причин, сдвинувших итог периода.</div>`}</div>
+ </div>
+ `;
+ return;
+ }
+
+ // ===== TAB 3: КАЛЬКУЛЯТОРЫ И ЦЕЛИ =====
+ if (ai.tab === "calc") {
+ const mgList = ensureMortgagesArray(s);
+ const mg0 = mgList[0] || { name: "Ипотека", currentDebt: 0, ratePct: 6, monthlyPay: 0 };
+ const mgSim = simulateMortgagePayoff(mg0.currentDebt, mg0.ratePct, mg0.monthlyPay, ai.calcMgExtra, ai.calcMgLump);
+
+ const saveCap = an.accDetails.filter(x => x.a.group !== "cards" && x.c.balance > 0).reduce((acc, x) => acc + x.c.balance, 0);
+ if (!ai.calcSaveRate) ai.calcSaveRate = an.avgSaveRate || 13;
+ const savSim = simulateSavingsGrowth(saveCap, ai.calcSaveMonthly, ai.calcSaveRate, an.taxRadar.interestTaxRatePct, an.taxRadar.exemptionLimit);
+
+ // Доходные счета для арбитража
+ const yieldAccs = an.accDetails.filter(x => x.c.currentRate > 0 || x.a.isOfz);
+ let arbAcc = yieldAccs.find(x => x.a.id === ai.calcArbAccId) || yieldAccs[0] || null;
+ if (arbAcc) ai.calcArbAccId = arbAcc.a.id;
+ const arbSaveRate = arbAcc ? (arbAcc.c.currentRate || 13) : ai.calcSaveRate;
+ const arbTaxClass = arbAcc ? (arbAcc.earn ? arbAcc.earn.taxClass : "bank") : "bank";
+ const remEx = Math.max(0, an.taxRadar.exemptionLimit - an.taxRadar.bankInterestGross);
+ const arb = computeArbitrage(ai.calcArbAmount, mg0.ratePct || 6, arbSaveRate, arbTaxClass, an.taxRadar.interestTaxRatePct, remEx);
+
+ const goals = s.aiGoals || [];
+
+ host.innerHTML = `
+ <!-- 1. Живой калькулятор ипотеки -->
+ <div class="ai-box">
+ <strong style="font-size:0.88rem;display:block;margin-bottom:4px">🏛️ Калькулятор досрочки: ${escHtml(mg0.name || "Ипотека")}</strong>
+ <div class="hint" style="margin-bottom:8px">Остаток: <strong>${fmtRub(mg0.currentDebt)}</strong> • Ставка: <strong>${mg0.ratePct || 0}%</strong> • Базовый платёж: <strong>${fmtRub(mgSim.ok ? mgSim.basePay : 0)}/мес.</strong></div>
+ <div class="grid-2" style="gap:8px;margin-bottom:8px">
+ <div>
+ <label class="field-lbl"><span>Докидывать сверху в месяц: <strong id="lblAiMgExtra">${fmtRub(ai.calcMgExtra)}</strong></span></label>
+ <input type="range" class="ai-slider" id="rngAiMgExtra" min="0" max="200000" step="5000" value="${ai.calcMgExtra}">
+ </div>
+ <div>
+ <label class="field-lbl"><span>Разовый платёж сейчас (₽)</span></label>
+ <input type="number" class="input input-sm" id="inpAiMgLump" value="${ai.calcMgLump}" step="10000">
+ </div>
+ </div>
+ <div id="aiMgResultHost">
+ ${mgSim.ok ? `
+ <div class="adv-item adv-ok" style="margin-bottom:8px">
+ <div>
+ <strong>Таким темпом закроете за ${mgSim.fmtTerm(mgSim.fast.months)}</strong> вместо ${mgSim.fmtTerm(mgSim.base.months)}!
+ <div class="hint">Быстрее на <strong>${mgSim.fmtTerm(mgSim.savedMonths)}</strong> • Экономия на процентах: <strong class="t-green">${fmtRub(mgSim.savedInterest)}</strong></div>
+ </div>
+ </div>
+ ${buildAiCurveSvg(mgSim.base.curve, mgSim.fast.curve, "По графику", "С досрочкой", "#94a3b8", "#10b981")}
+ ` : `<div class="hint">Заполните остаток долга и ставку в разделе «Баланс → Ипотека».</div>`}
+ </div>
+ </div>
+
+ <!-- 2. Арбитраж: Ипотека vs Сейв / ОФЗ / ЦФА -->
+ <div class="ai-box">
+ <strong style="font-size:0.88rem;display:block;margin-bottom:6px">⚔️ Арбитраж: досрочно в ипотеку или на Сейв / ОФЗ / ЦФА?</strong>
+ <div class="grid-2" style="gap:8px;margin-bottom:8px">
+ <div>
+ <label class="field-lbl"><span>Свободная сумма (₽)</span></label>
+ <input type="number" class="input input-sm" id="inpAiArbAmt" value="${ai.calcArbAmount}" step="10000">
+ </div>
+ <div>
+ <label class="field-lbl"><span>Счёт для сравнения</span></label>
+ <select class="input input-sm" id="selAiArbAcc">
+ ${yieldAccs.length ? yieldAccs.map(x => `<option value="${escHtml(x.a.id)}" ${ai.calcArbAccId === x.a.id ? "selected" : ""}>${escHtml(x.a.name)} (${fmtPct(x.c.currentRate)})</option>`).join("") : `<option value="">Сейв (${fmtPct(ai.calcSaveRate)})</option>`}
+ </select>
+ </div>
+ </div>
+ <div class="adv-item ${arb.preferSave ? "adv-ok" : "adv-warn"}" style="margin-bottom:6px">
+ <div>
+ <strong>${arb.preferSave ? `Выгоднее копить на счёте (чистыми ${fmtPct(arb.effSaveRatePct)} > ипотеки ${fmtPct(arb.mortgageRatePct)})` : `Выгоднее гасить ипотеку (${fmtPct(arb.mortgageRatePct)} ≥ чистой ставки счёта ${fmtPct(arb.effSaveRatePct)})`}</strong>
+ <div class="hint">
+ За 1 г.: разница <strong>${fmtSignedRub(arb.h1.diff, true)}</strong> • за 3 г.: <strong>${fmtSignedRub(arb.h3.diff, true)}</strong> • за 5 лет: <strong>${fmtSignedRub(arb.h5.diff, true)}</strong><br>
+ <strong>Точка разворота:</strong> пока ставка на счёте выше <strong>${fmtPct(arb.crossoverRatePct)}</strong> — выгоднее копить; упадёт ниже — гасить ипотеку.
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- 3. Живой калькулятор сбережений и сложного процента -->
+ <div class="ai-box">
+ <strong style="font-size:0.88rem;display:block;margin-bottom:4px">📈 Калькулятор сбережений и сложного процента</strong>
+ <div class="hint" style="margin-bottom:8px">Стартовый капитал (Сейвы + ЦФА + ИИС-3): <strong>${fmtRub(saveCap)}</strong> (учитывается лимит 363-ФЗ ${fmtRub(an.taxRadar.exemptionLimit)} и НДФЛ ${an.taxRadar.interestTaxRatePct}%)</div>
+ <div class="grid-2" style="gap:8px;margin-bottom:8px">
+ <div>
+ <label class="field-lbl"><span>Пополнять в месяц: <strong id="lblAiSaveMo">${fmtRub(ai.calcSaveMonthly)}</strong></span></label>
+ <input type="range" class="ai-slider" id="rngAiSaveMo" min="0" max="250000" step="5000" value="${ai.calcSaveMonthly}">
+ </div>
+ <div>
+ <label class="field-lbl"><span>Средняя ставка: <strong id="lblAiSaveRate">${fmtPct(ai.calcSaveRate)}</strong></span></label>
+ <input type="range" class="ai-slider" id="rngAiSaveRate" min="4" max="24" step="0.5" value="${ai.calcSaveRate}">
+ </div>
+ </div>
+ <div id="aiSaveResultHost">
+ <div class="grid-4" style="gap:6px;margin-bottom:8px">
+ ${[1, 3, 5, 10].map(yr => {
+ const sn = savSim.snaps[yr];
+ return `<div class="ai-kpi-light">
+ <div class="hint">Через ${yr} ${yr === 1 ? "год" : (yr < 5 ? "года" : "лет")}</div>
+ <strong class="t-green" style="font-size:0.86rem">${fmtRub(sn.bal)}</strong>
+ <div class="hint" style="font-size:0.65rem">% чистыми: +${fmtRub(sn.netMonthInt)}/м</div>
+ </div>`;
+ }).join("")}
+ </div>
+ ${buildAiCurveSvg(savSim.pts.map(p => p.own), savSim.pts.map(p => p.bal), "Вложенные деньги", "Капитал с процентами", "#64748b", "#2563eb")}
+ </div>
+ </div>
+
+ <!-- 4. Финансовые цели с живой датой финиша -->
+ <div class="ai-box">
+ <strong style="font-size:0.88rem;display:block;margin-bottom:6px">🎯 Цели с живой датой финиша (в памяти ИИ)</strong>
+ ${goals.length ? goals.map(g => {
+ const acc = (s.accounts || []).find(a => a.id === g.accId);
+ const cAcc = acc ? calcAccountOnDate(acc, an.tIso, s) : { balance: safeNum(g.saved, 0), currentRate: 0 };
+ const curBal = Math.max(0, cAcc.balance);
+ const target = Math.max(1, safeNum(g.target, 1));
+ const pct = Math.min(100, Math.round((curBal / target) * 100));
+ const moAdd = Math.max(0, safeNum(g.monthly, 0));
+ const rMo = (cAcc.currentRate || 0) / 100 / 12;
+ let simB = curBal, simM = 0;
+ while (simB < target && simM < 240 && (moAdd > 0 || (simB > 0 && rMo > 0))) {
+ simB = simB * (1 + rMo) + moAdd;
+ simM++;
+ }
+ const finD = new Date();
+ finD.setMonth(finD.getMonth() + simM);
+ const finTxt = curBal >= target ? "✅ Достигнута!" : (simM < 240 ? `${MONTHS_SHORT[finD.getMonth()]} ${finD.getFullYear()} (~${simM} мес.)` : "нужны пополнения");
+ let needPerMoTxt = "";
+ if (g.targetDate && curBal < target) {
+ const dT = parseIso(g.targetDate);
+ const moLeft = dT ? Math.max(1, Math.round((dT - new Date()) / (30.4 * 86400000))) : 0;
+ if (moLeft > 0) {
+ const fvCur = curBal * Math.pow(1 + rMo, moLeft);
+ const rem = Math.max(0, target - fvCur);
+ const need = rMo > 0 ? Math.ceil(rem * rMo / (Math.pow(1 + rMo, moLeft) - 1)) : Math.ceil(rem / moLeft);
+ needPerMoTxt = ` • Чтобы успеть к ${fmtDateRu(g.targetDate)}: ~${fmtRub(need)}/мес.`;
+ }
+ }
+ return `<div class="ai-goal-card">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+ <strong>${escHtml(g.name)}</strong>
+ <button type="button" class="btn btn-danger btn-sm" data-ai-del-goal="${escHtml(g.id)}" style="min-height:22px;padding:1px 6px">✕</button>
+ </div>
+ <div class="hint" style="margin:3px 0">${fmtRub(curBal)} из ${fmtRub(target)} (${pct}%)${acc ? ` • счёт: ${escHtml(acc.name)}` : ""} • Финиш: <strong>${finTxt}</strong>${needPerMoTxt}</div>
+ <div class="bar-track" style="height:6px"><div class="bar-fill" style="width:${pct}%;background:var(--accent)"></div></div>
+ </div>`;
+ }).join("") : `<div class="hint" style="margin-bottom:8px">Целей пока нет — добавьте первую ниже, и ИИ будет следить за прогрессом в каждой сводке.</div>`}
+
+ <div class="grid-2" style="gap:6px;margin-top:8px">
+ <input type="text" class="input input-sm" id="inpAiGoalName" placeholder="Название цели (напр.: Отпуск)">
+ <input type="number" class="input input-sm" id="inpAiGoalTarget" placeholder="Нужная сумма (₽)">
+ <select class="input input-sm" id="selAiGoalAcc">
+ <option value="">Без привязки к счёту</option>
+ ${(s.accounts || []).map(a => `<option value="${escHtml(a.id)}">${escHtml(a.name)}</option>`).join("")}
+ </select>
+ <div style="display:flex;gap:5px">
+ <input type="number" class="input input-sm" id="inpAiGoalMonthly" placeholder="₽/мес.">
+ <input type="date" class="input input-sm" id="inpAiGoalDate" title="Желаемая дата">
+ </div>
+ </div>
+ <button type="button" class="btn btn-blue btn-sm" id="btnAiAddGoal" style="margin-top:6px">+ Добавить цель</button>
+ </div>
+
+ <div class="ai-box">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+ <strong style="font-size:0.86rem">🤖 Оценка стратегии от Gemini</strong>
+ <button type="button" class="btn btn-primary btn-sm" id="btnRunAiCalcAdvice" ${ai.busy.calc ? "disabled" : ""}>${ai.busy.calc ? "⏳ Анализ…" : "✨ Разобрать стратегию"}</button>
+ </div>
+ <div class="ai-md-out">${ai.outputs.calc ? renderSimpleAiMarkdown(ai.outputs.calc) : `<div class="hint">Gemini оценит ваш расчёт по ипотеке, арбитражу, сбережениям и целям и подскажет оптимальный шаг.</div>`}</div>
+ </div>
+ `;
+ return;
+ }
+
+ // ===== TAB 4: ЧАТ С GEMINI =====
+ if (ai.tab === "chat") {
+ const quickQs = [
+ "Откуда минус в этом месяце и как его закрыли?",
+ "Где утекли деньги за последние 3 месяца?",
+ "Что выгоднее со 100 000 ₽: ипотека или Сейв?",
+ "Сколько можно тратить в день до зарплаты?",
+ "Какие крупные траты ждут в следующем месяце?",
+ "Покажи картину без разовых покупок",
+ "Как идём по моим целям?",
+ "Сколько ушло на продукты и Озон?"
+ ];
+ host.innerHTML = `
+ <div class="ai-chips">
+ ${quickQs.map(q => `<button type="button" class="ai-chip" data-ai-q="${escHtml(q)}">${escHtml(q)}</button>`).join("")}
+ </div>
+ <div class="ai-chat-log" id="aiChatLog">
+ ${ai.chatMessages.length ? ai.chatMessages.map(m => `
+ <div class="ai-msg ${m.role === "user" ? "is-user" : "is-bot"}">
+ ${m.role === "user" ? escHtml(m.text) : `<div class="ai-md-out">${renderSimpleAiMarkdown(m.text)}</div>`}
+ </div>
+ `).join("") : `<div class="hint" style="text-align:center;padding:20px 8px">Задайте любой вопрос по вашим финансам, счетам, ипотеке, категориям или прошлому году — Gemini ответит с опорой на точную базу.</div>`}
+ </div>
+ <div style="display:flex;gap:6px;align-items:center">
+ <input type="text" class="input input-sm" id="inpAiChatText" placeholder="Спросите что угодно по вашим деньгам…" style="flex:1">
+ <button type="button" class="btn btn-primary btn-sm" id="btnAiChatSend" ${ai.busy.chat ? "disabled" : ""}>${ai.busy.chat ? "⏳" : "➤"}</button>
+ <button type="button" class="btn btn-sm" id="btnAiChatClear" title="Очистить историю чата">🗑</button>
+ </div>
+ `;
+ const logEl = document.getElementById("aiChatLog");
+ if (logEl) logEl.scrollTop = logEl.scrollHeight;
+ return;
+ }
+
+ // ===== TAB 5: ИНСТРУМЕНТЫ (РАЗБОР БЕЗ КАТЕГОРИИ, ПОДПИСКИ, АНОМАЛИИ, ЧТО ЕСЛИ, АВТОПОДГОНКА ШАБЛОНА) =====
+ if (ai.tab === "tools") {
+ const uncatCntAll = drebRecords.filter(r => r.kind === "expense" && (!r.category || r.category === "Без категории")).length;
+ const subs = detectSubscriptionsAndPriceHikes();
+ const anoms = detectRecentAnomalies();
+ const tplRows = computeTemplateSuggestions(s, ai.tplMonths || 3);
+ const allExpCats = [];
+ for (const p of ((s.catalogs && s.catalogs.expenseTree) || [])) {
+ allExpCats.push(p.name);
+ for (const ch of (p.children || [])) allExpCats.push(ch.name);
+ }
+
+ host.innerHTML = `
+ <!-- 1. Пакетный ИИ-разбор «Без категории» -->
+ <div class="ai-box">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+ <strong style="font-size:0.86rem">🏷️ Пакетный ИИ-разбор «Без категории» (${uncatCntAll} шт.)</strong>
+ <button type="button" class="btn btn-primary btn-sm" id="btnAiBatchUncat" ${ai.busy.uncat || !uncatCntAll ? "disabled" : ""}>${ai.busy.uncat ? "⏳ Подбор…" : "✨ Подобрать категории (до 25)"}</button>
+ </div>
+ ${ai.uncatRows.length ? `
+ ${ai.uncatRows.map((u, idx) => `
+ <div class="ai-list-item" style="align-items:center">
+ <label style="display:flex;gap:6px;align-items:flex-start;flex:1;min-width:0">
+ <input type="checkbox" data-ai-uncat-chk="${idx}" ${u.checked ? "checked" : ""} style="margin-top:3px">
+ <div style="min-width:0">
+ <strong>${fmtDateRu(u.date)} • ${fmtRubExact(u.amountRub)}</strong>
+ <div class="hint" style="word-break:break-word">${escHtml(u.note || "—")}</div>
+ </div>
+ </label>
+ <select class="input input-sm" data-ai-uncat-cat="${idx}" style="width:155px">
+ ${allExpCats.map(cn => `<option value="${escHtml(cn)}" ${u.suggestedCategory === cn ? "selected" : ""}>${escHtml(cn)}</option>`).join("")}
+ </select>
+ </div>
+ `).join("")}
+ <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px">
+ <button type="button" class="btn btn-sm" id="btnAiUncatClear">Сбросить</button>
+ <button type="button" class="btn btn-primary btn-sm" id="btnAiUncatApply">✅ Применить выбранные и запомнить</button>
+ </div>
+ ` : `<div class="hint">ИИ посмотрит тексты пушей и подберёт подходящие категории из вашего справочника сразу пачкой.</div>`}
+ </div>
+
+ <!-- 2. Автоподгонка шаблона бюджета под реальность -->
+ <div class="ai-box">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+ <strong style="font-size:0.86rem">📐 Автоподгонка шаблона бюджета (медиана)</strong>
+ <div class="segmented">
+ <button type="button" class="seg-btn ${ai.tplMonths === 3 ? "active" : ""}" data-ai-tplm="3">3 мес.</button>
+ <button type="button" class="seg-btn ${ai.tplMonths === 6 ? "active" : ""}" data-ai-tplm="6">6 мес.</button>
+ </div>
+ </div>
+ <div class="hint" style="margin-bottom:6px">Отметьте статьи для обновления — создастся <strong>новая версия шаблона</strong> с выбранной даты (прошлые месяцы не изменятся).</div>
+ ${tplRows.filter(x => x.curPlan > 0 || x.suggested > 0).map(x => {
+ const isChk = ai.tplSelected[x.id] !== undefined ? !!ai.tplSelected[x.id] : x.changed;
+ return `<div class="ai-list-item" style="align-items:center">
+ <label style="display:flex;gap:6px;align-items:center;flex:1">
+ <input type="checkbox" data-ai-tpl-chk="${escHtml(x.id)}" ${isChk ? "checked" : ""}>
+ <span><strong>${escHtml(x.name)}</strong> <span class="hint">(сейчас ${fmtRub(x.curPlan)})</span></span>
+ </label>
+ <span style="white-space:nowrap">→ <strong>${fmtRub(x.suggested)}</strong> <span class="${x.diff > 0 ? "t-red" : "t-green"}" style="font-size:0.72rem">(${fmtSignedRub(x.diff, true)})</span></span>
+ </div>`;
+ }).join("")}
+ <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px">
+ <div style="display:flex;gap:6px;align-items:center">
+ <span class="hint">С даты:</span>
+ <input type="date" class="input input-sm" id="inpAiTplDate" value="${escHtml(ai.tplDateFrom)}" style="width:auto">
+ </div>
+ <button type="button" class="btn btn-primary btn-sm" id="btnAiApplyTpl">✅ Создать новую версию шаблона</button>
+ </div>
+ </div>
+
+ <!-- 3. Подписки, повторяющиеся утечки и подорожания -->
+ <div class="ai-box">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+ <strong style="font-size:0.86rem">🔄 Регулярные списания и подорожания (4 мес.)</strong>
+ <button type="button" class="btn btn-blue btn-sm" id="btnAiAnalyzeSubs" ${ai.busy.subs ? "disabled" : ""}>${ai.busy.subs ? "⏳…" : "🤖 ИИ-разбор"}</button>
+ </div>
+ ${subs.length ? subs.slice(0, 8).map(x => `
+ <div class="ai-list-item">
+ <div><strong>${escHtml(x.name)}</strong> <span class="hint">(${escHtml(x.category)}, ${x.monthsCount} мес.)</span></div>
+ <div style="text-align:right;white-space:nowrap">
+ <strong>${fmtRub(x.avgMonth)}/м</strong> <span class="hint">(${fmtRub(x.perYear)}/г)</span>
+ ${x.hikePct >= 10 ? ` <span class="badge b-red">+${x.hikePct}%</span>` : ""}
+ </div>
+ </div>
+ `).join("") : `<div class="hint">Повторяющихся списаний за последние 4 месяца не найдено.</div>`}
+ ${ai.outputs.subs ? `<div class="ai-md-out" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">${renderSimpleAiMarkdown(ai.outputs.subs)}</div>` : ""}
+ </div>
+
+ <!-- 4. Дайджест необычных трат (аномалий) -->
+ <div class="ai-box">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+ <strong style="font-size:0.86rem">🚨 Необычные траты за 30 дней (${anoms.length})</strong>
+ <button type="button" class="btn btn-blue btn-sm" id="btnAiAnalyzeAnoms" ${ai.busy.anomalies || !anoms.length ? "disabled" : ""}>${ai.busy.anomalies ? "⏳…" : "🤖 ИИ-дайджест"}</button>
+ </div>
+ ${anoms.length ? anoms.slice(0, 6).map(a => `
+ <div class="ai-list-item">
+ <div><strong>${fmtDateRu(a.date)} • ${escHtml(a.category)}</strong> <span class="badge b-amber">${a.ratio}× от средн.</span><div class="hint">${escHtml(String(a.note || "").slice(0, 70))}</div></div>
+ <strong class="t-red" style="white-space:nowrap">−${fmtRub(a.amount)}</strong>
+ </div>
+ `).join("") : `<div class="hint">Необычных всплесков трат за последние 30 дней не найдено.</div>`}
+ ${ai.outputs.anomalies ? `<div class="ai-md-out" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">${renderSimpleAiMarkdown(ai.outputs.anomalies)}</div>` : ""}
+ </div>
+
+ <!-- 5. Сценарии «Что если?» -->
+ <div class="ai-box">
+ <strong style="font-size:0.86rem;display:block;margin-bottom:6px">🔮 Сценарии «Что если?»</strong>
+ <div class="ai-chips">
+ ${[
+ "Если получу премию 300 000 ₽ — куда выгоднее направить?",
+ "Если ставка по Сейвам упадёт до 10% — что менять?",
+ "Если купить авто/ремонт на 500 000 ₽ в следующем месяце?",
+ "Если урезать необязательные траты на 20% — сколько накопим за год?"
+ ].map(sc => `<button type="button" class="ai-chip" data-ai-whatif-preset="${escHtml(sc)}">${escHtml(sc)}</button>`).join("")}
+ </div>
+ <div style="display:flex;gap:6px;margin-bottom:6px">
+ <input type="text" class="input input-sm" id="inpAiWhatIf" placeholder="Опишите ваш сценарий…" style="flex:1">
+ <button type="button" class="btn btn-primary btn-sm" id="btnAiRunWhatIf" ${ai.busy.whatif ? "disabled" : ""}>${ai.busy.whatif ? "⏳…" : "Просчитать"}</button>
+ </div>
+ ${ai.outputs.whatif ? `<div class="ai-md-out">${renderSimpleAiMarkdown(ai.outputs.whatif)}</div>` : ""}
+ </div>
+ `;
+ return;
+ }
+
+ // ===== TAB 6: ВВОД ГОЛОСОМ / ТЕКСТОМ И ПО ФОТО ОБЫЧНОГО ЧЕКА =====
+ if (ai.tab === "input") {
+ const dr = ai.parsedDraft;
+ const allExpCats = [];
+ for (const p of ((s.catalogs && s.catalogs.expenseTree) || [])) {
+ allExpCats.push(p.name);
+ for (const ch of (p.children || [])) allExpCats.push(ch.name);
+ }
+ const accOpts = (s.accounts || []).map(a => a.drebName || a.name).filter((v, i, arr) => v && arr.indexOf(v) === i);
+
+ host.innerHTML = `
+ <div class="ai-box">
+ <strong style="font-size:0.88rem;display:block;margin-bottom:6px">🎙️ Быстрый ввод голосом или обычной фразой</strong>
+ <div class="hint" style="margin-bottom:6px">Надиктуйте или напишите: <em>«продукты 1450 в пятёрочке с карты»</em> или <em>«перевёл 20000 с банка на карту»</em>.</div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap">
+ <input type="text" class="input input-sm" id="inpAiVoiceText" placeholder="Например: бензин 3200 лукойл с карты" style="flex:1;min-width:180px">
+ <button type="button" class="btn btn-sm" id="btnAiVoiceMic" title="Голосовой ввод">🎙️ Голос</button>
+ <button type="button" class="btn btn-primary btn-sm" id="btnAiParseText" ${ai.busy.parse ? "disabled" : ""}>${ai.busy.parse ? "⏳…" : "✨ Разобрать"}</button>
+ </div>
+ </div>
+
+ <div class="ai-box">
+ <strong style="font-size:0.88rem;display:block;margin-bottom:6px">📸 Сканер обычного бумажного чека (без QR)</strong>
+ <div class="hint" style="margin-bottom:8px">Сфотографируйте любой чек или выберите фото — Gemini прочитает сумму, дату, магазин и подберёт категорию.</div>
+ <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+ <input type="file" id="inpAiReceiptPhoto" accept="image/*" capture="environment" style="display:none">
+ <label for="inpAiReceiptPhoto" class="btn btn-blue btn-sm" style="cursor:pointer">${ai.busy.receipt ? "⏳ Распознаю чек…" : "📷 Выбрать / снять фото чека"}</label>
+ ${ai.receiptPreview ? `<img src="${ai.receiptPreview}" alt="Чек" style="height:44px;border-radius:6px;border:1px solid var(--border)">` : ""}
+ </div>
+ </div>
+
+ ${dr ? `
+ <div class="ai-box" style="border-color:var(--accent-border);background:var(--accent-bg)">
+ <strong style="font-size:0.88rem;display:block;margin-bottom:8px">✅ Распознанная операция (проверьте перед записью)</strong>
+ <div class="grid-3" style="gap:6px;margin-bottom:6px">
+ <div>
+ <label class="field-lbl"><span>Тип</span></label>
+ <select class="input input-sm" id="aiDrKind">
+ <option value="expense" ${dr.kind === "expense" ? "selected" : ""}>Расход</option>
+ <option value="income" ${dr.kind === "income" ? "selected" : ""}>Доход</option>
+ <option value="transfer" ${dr.kind === "transfer" ? "selected" : ""}>Перевод</option>
+ </select>
+ </div>
+ <div>
+ <label class="field-lbl"><span>Сумма (₽)</span></label>
+ <input type="number" step="0.01" class="input input-sm" id="aiDrAmount" value="${escHtml(dr.amount || "")}">
+ </div>
+ <div>
+ <label class="field-lbl"><span>Дата</span></label>
+ <input type="date" class="input input-sm" id="aiDrDate" value="${escHtml(dr.date || todayIso())}">
+ </div>
+ </div>
+ <div class="grid-2" style="gap:6px;margin-bottom:6px">
+ <div>
+ <label class="field-lbl"><span>Счёт ${dr.kind === "transfer" ? "(Откуда)" : ""}</span></label>
+ <select class="input input-sm" id="aiDrAcc">
+ ${accOpts.map(nm => `<option value="${escHtml(nm)}" ${dr.account === nm ? "selected" : ""}>${escHtml(nm)}</option>`).join("")}
+ </select>
+ </div>
+ ${dr.kind === "transfer" ? `
+ <div>
+ <label class="field-lbl"><span>На счёт (Куда)</span></label>
+ <select class="input input-sm" id="aiDrToAcc">
+ ${accOpts.map(nm => `<option value="${escHtml(nm)}" ${dr.toAccount === nm ? "selected" : ""}>${escHtml(nm)}</option>`).join("")}
+ </select>
+ </div>
+ ` : `
+ <div>
+ <label class="field-lbl"><span>Категория</span></label>
+ <select class="input input-sm" id="aiDrCat">
+ ${allExpCats.map(cn => `<option value="${escHtml(cn)}" ${dr.category === cn ? "selected" : ""}>${escHtml(cn)}</option>`).join("")}
+ </select>
+ </div>
+ `}
+ </div>
+ <div class="field">
+ <label class="field-lbl"><span>Комментарий / товары</span></label>
+ <input type="text" class="input input-sm" id="aiDrComment" value="${escHtml(dr.comment || "")}">
+ </div>
+ <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+ <button type="button" class="btn btn-sm" id="btnAiDraftDiscard">Отмена</button>
+ <button type="button" class="btn btn-primary btn-sm" id="btnAiDraftSave">✅ Записать в базу</button>
+ </div>
+ </div>
+ ` : ""}
+ `;
+ }
+ }
+
  function openAiSummaryModal() {
  const s = st();
- if (isRoleFamily()) { toast("ИИ-сводка доступна только администратору"); return; }
- const cfg = s.aiConfig || {};
- const stEl = document.getElementById("aiSummaryStatus");
- const bdEl = document.getElementById("aiSummaryBody");
- if (stEl) {
- const via = cfg.proxyUrl ? "через прокси Код.gs (без VPN)" : (cfg.apiKey ? "напрямую в Gemini API" : "не настроено — нажмите ⚙️");
- stEl.textContent = `Подключение: ${via}${cfg.lastSummaryAt ? " • Обновлено: " + cfg.lastSummaryAt : ""}`;
- }
- if (bdEl) {
- bdEl.innerHTML = cfg.lastSummary
- ? renderSimpleAiMarkdown(cfg.lastSummary)
- : `<div class="hint">Нажмите «✨ Сформировать», чтобы получить ИИ-сводку по текущим остаткам, расходам, плану и прогнозу.</div>`;
- }
+ if (isFamilyMode()) { toast("ИИ-Аналитик скрыт в семейном режиме"); return; }
+ renderAiCockpit(s);
  document.getElementById("aiSummaryModal").classList.add("open");
  }
 
@@ -3985,7 +5480,8 @@
  hiddenPushKeys: {},
  deletedPushKeys: {},
  autoPushReconcile: false,
- aiConfig: { proxyUrl: "", proxySecret: "", apiKey: "", model: "gemini-2.5-flash", lastSummary: "", lastSummaryAt: "" },
+ aiConfig: { proxyUrl: "", proxySecret: "", apiKey: "", model: "gemini-3.5-flash-lite", lastSummary: "", lastSummaryAt: "", taxDeductionUsed: 0 },
+ aiGoals: [],
  catalogs: null,
  parserRules: null,
  reportTemplates: [],
@@ -4119,6 +5615,10 @@
  try { localStorage.setItem(STORE_PRIVACY, uiState.privacyMode); } catch (e) {}
  document.body.classList.toggle("priv-mask", uiState.privacyMode === "mask");
  document.body.classList.toggle("priv-family", uiState.privacyMode === "family");
+ if (uiState.privacyMode === "family") {
+ const am = document.getElementById("aiSummaryModal");
+ if (am) am.classList.remove("open");
+ }
  renderAll();
  if (uiState.privacyMode === "mask") toast("Все суммы скрыты (•••• ₽)");
  else if (uiState.privacyMode === "family") toast("Семейный режим: оклад, премии и заначки скрыты");
@@ -4225,7 +5725,29 @@
  lastBackExitAt: 0,
  familyFeed: [],
  openFamilyMembers: { "Ольга": true },
- familyFeedSearch: ""
+ familyFeedSearch: "",
+ ai: {
+ tab: "summary",
+ period: "cur_month",
+ customFrom: todayIso().slice(0, 7) + "-01",
+ customTo: todayIso(),
+ inflYears: 1,
+ calcMgExtra: 20000,
+ calcMgLump: 0,
+ calcSaveMonthly: 50000,
+ calcSaveRate: 0,
+ calcArbAmount: 100000,
+ calcArbAccId: "",
+ tplMonths: 3,
+ tplDateFrom: todayIso(),
+ tplSelected: {},
+ chatMessages: [],
+ uncatRows: [],
+ parsedDraft: null,
+ receiptPreview: "",
+ outputs: { summary: "", summaryAt: "", charts: "", calc: "", subs: "", anomalies: "", whatif: "" },
+ busy: {}
+ }
  };
 
  let workState = createDefaultState();
@@ -4321,7 +5843,10 @@
  if (!state.monthExtraArticles) state.monthExtraArticles = {};
  if (!state.hiddenPushKeys || typeof state.hiddenPushKeys !== "object") state.hiddenPushKeys = {};
  if (!state.deletedPushKeys || typeof state.deletedPushKeys !== "object") state.deletedPushKeys = {};
- if (!state.aiConfig || typeof state.aiConfig !== "object") state.aiConfig = { proxyUrl: "", proxySecret: "", apiKey: "", model: "gemini-2.5-flash", lastSummary: "", lastSummaryAt: "" };
+ if (!state.aiConfig || typeof state.aiConfig !== "object") state.aiConfig = { proxyUrl: "", proxySecret: "", apiKey: "", model: "gemini-3.5-flash-lite", lastSummary: "", lastSummaryAt: "", taxDeductionUsed: 0 };
+ if (!state.aiConfig.model || state.aiConfig.model === "gemini-2.5-flash" || state.aiConfig.model === "gemini-2.0-flash") state.aiConfig.model = "gemini-3.5-flash-lite";
+ if (state.aiConfig.taxDeductionUsed === undefined) state.aiConfig.taxDeductionUsed = 0;
+ if (!Array.isArray(state.aiGoals)) state.aiGoals = [];
  if (!Array.isArray(state.reportTemplates)) state.reportTemplates = [];
  if (!state.catalogs || !Array.isArray(state.catalogs.expenseTree)) state.catalogs = createDefaultCatalogs();
  if (!state.parserRules || !Array.isArray(state.parserRules.catRules)) state.parserRules = createDefaultParserRules();
@@ -5665,7 +7190,7 @@
  const bCol = document.getElementById("btnCollapseAll");
  if (bCol) bCol.textContent = anyOpen ? "⊟ Свернуть" : "⊞ Развернуть";
  const bAiTop = document.getElementById("btnTopAiSummary");
- if (bAiTop) bAiTop.style.display = isRoleFamily() ? "none" : "inline-flex";
+ if (bAiTop) bAiTop.style.display = isFamilyMode() ? "none" : "inline-flex";
  const bApk = document.getElementById("btnTopNativeApk");
  if (bApk) bApk.style.display = (window.AndroidBridge && typeof window.AndroidBridge.openNativeSettings === "function") ? "inline-flex" : "none";
 
@@ -8671,7 +10196,7 @@
  return;
  }
 
- // ИИ-сводка (Gemini API через прокси Код.gs)
+ // ===== ИИ-АНАЛИТИК v18.3: КЛИКИ ПО ВСЕМ 6 ВКЛАДКАМ =====
  if (t.id === "btnTopAiSummary" || t.id === "btnMoreAiSummary" || t.id === "btnOpenAiSummary") {
  openAiSummaryModal();
  return;
@@ -8683,15 +10208,32 @@
  renderAll();
  return;
  }
+ const aiTabBtn = t.closest("[data-ai-tab]");
+ if (aiTabBtn) {
+ uiState.ai.tab = aiTabBtn.dataset.aiTab;
+ renderAiCockpit(s);
+ return;
+ }
+ if (t.dataset.aiInfl) {
+ uiState.ai.inflYears = parseInt(t.dataset.aiInfl, 10) || 1;
+ renderAiCockpit(s);
+ return;
+ }
+ if (t.dataset.aiTplm) {
+ uiState.ai.tplMonths = parseInt(t.dataset.aiTplm, 10) || 3;
+ uiState.ai.tplSelected = {};
+ renderAiCockpit(s);
+ return;
+ }
  if (t.id === "btnSaveAiConfig") {
  s.aiConfig = Object.assign({}, s.aiConfig || {}, {
  proxyUrl: (document.getElementById("inpAiProxyUrl")?.value || "").trim(),
  proxySecret: (document.getElementById("inpAiProxySecret")?.value || "").trim(),
  apiKey: (document.getElementById("inpAiApiKey")?.value || "").trim(),
- model: (document.getElementById("inpAiModel")?.value || "gemini-2.5-flash").trim() || "gemini-2.5-flash"
+ model: (document.getElementById("inpAiModel")?.value || DEFAULT_AI_MODEL).trim() || DEFAULT_AI_MODEL
  });
  commit();
- toast("Настройки ИИ-сводки сохранены");
+ toast("Настройки ИИ-Аналитика сохранены");
  return;
  }
  if (t.id === "btnTestAiProxy") {
@@ -8699,7 +10241,7 @@
  proxyUrl: (document.getElementById("inpAiProxyUrl")?.value || "").trim(),
  proxySecret: (document.getElementById("inpAiProxySecret")?.value || "").trim(),
  apiKey: (document.getElementById("inpAiApiKey")?.value || "").trim(),
- model: (document.getElementById("inpAiModel")?.value || "gemini-2.5-flash").trim() || "gemini-2.5-flash"
+ model: (document.getElementById("inpAiModel")?.value || DEFAULT_AI_MODEL).trim() || DEFAULT_AI_MODEL
  });
  saveStore();
  const btn = t;
@@ -8714,38 +10256,341 @@
  return;
  }
  if (t.id === "btnRunAiSummary") {
- const btn = t;
- const stEl = document.getElementById("aiSummaryStatus");
- const bdEl = document.getElementById("aiSummaryBody");
- const per = document.getElementById("selAiPeriod")?.value || "cur_month";
- btn.disabled = true;
- btn.textContent = "⏳ Анализ…";
- if (stEl) stEl.textContent = "Собираю сводку и отправляю запрос в Gemini…";
- const promptTxt = buildAiSummaryPrompt(s, per);
- callGeminiProxy(s, "summary", promptTxt)
+ if (isFamilyMode()) { toast("ИИ отключён в семейном режиме"); return; }
+ const ai = uiState.ai;
+ ai.busy.summary = true;
+ renderAiCockpit(s);
+ const range = resolveAiPeriodRange(ai.period, ai.customFrom, ai.customTo);
+ const ctx = buildAiSummaryPrompt(s, range, "summary");
+ const prompt = ctx + "\n\nСделай живую, понятную сводку по этому периоду:\n1) Главное в 3 предложениях (заработано, потрачено, откуда реально закрыли разницу — например с Сейва БАНК — и сколько отложили в заначки).\n2) Обычная жизнь отдельно от разовых покупок, где вышли за план.\n3) Только если это текущий месяц — сколько осталось на картах до выплаты и сколько безопасно тратить в день.\n4) Что учесть в следующем месяце (сезонность, налоги, цели) и 2–3 конкретных совета.";
+ callGeminiProxy(s, "summary", prompt)
  .then(res => {
  const nowAt = new Date().toLocaleString("ru-RU");
+ ai.outputs.summary = res.text;
+ ai.outputs.summaryAt = nowAt;
  s.aiConfig = Object.assign({}, s.aiConfig || {}, { lastSummary: res.text, lastSummaryAt: nowAt });
  saveStore();
- if (stEl) stEl.textContent = `Готово (${nowAt}) • модель: ${res.model || (s.aiConfig && s.aiConfig.model) || "gemini"}`;
- if (bdEl) bdEl.innerHTML = renderSimpleAiMarkdown(res.text);
  })
  .catch(err => {
- const msg = err && err.message ? err.message : String(err);
- if (stEl) stEl.textContent = "Ошибка: " + msg;
- if (bdEl) bdEl.innerHTML = `<div class="adv-item adv-danger"><strong>Не удалось получить сводку:</strong> ${escHtml(msg)}</div>`;
+ ai.outputs.summary = `**Ошибка:** ${err && err.message ? err.message : String(err)}`;
  })
- .finally(() => { btn.disabled = false; btn.textContent = "✨ Сформировать"; });
+ .finally(() => { ai.busy.summary = false; renderAiCockpit(s); });
  return;
  }
  if (t.id === "btnCopyAiSummary") {
- const txt = (s.aiConfig && s.aiConfig.lastSummary) || "";
+ const txt = uiState.ai.outputs.summary || (s.aiConfig && s.aiConfig.lastSummary) || "";
  if (!txt) { toast("Сначала сформируйте сводку"); return; }
  if (navigator.clipboard && navigator.clipboard.writeText) {
- navigator.clipboard.writeText(txt).then(() => toast("ИИ-сводка скопирована")).catch(() => toast("Не удалось скопировать"));
- } else {
- toast("Копирование не поддерживается браузером");
+ navigator.clipboard.writeText(txt).then(() => toast("Сводка скопирована")).catch(() => toast("Не удалось скопировать"));
+ } else toast("Копирование не поддерживается");
+ return;
  }
+ if (t.id === "btnRunAiFactors") {
+ const ai = uiState.ai;
+ ai.busy.charts = true;
+ renderAiCockpit(s);
+ const range = resolveAiPeriodRange(ai.period, ai.customFrom, ai.customTo);
+ const ctx = buildAiSummaryPrompt(s, range, "factors");
+ const prompt = ctx + "\n\nПроведи факторный анализ простым русским языком: назови 3–5 конкретных факторов, почему итог периода получился именно таким (отдельно разовые покупки и регулярные статьи, сравнение со средним за 3 мес. и прошлым годом). Без канцелярита и таблиц.";
+ callGeminiProxy(s, "analyze", prompt)
+ .then(res => { ai.outputs.charts = res.text; })
+ .catch(err => { ai.outputs.charts = `**Ошибка:** ${err && err.message ? err.message : String(err)}`; })
+ .finally(() => { ai.busy.charts = false; renderAiCockpit(s); });
+ return;
+ }
+ if (t.id === "btnAiAddGoal") {
+ const nm = (document.getElementById("inpAiGoalName")?.value || "").trim();
+ const tgt = safeNum(document.getElementById("inpAiGoalTarget")?.value, 0);
+ const accId = document.getElementById("selAiGoalAcc")?.value || "";
+ const mo = safeNum(document.getElementById("inpAiGoalMonthly")?.value, 0);
+ const dt = document.getElementById("inpAiGoalDate")?.value || "";
+ if (!nm || tgt <= 0) { toast("Укажите название и сумму цели"); return; }
+ if (!Array.isArray(s.aiGoals)) s.aiGoals = [];
+ s.aiGoals.push({ id: "g_" + Date.now(), name: nm, target: tgt, accId, monthly: mo, targetDate: dt, saved: 0 });
+ commit();
+ renderAiCockpit(s);
+ toast("Цель добавлена");
+ return;
+ }
+ if (t.dataset.aiDelGoal) {
+ s.aiGoals = (s.aiGoals || []).filter(g => g.id !== t.dataset.aiDelGoal);
+ commit();
+ renderAiCockpit(s);
+ toast("Цель удалена");
+ return;
+ }
+ if (t.id === "btnRunAiCalcAdvice") {
+ const ai = uiState.ai;
+ ai.busy.calc = true;
+ renderAiCockpit(s);
+ const range = resolveAiPeriodRange(ai.period, ai.customFrom, ai.customTo);
+ const an = computeAiAnalytics(s, range);
+ const mg0 = ensureMortgagesArray(s)[0] || { currentDebt: 0, ratePct: 6, monthlyPay: 0 };
+ const mgSim = simulateMortgagePayoff(mg0.currentDebt, mg0.ratePct, mg0.monthlyPay, ai.calcMgExtra, ai.calcMgLump);
+ const saveCap = an.accDetails.filter(x => x.a.group !== "cards" && x.c.balance > 0).reduce((acc, x) => acc + x.c.balance, 0);
+ const savSim = simulateSavingsGrowth(saveCap, ai.calcSaveMonthly, ai.calcSaveRate || an.avgSaveRate, an.taxRadar.interestTaxRatePct, an.taxRadar.exemptionLimit);
+ const remEx = Math.max(0, an.taxRadar.exemptionLimit - an.taxRadar.bankInterestGross);
+ const arb = computeArbitrage(ai.calcArbAmount, mg0.ratePct || 6, ai.calcSaveRate || an.avgSaveRate, "bank", an.taxRadar.interestTaxRatePct, remEx);
+ const prompt = [
+ `Оцени стратегию простым языком (ипотека + арбитраж + накопления + цели):`,
+ `- Ипотека: долг ${Math.round(mg0.currentDebt)} ₽ под ${mg0.ratePct}%, досрочка +${ai.calcMgExtra} ₽/мес. + разово ${ai.calcMgLump} ₽ → закрытие за ${mgSim.ok ? mgSim.fmtTerm(mgSim.fast.months) : "—"} вместо ${mgSim.ok ? mgSim.fmtTerm(mgSim.base.months) : "—"}, экономия процентов ${mgSim.ok ? mgSim.savedInterest : 0} ₽.`,
+ `- Арбитраж на ${ai.calcArbAmount} ₽: чистая ставка счёта ${arb.effSaveRatePct}% против ипотеки ${arb.mortgageRatePct}%, точка разворота ${arb.crossoverRatePct}%, разница за 5 лет ${arb.h5.diff} ₽.`,
+ `- Накопления: старт ${Math.round(saveCap)} ₽ + ${ai.calcSaveMonthly} ₽/мес. под ${ai.calcSaveRate}% → через 3 г. ${savSim.snaps[3].bal} ₽ (пассивно ${savSim.snaps[3].netMonthInt} ₽/мес.), через 5 лет ${savSim.snaps[5].bal} ₽.`,
+ `- Цели: ${(s.aiGoals || []).map(g => `${g.name} (${g.target} ₽)`).join(", ") || "не заданы"}.`,
+ `Дай короткий понятный вердикт: что делать прямо сейчас, на что обратить внимание и 3 конкретных шага.`
+ ].join("\n");
+ callGeminiProxy(s, "analyze", prompt)
+ .then(res => { ai.outputs.calc = res.text; })
+ .catch(err => { ai.outputs.calc = `**Ошибка:** ${err && err.message ? err.message : String(err)}`; })
+ .finally(() => { ai.busy.calc = false; renderAiCockpit(s); });
+ return;
+ }
+ if (t.dataset.aiQ || t.id === "btnAiChatSend") {
+ const ai = uiState.ai;
+ const qText = t.dataset.aiQ ? t.dataset.aiQ : (document.getElementById("inpAiChatText")?.value || "").trim();
+ if (!qText || ai.busy.chat) return;
+ ai.chatMessages.push({ role: "user", text: qText });
+ ai.busy.chat = true;
+ renderAiCockpit(s);
+ const range = resolveAiPeriodRange(ai.period, ai.customFrom, ai.customTo);
+ const ctx = buildAiSummaryPrompt(s, range, "chat", qText);
+ const hist = ai.chatMessages.slice(0, -1).slice(-10);
+ const fullPrompt = `КОНТЕКСТ БАЗЫ ПОЛЬЗОВАТЕЛЯ:\n${ctx}\n\nВОПРОС ПОЛЬЗОВАТЕЛЯ:\n${qText}`;
+ callGeminiProxy(s, "chat", fullPrompt, { history: hist })
+ .then(res => { ai.chatMessages.push({ role: "model", text: res.text }); })
+ .catch(err => { ai.chatMessages.push({ role: "model", text: `**Ошибка:** ${err && err.message ? err.message : String(err)}` }); })
+ .finally(() => { ai.busy.chat = false; renderAiCockpit(s); });
+ return;
+ }
+ if (t.id === "btnAiChatClear") {
+ uiState.ai.chatMessages = [];
+ renderAiCockpit(s);
+ return;
+ }
+ if (t.id === "btnAiBatchUncat") {
+ const ai = uiState.ai;
+ const uncatList = drebRecords.filter(r => r.kind === "expense" && (!r.category || r.category === "Без категории")).slice(0, 25);
+ if (!uncatList.length) { toast("Нет операций «Без категории»"); return; }
+ const allCats = [];
+ for (const p of ((s.catalogs && s.catalogs.expenseTree) || [])) {
+ if (p.name !== "Без категории") allCats.push(p.name);
+ for (const ch of (p.children || [])) allCats.push(ch.name);
+ }
+ ai.busy.uncat = true;
+ renderAiCockpit(s);
+ const itemsForAi = uncatList.map((r, i) => ({
+ idx: i,
+ date: r.date,
+ amount: Math.round(r.amountRub),
+ account: r.account,
+ member: r.member,
+ text: (getOpCommentParts(r).userComment || getOpCommentParts(r).rawPush || "").slice(0, 110)
+ }));
+ const prompt = `Подбери наиболее подходящую категорию из списка для каждой операции.\nСПИСОК ДОПУСТИМЫХ КАТЕГОРИЙ: ${allCats.join(", ")}\n\nОПЕРАЦИИ:\n${JSON.stringify(itemsForAi)}\n\nВерни строго JSON-массив объектов формата: [{"idx":0,"category":"Точное имя из списка"}]`;
+ callGeminiProxy(s, "categorize", prompt, { responseMimeType: "application/json", temperature: 0.1 })
+ .then(res => {
+ const parsed = extractJsonFromAiText(res.text);
+ const mapCat = {};
+ if (Array.isArray(parsed)) parsed.forEach(it => { if (it && it.category) mapCat[it.idx] = String(it.category); });
+ ai.uncatRows = uncatList.map((r, i) => ({
+ key: r.key, date: r.date, amountRub: r.amountRub,
+ note: getOpCommentParts(r).userComment || getOpCommentParts(r).rawPush || r.account,
+ suggestedCategory: allCats.includes(mapCat[i]) ? mapCat[i] : "Продукты",
+ checked: !!allCats.includes(mapCat[i])
+ }));
+ })
+ .catch(err => toast("Ошибка ИИ-разбора: " + (err && err.message ? err.message : String(err))))
+ .finally(() => { ai.busy.uncat = false; renderAiCockpit(s); });
+ return;
+ }
+ if (t.id === "btnAiUncatClear") {
+ uiState.ai.uncatRows = [];
+ renderAiCockpit(s);
+ return;
+ }
+ if (t.id === "btnAiUncatApply") {
+ const rows = uiState.ai.uncatRows || [];
+ let applied = 0;
+ const toSync = [];
+ for (const u of rows) {
+ if (!u.checked || !u.suggestedCategory || u.suggestedCategory === "Без категории") continue;
+ const r = drebRecords.find(x => x.key === u.key);
+ if (!r) continue;
+ r.category = u.suggestedCategory;
+ r.artId = resolveArticleForRecord(r, s.dreb);
+ learnCategoryByAnalogy(s, r, u.suggestedCategory);
+ toSync.push(r);
+ applied++;
+ }
+ uiState.ai.uncatRows = [];
+ invalidateAccCalcCache();
+ commit();
+ renderAiCockpit(s);
+ idbSaveRecords(drebRecords).catch(() => {});
+ toSync.forEach(r => cloudSaveSingleOp(r).catch(() => {}));
+ toast(`Применено и запомнено: ${applied} оп.`);
+ return;
+ }
+ if (t.id === "btnAiApplyTpl") {
+ const ai = uiState.ai;
+ const fromDate = (document.getElementById("inpAiTplDate")?.value || todayIso()).trim();
+ const tplRows = computeTemplateSuggestions(s, ai.tplMonths || 3);
+ const curVer = getTemplateVersionForMonth(s, todayIso().slice(0, 7));
+ const newArts = JSON.parse(JSON.stringify(curVer.articles || []));
+ let changedCnt = 0;
+ for (const row of tplRows) {
+ const isChk = ai.tplSelected[row.id] !== undefined ? !!ai.tplSelected[row.id] : row.changed;
+ if (!isChk) continue;
+ const a = newArts.find(x => x.id === row.id);
+ if (!a) continue;
+ const ratio6 = row.curPlan > 0 ? (row.curP6 / row.curPlan) : 0.5;
+ a.p6 = Math.round((row.suggested * ratio6) / 500) * 500;
+ a.p21 = Math.max(0, row.suggested - a.p6);
+ changedCnt++;
+ }
+ if (!changedCnt) { toast("Не отмечено ни одной статьи"); return; }
+ s.templateVersions.push({ id: "tpl_ai_" + Date.now(), from: fromDate, articles: newArts });
+ s.templateVersions.sort((a, b) => (a.from || "").localeCompare(b.from || ""));
+ s.articleTemplate = JSON.parse(JSON.stringify(s.templateVersions[s.templateVersions.length - 1].articles));
+ commit();
+ renderAiCockpit(s);
+ toast(`Создана новая версия шаблона с ${fmtDateRu(fromDate)} (${changedCnt} ст.)`);
+ return;
+ }
+ if (t.id === "btnAiAnalyzeSubs") {
+ const ai = uiState.ai;
+ const subs = detectSubscriptionsAndPriceHikes();
+ ai.busy.subs = true;
+ renderAiCockpit(s);
+ const prompt = `Вот регулярные списания пользователя за 4 месяца:\n${JSON.stringify(subs)}\n\nНайди главные «утечки» и подорожания, посчитай сколько можно сэкономить в год и дай 3 простых совета. Без таблиц и канцелярита.`;
+ callGeminiProxy(s, "subscriptions", prompt)
+ .then(res => { ai.outputs.subs = res.text; })
+ .catch(err => { ai.outputs.subs = `**Ошибка:** ${err && err.message ? err.message : String(err)}`; })
+ .finally(() => { ai.busy.subs = false; renderAiCockpit(s); });
+ return;
+ }
+ if (t.id === "btnAiAnalyzeAnoms") {
+ const ai = uiState.ai;
+ const anoms = detectRecentAnomalies();
+ ai.busy.anomalies = true;
+ renderAiCockpit(s);
+ const prompt = `Вот необычно крупные траты за последние 30 дней:\n${JSON.stringify(anoms)}\n\nСделай короткий дайджест: какие траты реально разовые и нормальные, а на какие стоит обратить внимание. Без таблиц.`;
+ callGeminiProxy(s, "anomalies", prompt)
+ .then(res => { ai.outputs.anomalies = res.text; })
+ .catch(err => { ai.outputs.anomalies = `**Ошибка:** ${err && err.message ? err.message : String(err)}`; })
+ .finally(() => { ai.busy.anomalies = false; renderAiCockpit(s); });
+ return;
+ }
+ if (t.dataset.aiWhatifPreset) {
+ const inp = document.getElementById("inpAiWhatIf");
+ if (inp) inp.value = t.dataset.aiWhatifPreset;
+ return;
+ }
+ if (t.id === "btnAiRunWhatIf") {
+ const ai = uiState.ai;
+ const sc = (document.getElementById("inpAiWhatIf")?.value || "").trim();
+ if (!sc) { toast("Опишите сценарий"); return; }
+ ai.busy.whatif = true;
+ renderAiCockpit(s);
+ const range = resolveAiPeriodRange(ai.period, ai.customFrom, ai.customTo);
+ const ctx = buildAiSummaryPrompt(s, range, "whatif");
+ const prompt = `${ctx}\n\nСЦЕНАРИЙ «ЧТО ЕСЛИ»:\n${sc}\n\nПросчитай последствия для бюджета, Сейвов и ипотеки простым языком с конкретными цифрами и вердиктом (стоит или нет). Без таблиц.`;
+ callGeminiProxy(s, "whatif", prompt)
+ .then(res => { ai.outputs.whatif = res.text; })
+ .catch(err => { ai.outputs.whatif = `**Ошибка:** ${err && err.message ? err.message : String(err)}`; })
+ .finally(() => { ai.busy.whatif = false; renderAiCockpit(s); });
+ return;
+ }
+ if (t.id === "btnAiVoiceMic") {
+ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+ if (!SR) { toast("Голосовой ввод не поддерживается в этом браузере — введите текстом"); return; }
+ try {
+ const rec = new SR();
+ rec.lang = "ru-RU";
+ rec.interimResults = false;
+ rec.maxAlternatives = 1;
+ toast("🎙️ Слушаю… говорите");
+ rec.onresult = ev => {
+ const txt = ev.results?.[0]?.[0]?.transcript || "";
+ const inp = document.getElementById("inpAiVoiceText");
+ if (inp && txt) inp.value = txt;
+ toast("Распознано: " + txt);
+ };
+ rec.onerror = () => toast("Не удалось распознать голос");
+ rec.start();
+ } catch (e) { toast("Ошибка микрофона"); }
+ return;
+ }
+ if (t.id === "btnAiParseText") {
+ const ai = uiState.ai;
+ const rawTxt = (document.getElementById("inpAiVoiceText")?.value || "").trim();
+ if (!rawTxt) { toast("Введите или надиктуйте операцию"); return; }
+ const allCats = [];
+ for (const p of ((s.catalogs && s.catalogs.expenseTree) || [])) {
+ allCats.push(p.name);
+ for (const ch of (p.children || [])) allCats.push(ch.name);
+ }
+ const accOpts = (s.accounts || []).map(a => a.drebName || a.name).filter((v, i, arr) => v && arr.indexOf(v) === i);
+ ai.busy.parse = true;
+ renderAiCockpit(s);
+ const prompt = `Разбери фразу пользователя в финансовую операцию.\nСегодня: ${todayIso()}\nСчета: ${accOpts.join(", ")}\nКатегории: ${allCats.join(", ")}\nФраза: «${rawTxt}»\n\nВерни строго JSON-объект: {"kind":"expense|income|transfer","amount":1450,"date":"YYYY-MM-DD","account":"КАРТА","toAccount":"","category":"Продукты","comment":"короткое описание"}`;
+ callGeminiProxy(s, "parse_text", prompt, { responseMimeType: "application/json", temperature: 0.1 })
+ .then(res => {
+ const obj = extractJsonFromAiText(res.text);
+ ai.parsedDraft = {
+ kind: ["expense", "income", "transfer"].includes(obj.kind) ? obj.kind : "expense",
+ amount: safeNum(obj.amount, 0),
+ date: /^\d{4}-\d{2}-\d{2}$/.test(String(obj.date || "")) ? obj.date : todayIso(),
+ account: accOpts.includes(obj.account) ? obj.account : (accOpts[0] || "КАРТА"),
+ toAccount: accOpts.includes(obj.toAccount) ? obj.toAccount : (accOpts[1] || "БАНК"),
+ category: allCats.includes(obj.category) ? obj.category : "Продукты",
+ comment: String(obj.comment || rawTxt).trim()
+ };
+ })
+ .catch(err => toast("Ошибка разбора: " + (err && err.message ? err.message : String(err))))
+ .finally(() => { ai.busy.parse = false; renderAiCockpit(s); });
+ return;
+ }
+ if (t.id === "btnAiDraftDiscard") {
+ uiState.ai.parsedDraft = null;
+ uiState.ai.receiptPreview = "";
+ renderAiCockpit(s);
+ return;
+ }
+ if (t.id === "btnAiDraftSave") {
+ const kind = document.getElementById("aiDrKind")?.value || "expense";
+ const amt = safeNum(document.getElementById("aiDrAmount")?.value, 0);
+ const date = document.getElementById("aiDrDate")?.value || todayIso();
+ const acc = document.getElementById("aiDrAcc")?.value || "КАРТА";
+ const toAcc = document.getElementById("aiDrToAcc")?.value || "";
+ const cat = kind === "transfer" ? "Перевод" : (document.getElementById("aiDrCat")?.value || "Продукты");
+ const com = (document.getElementById("aiDrComment")?.value || "").trim();
+ if (amt <= 0) { toast("Укажите сумму больше 0"); return; }
+ if (kind === "transfer" && (!toAcc || toAcc === acc)) { toast("Выберите разные счета для перевода"); return; }
+ const nowMs = Date.now();
+ const timeStr = new Date().toTimeString().slice(0, 5);
+ const rec = sanitizeFirestoreDoc({
+ key: "op_" + nowMs + "_" + Math.random().toString(36).slice(2, 6),
+ createdAt: nowMs, updatedAt: nowMs,
+ dt: `${date} ${timeStr}:00`, date, time: timeStr,
+ amountRub: amt, amountOrig: amt, curCode: "RUB",
+ category: cat, account: acc,
+ ...(kind === "transfer" ? { fromAccount: acc, toAccount: toAcc } : {}),
+ kind, member: (uiState.activeAuthProfile && uiState.activeAuthProfile.name) || "Анатолий",
+ source: "manual", artId: "", comment: com, tags: [], isPrivate: false
+ });
+ rec.artId = resolveArticleForRecord(rec, s.dreb);
+ drebRecords.unshift(rec);
+ sortDrebRecordsDesc(drebRecords);
+ queuePendingOp(rec);
+ invalidateAccCalcCache();
+ uiState.ai.parsedDraft = null;
+ uiState.ai.receiptPreview = "";
+ commit();
+ renderAiCockpit(s);
+ toast(`Записано: ${cat} ${fmtRubExact(amt)}`);
+ idbSaveRecords(drebRecords).catch(() => {});
+ cloudSaveSingleOp(rec).catch(() => {});
  return;
  }
 
@@ -10383,6 +12228,13 @@
  }
  if (t.id === "btnSecLogout") {
  document.getElementById("securityModal").classList.remove("open");
+ const amEl = document.getElementById("aiSummaryModal");
+ if (amEl) amEl.classList.remove("open");
+ workState.aiConfig = { proxyUrl: "", proxySecret: "", apiKey: "", model: "gemini-3.5-flash-lite", lastSummary: "", lastSummaryAt: "", taxDeductionUsed: 0 };
+ workState.aiGoals = [];
+ uiState.ai.chatMessages = [];
+ uiState.ai.outputs = { summary: "", summaryAt: "", charts: "", calc: "", subs: "", anomalies: "", whatif: "" };
+ saveStore();
  try { localStorage.removeItem(STORE_LAST_UID); localStorage.removeItem(STORE_LAST_PROFILE); } catch (err) {}
  stopCloudSync();
  pinState.isUnlocked = false;
@@ -10423,6 +12275,151 @@
 
  window.addEventListener("online", () => { if (cloudUser) { setSyncPill("s-ok", "☁️ Онлайн"); flushPendingOps().catch(() => {}); cloudPushState(); } });
  window.addEventListener("offline", () => setSyncPill("", "☁️ Офлайн"));
+
+ // Интерактивные поля, ползунки, фото чека и Enter в чате ИИ-Аналитика v18.3
+ document.addEventListener("change", e => {
+ const t = e.target;
+ const s = st();
+ const ai = uiState.ai;
+ if (t.id === "selAiPeriod") { ai.period = t.value; renderAiCockpit(s); return; }
+ if (t.id === "inpAiCustomFrom") { ai.customFrom = t.value; renderAiCockpit(s); return; }
+ if (t.id === "inpAiCustomTo") { ai.customTo = t.value; renderAiCockpit(s); return; }
+ if (t.id === "inpAiTaxDedUsed") {
+ if (!s.aiConfig) s.aiConfig = {};
+ s.aiConfig.taxDeductionUsed = safeNum(t.value, 0);
+ commit(); renderAiCockpit(s); return;
+ }
+ if (t.id === "inpAiMgLump") { ai.calcMgLump = safeNum(t.value, 0); renderAiCockpit(s); return; }
+ if (t.id === "inpAiArbAmt") { ai.calcArbAmount = safeNum(t.value, 0); renderAiCockpit(s); return; }
+ if (t.id === "selAiArbAcc") { ai.calcArbAccId = t.value; renderAiCockpit(s); return; }
+ if (t.id === "inpAiTplDate") { ai.tplDateFrom = t.value || todayIso(); return; }
+ if (t.dataset.aiUncatChk !== undefined) {
+ const idx = parseInt(t.dataset.aiUncatChk, 10);
+ if (ai.uncatRows[idx]) ai.uncatRows[idx].checked = t.checked;
+ return;
+ }
+ if (t.dataset.aiUncatCat !== undefined) {
+ const idx = parseInt(t.dataset.aiUncatCat, 10);
+ if (ai.uncatRows[idx]) { ai.uncatRows[idx].suggestedCategory = t.value; ai.uncatRows[idx].checked = true; }
+ return;
+ }
+ if (t.dataset.aiTplChk) {
+ ai.tplSelected[t.dataset.aiTplChk] = t.checked;
+ return;
+ }
+ if (t.id === "aiDrKind" && ai.parsedDraft) {
+ ai.parsedDraft.kind = t.value;
+ ai.parsedDraft.amount = safeNum(document.getElementById("aiDrAmount")?.value, ai.parsedDraft.amount);
+ ai.parsedDraft.date = document.getElementById("aiDrDate")?.value || ai.parsedDraft.date;
+ ai.parsedDraft.comment = document.getElementById("aiDrComment")?.value || ai.parsedDraft.comment;
+ renderAiCockpit(s); return;
+ }
+ if (t.id === "inpAiReceiptPhoto" && t.files && t.files[0]) {
+ const file = t.files[0];
+ const allCats = [];
+ for (const p of ((s.catalogs && s.catalogs.expenseTree) || [])) {
+ allCats.push(p.name);
+ for (const ch of (p.children || [])) allCats.push(ch.name);
+ }
+ const accOpts = (s.accounts || []).map(a => a.drebName || a.name).filter((v, i, arr) => v && arr.indexOf(v) === i);
+ ai.busy.receipt = true;
+ renderAiCockpit(s);
+ compressImageToJpegBase64(file, 1024)
+ .then(imgObj => {
+ ai.receiptPreview = imgObj.previewUrl;
+ const prompt = `Распознай этот чек. Сегодня: ${todayIso()}. Категории: ${allCats.join(", ")}. Верни строго JSON: {"amount":1250.5,"date":"YYYY-MM-DD","shop":"Название магазина","category":"Точное имя категории из списка","comment":"Магазин + 2-3 главных товара"}`;
+ return callGeminiProxy(s, "parse_receipt", prompt, {
+ imageBase64: imgObj.base64, imageMimeType: imgObj.mimeType,
+ responseMimeType: "application/json", temperature: 0.1
+ });
+ })
+ .then(res => {
+ const obj = extractJsonFromAiText(res.text);
+ ai.parsedDraft = {
+ kind: "expense",
+ amount: safeNum(obj.amount, 0),
+ date: /^\d{4}-\d{2}-\d{2}$/.test(String(obj.date || "")) ? obj.date : todayIso(),
+ account: accOpts[0] || "КАРТА",
+ toAccount: accOpts[1] || "БАНК",
+ category: allCats.includes(obj.category) ? obj.category : "Продукты",
+ comment: String(obj.comment || obj.shop || "Чек").trim()
+ };
+ toast("Чек распознан — проверьте и нажмите «Записать»");
+ })
+ .catch(err => toast("Ошибка фото чека: " + (err && err.message ? err.message : String(err))))
+ .finally(() => { ai.busy.receipt = false; renderAiCockpit(s); });
+ return;
+ }
+ });
+
+ document.addEventListener("input", e => {
+ const t = e.target;
+ const ai = uiState.ai;
+ const s = st();
+ if (t.id === "rngAiMgExtra") {
+ ai.calcMgExtra = safeNum(t.value, 0);
+ const lbl = document.getElementById("lblAiMgExtra");
+ if (lbl) lbl.textContent = fmtRub(ai.calcMgExtra);
+ const box = document.getElementById("aiMgResultHost");
+ if (box) {
+ const mg0 = ensureMortgagesArray(s)[0] || { currentDebt: 0, ratePct: 6, monthlyPay: 0 };
+ const mgSim = simulateMortgagePayoff(mg0.currentDebt, mg0.ratePct, mg0.monthlyPay, ai.calcMgExtra, ai.calcMgLump);
+ box.innerHTML = mgSim.ok ? `
+ <div class="adv-item adv-ok" style="margin-bottom:8px">
+ <div>
+ <strong>Таким темпом закроете за ${mgSim.fmtTerm(mgSim.fast.months)}</strong> вместо ${mgSim.fmtTerm(mgSim.base.months)}!
+ <div class="hint">Быстрее на <strong>${mgSim.fmtTerm(mgSim.savedMonths)}</strong> • Экономия на процентах: <strong class="t-green">${fmtRub(mgSim.savedInterest)}</strong></div>
+ </div>
+ </div>
+ ${buildAiCurveSvg(mgSim.base.curve, mgSim.fast.curve, "По графику", "С досрочкой", "#94a3b8", "#10b981")}` : "";
+ }
+ return;
+ }
+ if (t.id === "rngAiSaveMo" || t.id === "rngAiSaveRate") {
+ if (t.id === "rngAiSaveMo") {
+ ai.calcSaveMonthly = safeNum(t.value, 0);
+ const lbl = document.getElementById("lblAiSaveMo");
+ if (lbl) lbl.textContent = fmtRub(ai.calcSaveMonthly);
+ } else {
+ ai.calcSaveRate = safeNum(t.value, 13);
+ const lbl = document.getElementById("lblAiSaveRate");
+ if (lbl) lbl.textContent = fmtPct(ai.calcSaveRate);
+ }
+ const box = document.getElementById("aiSaveResultHost");
+ if (box) {
+ const range = resolveAiPeriodRange(ai.period, ai.customFrom, ai.customTo);
+ const an = computeAiAnalytics(s, range);
+ const saveCap = an.accDetails.filter(x => x.a.group !== "cards" && x.c.balance > 0).reduce((acc, x) => acc + x.c.balance, 0);
+ const savSim = simulateSavingsGrowth(saveCap, ai.calcSaveMonthly, ai.calcSaveRate, an.taxRadar.interestTaxRatePct, an.taxRadar.exemptionLimit);
+ box.innerHTML = `
+ <div class="grid-4" style="gap:6px;margin-bottom:8px">
+ ${[1, 3, 5, 10].map(yr => {
+ const sn = savSim.snaps[yr];
+ return `<div class="ai-kpi-light">
+ <div class="hint">Через ${yr} ${yr === 1 ? "год" : (yr < 5 ? "года" : "лет")}</div>
+ <strong class="t-green" style="font-size:0.86rem">${fmtRub(sn.bal)}</strong>
+ <div class="hint" style="font-size:0.65rem">% чистыми: +${fmtRub(sn.netMonthInt)}/м</div>
+ </div>`;
+ }).join("")}
+ </div>
+ ${buildAiCurveSvg(savSim.pts.map(p => p.own), savSim.pts.map(p => p.bal), "Вложенные деньги", "Капитал с процентами", "#64748b", "#2563eb")}`;
+ }
+ return;
+ }
+ });
+
+ document.addEventListener("keydown", e => {
+ if (e.key === "Enter" && e.target && e.target.id === "inpAiChatText") {
+ e.preventDefault();
+ const btn = document.getElementById("btnAiChatSend");
+ if (btn) btn.click();
+ }
+ if (e.key === "Enter" && e.target && e.target.id === "inpAiVoiceText") {
+ e.preventDefault();
+ const btn = document.getElementById("btnAiParseText");
+ if (btn) btn.click();
+ }
+ });
  }
 
 
@@ -12091,7 +14088,7 @@
  document.getElementById("tab-more").innerHTML = `
  <div class="more-menu-list">
  ${hasNativeApkSettings() ? `<button type="button" class="more-menu-item" id="btnMoreNativeApk"><span>🔧 Настройки Android APK (вход, права SMS/пушей, лог)</span><span>›</span></button>` : ""}
- ${!roleFam ? `<button type="button" class="more-menu-item" id="btnMoreAiSummary"><span>🤖 ИИ-сводка по финансам (Gemini)</span><span>›</span></button>` : ""}
+ ${!isFamilyMode() ? `<button type="button" class="more-menu-item" id="btnMoreAiSummary"><span>🤖 ИИ-Аналитик, графики и чат (Gemini)</span><span>›</span></button>` : ""}
  <button type="button" class="more-menu-item" data-more-go="sync">
  <span>☁️ Синхронизация</span>
  <span class="badge ${cloudStatus.cls === "s-ok" ? "b-green" : "b-blue"}">${escHtml(cloudStatus.text)} ›</span>
@@ -12297,34 +14294,34 @@
  <button type="button" class="btn btn-sm" id="btnMoreToggleDraft">🧪 Режим «Черновик»</button>
  </div>
  </div>
- ${!roleFam ? (() => {
+ ${!isFamilyMode() ? (() => {
  const ac = s.aiConfig || {};
  return `
  <div class="card">
- <strong style="font-size:0.9rem;display:block;margin-bottom:4px">🤖 ИИ-сводка (Gemini API через прокси Код.gs)</strong>
- <div class="hint" style="margin-bottom:10px">Укажите URL веб-приложения из <strong>DrebSync_Kod_v18_2.js</strong> (/exec) — сводка будет работать с телефона без VPN, а ключ Gemini хранится в Свойствах скрипта Код.gs.</div>
+ <strong style="font-size:0.9rem;display:block;margin-bottom:4px">🤖 ИИ-Аналитик v18.3 (Gemini через прокси Код.gs)</strong>
+ <div class="hint" style="margin-bottom:10px">Укажите URL веб-приложения из <strong>DrebSync_Kod_v18_3.js</strong> (/exec) — сводка, чат, разбор категорий и сканер чеков работают с телефона без VPN.</div>
  <div class="field">
  <label class="field-lbl"><span>URL прокси Код.gs (Веб-приложение /exec)</span></label>
  <input type="url" class="input input-sm" id="inpAiProxyUrl" value="${escHtml(ac.proxyUrl || "")}" placeholder="https://script.google.com/macros/s/.../exec">
  </div>
  <div class="grid-2 field">
  <div>
- <label class="field-lbl"><span>Пароль прокси (AI_PROXY_SECRET, опц.)</span></label>
+ <label class="field-lbl"><span>Пароль прокси (AI_PROXY_SECRET)</span></label>
  <input type="password" class="input input-sm" id="inpAiProxySecret" value="${escHtml(ac.proxySecret || "")}" placeholder="Если задан в Код.gs">
  </div>
  <div>
  <label class="field-lbl"><span>Модель Gemini</span></label>
- <input type="text" class="input input-sm" id="inpAiModel" value="${escHtml(ac.model || "gemini-2.5-flash")}" placeholder="gemini-2.5-flash">
+ <input type="text" class="input input-sm" id="inpAiModel" value="${escHtml(ac.model || "gemini-3.5-flash-lite")}" placeholder="gemini-3.5-flash-lite">
  </div>
  </div>
  <div class="field">
- <label class="field-lbl"><span>Ключ Gemini API (опционально, если не задан в Свойствах Код.gs)</span></label>
+ <label class="field-lbl"><span>Ключ Gemini API (необязательно, если уже задан в Свойствах Код.gs)</span></label>
  <input type="password" class="input input-sm" id="inpAiApiKey" value="${escHtml(ac.apiKey || "")}" placeholder="AIza...">
  </div>
  <div style="display:flex;gap:8px;flex-wrap:wrap">
  <button type="button" class="btn btn-primary btn-sm" id="btnSaveAiConfig">Сохранить настройки ИИ</button>
  <button type="button" class="btn btn-sm" id="btnTestAiProxy">🔌 Проверить связь</button>
- <button type="button" class="btn btn-blue btn-sm" id="btnOpenAiSummary">🤖 Открыть ИИ-сводку</button>
+ <button type="button" class="btn btn-blue btn-sm" id="btnOpenAiSummary">🤖 Открыть ИИ-Аналитик</button>
  </div>
  </div>`;
  })() : ""}
@@ -12962,6 +14959,7 @@
  operations: workState.operations || [],
  reportTemplates: workState.reportTemplates || [],
  aiConfig: workState.aiConfig || {},
+ aiGoals: workState.aiGoals || [],
  updatedAt: nowTs, deviceId: MY_DEVICE_ID
  }).catch(() => {});
  }
@@ -14473,7 +16471,7 @@
  const respSec = nav && nav.responseEnd ? (nav.responseEnd / 1000).toFixed(2) : "?";
  const jsSec = (performance.now() / 1000).toFixed(2);
  const swTag = (navigator.serviceWorker && navigator.serviceWorker.controller) ? "SW" : "нет-SW";
- diagEl.textContent = `v18.2 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
+ diagEl.textContent = `v18.3 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
  const nBtn = document.getElementById("btnAuthNativeSettings");
  if (nBtn && hasNativeApkSettings()) nBtn.style.display = "inline-block";
  }
