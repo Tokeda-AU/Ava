@@ -1,4 +1,5 @@
-const CACHE_NAME = "lb-pwa-v18-1";
+// Личная бухгалтерия Service Worker v18.2
+const CACHE_NAME = "lb-pwa-v18-2";
 const CDN_CACHE_NAME = "lb-firebase-cdn-v1";
 const HTML_KEY = new URL("./index.html", self.location.href).href;
 const EXTRA_ASSETS = [
@@ -81,7 +82,10 @@ self.addEventListener("fetch", event => {
  url.hostname.includes("securetoken.googleapis.com") ||
  url.hostname.includes("firebaseinstallations.googleapis.com") ||
  url.hostname.includes("iss.moex.com") ||
- url.hostname.includes("xmlcalendar.ru")
+ url.hostname.includes("xmlcalendar.ru") ||
+ url.hostname.includes("script.google.com") ||
+ url.hostname.includes("script.googleusercontent.com") ||
+ url.hostname.includes("generativelanguage.googleapis.com")
  ) {
  return;
  }

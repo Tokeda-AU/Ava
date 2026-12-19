@@ -14,7 +14,7 @@
  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
  <link rel="apple-touch-icon" href="./icon-192.png">
  <!-- Firebase SDK загружается асинхронно без блокировки старта -->
- <style>
+ <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=rQh1xea6jdjM3eFM9JQ839nxveorYULXxd5S9f6wPOMdAeC_8rA6SbF9x6Fd2UJn5FCVxqHK8xzHNBC7c0Ouyw9VV69pmSILJJoJuQNIN_4_uK-Wi-fqwYIR3k7ge-536ujGl53b-MIkqZn0q5FLvjltRRPTM2LuyjF9Rhxo9TsgWc3eEDnz1jeQbrJ2xYzpyFFIygG-gakA_cBdTQCyY8fVUWHOYAzccn5OJJu52EjdeQr_BnHLeCkmHxG5ScGoCQKgM5Ydvh98Y17cUywPMYU7MgMeW2KGZMLwgu5oP8c5Eka6r0B9wxRXHAl779AiVC8uko2niZvHTzsr1ntY0Q" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCa05HUXlZMlF3TW1WbVltRTJOVGd5TURBd05qWXlabVpsTW1NM1lqVm1OREF6TnpNd01qSTVOV1l5TnpBd05USVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4X3YxOF8yLmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
  /* ===== Дизайн-токены (Светлая и тёмная финтех-темы) ===== */
  :root {
  --bg: #f1f5f9;
@@ -2016,6 +2016,14 @@
  }
  .uncat-qbtn:active { transform: scale(0.96); background: var(--accent-bg); border-color: var(--accent); }
  [data-edit-rec] { -webkit-user-select: none; user-select: none; }
+ .op-user-note { font-size: 0.8rem; font-weight: 700; color: var(--text); margin-top: 2px; line-height: 1.28; word-break: break-word; }
+ .op-raw-push { font-size: 0.67rem; color: var(--text-light); margin-top: 2px; line-height: 1.25; word-break: break-word; opacity: 0.88; }
+ .raw-push-box { width: 100%; min-height: 52px; padding: 6px 9px; border: 1px dashed var(--border-strong); border-radius: 9px; background: var(--surface-alt); color: var(--text-muted); font-family: var(--font); font-size: 0.74rem; line-height: 1.35; resize: vertical; }
+ .ai-md-out { font-size: 0.84rem; line-height: 1.5; color: var(--text); }
+ .ai-md-out h3, .ai-md-out h4 { font-size: 0.92rem; font-weight: 800; margin: 10px 0 5px; color: var(--text); }
+ .ai-md-out p { margin: 5px 0; }
+ .ai-md-out ul { margin: 5px 0 8px 18px; padding: 0; }
+ .ai-md-out li { margin: 3px 0; }
 
  </style>
 
@@ -2041,6 +2049,7 @@
  <button type="button" class="btn btn-sm" id="btnLockNow" title="Заблокировать экран">🔒</button>
  <span style="display:none"><button type="button" id="btnQuickNewRecord"></button><button type="button" id="btnSecurityModal"></button><button type="button" id="btnToggleDraft"></button><button type="button" id="btnTopBackup"></button></span>
  <button type="button" class="btn btn-sm" id="btnTopNativeApk" style="display:none" title="Настройки Android APK (права, SMS, лог)">🔧</button>
+ <button type="button" class="btn btn-sm" id="btnTopAiSummary" title="ИИ-сводка по бухгалтерии">🤖 ИИ</button>
  <button type="button" class="btn btn-sm" id="btnTheme" title="Сменить тему (Светлая / Тёмная)">🌙</button>
  </div>
  </div>
@@ -2326,7 +2335,7 @@
  </div>
  </div>
  <button type="button" class="link-btn" id="btnAuthNativeSettings" style="display:none;margin-top:6px">🔧 Настройки Android APK</button>
- <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v18.1</div>
+ <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v18.2</div>
  </div>
  </div>
 
@@ -2446,6 +2455,28 @@
  <button type="button" class="btn btn-blue" id="btnCtxEditOp" style="min-height:38px">✏️ Редактировать</button>
  <button type="button" class="btn" data-close="opContextModal">Отмена</button>
  </div>
+ </div>
+ </div>
+
+ <!-- ===== МОДАЛКА: ИИ-СВОДКА (GEMINI API ЧЕРЕЗ ПРОКСИ КОД.GS) v18.2 ===== -->
+ <div class="modal-bg" id="aiSummaryModal">
+ <div class="modal-card" style="max-width:600px">
+ <div class="modal-head">
+ <h3 style="font-size:0.98rem;font-weight:800">🤖 ИИ-сводка по бухгалтерии</h3>
+ <button type="button" class="btn btn-sm" data-close="aiSummaryModal">✕</button>
+ </div>
+ <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px">
+ <select class="input input-sm" id="selAiPeriod" style="width:auto;flex:1;min-width:140px">
+ <option value="cur_month">Текущий месяц</option>
+ <option value="prev_month">Прошлый месяц</option>
+ <option value="last_3m">Последние 3 месяца</option>
+ </select>
+ <button type="button" class="btn btn-primary btn-sm" id="btnRunAiSummary">✨ Сформировать</button>
+ <button type="button" class="btn btn-sm" id="btnCopyAiSummary">📋 Копировать</button>
+ <button type="button" class="btn btn-sm" id="btnAiGoSettings" title="Настройки прокси и ключа Gemini">⚙️</button>
+ </div>
+ <div id="aiSummaryStatus" class="hint" style="margin-bottom:8px"></div>
+ <div id="aiSummaryBody" class="ai-md-out"></div>
  </div>
  </div>
 
@@ -2964,7 +2995,324 @@
  }
 
  let _accCalcCache = new Map();
- function invalidateAccCalcCache() { _accCalcCache.clear(); }
+ let _drebRecordsRev = 0;
+ function invalidateAccCalcCache() { _accCalcCache.clear(); _drebRecordsRev++; }
+
+ function parseLocalDtMs(dtStr) {
+ if (!dtStr || typeof dtStr !== "string" || dtStr.length < 10) return 0;
+ const m = dtStr.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+ if (!m) return 0;
+ return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)).getTime();
+ }
+
+ function isLikelyRawPush(text) {
+ if (!text) return false;
+ const s = String(text);
+ const cl = s.toLowerCase();
+ return (
+ cl.includes("[автоввод") ||
+ cl.includes("покупка на") ||
+ cl.includes("баланс карты") ||
+ cl.includes("баланс накопительного") ||
+ cl.includes("доступно ") ||
+ cl.includes("пополнение с сейв") ||
+ cl.includes("перевод на сейв") ||
+ cl.includes("с сейва") ||
+ cl.includes("на сейв") ||
+ cl.includes("в сейвах") ||
+ cl.includes("com.yandex.bank") ||
+ cl.includes("ru.nspk.mirpay") ||
+ /карта\s*[*•]\d{4}/i.test(s) ||
+ /\b\d+[.,]\d{2}\s*rub\b/i.test(s)
+ );
+ }
+
+ function getOpCommentParts(r) {
+ if (!r) return { userComment: "", rawPush: "" };
+ const rawP = String(r.rawPush || "").trim();
+ const com = String(r.comment || "").trim();
+ if (rawP) return { userComment: com, rawPush: rawP };
+ if (!com) return { userComment: "", rawPush: "" };
+ const isAuto = r.source === "apk" || (Array.isArray(r.tags) && r.tags.includes("Автоввод"));
+ if (isLikelyRawPush(com) || isAuto) {
+ return { userComment: "", rawPush: com };
+ }
+ return { userComment: com, rawPush: "" };
+ }
+
+ function getOpFullText(r) {
+ if (!r) return "";
+ return ((r.comment || "") + " " + (r.rawPush || "")).trim();
+ }
+
+ function extractSaveName(text, isOlga, isRounding) {
+ const m = String(text || "").match(/[Сс]ейв[аеу]?\s*[«"]([^«"]+)[»"]/);
+ if (m && m[1]) return m[1].trim();
+ if (isOlga) return "Банк Оля";
+ return isRounding ? "На плюшки" : "БАНК";
+ }
+
+ function detectSaveCardTransfer(text, member, amountRub) {
+ if (!text) return null;
+ const cl = String(text).toLowerCase();
+ const isOlga = member === "Ольга" || cl.includes("рыбулька") || cl.includes("*3123") || cl.includes("*8143");
+ const cardAcc = isOlga ? "Карта Ольга" : "КАРТА";
+ const mem = isOlga ? "Ольга" : (member || "Анатолий");
+
+ const isFromSave =
+ cl.includes("пополнение с сейв") ||
+ cl.includes("пополнение со счёта в сейвах") ||
+ cl.includes("пополнение со счета в сейвах") ||
+ cl.includes("пополнение cо счёта в сейвах") ||
+ cl.includes("со счёта в сейвах") ||
+ cl.includes("со счета в сейвах") ||
+ cl.includes("с сейва") ||
+ cl.includes("перевод на карту пэй");
+
+ if (isFromSave) {
+ const saveName = extractSaveName(text, isOlga, false);
+ return { fromAccount: saveName, toAccount: cardAcc, category: "Перевод", member: mem };
+ }
+
+ const isToSave =
+ cl.includes("перевод на сейв") ||
+ cl.includes("на счёт в сейвах") ||
+ cl.includes("на счет в сейвах") ||
+ cl.includes("на сейв") ||
+ cl.includes("пополнение с карты пэй") ||
+ (amountRub > 0 && amountRub < 100 && cl.includes("округл"));
+
+ if (isToSave) {
+ const isRnd = amountRub > 0 && amountRub < 100;
+ const saveName = extractSaveName(text, isOlga, isRnd);
+ return { fromAccount: cardAcc, toAccount: saveName, category: isRnd ? "Умное округление" : "Перевод", member: mem };
+ }
+ return null;
+ }
+
+ function normalizeIncomingLiveOp(d) {
+ if (!d || typeof d !== "object") return d;
+ const fullTxt = getOpFullText(d);
+ if (d.kind === "income" && fullTxt) {
+ const tr = detectSaveCardTransfer(fullTxt, d.member || "Анатолий", safeNum(d.amountRub, 0));
+ if (tr) {
+ const out = Object.assign({}, d, {
+ kind: "transfer",
+ category: tr.category,
+ account: tr.fromAccount,
+ fromAccount: tr.fromAccount,
+ toAccount: tr.toAccount,
+ member: tr.member,
+ artId: ""
+ });
+ const parts = getOpCommentParts(out);
+ out.comment = parts.userComment;
+ out.rawPush = parts.rawPush;
+ return out;
+ }
+ }
+ return d;
+ }
+
+ function renderSimpleAiMarkdown(md) {
+ const lines = String(md || "").replace(/\r/g, "").split("\n");
+ let out = "";
+ let inUl = false;
+ const fmtInline = str => escHtml(str)
+ .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+ .replace(/`([^`]+)`/g, "<code>$1</code>");
+ for (const rawLine of lines) {
+ const line = rawLine.trim();
+ if (!line) {
+ if (inUl) { out += "</ul>"; inUl = false; }
+ continue;
+ }
+ if (/^#{1,4}\s+/.test(line)) {
+ if (inUl) { out += "</ul>"; inUl = false; }
+ out += `<h4>${fmtInline(line.replace(/^#{1,4}\s+/, ""))}</h4>`;
+ } else if (/^[-*•]\s+/.test(line)) {
+ if (!inUl) { out += "<ul>"; inUl = true; }
+ out += `<li>${fmtInline(line.replace(/^[-*•]\s+/, ""))}</li>`;
+ } else if (/^\d+[.)]\s+/.test(line)) {
+ if (!inUl) { out += "<ul>"; inUl = true; }
+ out += `<li>${fmtInline(line.replace(/^\d+[.)]\s+/, ""))}</li>`;
+ } else {
+ if (inUl) { out += "</ul>"; inUl = false; }
+ out += `<p>${fmtInline(line)}</p>`;
+ }
+ }
+ if (inUl) out += "</ul>";
+ return out || `<div class="hint">Пустой ответ.</div>`;
+ }
+
+ function buildAiSummaryPrompt(s, periodKey) {
+ const tIso = todayIso();
+ const curY = parseInt(tIso.slice(0, 4), 10);
+ const curM = parseInt(tIso.slice(5, 7), 10);
+ const curMk = tIso.slice(0, 7);
+ const prevD = new Date(curY, curM - 2, 1);
+ const prevMk = `${prevD.getFullYear()}-${pad(prevD.getMonth() + 1)}`;
+
+ let totPers = 0, totFam = 0, totCards = 0, totEnd = 0;
+ const accLines = [];
+ for (const a of (s.accounts || [])) {
+ const c = calcAccountOnDate(a, tIso, s);
+ if (a.group === "personal") totPers += c.balance;
+ else if (a.group === "cards") totCards += c.balance;
+ else totFam += c.balance;
+ totEnd += c.forecastEnd;
+ if (Math.abs(c.balance) >= 1) {
+ accLines.push(`- ${a.name} (${a.group}, ${a.bank || ""}${c.currentRate > 0 ? ", " + c.currentRate + "%" : ""}): ${Math.round(c.balance)} ₽`);
+ }
+ }
+
+ const mgList = ensureMortgagesArray(s);
+ const mgDebt = mgList.reduce((acc, x) => acc + safeNum(x.currentDebt), 0);
+
+ const targetMk = periodKey === "prev_month" ? prevMk : curMk;
+ const monthList = [];
+ if (periodKey === "last_3m") {
+ for (let k = 0; k < 3; k++) {
+ const d = new Date(curY, curM - 1 - k, 1);
+ monthList.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`);
+ }
+ } else {
+ monthList.push(targetMk);
+ }
+
+ const catSums = {};
+ let totExp = 0, totInc = 0, uncatCnt = 0;
+ for (const r of drebRecords) {
+ if (!r.date) continue;
+ const rMk = r.date.slice(0, 7);
+ if (!monthList.includes(rMk)) continue;
+ if (r.kind === "expense") {
+ totExp += r.amountRub;
+ const cn = r.category || "Без категории";
+ catSums[cn] = (catSums[cn] || 0) + r.amountRub;
+ if (cn === "Без категории") uncatCnt++;
+ } else if (r.kind === "income") {
+ totInc += r.amountRub;
+ }
+ }
+ const topCats = Object.entries(catSums).sort((a, b) => b[1] - a[1]).slice(0, 15)
+ .map(([cn, v]) => `- ${cn}: ${Math.round(v)} ₽`).join("\n");
+
+ const articles = getActiveMonthArticles(s, targetMk);
+ const dm = getDrebMonthData(s, targetMk);
+ const mpObj = getMonthPlanPayouts(s, targetMk);
+ const planLines = [];
+ let planTot = 0, factPlanTot = 0;
+ for (const a of articles) {
+ const p = safeNum(a.p6) + safeNum(a.p21);
+ const f = (dm.byArt[a.id] && dm.byArt[a.id].sum) || 0;
+ planTot += p;
+ factPlanTot += f;
+ if (p > 0 || f > 0) {
+ const diff = Math.round(p - f);
+ planLines.push(`- ${a.name}: план ${Math.round(p)} ₽, факт ${Math.round(f)} ₽ (${diff >= 0 ? "остаток +" : "перерасход "}${diff} ₽)`);
+ }
+ }
+
+ const dayNum = parseInt(tIso.slice(8, 10), 10);
+ const daysInM = new Date(curY, curM, 0).getDate();
+ const nextPayDay = dayNum < 6 ? 6 : (dayNum < 21 ? 21 : daysInM + 6);
+ const daysToPay = Math.max(1, nextPayDay - dayNum);
+ const remReg = Math.max(0, planTot - factPlanTot);
+
+ return [
+ `Дата сводки: ${fmtDateRu(tIso)}`,
+ `Период анализа: ${periodKey === "last_3m" ? "последние 3 месяца (" + monthList.join(", ") + ")" : targetMk}`,
+ ``,
+ `КАПИТАЛ И ОСТАТКИ НА СЕГОДНЯ:`,
+ `- Личный капитал: ${Math.round(totPers)} ₽`,
+ `- Семейные Сейвы и цели: ${Math.round(totFam)} ₽`,
+ `- Текущие карты и наличные: ${Math.round(totCards)} ₽`,
+ `- Всего активов: ${Math.round(totPers + totFam + totCards)} ₽`,
+ `- Ипотечный долг: ${Math.round(mgDebt)} ₽`,
+ `- Чистый капитал (активы минус ипотека): ${Math.round(totPers + totFam + totCards - mgDebt)} ₽`,
+ `- Прогноз активов на 31.12.${getForecastEndYear()}: ${Math.round(totEnd)} ₽`,
+ ``,
+ `СЧЕТА С ОСТАТКОМ:`,
+ accLines.join("\n") || "- нет",
+ ``,
+ `ДВИЖЕНИЕ ЗА ПЕРИОД (${monthList.join(", ")}):`,
+ `- Расходы всего: ${Math.round(totExp)} ₽`,
+ `- Доходы всего: ${Math.round(totInc)} ₽`,
+ `- Операций «Без категории»: ${uncatCnt}`,
+ `ТОП КАТЕГОРИЙ РАСХОДОВ:`,
+ topCats || "- нет расходов",
+ ``,
+ `ПЛАН / ФАКТ ЗА ${targetMk}:`,
+ `- Ожидается на руки 6-го: ${Math.round(mpObj.net6)} ₽, 21-го: ${Math.round(mpObj.net21)} ₽`,
+ `- План регулярного бюджета: ${Math.round(planTot)} ₽, Факт по плану: ${Math.round(factPlanTot)} ₽, Разовые вне плана: ${Math.round(dm.other.sum)} ₽`,
+ `- До ближайшей выплаты (${nextPayDay <= daysInM ? nextPayDay + "-го" : "6-го"}): ${daysToPay} дн., остаток регулярного плана: ${Math.round(remReg)} ₽ (~${Math.round(remReg / daysToPay)} ₽/день)`,
+ planLines.join("\n") || "- план не заполнен"
+ ].join("\n");
+ }
+
+ async function callGeminiProxy(s, action, promptText) {
+ const cfg = s.aiConfig || {};
+ const proxyUrl = String(cfg.proxyUrl || "").trim();
+ const proxySecret = String(cfg.proxySecret || "").trim();
+ const apiKey = String(cfg.apiKey || "").trim();
+ const model = String(cfg.model || "gemini-2.5-flash").trim() || "gemini-2.5-flash";
+
+ if (proxyUrl) {
+ const resp = await withTimeout(fetch(proxyUrl, {
+ method: "POST",
+ headers: { "Content-Type": "text/plain;charset=utf-8" },
+ body: JSON.stringify({ action, secret: proxySecret, apiKey, model, prompt: promptText || "" })
+ }), 45000);
+ const txt = await resp.text();
+ let data = null;
+ try { data = JSON.parse(txt); } catch (e) {
+ throw new Error("Прокси вернул не JSON (проверьте доступ «Все» в развёртывании Код.gs): " + txt.slice(0, 120));
+ }
+ if (!data || !data.ok) throw new Error((data && data.error) || "Ошибка прокси Код.gs");
+ return data;
+ }
+
+ if (!apiKey) {
+ throw new Error("Укажите URL прокси Код.gs (для работы без VPN) или ключ Gemini API в «Ещё → Настройки»");
+ }
+ if (action === "ping") {
+ return { ok: true, pong: true, hasKey: true, model };
+ }
+ const directUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+ const resp = await withTimeout(fetch(directUrl, {
+ method: "POST",
+ headers: { "Content-Type": "application/json" },
+ body: JSON.stringify({
+ systemInstruction: { parts: [{ text: "Ты личный финансовый аналитик. Отвечай строго на русском языке, кратко, конкретно, без воды и БЕЗ Markdown-таблиц (только заголовки, короткие абзацы и маркированные списки)." }] },
+ contents: [{ role: "user", parts: [{ text: promptText }] }],
+ generationConfig: { temperature: 0.3, maxOutputTokens: 1600 }
+ })
+ }), 45000);
+ const data = await resp.json();
+ if (!resp.ok) throw new Error((data && data.error && data.error.message) || ("HTTP " + resp.status));
+ const outText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n").trim() || "";
+ if (!outText) throw new Error("Пустой ответ от Gemini API");
+ return { ok: true, text: outText, model };
+ }
+
+ function openAiSummaryModal() {
+ const s = st();
+ if (isRoleFamily()) { toast("ИИ-сводка доступна только администратору"); return; }
+ const cfg = s.aiConfig || {};
+ const stEl = document.getElementById("aiSummaryStatus");
+ const bdEl = document.getElementById("aiSummaryBody");
+ if (stEl) {
+ const via = cfg.proxyUrl ? "через прокси Код.gs (без VPN)" : (cfg.apiKey ? "напрямую в Gemini API" : "не настроено — нажмите ⚙️");
+ stEl.textContent = `Подключение: ${via}${cfg.lastSummaryAt ? " • Обновлено: " + cfg.lastSummaryAt : ""}`;
+ }
+ if (bdEl) {
+ bdEl.innerHTML = cfg.lastSummary
+ ? renderSimpleAiMarkdown(cfg.lastSummary)
+ : `<div class="hint">Нажмите «✨ Сформировать», чтобы получить ИИ-сводку по текущим остаткам, расходам, плану и прогнозу.</div>`;
+ }
+ document.getElementById("aiSummaryModal").classList.add("open");
+ }
 
  function getHorizonYears() {
  const cy = new Date().getFullYear();
@@ -3637,6 +3985,7 @@
  hiddenPushKeys: {},
  deletedPushKeys: {},
  autoPushReconcile: false,
+ aiConfig: { proxyUrl: "", proxySecret: "", apiKey: "", model: "gemini-2.5-flash", lastSummary: "", lastSummaryAt: "" },
  catalogs: null,
  parserRules: null,
  reportTemplates: [],
@@ -3831,7 +4180,7 @@
  drebSubTab: "detailed", // 'detailed' | 'categories' | 'monthly'
  moreSubView: "menu", // 'menu' | 'sync' | 'push' | 'rules' | 'catalogs' | 'revizor' | 'settings'
  pushSubTab: "settings",
- entryForm: { kind: "expense", amount: "", curCode: "RUB", account: "КАРТА", toAccount: "БАНК", category: "Продукты", tags: [], comment: "", date: todayIso(), time: new Date().toTimeString().slice(0, 5), member: "Анатолий", isPrivate: false, splitMode: false, splitAmt2: "", splitKind2: "expense", splitCat2: "Проценты ипотека_23", splitToAcc2: "Втб", splitCom2: "" },
+ entryForm: { kind: "expense", amount: "", curCode: "RUB", account: "КАРТА", toAccount: "БАНК", category: "Продукты", tags: [], comment: "", date: todayIso(), time: new Date().toTimeString().slice(0, 5), manualTime: false, manualDate: false, member: "Анатолий", isPrivate: false, splitMode: false, splitAmt2: "", splitKind2: "expense", splitCat2: "Проценты ипотека_23", splitToAcc2: "Втб", splitCom2: "" },
  showHiddenCats: false,
  report: {
  what: "all", // 'expense' | 'income' | 'all'
@@ -3972,6 +4321,7 @@
  if (!state.monthExtraArticles) state.monthExtraArticles = {};
  if (!state.hiddenPushKeys || typeof state.hiddenPushKeys !== "object") state.hiddenPushKeys = {};
  if (!state.deletedPushKeys || typeof state.deletedPushKeys !== "object") state.deletedPushKeys = {};
+ if (!state.aiConfig || typeof state.aiConfig !== "object") state.aiConfig = { proxyUrl: "", proxySecret: "", apiKey: "", model: "gemini-2.5-flash", lastSummary: "", lastSummaryAt: "" };
  if (!Array.isArray(state.reportTemplates)) state.reportTemplates = [];
  if (!state.catalogs || !Array.isArray(state.catalogs.expenseTree)) state.catalogs = createDefaultCatalogs();
  if (!state.parserRules || !Array.isArray(state.parserRules.catRules)) state.parserRules = createDefaultParserRules();
@@ -4724,7 +5074,7 @@
  /* ===== ПОДЁННЫЙ РАСЧЁТ СЧЁТА НА СЕГОДНЯШНЮЮ ДАТУ ===== */
  function calcAccountOnDate(acc, targetIso, state) {
  const _ratesSig = (acc.rates || []).map(r => `${r.from}:${r.rate}`).join(",");
- const _ck = `${acc.id}|${targetIso}|${state === draftState ? "d" : "w"}|${drebRecords.length}|${acc.startBalance}|${acc.startDate}|${acc.endDate || ""}|${acc.accrual || ""}|${_ratesSig}|${acc.reconciledAt || 0}`;
+ const _ck = `${acc.id}|${targetIso}|${state === draftState ? "d" : "w"}|${drebRecords.length}|${_drebRecordsRev}|${acc.startBalance}|${acc.startDate}|${acc.endDate || ""}|${acc.accrual || ""}|${_ratesSig}|${acc.reconciledAt || 0}`;
  const _hit = _accCalcCache.get(_ck);
  if (_hit) return _hit;
  const _res = _calcAccountOnDateImpl(acc, targetIso, state);
@@ -4790,8 +5140,18 @@
  if (!r.date || r.date < acc.startDate) break;
  if (r.date > stopIso) continue;
  const isSameStartDay = r.date === acc.startDate;
- const isLiveManualOp = String(r.key || "").startsWith("op_");
- if (isSameStartDay && !(isLiveManualOp && (!recAtMs || (r.createdAt || 0) >= recAtMs))) continue;
+ if (isSameStartDay) {
+ const dtMs = (r.dt && r.dt.length >= 16) ? parseLocalDtMs(r.dt) : 0;
+ const crMs = Number(r.createdAt) || 0;
+ const isLiveSrc = r.source === "manual" || r.source === "apk" || String(r.key || "").startsWith("op_") || String(r.key || "").startsWith("apk_") || String(r.key || "").startsWith("push_");
+ if (recAtMs > 0) {
+ const afterByTime = (dtMs > 0 && dtMs >= recAtMs);
+ const afterByCreated = (crMs > 0 && crMs >= recAtMs);
+ if (!afterByTime && !afterByCreated) continue;
+ } else {
+ if (!isLiveSrc) continue;
+ }
+ }
 
  const rAccL = (r.account || "").trim().toLowerCase();
  const matchSelf = (dn && rAccL === dn) || (accNameL && rAccL === accNameL);
@@ -4860,8 +5220,7 @@
  let g = 0;
  while (cur <= stopD && g < 3000) {
  const iso = toIso(cur);
- if (deltaByDate[iso]) principal = roundKop(principal + deltaByDate[iso]);
-
+ // Проценты за день начисляются на входящий остаток на начало дня (как в Яндекс Банке / ЦБ РФ), ДО дневных списаний
  if (iso > acc.startDate && (!endIso || iso <= endIso)) {
  const y = cur.getFullYear();
  const diy = (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 366 : 365;
@@ -4914,6 +5273,8 @@
  byYearGross[yk] = (byYearGross[yk] || 0) + rawDayInt;
  }
  }
+
+ if (deltaByDate[iso]) principal = roundKop(principal + deltaByDate[iso]);
 
  if (!snapToday && iso === targetIso) {
  const visT = (isEndPayout && endIso && targetIso < endIso) ? principal : (isMonthly ? principal : roundKop(principal + pending));
@@ -5303,6 +5664,8 @@
  const anyOpen = tabKeys.some(k => uiState.openSections[k]);
  const bCol = document.getElementById("btnCollapseAll");
  if (bCol) bCol.textContent = anyOpen ? "⊟ Свернуть" : "⊞ Развернуть";
+ const bAiTop = document.getElementById("btnTopAiSummary");
+ if (bAiTop) bAiTop.style.display = isRoleFamily() ? "none" : "inline-flex";
  const bApk = document.getElementById("btnTopNativeApk");
  if (bApk) bApk.style.display = (window.AndroidBridge && typeof window.AndroidBridge.openNativeSettings === "function") ? "inline-flex" : "none";
 
@@ -6864,7 +7227,7 @@
  if (Math.abs(r.amountRub - qNum) < 1 || String(Math.round(r.amountRub)).includes(q.replace(/\s+/g, ""))) ok = true;
  }
  if (!ok) {
- const hay = `${r.category || ""} ${r.account || ""} ${r.fromAccount || ""} ${r.toAccount || ""} ${r.comment || ""} ${r.member || ""}`.toLowerCase();
+ const hay = `${r.category || ""} ${r.account || ""} ${r.fromAccount || ""} ${r.toAccount || ""} ${r.comment || ""} ${r.rawPush || ""} ${r.member || ""}`.toLowerCase();
  if (hay.includes(q)) ok = true;
  }
  if (!ok) continue;
@@ -7148,7 +7511,14 @@
  cl.includes("не удалось выполнить перевод") ||
  cl.includes("попробуйте еще раз") ||
  cl.includes("отклонено") ||
- cl.includes("недостаточно средств")
+ cl.includes("недостаточно средств") ||
+ cl.includes("в кредит") ||
+ cl.includes("подайте заявку") ||
+ cl.includes("узнайте решение") ||
+ cl.includes("оценивайте свои финансовые возможности") ||
+ cl.includes("снижаемся") ||
+ cl.includes("кредитный лимит") ||
+ cl.includes("одобрен кредит")
  );
  }
 
@@ -7191,7 +7561,7 @@
  let artId = dreb.categoryMap[r.category] || "";
  const isUncat = !r.category || r.category.toLowerCase().includes("без категории");
  if (!artId && dreb.ruleAutoKw && isUncat) {
- const lCom = (r.comment || "").toLowerCase();
+ const lCom = getOpFullText(r).toLowerCase();
  // Правка 8: высший приоритет для Ольги — ozon / ru.ozon.select -> статья «Ольга» (a4), выше одежды и продуктов
  if (r.member === "Ольга" && (lCom.includes("ru.ozon.select") || lCom.includes("ozon"))) {
  return "a4";
@@ -7243,23 +7613,21 @@
  const r = records[i];
  if (dreb.recOverrides && dreb.recOverrides[r.key]) continue;
  if (r.kind !== "expense" && r.kind !== "income") continue;
- const cl = (r.comment || "").toLowerCase();
+ const cl = getOpFullText(r).toLowerCase();
  const isUncat = !r.category || r.category.toLowerCase().includes("без категории") || r.category === "Анатолий" || r.category === "Ольга";
  if (!isUncat) continue;
+ const hasTrWord = cl.includes("перевод") || cl.includes("сбп") || cl.includes("пополнение") || cl.includes("списание");
 
  const isSelfOlga = r.member === "Ольга" && (
- cl.includes("ольга ивановна") ||
  cl.includes("перевод между картами") ||
  cl.includes("перевод со счета на сумму") ||
- (cl.includes("пополнение через сбп") && cl.includes("ольга ивановна")) ||
- cl.includes("анатолий юрьевич") ||
- cl.includes("анатолий с.") ||
+ (hasTrWord && (cl.includes("ольга ивановна") || cl.includes("анатолий юрьевич") || cl.includes("анатолий с."))) ||
  (r.kind === "expense" && cl.includes("перевод") && cl.includes("нэсп"))
  );
  const isSelfSofia = r.member === "София" && (
- cl.includes("софия анатольевна") ||
  cl.includes("перевод между картами") ||
  cl.includes("перевод со счета на сумму") ||
+ (hasTrWord && cl.includes("софия анатольевна")) ||
  (cl.includes("списан перевод по сбп") && cl.includes("софия"))
  );
  if (isSelfOlga || isSelfSofia) {
@@ -8058,9 +8426,7 @@
  b.addEventListener("click", () => { uiState.activeTab = b.dataset.tab; renderAll(); });
  });
 
- document.querySelectorAll("[data-close]").forEach(b => {
- b.addEventListener("click", () => document.getElementById(b.dataset.close).classList.remove("open"));
- });
+ /* [data-close] обрабатывается единым делегированием кликов ниже */
  document.querySelectorAll(".modal-bg").forEach(m => {
  m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); });
  });
@@ -8296,6 +8662,92 @@
  document.addEventListener("click", e => {
  const t = e.target;
  const s = st();
+
+ // Единое делегирование закрытия всех модалок (включая динамическую кнопку «Отмена»)
+ const closeBtn = t.closest("[data-close]");
+ if (closeBtn) {
+ const modalEl = document.getElementById(closeBtn.dataset.close);
+ if (modalEl) modalEl.classList.remove("open");
+ return;
+ }
+
+ // ИИ-сводка (Gemini API через прокси Код.gs)
+ if (t.id === "btnTopAiSummary" || t.id === "btnMoreAiSummary" || t.id === "btnOpenAiSummary") {
+ openAiSummaryModal();
+ return;
+ }
+ if (t.id === "btnAiGoSettings") {
+ document.getElementById("aiSummaryModal").classList.remove("open");
+ uiState.activeTab = "more";
+ uiState.moreSubView = "settings";
+ renderAll();
+ return;
+ }
+ if (t.id === "btnSaveAiConfig") {
+ s.aiConfig = Object.assign({}, s.aiConfig || {}, {
+ proxyUrl: (document.getElementById("inpAiProxyUrl")?.value || "").trim(),
+ proxySecret: (document.getElementById("inpAiProxySecret")?.value || "").trim(),
+ apiKey: (document.getElementById("inpAiApiKey")?.value || "").trim(),
+ model: (document.getElementById("inpAiModel")?.value || "gemini-2.5-flash").trim() || "gemini-2.5-flash"
+ });
+ commit();
+ toast("Настройки ИИ-сводки сохранены");
+ return;
+ }
+ if (t.id === "btnTestAiProxy") {
+ s.aiConfig = Object.assign({}, s.aiConfig || {}, {
+ proxyUrl: (document.getElementById("inpAiProxyUrl")?.value || "").trim(),
+ proxySecret: (document.getElementById("inpAiProxySecret")?.value || "").trim(),
+ apiKey: (document.getElementById("inpAiApiKey")?.value || "").trim(),
+ model: (document.getElementById("inpAiModel")?.value || "gemini-2.5-flash").trim() || "gemini-2.5-flash"
+ });
+ saveStore();
+ const btn = t;
+ btn.disabled = true;
+ btn.textContent = "Проверка…";
+ callGeminiProxy(s, "ping", "")
+ .then(res => {
+ toast(`Связь OK! Модель: ${res.model || s.aiConfig.model}${res.hasKey ? " • ключ задан" : " • укажите GEMINI_API_KEY"}`);
+ })
+ .catch(err => toast("Ошибка связи: " + (err && err.message ? err.message : String(err))))
+ .finally(() => { btn.disabled = false; btn.textContent = "🔌 Проверить связь"; });
+ return;
+ }
+ if (t.id === "btnRunAiSummary") {
+ const btn = t;
+ const stEl = document.getElementById("aiSummaryStatus");
+ const bdEl = document.getElementById("aiSummaryBody");
+ const per = document.getElementById("selAiPeriod")?.value || "cur_month";
+ btn.disabled = true;
+ btn.textContent = "⏳ Анализ…";
+ if (stEl) stEl.textContent = "Собираю сводку и отправляю запрос в Gemini…";
+ const promptTxt = buildAiSummaryPrompt(s, per);
+ callGeminiProxy(s, "summary", promptTxt)
+ .then(res => {
+ const nowAt = new Date().toLocaleString("ru-RU");
+ s.aiConfig = Object.assign({}, s.aiConfig || {}, { lastSummary: res.text, lastSummaryAt: nowAt });
+ saveStore();
+ if (stEl) stEl.textContent = `Готово (${nowAt}) • модель: ${res.model || (s.aiConfig && s.aiConfig.model) || "gemini"}`;
+ if (bdEl) bdEl.innerHTML = renderSimpleAiMarkdown(res.text);
+ })
+ .catch(err => {
+ const msg = err && err.message ? err.message : String(err);
+ if (stEl) stEl.textContent = "Ошибка: " + msg;
+ if (bdEl) bdEl.innerHTML = `<div class="adv-item adv-danger"><strong>Не удалось получить сводку:</strong> ${escHtml(msg)}</div>`;
+ })
+ .finally(() => { btn.disabled = false; btn.textContent = "✨ Сформировать"; });
+ return;
+ }
+ if (t.id === "btnCopyAiSummary") {
+ const txt = (s.aiConfig && s.aiConfig.lastSummary) || "";
+ if (!txt) { toast("Сначала сформируйте сводку"); return; }
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+ navigator.clipboard.writeText(txt).then(() => toast("ИИ-сводка скопирована")).catch(() => toast("Не удалось скопировать"));
+ } else {
+ toast("Копирование не поддерживается браузером");
+ }
+ return;
+ }
 
  // Сворачивание сводной полоски активов в шапке
  const hdrStripBtn = t.closest("[data-toggle-header-strip]");
@@ -9951,12 +10403,19 @@
  document.addEventListener("visibilitychange", () => {
  if (document.hidden) {
  pinState.lastHiddenAt = Date.now();
- } else if (pinState.isUnlocked && cloudUser && getSavedPinHash() && pinState.lastHiddenAt > 0) {
+ } else {
+ if (pinState.isUnlocked && !uiState.entryForm.manualTime) {
+ uiState.entryForm.time = new Date().toTimeString().slice(0, 5);
+ if (!uiState.entryForm.manualDate) uiState.entryForm.date = todayIso();
+ if (uiState.activeTab === "entry") renderTabEntry(st());
+ }
+ if (pinState.isUnlocked && cloudUser && getSavedPinHash() && pinState.lastHiddenAt > 0) {
  if (Date.now() - pinState.lastHiddenAt > AUTO_LOCK_MS) {
  pinState.isUnlocked = false;
  openPinView("enter");
  if (isNativeAndroidBio() || (getSavedBioCred() && pinState.bioSupported)) {
  setTimeout(() => verifyBiometric(), 180);
+ }
  }
  }
  }
@@ -9979,46 +10438,81 @@
  }
 
 
+ const MERCHANT_STOP_WORDS = new Set([
+ "оплата", "покупка", "карта", "списание", "перевод", "зачисление", "пополнение",
+ "кешбэк", "кэшбэк", "баллов", "плюса", "доступно", "баланс", "остаток",
+ "руб", "rub", "пэй", "мир", "mir", "сбп", "sbp", "сейв", "сейвах", "сумма", "сейчас"
+ ]);
+
  function extractCleanMerchantToken(comment) {
  if (!comment) return "";
- let s = String(comment)
+ const raw = String(comment).trim();
+ const mPrefix = raw.match(/^(?:\[[^\]]+\]\s*)?([^:]{3,42}):\s*(?:Покупка|Оплата|Списание|Перевод)/i);
+ if (mPrefix && mPrefix[1]) {
+ const cand = mPrefix[1].replace(/[«»"']/g, "").trim();
+ if (cand.length >= 3 && !MERCHANT_STOP_WORDS.has(cand.toLowerCase()) && !/^\d+([.,]\d+)?$/.test(cand)) {
+ return cand.slice(0, 42);
+ }
+ }
+ let s = raw
  .replace(/\[[^\]]+\]/g, " ")
  .replace(/\(Кто-то\)/gi, " ")
  .replace(/\b\d{2}\.\d{2}\.\d{4}\b/g, " ")
  .replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g, " ")
- .replace(/(?:Сумма|Покупка\s+на|Оплата\s+покупки|Оплата\s+на\s+сумму|Доступно|Баланс(?:\s+карты)?|Перевод|Списание|Зачисление|Пополнение|Сейчас)[:\s]*[\d\s\u00a0\u202f.,]+(?:₽|руб|р\.|rub)?/gi, " ")
- .replace(/(?:Карта|Mir|Мир|Пэй|СБП|SBP|C2C|Spisanie|Рыбулька|com\.yandex\.bank|ru\.nspk\.mirpay|gazprombank|ozon\s*банк|tinkoff|sber|vtb)\b/gi, " ")
+ .replace(/Кешбэк[:\s]*[+\-]?[\d\s.,]+(?:баллов?\s*Плюса|балл\S*|₽|руб)?/gi, " ")
+ .replace(/(?:Сумма|Покупка\s+на|Оплата\s+покупки|Оплата\s+на\s+сумму|Доступно|Баланс(?:\s+карты|\s+накопительного\s+сч[её]та)?|Перевод|Списание|Зачисление|Пополнение|Сейчас)[:\s]*[\d\s\u00a0\u202f.,]*(?:₽|руб\.?|р\.|rub)?/gi, " ")
+ .replace(/(?:Карта|Mir|Мир|Пэй|СБП|SBP|C2C|Spisanie|Рыбулька|com\.yandex\.bank|ru\.nspk\.mirpay|gazprombank|ozon\s*банк|tinkoff|sber|vtb|баллов|плюса|rub|руб)\b/gi, " ")
  .replace(/[*•]\s*\d{4}/g, " ")
+ .replace(/[,;:.!]+/g, " ")
  .replace(/\s+/g, " ")
  .trim();
- if (s.length < 3 || /^\d+([.,]\d+)?$/.test(s)) return "";
+ const words = s.split(" ").filter(w => w.length >= 2 && !MERCHANT_STOP_WORDS.has(w.toLowerCase()) && !/^\d+([.,]\d+)?$/.test(w));
+ s = words.join(" ").trim();
+ if (s.length < 3 || MERCHANT_STOP_WORDS.has(s.toLowerCase()) || /^\d+([.,]\d+)?$/.test(s)) return "";
  return s.slice(0, 42);
+ }
+
+ function cloudPushParserRulesNow() {
+ if (!fbDb || !cloudUser) return;
+ const nowTs = Date.now();
+ fbDb.collection("family_state").doc("parser_rules").set({
+ parserRules: workState.parserRules || createDefaultParserRules(),
+ rates: (workState.dreb && workState.dreb.rates) || {},
+ categoryMap: (workState.dreb && workState.dreb.categoryMap) || {},
+ kwRules: (workState.dreb && workState.dreb.kwRules) || [],
+ updatedAt: nowTs, deviceId: MY_DEVICE_ID
+ }).catch(() => {});
  }
 
  async function learnCategoryByAnalogy(s, rec, newCategory) {
  if (!rec || !newCategory || newCategory === "Без категории" || rec.kind !== "expense") return 0;
- const token = extractCleanMerchantToken(rec.comment);
+ const token = extractCleanMerchantToken(rec.rawPush || rec.comment);
  if (!token) return 0;
+ const tokLow = token.toLowerCase();
  const pr = s.parserRules || createDefaultParserRules();
- const exists = (pr.catRules || []).some(cr => cr.word && cr.word.toLowerCase() === token.toLowerCase());
- if (!exists) {
+ if (!Array.isArray(pr.catRules)) pr.catRules = [];
+ pr.catRules = pr.catRules.filter(cr => !(cr && cr.word && String(cr.word).trim().toLowerCase() === tokLow));
  pr.catRules.unshift({ id: "cr_learn_" + Date.now(), word: token, category: newCategory });
  s.parserRules = pr;
- }
+ cloudPushParserRulesNow();
+
  const artId = s.dreb.categoryMap[newCategory] || "";
  if (artId && Array.isArray(s.dreb.kwRules)) {
+ for (const kr of s.dreb.kwRules) {
+ if (kr.artId !== artId && kr.words) {
+ kr.words = kr.words.split(",").map(w => w.trim()).filter(w => w && w.toLowerCase() !== tokLow).join(", ");
+ }
+ }
  const kwRule = s.dreb.kwRules.find(k => k.artId === artId);
- if (kwRule && !kwRule.words.toLowerCase().includes(token.toLowerCase())) {
- kwRule.words += ", " + token.toLowerCase();
+ if (kwRule && !kwRule.words.toLowerCase().split(",").map(w => w.trim()).includes(tokLow)) {
+ kwRule.words = (kwRule.words ? kwRule.words + ", " : "") + tokLow;
  }
  }
- // Применяем по аналогии ко всем остальным «Без категории» операциям в базе
  let appliedCount = 0;
- const tokLow = token.toLowerCase();
  for (const r of drebRecords) {
  if (r.key === rec.key || r.kind !== "expense") continue;
  const isUncat = !r.category || r.category === "Без категории";
- if (isUncat && (r.comment || "").toLowerCase().includes(tokLow)) {
+ if (isUncat && getOpFullText(r).toLowerCase().includes(tokLow)) {
  r.category = newCategory;
  r.artId = artId || resolveArticleForRecord(r, s.dreb);
  appliedCount++;
@@ -10188,7 +10682,7 @@
  const rTags = Array.isArray(r.tags) ? r.tags : [];
  if (!rTags.includes(rf.tag)) continue;
  }
- if (qCom && !(r.comment || "").toLowerCase().includes(qCom) && !(r.category || "").toLowerCase().includes(qCom)) continue;
+ if (qCom && !getOpFullText(r).toLowerCase().includes(qCom) && !(r.category || "").toLowerCase().includes(qCom)) continue;
  if (sMin >= 0 && r.amountRub < sMin) continue;
  if (sMax >= 0 && r.amountRub > sMax) continue;
  out.push(r);
@@ -10479,7 +10973,8 @@
  const isSel = !!(rf.selectedKeys && rf.selectedKeys[r.key]);
  const sign = r.kind === "expense" ? "−" : (r.kind === "income" ? "+" : "⇄ ");
  const cls = r.kind === "expense" ? "t-red" : (r.kind === "income" ? "t-green" : "t-blue");
- const opIc = getOpCategoryIcon(r.category, r.kind, r.comment);
+ const cp = getOpCommentParts(r);
+ const opIc = getOpCategoryIcon(r.category, r.kind, cp.userComment || cp.rawPush);
  return dayHdr + `
  <div class="rep-dense-row">
  ${canWrite ? `<input type="checkbox" style="margin-top:6px" data-rep-sel="${escHtml(r.key)}" ${isSel ? "checked" : ""}>` : ""}
@@ -10492,7 +10987,9 @@
  ${r.splitGroupId ? `<span class="badge b-purple" style="font-size:0.6rem;padding:0 4px">✂️</span>` : ""}
  ${(r.tags || []).map(tg => `<span class="badge b-blue" style="font-size:0.6rem;padding:0 4px">${escHtml(tg)}</span>`).join("")}
  </div>
- <div class="rep-dense-sub">${escHtml(r.account || "—")}${r.member ? " • " + escHtml(r.member) : ""}${r.time ? " • " + escHtml(r.time) : ""}${r.comment ? " — " + escHtml(r.comment) : ""}</div>
+ ${cp.userComment ? `<div class="op-user-note">${escHtml(cp.userComment)}</div>` : ""}
+ <div class="rep-dense-sub">${escHtml(r.account || "—")}${r.member ? " • " + escHtml(r.member) : ""}${r.time ? " • " + escHtml(r.time) : ""}</div>
+ ${cp.rawPush ? `<div class="op-raw-push">${escHtml(cp.rawPush)}</div>` : ""}
  </div>
  <div class="rep-dense-amt ${cls}">
  <div>${sign}${fmtRubExact(r.amountRub)}</div>
@@ -10946,15 +11443,18 @@
  // 2. Проверка OTP, рекламы, Сейвов, округления
  if (/(?:код|пароль|никому\s+не\s+сообщайте|одноразов)/i.test(tl)) return { ignored: true, reason: "OTP-код" };
  if (isPromoOrFailedPush(text)) return { ignored: true, reason: "Реклама/отмена" };
- if (isSaveAutoPush(text) || (amount > 0 && amount < 100 && tl.includes("округл"))) {
- if (tl.includes("пополнение с карты пэй") || tl.includes("пополнение со сч")) {
- return { ignored: true, reason: "Внутренняя пара Сейва" };
- }
- if (amount > 0 && amount < 100) {
- const isOlgaRnd = owner === "Ольга";
- return { kind: "transfer", amount, owner, date: dateIso, time: timeStr, dt, account: isOlgaRnd ? "Карта Ольга" : "КАРТА", fromAccount: isOlgaRnd ? "Карта Ольга" : "КАРТА", toAccount: isOlgaRnd ? "Банк Оля" : "На плюшки", category: "Умное округление", comment: text, isPrivate: !isOlgaRnd };
- }
- return { ignored: true, reason: "Внутренний перевод в Сейв" };
+ const saveTr = detectSaveCardTransfer(text, owner, amount);
+ if (saveTr && amount > 0) {
+ const isOlgaTr = saveTr.member === "Ольга";
+ const isPrivTr = !isOlgaTr && (saveTr.fromAccount === "На плюшки" || saveTr.toAccount === "На плюшки" || saveTr.fromAccount === "Пенция" || saveTr.toAccount === "Пенция");
+ return {
+ ignored: false,
+ kind: "transfer",
+ amount, owner: saveTr.member, date: dateIso, time: timeStr, dt,
+ account: saveTr.fromAccount, fromAccount: saveTr.fromAccount, toAccount: saveTr.toAccount,
+ category: saveTr.category, tags: ["Автоввод"],
+ comment: "", rawPush: text, isPrivate: isPrivTr
+ };
  }
 
  // 3. Именованные правила сверху вниз
@@ -10998,10 +11498,11 @@
  if (tr.tag && !tags.includes(tr.tag)) tags.push(tr.tag);
  }
  }
- let comment = pr.insertRawComment ? text : "";
+ let comment = "";
+ const rawPushOut = text;
  for (const cm of (pr.commentRules || [])) {
  if (cm.word && tl.includes(cm.word.toLowerCase())) {
- comment = pr.insertRawComment ? `${cm.comment} | ${text}` : cm.comment;
+ comment = cm.comment;
  break;
  }
  }
@@ -11019,7 +11520,7 @@
  ignored: false,
  kind: action === "private" ? "expense" : action,
  amount, owner, date: dateIso, time: timeStr, dt,
- account, category, tags, comment,
+ account, category, tags, comment, rawPush: rawPushOut,
  isPrivate: isPersonalAcc,
  isSalaryAu,
  suggestedStash,
@@ -11205,13 +11706,15 @@
  const cls = r.kind === "expense" ? "t-red" : (r.kind === "income" ? "t-green" : "t-blue");
  return `
  ${(() => {
- const dIc = getOpCategoryIcon(r.category, r.kind, r.comment);
+ const cp = getOpCommentParts(r);
+ const dIc = getOpCategoryIcon(r.category, r.kind, cp.userComment || cp.rawPush);
  return `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer" data-edit-rec="${escHtml(r.key)}">
  <span class="op-ico-badge ${dIc.cls}">${dIc.ico}</span>
  <div style="min-width:0;flex:1">
- <strong style="font-size:0.84rem">${escHtml(r.kind === "transfer" ? `${r.fromAccount || r.account} → ${r.toAccount || ""}` : (r.category || "Без категории"))}</strong> ${(() => { const sb = getOpSourceBadge(r); return sb.lbl ? `<span class="op-src-tag ${sb.cls}">${sb.lbl}</span>` : ""; })()}`;
+ <strong style="font-size:0.84rem">${escHtml(r.kind === "transfer" ? `${r.fromAccount || r.account} → ${r.toAccount || ""}` : (r.category || "Без категории"))}</strong> ${(() => { const sb = getOpSourceBadge(r); return sb.lbl ? `<span class="op-src-tag ${sb.cls}">${sb.lbl}</span>` : ""; })()}
+ ${cp.userComment ? `<div class="op-user-note">${escHtml(cp.userComment)}</div>` : ""}
+ <div class="op-raw-push">${escHtml(cp.rawPush || (!cp.userComment ? (r.account || "") : ""))}</div>`;
  })()}
- <div class="hint" style="font-size:0.71rem;word-break:break-word">${escHtml(r.comment || r.account || "")}</div>
  </div>
  <div style="text-align:right;white-space:nowrap">
  <strong class="${cls}" style="font-size:0.85rem">${sign}${fmtRubExact(r.amountRub)}</strong>
@@ -11439,15 +11942,18 @@
 
  for (const opObj of toSave) queuePendingOp(opObj);
  sortDrebRecordsDesc(drebRecords);
+ invalidateAccCalcCache();
  ef.amount = "";
  ef.comment = "";
  ef.tags = [];
  ef.splitMode = false;
  ef.splitAmt2 = "";
+ ef.manualTime = false;
+ ef.time = new Date().toTimeString().slice(0, 5);
  commit();
- await idbSaveRecords(drebRecords);
- for (const opObj of toSave) await cloudSaveSingleOp(opObj);
  toast("Операция сохранена");
+ idbSaveRecords(drebRecords).catch(() => {});
+ toSave.forEach(opObj => { cloudSaveSingleOp(opObj).catch(() => {}); });
  }
 
 
@@ -11585,6 +12091,7 @@
  document.getElementById("tab-more").innerHTML = `
  <div class="more-menu-list">
  ${hasNativeApkSettings() ? `<button type="button" class="more-menu-item" id="btnMoreNativeApk"><span>🔧 Настройки Android APK (вход, права SMS/пушей, лог)</span><span>›</span></button>` : ""}
+ ${!roleFam ? `<button type="button" class="more-menu-item" id="btnMoreAiSummary"><span>🤖 ИИ-сводка по финансам (Gemini)</span><span>›</span></button>` : ""}
  <button type="button" class="more-menu-item" data-more-go="sync">
  <span>☁️ Синхронизация</span>
  <span class="badge ${cloudStatus.cls === "s-ok" ? "b-green" : "b-blue"}">${escHtml(cloudStatus.text)} ›</span>
@@ -11790,6 +12297,37 @@
  <button type="button" class="btn btn-sm" id="btnMoreToggleDraft">🧪 Режим «Черновик»</button>
  </div>
  </div>
+ ${!roleFam ? (() => {
+ const ac = s.aiConfig || {};
+ return `
+ <div class="card">
+ <strong style="font-size:0.9rem;display:block;margin-bottom:4px">🤖 ИИ-сводка (Gemini API через прокси Код.gs)</strong>
+ <div class="hint" style="margin-bottom:10px">Укажите URL веб-приложения из <strong>DrebSync_Kod_v18_2.js</strong> (/exec) — сводка будет работать с телефона без VPN, а ключ Gemini хранится в Свойствах скрипта Код.gs.</div>
+ <div class="field">
+ <label class="field-lbl"><span>URL прокси Код.gs (Веб-приложение /exec)</span></label>
+ <input type="url" class="input input-sm" id="inpAiProxyUrl" value="${escHtml(ac.proxyUrl || "")}" placeholder="https://script.google.com/macros/s/.../exec">
+ </div>
+ <div class="grid-2 field">
+ <div>
+ <label class="field-lbl"><span>Пароль прокси (AI_PROXY_SECRET, опц.)</span></label>
+ <input type="password" class="input input-sm" id="inpAiProxySecret" value="${escHtml(ac.proxySecret || "")}" placeholder="Если задан в Код.gs">
+ </div>
+ <div>
+ <label class="field-lbl"><span>Модель Gemini</span></label>
+ <input type="text" class="input input-sm" id="inpAiModel" value="${escHtml(ac.model || "gemini-2.5-flash")}" placeholder="gemini-2.5-flash">
+ </div>
+ </div>
+ <div class="field">
+ <label class="field-lbl"><span>Ключ Gemini API (опционально, если не задан в Свойствах Код.gs)</span></label>
+ <input type="password" class="input input-sm" id="inpAiApiKey" value="${escHtml(ac.apiKey || "")}" placeholder="AIza...">
+ </div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+ <button type="button" class="btn btn-primary btn-sm" id="btnSaveAiConfig">Сохранить настройки ИИ</button>
+ <button type="button" class="btn btn-sm" id="btnTestAiProxy">🔌 Проверить связь</button>
+ <button type="button" class="btn btn-blue btn-sm" id="btnOpenAiSummary">🤖 Открыть ИИ-сводку</button>
+ </div>
+ </div>`;
+ })() : ""}
  <div id="moreSecurityHost"></div>
  `;
  document.getElementById("moreSubTitle").textContent = "Настройки и Доступ";
@@ -11817,6 +12355,7 @@
  const defaultOwner = (uiState.activeAuthProfile && uiState.activeAuthProfile.name) || "Анатолий";
  const defaultAcc = defaultOwner === "Ольга" ? "Карта Ольга" : (defaultOwner === "София" ? "София" : (defaultOwner === "Яна" ? "Яна" : "КАРТА"));
 
+ const recParts = rec ? getOpCommentParts(rec) : { userComment: "", rawPush: "" };
  uiState.editingRec = rec ? {
  isNew: false,
  origKey: rec.key,
@@ -11824,9 +12363,10 @@
  amountOrig: rec.amountOrig || rec.amountRub || 0,
  curCode: rec.curCode || "RUB",
  account: rec.fromAccount || rec.account || defaultAcc,
- toAccount: rec.toAccount || "БАНК",
+ toAccount: rec.toAccount || "",
  category: rec.category || "Продукты",
- comment: rec.comment || "",
+ comment: recParts.userComment,
+ rawPush: recParts.rawPush,
  tags: Array.isArray(rec.tags) ? [...rec.tags] : [],
  date: rec.date || todayIso(),
  time: rec.time || nowTime,
@@ -11845,9 +12385,10 @@
  amountOrig: "",
  curCode: "RUB",
  account: defaultAcc,
- toAccount: "БАНК",
+ toAccount: "",
  category: "Продукты",
  comment: "",
+ rawPush: "",
  tags: [],
  date: todayIso(),
  time: nowTime,
@@ -11922,7 +12463,7 @@
  ${isTwoAcc ? `
  <div>
  <label class="field-lbl"><span>На счёт (Куда)</span></label>
- <button type="button" class="entry-picker-btn" id="btnEdPickToAcc" style="border:1px solid var(--border-strong);border-radius:10px;padding:7px 10px;font-size:0.84rem;background:var(--input-bg)"><span>🏦 ${escHtml(ed.toAccount || "БАНК")}</span></button>
+ <button type="button" class="entry-picker-btn" id="btnEdPickToAcc" style="border:1px solid var(--border-strong);border-radius:10px;padding:7px 10px;font-size:0.84rem;background:var(--input-bg)"><span>🏦 ${escHtml(ed.toAccount || "Выберите счёт")}</span></button>
  </div>
  ` : ""}
  </div>
@@ -11935,10 +12476,16 @@
  ` : ""}
 
  <div class="field">
- <label class="field-lbl"><span>Комментарий</span></label>
- <input type="text" class="input input-sm" id="edComment" value="${escHtml(ed.comment)}" placeholder="Магазин, описание...">
+ <label class="field-lbl"><span>Комментарий (ваша заметка)</span></label>
+ <input type="text" class="input input-sm" id="edComment" value="${escHtml(ed.comment)}" placeholder="Например: кресло, подарок, до бани...">
  ${hints.length ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:5px">${hints.map(h => `<button type="button" class="hint-chip" data-ed-hint="${escHtml(h)}">${escHtml(h)}</button>`).join("")}</div>` : ""}
  </div>
+ ${ed.rawPush ? `
+ <div class="field">
+ <label class="field-lbl"><span>Текст пуша / СМС (оригинал банка)</span></label>
+ <textarea class="raw-push-box" id="edRawPush" rows="2">${escHtml(ed.rawPush)}</textarea>
+ </div>
+ ` : ""}
 
  <div class="field">
  <label class="field-lbl"><span>Теги</span></label>
@@ -12030,6 +12577,7 @@
  if (g("edToAccount")) ed.toAccount = g("edToAccount").value;
  if (g("edCategory")) ed.category = g("edCategory").value;
  if (g("edComment")) ed.comment = g("edComment").value;
+ if (g("edRawPush")) ed.rawPush = g("edRawPush").value;
  if (g("edDate")) ed.date = g("edDate").value || todayIso();
  if (g("edTime")) ed.time = g("edTime").value || "12:00";
  if (g("edMember")) ed.member = g("edMember").value;
@@ -12057,9 +12605,12 @@
 
  const prevRec = !ed.isNew ? drebRecords.find(r => r.key === ed.origKey) : null;
  const isTwoEd = ed.kind === "transfer" || ed.kind === "exchange" || ed.kind === "debt";
+ if (isTwoEd && !ed.toAccount) { toast("Выберите счёт назначения (Куда)"); return; }
+ const nowSaveMs = Date.now();
  const rec1 = sanitizeFirestoreDoc({
- key: (!ed.isNew && ed.origKey) ? ed.origKey : ("op_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
- createdAt: (prevRec && prevRec.createdAt) || Date.now(),
+ key: (!ed.isNew && ed.origKey) ? ed.origKey : ("op_" + nowSaveMs + "_" + Math.random().toString(36).slice(2, 6)),
+ createdAt: (prevRec && prevRec.createdAt) || nowSaveMs,
+ updatedAt: nowSaveMs,
  dt: dtStr, date: ed.date, time: ed.time || "12:00",
  amountRub: amt1Rub, amountOrig: amt1Orig, curCode: ed.curCode,
  category: (ed.kind === "transfer" || ed.kind === "exchange") ? "Перевод" : ed.category,
@@ -12069,18 +12620,19 @@
  member: ed.member,
  source: (prevRec && prevRec.source) ? prevRec.source : "manual",
  artId: "",
- comment: ed.comment.trim(),
+ comment: (ed.comment || "").trim(),
+ ...(ed.rawPush ? { rawPush: String(ed.rawPush).trim() } : {}),
  tags: [...(ed.tags || [])],
  isPrivate: !!ed.isPrivate,
  ...(splitGrp ? { splitGroupId: splitGrp } : {})
  });
  rec1.artId = resolveArticleForRecord(rec1, s.dreb);
 
- // Умное автообучение по аналогии: запоминает магазин/получателя и проставляет категорию всем похожим пушам
- if (prevRec && prevRec.category !== rec1.category && rec1.comment && rec1.kind === "expense") {
+ let learnedMsg = "";
+ if (prevRec && prevRec.category !== rec1.category && (rec1.rawPush || rec1.comment) && rec1.kind === "expense") {
  const extraCnt = await learnCategoryByAnalogy(s, rec1, rec1.category);
- const tok = extractCleanMerchantToken(rec1.comment);
- if (tok) toast(`Запомнил: «${tok}» → ${rec1.category}${extraCnt > 0 ? ` (+${extraCnt} по аналогии)` : ""}`);
+ const tok = extractCleanMerchantToken(rec1.rawPush || rec1.comment);
+ if (tok) learnedMsg = `Запомнил: «${tok}» → ${rec1.category}${extraCnt > 0 ? ` (+${extraCnt} по аналогии)` : ""}`;
  }
 
  if (!ed.isNew) {
@@ -12095,8 +12647,9 @@
  if (splitGrp) {
  const amt2Rub = ed.splitAmt2 * rate;
  const rec2 = sanitizeFirestoreDoc({
- key: "op_" + (Date.now() + 1) + "_" + Math.random().toString(36).slice(2, 6),
- createdAt: Date.now() + 1,
+ key: "op_" + (nowSaveMs + 1) + "_" + Math.random().toString(36).slice(2, 6),
+ createdAt: nowSaveMs + 1,
+ updatedAt: nowSaveMs + 1,
  dt: dtStr, date: ed.date, time: ed.time || "12:00",
  amountRub: amt2Rub, amountOrig: ed.splitAmt2, curCode: ed.curCode,
  category: ed.splitKind2 === "transfer" ? "Ипотека_23" : ed.splitCat2,
@@ -12104,8 +12657,10 @@
  ...(ed.splitKind2 === "transfer" ? { fromAccount: ed.account, toAccount: ed.splitToAcc2 } : {}),
  kind: ed.splitKind2 === "transfer" && (ed.splitToAcc2 || "").toLowerCase() === "втб" && s.dreb.ruleMergeIpoteka ? "expense" : ed.splitKind2,
  member: ed.member,
+ source: "manual",
  artId: "",
- comment: ed.splitCom2 || ed.comment,
+ comment: (ed.splitCom2 || ed.comment || "").trim(),
+ ...(ed.rawPush ? { rawPush: String(ed.rawPush).trim() } : {}),
  tags: [...(ed.tags || [])],
  isPrivate: !!ed.isPrivate,
  splitGroupId: splitGrp
@@ -12116,11 +12671,12 @@
  }
 
  sortDrebRecordsDesc(drebRecords);
- await idbSaveRecords(drebRecords);
- for (const opObj of createdOps) await cloudSaveSingleOp(opObj);
+ invalidateAccCalcCache();
  document.getElementById("recEditorModal").classList.remove("open");
  commit();
- toast(splitGrp ? "Операция разбита и сохранена (2 части)" : "Операция сохранена");
+ toast(learnedMsg || (splitGrp ? "Операция разбита и сохранена (2 части)" : "Операция сохранена"));
+ idbSaveRecords(drebRecords).catch(() => {});
+ createdOps.forEach(opObj => { cloudSaveSingleOp(opObj).catch(() => {}); });
  }
 
  /* ===== СКАНЕР QR ЧЕКА ФНС РФ ===== */
@@ -12405,6 +12961,7 @@
  deletedPushKeys: workState.deletedPushKeys || {},
  operations: workState.operations || [],
  reportTemplates: workState.reportTemplates || [],
+ aiConfig: workState.aiConfig || {},
  updatedAt: nowTs, deviceId: MY_DEVICE_ID
  }).catch(() => {});
  }
@@ -12544,10 +13101,11 @@
  if (!fbDb || !cloudUser) return false;
  const mergeMap = new Map(drebRecords.map(r => [r.key, r]));
  let changed = false;
- function upsertIfDiff(d) {
- if (!d || !d.key) return;
+ function upsertIfDiff(rawD) {
+ if (!rawD || !rawD.key) return;
+ const d = normalizeIncomingLiveOp(rawD);
  const prev = mergeMap.get(d.key);
- if (!prev || (d.updatedAt || 0) !== (prev.updatedAt || 0) || prev.amountRub !== d.amountRub || prev.category !== d.category || prev.comment !== d.comment || prev.account !== d.account) {
+ if (!prev || (d.updatedAt || 0) !== (prev.updatedAt || 0) || prev.amountRub !== d.amountRub || prev.category !== d.category || prev.comment !== d.comment || prev.rawPush !== d.rawPush || prev.account !== d.account || prev.kind !== d.kind) {
  mergeMap.set(d.key, d);
  changed = true;
  }
@@ -12649,7 +13207,7 @@
  let changed = false;
  const idxMap = new Map(drebRecords.map((r, i) => [r.key, i]));
  snap.docChanges().forEach(ch => {
- const d = ch.doc.data();
+ const d = normalizeIncomingLiveOp(ch.doc.data());
  if (!d || !d.key) return;
  if (ch.type === "removed") {
  const ix = idxMap.get(d.key);
@@ -12658,7 +13216,7 @@
  const ix = idxMap.get(d.key);
  if (ix !== undefined) {
  const prev = drebRecords[ix];
- if ((d.updatedAt || 0) !== (prev.updatedAt || 0) || prev.amountRub !== d.amountRub || prev.category !== d.category || prev.comment !== d.comment) {
+ if ((d.updatedAt || 0) !== (prev.updatedAt || 0) || prev.amountRub !== d.amountRub || prev.category !== d.category || prev.comment !== d.comment || prev.rawPush !== d.rawPush || prev.kind !== d.kind || prev.account !== d.account) {
  drebRecords[ix] = d;
  changed = true;
  }
@@ -12684,7 +13242,7 @@
  let changed = false;
  const idxMap = new Map(drebRecords.map((r, i) => [r.key, i]));
  snap.docChanges().forEach(ch => {
- const d = ch.doc.data();
+ const d = normalizeIncomingLiveOp(ch.doc.data());
  if (!d || !d.key) return;
  if (ch.type === "removed") {
  const ix = idxMap.get(d.key);
@@ -12693,7 +13251,7 @@
  const ix = idxMap.get(d.key);
  if (ix !== undefined) {
  const prev = drebRecords[ix];
- if ((d.updatedAt || 0) !== (prev.updatedAt || 0) || prev.amountRub !== d.amountRub || prev.category !== d.category || prev.comment !== d.comment) {
+ if ((d.updatedAt || 0) !== (prev.updatedAt || 0) || prev.amountRub !== d.amountRub || prev.category !== d.category || prev.comment !== d.comment || prev.rawPush !== d.rawPush || prev.kind !== d.kind || prev.account !== d.account) {
  drebRecords[ix] = d;
  changed = true;
  }
@@ -12797,6 +13355,10 @@
  if (uiState.tabHistory.length > 20) uiState.tabHistory.shift();
  }
  uiState.activeTab = nextTab;
+ if (uiState.activeTab === "entry") {
+ if (!uiState.entryForm.manualTime) uiState.entryForm.time = new Date().toTimeString().slice(0, 5);
+ if (!uiState.entryForm.manualDate) uiState.entryForm.date = todayIso();
+ }
  if (uiState.activeTab === "more") uiState.moreSubView = "menu";
  renderAll();
  return;
@@ -12993,10 +13555,11 @@
  r.category = pv;
  r.artId = resolveArticleForRecord(r, s.dreb);
  const extraCnt = await learnCategoryByAnalogy(s, r, pv);
- await idbSaveRecords(drebRecords);
- cloudSaveSingleOp(r);
+ invalidateAccCalcCache();
  commit();
  renderUncatQuickModal(s);
+ idbSaveRecords(drebRecords).catch(() => {});
+ cloudSaveSingleOp(r).catch(() => {});
  toast(`Назначено: ${pv}${extraCnt > 0 ? ` (+${extraCnt} по аналогии)` : ""}`);
  }
  } else {
@@ -13033,6 +13596,7 @@
  const d = parseIso(uiState.entryForm.date) || new Date();
  d.setDate(d.getDate() + (t.id === "btnEfNextDay" ? 1 : -1));
  uiState.entryForm.date = toIso(d);
+ uiState.entryForm.manualDate = (uiState.entryForm.date !== todayIso());
  renderTabEntry(s);
  return;
  }
@@ -13100,7 +13664,7 @@
  acc.startBalance = roundKop(pb.balance);
  acc.startDate = pb.date || todayIso();
  acc.pushKey = pb.key;
- acc.manualReconciled = true; acc.reconciledAt = Date.now();
+ acc.manualReconciled = true; acc.reconciledAt = parseLocalDtMs(pb.dt) || Date.now();
  commit();
  toast(`«${acc.name}» сверена по пушу: ${fmtRubExact(pb.balance)}`);
  }
@@ -13115,7 +13679,7 @@
  acc.startBalance = roundKop(pb.balance);
  acc.startDate = pb.date || todayIso();
  acc.pushKey = pb.key;
- acc.manualReconciled = true; acc.reconciledAt = Date.now();
+ acc.manualReconciled = true; acc.reconciledAt = parseLocalDtMs(pb.dt) || Date.now();
  commit();
  toast(`Остаток «${acc.name}» обновлён по пушу: ${fmtRubExact(pb.balance)}`);
  } else {
@@ -13237,11 +13801,13 @@
  const ed = uiState.editingRec;
  if (ed && ed.origKey) {
  const rec = drebRecords.find(r => r.key === ed.origKey);
- if (rec) await cloudDeleteSingleOp(rec);
  drebRecords = drebRecords.filter(r => r.key !== ed.origKey);
- await idbSaveRecords(drebRecords);
+ invalidateAccCalcCache();
+ clearPendingOp(ed.origKey);
  document.getElementById("recEditorModal").classList.remove("open");
  commit(); toast("Операция удалена");
+ idbSaveRecords(drebRecords).catch(() => {});
+ if (rec) cloudDeleteSingleOp(rec).catch(() => {});
  }
  return;
  }
@@ -13617,10 +14183,11 @@
  r.category = cat;
  r.artId = resolveArticleForRecord(r, s.dreb);
  const extraCnt = await learnCategoryByAnalogy(s, r, cat);
- await idbSaveRecords(drebRecords);
- cloudSaveSingleOp(r);
+ invalidateAccCalcCache();
  commit();
  renderUncatQuickModal(s);
+ idbSaveRecords(drebRecords).catch(() => {});
+ cloudSaveSingleOp(r).catch(() => {});
  toast(`Назначено: ${cat}${extraCnt > 0 ? ` (+${extraCnt} по аналогии)` : ""}`);
  }
  return;
@@ -13639,12 +14206,13 @@
  if (key) {
  const rec = drebRecords.find(r => r.key === key);
  if (rec) {
- cloudDeleteSingleOp(rec);
- clearPendingOp(rec.key);
  drebRecords = drebRecords.filter(r => r.key !== key);
- await idbSaveRecords(drebRecords);
+ invalidateAccCalcCache();
+ clearPendingOp(rec.key);
  commit();
  toast("Операция удалена");
+ idbSaveRecords(drebRecords).catch(() => {});
+ cloudDeleteSingleOp(rec).catch(() => {});
  }
  }
  return;
@@ -13905,7 +14473,7 @@
  const respSec = nav && nav.responseEnd ? (nav.responseEnd / 1000).toFixed(2) : "?";
  const jsSec = (performance.now() / 1000).toFixed(2);
  const swTag = (navigator.serviceWorker && navigator.serviceWorker.controller) ? "SW" : "нет-SW";
- diagEl.textContent = `v18.1 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
+ diagEl.textContent = `v18.2 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
  const nBtn = document.getElementById("btnAuthNativeSettings");
  if (nBtn && hasNativeApkSettings()) nBtn.style.display = "inline-block";
  }
