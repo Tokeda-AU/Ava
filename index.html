@@ -14,7 +14,7 @@
  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
  <link rel="apple-touch-icon" href="./icon-192.png">
  <!-- Firebase SDK загружается асинхронно без блокировки старта -->
- <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=_sFJYvECkrvZZFB77f4ZEW-_UD3WhP6Xks5MfWH2y8EBJ1ufBl6Ot3UuoIfk98vZzzbK5Z_EkHqqowU5lC4BTdjk3A9kcUoPO7yAKYKChTQr7QJdHMa4bfJXSfA7cLDv8maSRtEjDz7elFiCu04Ub8A8xZ_G09ZHsVmog9YHaLLJJGU7jKYknjT_wcpvm_k-f7oMNGfDgze-xglVtwtAj_7fCKp4rU9j7oH8YJF9VfVBCZQ5SS-FBZ86ES8aWSsIRYO4mMAacYThc3lgnSY6RWkx7tFxB2tBWlfY81Zlm79LwG7UJ911xXzYHa6-smyBGEDS94c5MSC57Oe1ReDK2Q" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMFpUaGpOMlEyT1RFeU5tTm1PVFprTURBd05qWXpNVEUyWVdSaU56VTJZekExWWpBMU9UQTVOekF6WXpZNE1qVVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4X3YxOF80Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
+ <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=ZSprgqvpArz0n82nFKDjypOdGMzGQaaPoPGKaK3M-4CyGAXNzb7khmUej9qL0h2RzbScbmfSmpA_jQo8zNEyoNmAt1rJQXJbxL3dS5X0tmpGKdwz9o4X619PUN9-MilGV_s-fKzb09qU2bWEz31SWkeaYP1EtoqW5f9dCqo9U6y3AbEwltjwdlOVn3zKuHujfk-Nt9m9cp60aWKXvi9ppz2USHy7bzdqUS7m3fxA6j-UOBDBhW2M8u-dDco17bWYd6_0V0PVvjkJfpX_E9ZcoR0qd34YzOuESLYtp7TwlBt5rjZqFaS_C6CEzHrLvHAgPcdpyU1rGTNV86p1RJZPag" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCa05HWXhaR1F6Wm1VNE9HWTNNV1E0TURBd05qWXpNVFV6Wkdaak1qQmxOVEExWWpBMk1qWXpOalF6WVRka09XUVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4X3YxOF80Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
  /* ===== Дизайн-токены (Светлая и тёмная финтех-темы) ===== */
  :root {
  --bg: #f1f5f9;
@@ -3082,9 +3082,47 @@
 
  function parseLocalDtMs(dtStr) {
  if (!dtStr || typeof dtStr !== "string" || dtStr.length < 10) return 0;
- const m = dtStr.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);
- if (!m) return 0;
- return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)).getTime();
+ let m = dtStr.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+ if (m) return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)).getTime();
+ m = dtStr.match(/^(\d{2})\.(\d{2})\.(\d{4})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+ if (m) return new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)).getTime();
+ return 0;
+ }
+
+ function computeReconcileCutoff(accObj, recDateIso, pbObj) {
+ const tIso = todayIso();
+ let cut = recDateIso === tIso ? Date.now() : (parseLocalDtMs(recDateIso + " 23:59:59") || Date.now());
+ if (pbObj && pbObj.dt) {
+ const rawDt = String(pbObj.dt).trim();
+ if (rawDt.length >= 16) {
+ const pMs = parseLocalDtMs(rawDt);
+ if (pMs > cut) cut = rawDt.length <= 16 ? (pMs + 59999) : (pMs + 2000);
+ }
+ }
+ if (accObj && Array.isArray(drebRecords) && drebRecords.length) {
+ const dn = (accObj.drebName || accObj.name || "").trim().toLowerCase();
+ const an = (accObj.name || "").trim().toLowerCase();
+ const lc = (accObj.linkedCat || "").trim().toLowerCase();
+ for (let i = 0; i < drebRecords.length; i++) {
+ const r = drebRecords[i];
+ if (!r || !r.date) continue;
+ if (r.date !== recDateIso) continue;
+ const rA = (r.account || "").trim().toLowerCase();
+ const fA = (r.fromAccount || "").trim().toLowerCase();
+ const tA = (r.toAccount || "").trim().toLowerCase();
+ const rCatL = (r.category || "").trim().toLowerCase();
+ const matchAcc = (dn && (rA === dn || fA === dn || tA === dn)) || (an && (rA === an || fA === an || tA === an));
+ const matchCat = lc && r.kind === "expense" && (rCatL === lc || ((lc === "репетитор" || lc === "репетитор яна") && (rCatL.includes("репетитор") || r.artId === "a9")) || (lc === "ипотека_23" && r.artId === "a12"));
+ const matchRnd = r.kind === "rounding" && ((accObj.id === "acc_plush" && r.member !== "Ольга") || (accObj.id === "acc_olya" && r.member === "Ольга"));
+ if (matchAcc || matchCat || matchRnd) {
+ const rMs = (r.dt && r.dt.length >= 16) ? parseLocalDtMs(r.dt) : 0;
+ const cMs = Number(r.createdAt) || 0;
+ if (rMs >= cut) cut = rMs + 1000;
+ if (cMs >= cut) cut = cMs + 1000;
+ }
+ }
+ }
+ return cut;
  }
 
  function isLikelyRawPush(text) {
@@ -5486,8 +5524,179 @@
  return null;
  }
 
+ /* Расчёт оповещения о превышении поступлений в цикле (6-е / 21-е, ипотека 15-го, резервы, RBAC) */
+ function computeCycleOverspendAlert(s, mk, dm, mpObj) {
+ const tIso = todayIso();
+ const curMk = tIso.slice(0, 7);
+ const [yNum, mNum] = mk.split("-").map(Number);
+ const daysInMonth = new Date(yNum, mNum, 0).getDate();
+ const famMode = isFamilyMode();
+
+ let winFrom = `${mk}-01`;
+ let winTo = `${mk}-${pad(daysInMonth)}`;
+ let incLookbackFrom = winFrom;
+ let cycleLabel = `${MONTHS_RU[mNum - 1]} ${yNum}`;
+ let plannedCycleInc = safeNum(mpObj.net6, 0) + safeNum(mpObj.net21, 0) + safeNum(mpObj.netExtra, 0);
+ let prevReserveFrom = "";
+ let prevReserveTo = "";
+ let checkMortgageReserve = true;
+
+ if (mk === curMk) {
+ const curDay = parseInt(tIso.slice(8, 10), 10);
+ winTo = tIso;
+ if (curDay >= 6 && curDay <= 20) {
+ winFrom = `${mk}-06`;
+ incLookbackFrom = `${mk}-03`; // учёт переноса ЗП 6-го на пятницу (например, 04.12)
+ cycleLabel = `цикл 6–20 ${MONTHS_SHORT[mNum - 1]}`;
+ plannedCycleInc = safeNum(mpObj.net6, 0);
+ const pM = new Date(yNum, mNum - 2, 1);
+ const pMk = `${pM.getFullYear()}-${pad(pM.getMonth() + 1)}`;
+ prevReserveFrom = `${pMk}-21`;
+ prevReserveTo = `${mk}-05`;
+ } else if (curDay >= 21) {
+ winFrom = `${mk}-21`;
+ incLookbackFrom = `${mk}-18`;
+ cycleLabel = `цикл с 21 ${MONTHS_SHORT[mNum - 1]}`;
+ plannedCycleInc = safeNum(mpObj.net21, 0);
+ checkMortgageReserve = false;
+ } else {
+ const pM = new Date(yNum, mNum - 2, 1);
+ const pMk = `${pM.getFullYear()}-${pad(pM.getMonth() + 1)}`;
+ winFrom = `${pMk}-21`;
+ incLookbackFrom = `${pMk}-18`;
+ cycleLabel = `цикл 21 ${MONTHS_SHORT[pM.getMonth()]} – 5 ${MONTHS_SHORT[mNum - 1]}`;
+ const prevMp = getMonthPlanPayouts(s, pMk);
+ plannedCycleInc = safeNum(prevMp.net21, 0);
+ checkMortgageReserve = false;
+ }
+ } else {
+ const pM = new Date(yNum, mNum - 2, 1);
+ const pMk = `${pM.getFullYear()}-${pad(pM.getMonth() + 1)}`;
+ prevReserveFrom = `${pMk}-21`;
+ prevReserveTo = `${mk}-05`;
+ }
+
+ const personalNames = new Set();
+ const reserveAccByName = {};
+ const mainCardNames = new Set(["карта"]);
+ for (const a of (s.accounts || [])) {
+ const nm = (a.name || "").trim();
+ const dn = (a.drebName || "").trim();
+ const nmL = nm.toLowerCase();
+ const dnL = dn.toLowerCase();
+ if (a.group === "personal") {
+ if (nmL) personalNames.add(nmL);
+ if (dnL) personalNames.add(dnL);
+ }
+ if (a.id === "acc_card_my" || dnL === "карта") {
+ if (nmL) mainCardNames.add(nmL);
+ if (dnL) mainCardNames.add(dnL);
+ } else {
+ if (nmL) reserveAccByName[nmL] = a;
+ if (dnL) reserveAccByName[dnL] = a;
+ }
+ }
+
+ let cycleInc = 0;
+ let cycleExp = 0;
+ let mortgageExpInWin = 0;
+ let prevMortgageReserve = 0;
+ const coverFlow = {}; // key -> { label, amount, isPersonal }
+
+ const addCover = (accRaw, delta) => {
+ const raw = String(accRaw || "").trim();
+ if (!raw) return;
+ const low = raw.toLowerCase();
+ if (mainCardNames.has(low)) return;
+ const accObj = reserveAccByName[low] || null;
+ const isPers = personalNames.has(low) || (accObj && accObj.group === "personal") || low.includes("плюшк") || low.includes("пенц") || low.includes("подушк");
+ const key = isPers ? "__personal_saves__" : (accObj ? accObj.name : raw);
+ const label = isPers ? "личные сейвы" : (accObj ? accObj.name : raw);
+ if (!coverFlow[key]) coverFlow[key] = { label, amount: 0, isPersonal: isPers };
+ coverFlow[key].amount += delta;
+ };
+
+ for (const r of drebRecords) {
+ if (!r || !r.date) continue;
+ if (r.kind === "rounding") continue;
+
+ // Учёт отложения на ипотеку, сделанного 21-го числа прошлого месяца (к платежу 15-го числа)
+ if (checkMortgageReserve && prevReserveFrom && r.date >= prevReserveFrom && r.date <= prevReserveTo) {
+ if (r.kind === "transfer") {
+ const tL = (r.toAccount || "").trim().toLowerCase();
+ if (tL.includes("ипотек")) prevMortgageReserve += r.amountRub;
+ }
+ }
+
+ // Доходы (с учётом 3-дневного окна переноса ЗП на пятницу)
+ if (r.kind === "income" && r.date >= incLookbackFrom && r.date <= winTo) {
+ if (r.date >= winFrom || /зп|аванс|зарплат|преми/i.test(r.category || "")) {
+ cycleInc += r.amountRub;
+ }
+ }
+
+ if (r.date < winFrom || r.date > winTo) continue;
+
+ if (r.kind === "expense") {
+ cycleExp += r.amountRub;
+ const isMort = r.artId === "a12" || (r.category || "").toLowerCase().includes("ипотек");
+ if (isMort) mortgageExpInWin += r.amountRub;
+ const rAccL = (r.account || "").trim().toLowerCase();
+ if (rAccL && !mainCardNames.has(rAccL)) {
+ addCover(r.account, r.amountRub);
+ }
+ } else if (r.kind === "transfer") {
+ const fRaw = (r.fromAccount || r.account || "").trim();
+ const tRaw = (r.toAccount || "").trim();
+ const fL = fRaw.toLowerCase();
+ const tL = tRaw.toLowerCase();
+ if (fL && !mainCardNames.has(fL) && mainCardNames.has(tL)) {
+ addCover(fRaw, r.amountRub);
+ } else if (tL && !mainCardNames.has(tL) && mainCardNames.has(fL)) {
+ addCover(tRaw, -r.amountRub);
+ }
+ }
+ }
+
+ // Если фактическое зачисление ЗП ещё не дошло до базы в текущем цикле, берём плановую выплату цикла, чтобы не было ложных тревог
+ const effectiveInc = cycleInc > 0 ? cycleInc : plannedCycleInc;
+ const mortgageReserveUsed = Math.min(mortgageExpInWin, prevMortgageReserve);
+ if (mortgageReserveUsed > 0 && coverFlow["Ипотека"]) {
+ coverFlow["Ипотека"].amount = Math.max(0, coverFlow["Ипотека"].amount - mortgageReserveUsed);
+ }
+
+ const excess = Math.round(cycleExp - (effectiveInc + mortgageReserveUsed));
+ if (excess <= 0) return null;
+
+ const usedSources = Object.values(coverFlow)
+ .filter(x => x.amount >= 100)
+ .sort((a, b) => b.amount - a.amount);
+ const coveredSum = Math.round(usedSources.reduce((acc, x) => acc + x.amount, 0));
+ const displayCover = coveredSum > 0 ? coveredSum : excess;
+
+ let text = "";
+ if (famMode) {
+ // В семейном режиме названия личных счетов строго скрыты — выводим только общую сумму покрытия
+ text = `Превышение поступлений на ${fmtRub(excess)}. Покрытие со счетов: ${fmtRub(displayCover)}.`;
+ } else {
+ const names = usedSources.length ? usedSources.map(x => x.label).join(" / ") : "остатки счетов";
+ text = `Превышение поступлений на ${fmtRub(excess)}. Покрытие пошло со счетов: ${names} — ${fmtRub(displayCover)}.`;
+ }
+
+ return {
+ id: "overspend_cycle_" + mk,
+ excess,
+ displayCover,
+ cycleLabel,
+ effectiveInc: Math.round(effectiveInc),
+ cycleExp: Math.round(cycleExp),
+ mortgageReserveUsed: Math.round(mortgageReserveUsed),
+ text
+ };
+ }
+
  /* ===== v5: АЛГОРИТМИЧЕСКИЙ «ФИНАНСОВЫЙ СОВЕТНИК» (ПРАВКА 10, ЛОКАЛЬНО БЕЗ ИИ-КЛЮЧЕЙ) ===== */
- function buildFinancialAdvisorBox(s, mk, articles, dm, mpObj, plan6Tot, plan21Tot) {
+ function buildFinancialAdvisorBox(s, mk, articles, dm, mpObj, plan6Tot, plan21Tot, overspendAlert) {
  const alerts = [];
  const tIso = todayIso();
  const curMk = tIso.slice(0, 7);
@@ -5495,6 +5704,16 @@
  const daysInMonth = new Date(yNum, mNum, 0).getDate();
  const elapsedDays = mk === curMk ? Math.max(1, parseInt(tIso.slice(8, 10), 10)) : (mk < curMk ? daysInMonth : 0);
  const elapsedRatio = elapsedDays / daysInMonth;
+
+ // 0. Оповещение о превышении поступлений и покрытии со счетов
+ if (overspendAlert) {
+ alerts.push({
+ id: overspendAlert.id,
+ sev: "danger",
+ title: overspendAlert.text,
+ desc: `Период (${overspendAlert.cycleLabel}): расходы ${fmtRub(overspendAlert.cycleExp)} при поступлениях ${fmtRub(overspendAlert.effectiveInc)}${overspendAlert.mortgageReserveUsed > 0 ? ` + резерв ипотеки с 21-го (${fmtRub(overspendAlert.mortgageReserveUsed)})` : ""}.`
+ });
+ }
 
  // 1. Прогноз нехватки денег к 6-му и 21-му числу (по «На руки» минус План)
  const gap6 = mpObj.net6 - plan6Tot;
@@ -5591,7 +5810,7 @@
  const curDay = parseInt(tIso.slice(8, 10), 10);
  const nextPayDay = curDay < 6 ? 6 : (curDay < 21 ? 21 : daysInMonth + 6);
  const daysToPay = Math.max(1, nextPayDay - curDay);
- const remReg = Math.max(0, (articles.reduce((acc, a) => acc + safeNum(a.p6) + safeNum(a.p21), 0)) - Object.values(dm.byArt).reduce((acc, o) => acc + o.sum, 0));
+ const remReg = Math.max(0, (articles.filter(a => !/заначк/i.test(a.name || "")).reduce((acc, a) => acc + safeNum(a.p6) + safeNum(a.p21), 0)) - Object.values(dm.byArt).reduce((acc, o) => acc + o.sum, 0));
  const safePerDay = Math.round(remReg / daysToPay);
  const foodArt = articles.find(a => a.id === "a1");
  const foodSpent = (dm.byArt["a1"] && dm.byArt["a1"].sum) || 0;
@@ -6919,11 +7138,13 @@
  const crMs = Number(r.createdAt) || 0;
  const isLiveSrc = r.source === "manual" || r.source === "apk" || String(r.key || "").startsWith("op_") || String(r.key || "").startsWith("apk_") || String(r.key || "").startsWith("push_");
  if (recAtMs > 0) {
- // v18.4: строго ПОСЛЕ момента сверки; если у операции есть время dtMs — смотрим строго на dtMs (без ложного срабатывания по createdAt)
+ // v18.4: строго ПОСЛЕ момента сверки; операции без времени или до/в момент сверки не накладываются повторно
  if (dtMs > 0) {
  if (dtMs <= recAtMs) continue;
+ } else if (crMs > 0) {
+ if (crMs <= recAtMs) continue;
  } else {
- if (!(crMs > recAtMs)) continue;
+ continue;
  }
  } else {
  if (!isLiveSrc) continue;
@@ -8072,21 +8293,41 @@
  </div>
  </div>
  ${(() => {
- const stash6Val = safeNum(mpObj.stash6, 0);
- const stash21Val = safeNum(mpObj.stash21, 0);
- const fam6Val = safeNum(mpObj.fam6, Math.max(0, net6Val - stash6Val));
- const fam21Val = safeNum(mpObj.fam21, Math.max(0, net21Val - stash21Val));
- const diffFam6 = fam6Val - plan6Tot;
- const diffFam21 = fam21Val - plan21Tot;
- const monthForecastNet = netMonthTot + dm.incOlya - planMonthTot - otherTot;
- const monthForecastNoStash = (fam6Val + fam21Val) + dm.incOlya - planMonthTot - otherTot;
- const planSpentPct = planMonthTot > 0 ? Math.min(100, Math.round((factArtTot / planMonthTot) * 100)) : 0;
+ // Берём заначку строго из строки «Заначка» в плане (если её нет — из правил Календаря), без двойного вычитания
+ const stashArts = articles.filter(a => /заначк/i.test(a.name || ""));
+ const hasStashArt = stashArts.length > 0;
+ const stash6Val = hasStashArt
+ ? stashArts.reduce((acc, a) => acc + safeNum(a.p6), 0)
+ : safeNum(mpObj.stash6, 0);
+ const stash21Val = hasStashArt
+ ? stashArts.reduce((acc, a) => acc + safeNum(a.p21), 0)
+ : safeNum(mpObj.stash21, 0);
+ const stashMonthTot = stash6Val + stash21Val;
+
+ const plan6NoStash = hasStashArt ? Math.max(0, plan6Tot - stash6Val) : plan6Tot;
+ const plan21NoStash = hasStashArt ? Math.max(0, plan21Tot - stash21Val) : plan21Tot;
+ const planMonthNoStash = plan6NoStash + plan21NoStash;
+ const planMonthWithStash = planMonthNoStash + stashMonthTot;
+
+ const fam6Val = Math.max(0, net6Val - stash6Val);
+ const fam21Val = Math.max(0, net21Val - stash21Val);
+
+ const diffAfterStash6 = fam6Val - plan6NoStash;
+ const diffAfterStash21 = fam21Val - plan21NoStash;
+ const diffNoStash6 = net6Val - plan6NoStash;
+ const diffNoStash21 = net21Val - plan21NoStash;
+
+ const monthForecastWithStash = netMonthTot + dm.incOlya - planMonthWithStash - otherTot;
+ const monthForecastWithoutStash = netMonthTot + dm.incOlya - planMonthNoStash - otherTot;
+
+ const diffExpPlan = planMonthNoStash - factArtTot;
+ const planSpentPct = planMonthNoStash > 0 ? Math.min(100, Math.round((factArtTot / planMonthNoStash) * 100)) : 0;
  return `
  <div class="plan-top-box" style="display:flex;flex-direction:column;gap:10px">
  <div style="padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,0.12)">
  <div style="font-size:0.76rem;color:var(--hero-muted);font-weight:700">Прогноз на конец месяца${carryNote}</div>
- <div style="font-size:1.45rem;font-weight:800;line-height:1.18;margin:3px 0 4px" class="${monthForecastNet >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(monthForecastNet, true)}</div>
- <div style="font-size:0.71rem;color:var(--hero-sub)">ЗП ${fmtMoneyInt(netMonthTot)}${dm.incOlya > 0 ? ` + Ольга ${fmtMoneyInt(dm.incOlya)}` : ""} − План ${fmtMoneyInt(planMonthTot)}${otherTot > 0 ? ` − Разовые ${fmtMoneyInt(otherTot)}` : ""}${(stash6Val + stash21Val) > 0 ? ` • без заначки: <strong class="${monthForecastNoStash >= 0 ? "c-sky" : "c-red"}">${fmtSignedRub(monthForecastNoStash, true)}</strong>` : ""}</div>
+ <div style="font-size:1.45rem;font-weight:800;line-height:1.18;margin:3px 0 4px" class="${monthForecastWithStash >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(monthForecastWithStash, true)}</div>
+ <div style="font-size:0.71rem;color:var(--hero-sub)">ЗП ${fmtMoneyInt(netMonthTot)}${dm.incOlya > 0 ? ` + Ольга ${fmtMoneyInt(dm.incOlya)}` : ""} − Расходы ${fmtMoneyInt(planMonthNoStash)}${stashMonthTot > 0 ? ` − Заначка ${fmtMoneyInt(stashMonthTot)}` : ""}${otherTot > 0 ? ` − Разовые ${fmtMoneyInt(otherTot)}` : ""}${stashMonthTot > 0 ? ` • без заначки: <strong class="${monthForecastWithoutStash >= 0 ? "c-sky" : "c-red"}">${fmtSignedRub(monthForecastWithoutStash, true)}</strong>` : ""}</div>
  </div>
 
  <div class="plan-dates-grid" style="padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.12)">
@@ -8095,11 +8336,11 @@
  <div class="plan-date-kv"><span class="k">На руки:</span><span class="v">${fmtRub(net6Val)}</span></div>
  <div class="plan-date-kv"><span class="k">Заначка:</span><span class="v" style="color:var(--hero-sub)">${stash6Val > 0 ? "−" + fmtRub(stash6Val) : "0 ₽"}</span></div>
  <div class="plan-date-kv"><span class="k c-sky">Без заначки:</span><span class="v c-sky">${fmtRub(fam6Val)}</span></div>
- <div class="plan-date-kv"><span class="k">План по шаблону:</span><span class="v">${fmtRub(plan6Tot)}</span></div>
+ <div class="plan-date-kv"><span class="k">План расходов:</span><span class="v">${fmtRub(plan6NoStash)}</span></div>
  <div class="plan-date-kv" style="margin-top:2px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.09)">
- <span class="k">Остаток:</span><span class="v ${diffNet6 >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(diffNet6, true)}</span>
+ <span class="k">Остаток:</span><span class="v ${diffAfterStash6 >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(diffAfterStash6, true)}</span>
  </div>
- ${stash6Val > 0 ? `<div class="plan-date-kv"><span class="k">После заначки:</span><span class="v ${diffFam6 >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(diffFam6, true)}</span></div>` : ""}
+ ${stash6Val > 0 ? `<div class="plan-date-kv"><span class="k">Без заначки:</span><span class="v ${diffNoStash6 >= 0 ? "c-sky" : "c-red"}">${fmtSignedRub(diffNoStash6, true)}</span></div>` : ""}
  </div>
 
  <div class="plan-date-card">
@@ -8107,25 +8348,30 @@
  <div class="plan-date-kv"><span class="k">На руки:</span><span class="v">${fmtRub(net21Val)}</span></div>
  <div class="plan-date-kv"><span class="k">Заначка:</span><span class="v" style="color:var(--hero-sub)">${stash21Val > 0 ? "−" + fmtRub(stash21Val) : "0 ₽"}</span></div>
  <div class="plan-date-kv"><span class="k c-sky">Без заначки:</span><span class="v c-sky">${fmtRub(fam21Val)}</span></div>
- <div class="plan-date-kv"><span class="k">План по шаблону:</span><span class="v">${fmtRub(plan21Tot)}</span></div>
+ <div class="plan-date-kv"><span class="k">План расходов:</span><span class="v">${fmtRub(plan21NoStash)}</span></div>
  <div class="plan-date-kv" style="margin-top:2px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.09)">
- <span class="k">Остаток:</span><span class="v ${diffNet21 >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(diffNet21, true)}</span>
+ <span class="k">Остаток:</span><span class="v ${diffAfterStash21 >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(diffAfterStash21, true)}</span>
  </div>
- ${stash21Val > 0 ? `<div class="plan-date-kv"><span class="k">После заначки:</span><span class="v ${diffFam21 >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(diffFam21, true)}</span></div>` : ""}
+ ${stash21Val > 0 ? `<div class="plan-date-kv"><span class="k">Без заначки:</span><span class="v ${diffNoStash21 >= 0 ? "c-sky" : "c-red"}">${fmtSignedRub(diffNoStash21, true)}</span></div>` : ""}
  </div>
  </div>
 
  <div style="display:flex;flex-direction:column;gap:4px">
  <div style="font-size:0.78rem;font-weight:800;color:var(--hero-sub);margin-bottom:1px">Итого по плану за месяц</div>
  <div class="plan-sum-kv">
- <span style="color:var(--hero-sub)">Потрачено:</span>
- <span><strong>${fmtRub(factArtTot)}</strong> из <strong>${fmtRub(planMonthTot)}</strong> (${planSpentPct}%)</span>
+ <span style="color:var(--hero-sub)">Потрачено (расходы):</span>
+ <span><strong>${fmtRub(factArtTot)}</strong> из <strong>${fmtRub(planMonthNoStash)}</strong> (${planSpentPct}%)</span>
  </div>
- <div class="bar-track" style="height:6px;margin:2px 0 4px;background:rgba(255,255,255,0.16)"><div class="bar-fill" style="width:${planSpentPct}%;background:${factArtTot > planMonthTot ? "#f87171" : "#34d399"}"></div></div>
+ <div class="bar-track" style="height:6px;margin:2px 0 4px;background:rgba(255,255,255,0.16)"><div class="bar-fill" style="width:${planSpentPct}%;background:${factArtTot > planMonthNoStash ? "#f87171" : "#34d399"}"></div></div>
  <div class="plan-sum-kv">
- <span style="color:var(--hero-sub)">${diffRegTot >= 0 ? "Осталось от плана:" : "Перерасход по плану:"}</span>
- <strong class="${diffRegTot >= 0 ? "" : "c-red"}">${fmtRub(Math.abs(diffRegTot))}</strong>
+ <span style="color:var(--hero-sub)">${diffExpPlan >= 0 ? "Осталось от плана расходов:" : "Перерасход по плану:"}</span>
+ <strong class="${diffExpPlan >= 0 ? "" : "c-red"}">${fmtRub(Math.abs(diffExpPlan))}</strong>
  </div>
+ ${stashMonthTot > 0 ? `
+ <div class="plan-sum-kv">
+ <span style="color:var(--hero-muted)">Заначка по плану:</span>
+ <strong class="c-sky">${fmtRub(stashMonthTot)}</strong>
+ </div>` : ""}
  <div class="plan-sum-kv">
  <span style="color:var(--hero-muted)">Разовые (вне плана):</span>
  <strong class="${otherTot > 0 ? "c-red" : ""}">${otherTot > 0 ? "−" + fmtRub(otherTot) : "0 ₽"}</strong>
@@ -8234,7 +8480,14 @@
 
 
 
- const advisorHtml = buildFinancialAdvisorBox(s, mk, articles, dm, mpObj, plan6Tot, plan21Tot);
+ const overspendAlert = computeCycleOverspendAlert(s, mk, dm, mpObj);
+ const overspendBannerHtml = overspendAlert ? `
+ <div class="deficit-trigger is-deficit" style="margin-bottom:10px">
+ <div style="font-size:0.82rem;font-weight:800;color:var(--danger)">⚠️ ${escHtml(overspendAlert.text)}</div>
+ <div class="hint" style="margin-top:3px">Период (${escHtml(overspendAlert.cycleLabel)}): расходы ${fmtRub(overspendAlert.cycleExp)} • поступления ${fmtRub(overspendAlert.effectiveInc)}${overspendAlert.mortgageReserveUsed > 0 ? ` • резерв ипотеки с 21-го ${fmtRub(overspendAlert.mortgageReserveUsed)}` : ""}</div>
+ </div>
+ ` : "";
+ const advisorHtml = buildFinancialAdvisorBox(s, mk, articles, dm, mpObj, plan6Tot, plan21Tot, overspendAlert);
 
  const planTotalsBody = `
  <div class="grid-4">
@@ -8305,6 +8558,7 @@
  ` : ""}
  </div>
 
+ ${overspendBannerHtml}
  ${accBox("secPlanBudget", `<strong>📋 Бюджет ${periodLabel} (${articles.length} ст.)</strong>`, planBudgetBody, "", true)}
  ${advisorHtml}
  ${accBox("secPlanTotals", `<strong>📊 Итоговый баланс за ${periodLabel}</strong>`, planTotalsBody, "acc-hero")}
@@ -10295,9 +10549,10 @@
  const s = st();
  const a = s.accounts.find(x => x.id === uiState.reconcileAccId);
  if (a) {
+ const recDateVal = document.getElementById("recDate").value || todayIso();
  a.startBalance = roundKop(signedNum(document.getElementById("recAmount").value));
- a.startDate = document.getElementById("recDate").value || todayIso();
- a.manualReconciled = true; a.reconciledAt = Date.now();
+ a.startDate = recDateVal;
+ a.manualReconciled = true; a.reconciledAt = computeReconcileCutoff(a, recDateVal, null);
  if (a.isOfz) a.ofzMode = "sum";
  document.getElementById("reconcileModal").classList.remove("open");
  commit(); toast(`Остаток «${a.name}» сверен с банком`);
@@ -16114,23 +16369,19 @@
  return;
  }
 
- // Fix 3 (v18.4): Reconcile account by push (строгая отсечка по времени пуша, чтобы старые операции не накладывались повторно)
- const computePushRecAt = pbObj => {
- const rawDt = String((pbObj && pbObj.dt) || "").trim();
- const ms = parseLocalDtMs(rawDt);
- if (!ms) return Date.now();
- // Если в пуше нет секунд (YYYY-MM-DD HH:MM), сдвигаем отсечку в конец этой минуты (+59999 мс), иначе +2000 мс
- return rawDt.length <= 16 ? (ms + 59999) : (ms + 2000);
- };
+ // Fix 3 (v18.4): Reconcile account by push — фиксируем остаток ровно на текущий момент, отсекая все уже загруженные операции дня
  const recPushBtn = t.closest("[data-rec-by-push]");
  if (recPushBtn) {
  const acc = s.accounts.find(a => a.id === recPushBtn.dataset.recByPush);
  const pb = (s.dreb && s.dreb.pushBalances && s.dreb.pushBalances[recPushBtn.dataset.pushKey]) || null;
  if (acc && pb) {
+ const tIsoNow = todayIso();
+ const recDate = (pb.date && pb.date > tIsoNow) ? pb.date : tIsoNow;
  acc.startBalance = roundKop(pb.balance);
- acc.startDate = pb.date || todayIso();
+ acc.startDate = recDate;
  acc.pushKey = pb.key;
- acc.manualReconciled = true; acc.reconciledAt = computePushRecAt(pb);
+ acc.manualReconciled = true;
+ acc.reconciledAt = computeReconcileCutoff(acc, recDate, pb);
  invalidateAccCalcCache();
  commit();
  toast(`«${acc.name}» сверена по пушу: ${fmtRubExact(pb.balance)}`);
@@ -16143,10 +16394,13 @@
  if (pb) {
  const acc = s.accounts.find(a => a.pushKey === pb.key) || s.accounts.find(a => findMatchedPushForAccount(a, [pb]));
  if (acc) {
+ const tIsoNow = todayIso();
+ const recDate = (pb.date && pb.date > tIsoNow) ? pb.date : tIsoNow;
  acc.startBalance = roundKop(pb.balance);
- acc.startDate = pb.date || todayIso();
+ acc.startDate = recDate;
  acc.pushKey = pb.key;
- acc.manualReconciled = true; acc.reconciledAt = computePushRecAt(pb);
+ acc.manualReconciled = true;
+ acc.reconciledAt = computeReconcileCutoff(acc, recDate, pb);
  invalidateAccCalcCache();
  commit();
  toast(`Остаток «${acc.name}» обновлён по пушу: ${fmtRubExact(pb.balance)}`);
