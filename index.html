@@ -14,7 +14,7 @@
  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
  <link rel="apple-touch-icon" href="./icon-192.png">
  <!-- Firebase SDK загружается асинхронно без блокировки старта -->
- <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=d28qsliqypDQhEx7ArES9toMcONPXqThUkFNfAE3o8plO3THf5YJKhtiz_tPsXjGLOgsyFBq4mOjorG-oZDXB-adsjIYkM_v3tXcJjv_3DdQFvcFGH__-E9GWq2_lorg67QFj0G2Wc4hbHujdOVPmA4blHGl5wFJw6WivwCxbWFgsoGpMs5FrAk3J-WC6UCGpTgdgjHHuA7voO6x7mQ1vT4psTO9mCAyCJwBvfhVP1_CBLKmqV1qowcKKehSVeIfAG9jzWc_FykYNAhXPJp7OmaWWdr1FWh3RzFcb7jJXzHU5lj5nxGX4UD64Cuxsp1Mgrd0QpC-QeSD4P0TsfipGA" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCaU5HRXlNR1F3Tm1NeFlXSmlOMlF4TURBd05qWXpNVEF6TlRnMk9URXhOekExWWpBMVlUUTFZemd3WXpBd1pEVVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4X3YxOF80Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
+ <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=_sFJYvECkrvZZFB77f4ZEW-_UD3WhP6Xks5MfWH2y8EBJ1ufBl6Ot3UuoIfk98vZzzbK5Z_EkHqqowU5lC4BTdjk3A9kcUoPO7yAKYKChTQr7QJdHMa4bfJXSfA7cLDv8maSRtEjDz7elFiCu04Ub8A8xZ_G09ZHsVmog9YHaLLJJGU7jKYknjT_wcpvm_k-f7oMNGfDgze-xglVtwtAj_7fCKp4rU9j7oH8YJF9VfVBCZQ5SS-FBZ86ES8aWSsIRYO4mMAacYThc3lgnSY6RWkx7tFxB2tBWlfY81Zlm79LwG7UJ911xXzYHa6-smyBGEDS94c5MSC57Oe1ReDK2Q" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMFpUaGpOMlEyT1RFeU5tTm1PVFprTURBd05qWXpNVEUyWVdSaU56VTJZekExWWpBMU9UQTVOekF6WXpZNE1qVVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4X3YxOF80Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
  /* ===== Дизайн-токены (Светлая и тёмная финтех-темы) ===== */
  :root {
  --bg: #f1f5f9;
@@ -1958,9 +1958,48 @@
  .plan-top-box {
  background: var(--hero-bg);
  color: var(--hero-text);
- padding: 8px 10px;
+ padding: 12px 12px 11px;
  border-bottom: 1px solid rgba(255,255,255,0.14);
  font-variant-numeric: tabular-nums;
+ }
+ .plan-dates-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 8px;
+ }
+ .plan-date-card {
+ background: rgba(255,255,255,0.06);
+ border: 1px solid rgba(255,255,255,0.11);
+ border-radius: 11px;
+ padding: 9px 10px;
+ display: flex;
+ flex-direction: column;
+ gap: 4px;
+ }
+ .plan-date-title {
+ font-size: 0.78rem;
+ font-weight: 800;
+ color: #7dd3fc;
+ margin-bottom: 2px;
+ }
+ .plan-date-kv {
+ display: flex;
+ justify-content: space-between;
+ align-items: baseline;
+ gap: 4px;
+ font-size: 0.71rem;
+ line-height: 1.35;
+ flex-wrap: wrap;
+ }
+ .plan-date-kv .k { color: var(--hero-muted); }
+ .plan-date-kv .v { font-weight: 800; white-space: nowrap; }
+ .plan-sum-kv {
+ display: flex;
+ justify-content: space-between;
+ align-items: baseline;
+ gap: 8px;
+ font-size: 0.78rem;
+ line-height: 1.45;
  }
  .plan-top-row {
  display: grid;
@@ -8033,27 +8072,68 @@
  </div>
  </div>
  ${(() => {
+ const stash6Val = safeNum(mpObj.stash6, 0);
+ const stash21Val = safeNum(mpObj.stash21, 0);
+ const fam6Val = safeNum(mpObj.fam6, Math.max(0, net6Val - stash6Val));
+ const fam21Val = safeNum(mpObj.fam21, Math.max(0, net21Val - stash21Val));
+ const diffFam6 = fam6Val - plan6Tot;
+ const diffFam21 = fam21Val - plan21Tot;
  const monthForecastNet = netMonthTot + dm.incOlya - planMonthTot - otherTot;
+ const monthForecastNoStash = (fam6Val + fam21Val) + dm.incOlya - planMonthTot - otherTot;
  const planSpentPct = planMonthTot > 0 ? Math.min(100, Math.round((factArtTot / planMonthTot) * 100)) : 0;
  return `
- <div class="plan-top-box" style="display:flex;flex-direction:column;gap:8px;padding:10px 12px">
- <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.12)">
- <div>
- <div style="font-size:0.72rem;color:var(--hero-muted);font-weight:700">Прогноз на конец месяца${carryNote}</div>
- <div style="font-size:0.68rem;color:var(--hero-sub)">ЗП ${fmtMoneyInt(netMonthTot)}${dm.incOlya > 0 ? ` + Ольга ${fmtMoneyInt(dm.incOlya)}` : ""} − План ${fmtMoneyInt(planMonthTot)}${otherTot > 0 ? ` − Разовые ${fmtMoneyInt(otherTot)}` : ""}</div>
+ <div class="plan-top-box" style="display:flex;flex-direction:column;gap:10px">
+ <div style="padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,0.12)">
+ <div style="font-size:0.76rem;color:var(--hero-muted);font-weight:700">Прогноз на конец месяца${carryNote}</div>
+ <div style="font-size:1.45rem;font-weight:800;line-height:1.18;margin:3px 0 4px" class="${monthForecastNet >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(monthForecastNet, true)}</div>
+ <div style="font-size:0.71rem;color:var(--hero-sub)">ЗП ${fmtMoneyInt(netMonthTot)}${dm.incOlya > 0 ? ` + Ольга ${fmtMoneyInt(dm.incOlya)}` : ""} − План ${fmtMoneyInt(planMonthTot)}${otherTot > 0 ? ` − Разовые ${fmtMoneyInt(otherTot)}` : ""}${(stash6Val + stash21Val) > 0 ? ` • без заначки: <strong class="${monthForecastNoStash >= 0 ? "c-sky" : "c-red"}">${fmtSignedRub(monthForecastNoStash, true)}</strong>` : ""}</div>
  </div>
- <div style="font-size:1.18rem;font-weight:800" class="${monthForecastNet >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(monthForecastNet, true)}</div>
+
+ <div class="plan-dates-grid" style="padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.12)">
+ <div class="plan-date-card">
+ <div class="plan-date-title">📅 6-е число</div>
+ <div class="plan-date-kv"><span class="k">На руки:</span><span class="v">${fmtRub(net6Val)}</span></div>
+ <div class="plan-date-kv"><span class="k">Заначка:</span><span class="v" style="color:var(--hero-sub)">${stash6Val > 0 ? "−" + fmtRub(stash6Val) : "0 ₽"}</span></div>
+ <div class="plan-date-kv"><span class="k c-sky">Без заначки:</span><span class="v c-sky">${fmtRub(fam6Val)}</span></div>
+ <div class="plan-date-kv"><span class="k">План по шаблону:</span><span class="v">${fmtRub(plan6Tot)}</span></div>
+ <div class="plan-date-kv" style="margin-top:2px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.09)">
+ <span class="k">Остаток:</span><span class="v ${diffNet6 >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(diffNet6, true)}</span>
  </div>
- <div style="padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.12)">
- <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:0.78rem">
- <span>По плану потрачено: <strong>${fmtRub(factArtTot)}</strong> из <strong>${fmtRub(planMonthTot)}</strong> (${planSpentPct}%)</span>
- <span class="${diffRegTot >= 0 ? "c-sky" : "c-red"}" style="font-weight:800">${diffRegTot >= 0 ? "Осталось от плана: " : "Перерасход: "}${fmtRub(Math.abs(diffRegTot))}</span>
+ ${stash6Val > 0 ? `<div class="plan-date-kv"><span class="k">После заначки:</span><span class="v ${diffFam6 >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(diffFam6, true)}</span></div>` : ""}
  </div>
- <div class="bar-track" style="height:5px;margin-top:4px;background:rgba(255,255,255,0.16)"><div class="bar-fill" style="width:${planSpentPct}%;background:${factArtTot > planMonthTot ? "#f87171" : "#34d399"}"></div></div>
+
+ <div class="plan-date-card">
+ <div class="plan-date-title">📅 21-е число</div>
+ <div class="plan-date-kv"><span class="k">На руки:</span><span class="v">${fmtRub(net21Val)}</span></div>
+ <div class="plan-date-kv"><span class="k">Заначка:</span><span class="v" style="color:var(--hero-sub)">${stash21Val > 0 ? "−" + fmtRub(stash21Val) : "0 ₽"}</span></div>
+ <div class="plan-date-kv"><span class="k c-sky">Без заначки:</span><span class="v c-sky">${fmtRub(fam21Val)}</span></div>
+ <div class="plan-date-kv"><span class="k">План по шаблону:</span><span class="v">${fmtRub(plan21Tot)}</span></div>
+ <div class="plan-date-kv" style="margin-top:2px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.09)">
+ <span class="k">Остаток:</span><span class="v ${diffNet21 >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(diffNet21, true)}</span>
  </div>
- <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.76rem">
- <span><strong>6-го:</strong> <span class="${diffNet6 >= 0 ? "c-green" : "c-red"}" style="font-weight:800">${fmtSignedRub(diffNet6, true)}</span> <span style="color:var(--hero-muted)">(${fmtMoneyInt(net6Val)} − ${fmtMoneyInt(plan6Tot)})</span></span>
- <span><strong>21-го:</strong> <span class="${diffNet21 >= 0 ? "c-green" : "c-red"}" style="font-weight:800">${fmtSignedRub(diffNet21, true)}</span> <span style="color:var(--hero-muted)">(${fmtMoneyInt(net21Val)} − ${fmtMoneyInt(plan21Tot)})</span></span>
+ ${stash21Val > 0 ? `<div class="plan-date-kv"><span class="k">После заначки:</span><span class="v ${diffFam21 >= 0 ? "c-green" : "c-red"}">${fmtSignedRub(diffFam21, true)}</span></div>` : ""}
+ </div>
+ </div>
+
+ <div style="display:flex;flex-direction:column;gap:4px">
+ <div style="font-size:0.78rem;font-weight:800;color:var(--hero-sub);margin-bottom:1px">Итого по плану за месяц</div>
+ <div class="plan-sum-kv">
+ <span style="color:var(--hero-sub)">Потрачено:</span>
+ <span><strong>${fmtRub(factArtTot)}</strong> из <strong>${fmtRub(planMonthTot)}</strong> (${planSpentPct}%)</span>
+ </div>
+ <div class="bar-track" style="height:6px;margin:2px 0 4px;background:rgba(255,255,255,0.16)"><div class="bar-fill" style="width:${planSpentPct}%;background:${factArtTot > planMonthTot ? "#f87171" : "#34d399"}"></div></div>
+ <div class="plan-sum-kv">
+ <span style="color:var(--hero-sub)">${diffRegTot >= 0 ? "Осталось от плана:" : "Перерасход по плану:"}</span>
+ <strong class="${diffRegTot >= 0 ? "" : "c-red"}">${fmtRub(Math.abs(diffRegTot))}</strong>
+ </div>
+ <div class="plan-sum-kv">
+ <span style="color:var(--hero-muted)">Разовые (вне плана):</span>
+ <strong class="${otherTot > 0 ? "c-red" : ""}">${otherTot > 0 ? "−" + fmtRub(otherTot) : "0 ₽"}</strong>
+ </div>
+ <div class="plan-sum-kv">
+ <span style="color:var(--hero-muted)">Ольга (факт):</span>
+ <strong class="${dm.incOlya > 0 ? "c-green" : ""}">${dm.incOlya > 0 ? "+" + fmtRub(dm.incOlya) : "0 ₽"}</strong>
+ </div>
  </div>
  </div>`;
  })()}
