@@ -14,7 +14,7 @@
  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
  <link rel="apple-touch-icon" href="./icon-192.png">
  <!-- Firebase SDK загружается асинхронно без блокировки старта -->
- <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=ZSprgqvpArz0n82nFKDjypOdGMzGQaaPoPGKaK3M-4CyGAXNzb7khmUej9qL0h2RzbScbmfSmpA_jQo8zNEyoNmAt1rJQXJbxL3dS5X0tmpGKdwz9o4X619PUN9-MilGV_s-fKzb09qU2bWEz31SWkeaYP1EtoqW5f9dCqo9U6y3AbEwltjwdlOVn3zKuHujfk-Nt9m9cp60aWKXvi9ppz2USHy7bzdqUS7m3fxA6j-UOBDBhW2M8u-dDco17bWYd6_0V0PVvjkJfpX_E9ZcoR0qd34YzOuESLYtp7TwlBt5rjZqFaS_C6CEzHrLvHAgPcdpyU1rGTNV86p1RJZPag" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCa05HWXhaR1F6Wm1VNE9HWTNNV1E0TURBd05qWXpNVFV6Wkdaak1qQmxOVEExWWpBMk1qWXpOalF6WVRka09XUVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4X3YxOF80Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
+ <style>
  /* ===== Дизайн-токены (Светлая и тёмная финтех-темы) ===== */
  :root {
  --bg: #f1f5f9;
@@ -654,7 +654,7 @@
 
  .art-card-row {
  display: grid;
- grid-template-columns: minmax(110px, 1.15fr) 82px 82px 84px 92px 92px 26px;
+ grid-template-columns: minmax(110px, 1.05fr) 104px 104px 82px 90px 90px 26px;
  gap: 5px;
  align-items: center;
  padding: 5px 10px;
@@ -675,6 +675,33 @@
  }
  .art-card-row.row-over { background: var(--danger-bg); border-left-color: var(--danger); }
  .art-card-row.row-ok { border-left-color: var(--accent); }
+ .art-card-row.row-done { background: rgba(16, 185, 129, 0.08); border-left-color: var(--accent); }
+ .art-plan-cell { display: flex; align-items: center; gap: 4px; }
+ .art-done-btn {
+ flex: 0 0 auto;
+ width: 24px;
+ height: 26px;
+ border-radius: 7px;
+ border: 1px solid var(--border-strong);
+ background: var(--surface-alt);
+ color: var(--text-light);
+ font-size: 0.78rem;
+ font-weight: 800;
+ cursor: pointer;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ padding: 0;
+ line-height: 1;
+ transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+ }
+ .art-done-btn.is-done {
+ background: var(--accent);
+ border-color: var(--accent);
+ color: #fff;
+ }
+ .btn-spin { animation: lbSpin 0.8s linear infinite; }
+ @keyframes lbSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
  .art-card-row.art-total {
  background: var(--surface-alt);
  border-top: 2px solid var(--border-strong);
@@ -2110,6 +2137,7 @@
  </div>
  <div class="top-actions">
  <button type="button" class="sync-pill" id="syncStatusPill" title="Облачная синхронизация и доступ">☁️ Облако</button>
+ <button type="button" class="btn btn-sm" id="btnTopRefresh" title="Обновить данные из облака">🔄</button>
  <button type="button" class="sync-pill s-err" id="pendingOpsPill" style="display:none" title="Нажмите, чтобы отправить ожидающие операции в облако">⏳ 0</button>
  <button type="button" class="btn btn-sm" id="btnPrivMask" title="Скрыть все суммы (•••• ₽)">👁</button>
  <button type="button" class="btn btn-sm" id="btnPrivFamily" title="Семейный режим: скрывает оклад, премии и личные заначки">👨‍👩‍👧 Семья</button>
@@ -2403,7 +2431,7 @@
  </div>
  </div>
  <button type="button" class="link-btn" id="btnAuthNativeSettings" style="display:none;margin-top:6px">🔧 Настройки Android APK</button>
- <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v18.4</div>
+ <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v19.0</div>
  </div>
  </div>
 
@@ -2526,11 +2554,11 @@
  </div>
  </div>
 
- <!-- ===== МОДАЛКА: ИИ-АНАЛИТИК v18.4 (СВОДКА, ГРАФИКИ, КАЛЬКУЛЯТОРЫ, ЧАТ, ИНСТРУМЕНТЫ, ВВОД) ===== -->
+ <!-- ===== МОДАЛКА: ИИ-АНАЛИТИК v19.0 (СВОДКА, ГРАФИКИ, КАЛЬКУЛЯТОРЫ, ЧАТ, ИНСТРУМЕНТЫ, ВВОД) ===== -->
  <div class="modal-bg" id="aiSummaryModal">
  <div class="modal-card ai-modal-card">
  <div class="modal-head" style="margin-bottom:8px">
- <h3 style="font-size:0.98rem;font-weight:800">🤖 ИИ-Аналитик <span class="badge b-blue" style="margin-left:4px">v18.4</span></h3>
+ <h3 style="font-size:0.98rem;font-weight:800">🤖 ИИ-Аналитик <span class="badge b-blue" style="margin-left:4px">v19.0</span></h3>
  <div style="display:flex;gap:5px;align-items:center">
  <button type="button" class="btn btn-sm" id="btnAiGoSettings" title="Настройки прокси и модели Gemini">⚙️</button>
  <button type="button" class="btn btn-sm" data-close="aiSummaryModal">✕</button>
@@ -3167,7 +3195,11 @@
 
  function extractSaveName(text, isOlga, isRounding) {
  const m = String(text || "").match(/[Сс]ейв[аеу]?\s*[«"]([^«"]+)[»"]/);
- if (m && m[1]) return m[1].trim();
+ if (m && m[1]) {
+ const rawName = m[1].trim();
+ if (/^импотек/i.test(rawName)) return "Ипотека";
+ return rawName;
+ }
  if (isOlga) return "Банк Оля";
  return isRounding ? "На плюшки" : "БАНК";
  }
@@ -3241,7 +3273,7 @@
  function normalizeIncomingLiveOp(d) {
  if (!d || typeof d !== "object") return d;
  const fullTxt = getOpFullText(d);
- const isManualEdit = !!(d.source === "manual" && !d.rawPush);
+ const isManualEdit = !!(d.manualEdited || (d.source === "manual" && !d.rawPush));
  if (fullTxt && !isManualEdit) {
  if (d.kind === "income" || d.kind === "expense") {
  const tr = detectSaveCardTransfer(fullTxt, d.member || "Анатолий", safeNum(d.amountRub, 0));
@@ -3323,7 +3355,7 @@
  const tB = String(b.toAccount || "").trim().toLowerCase();
  if (fA === fB && tA === tB) {
  // Keep the more informative one (prefer apk or manual over dreb)
- const score = x => (x.source === "manual" ? 3 : (x.source === "apk" ? 2 : 1)) + (x.comment ? 1 : 0);
+ const score = x => (x.manualEdited ? 10 : (x.source === "manual" ? 3 : (x.source === "apk" ? 2 : 1))) + (x.comment ? 1 : 0);
  if (score(b) > score(a)) { dropKeys.add(a.key); break; }
  else dropKeys.add(b.key);
  }
@@ -3333,7 +3365,7 @@
  const activeTransfers = trList.filter(x => !dropKeys.has(x.key));
  for (let i = 0; i < records.length; i++) {
  const inc = records[i];
- if (!inc || inc.kind !== "income" || dropKeys.has(inc.key)) continue;
+ if (!inc || inc.kind !== "income" || inc.manualEdited || dropKeys.has(inc.key)) continue;
  const fullI = getOpFullText(inc);
  if (!isIncomingTransferPush(fullI) && inc.category !== "Перевод (входящий)") continue;
  const tsI = fastTs(inc.dt || inc.date);
@@ -7494,15 +7526,37 @@
  return Object.values(byYear).sort((a, b) => b.year.localeCompare(a.year));
  }
 
- /* ===== ФАКТЫ ИЗ ДРЕБЕДЕНЕГ ЗА МЕСЯЦ (переводы и округления исключены) ===== */
+ /* ===== ФАКТЫ ИЗ ДРЕБЕДЕНЕГ ЗА МЕСЯЦ (переводы и округления исключены, кроме пополнений Заначки) ===== */
  function getDrebMonthData(state, monthKey) {
  const dreb = state.dreb;
  const byArt = {};
  const other = { sum: 0, ops: [] };
  let inc6 = 0, inc21 = 0, incOlya = 0, incOther = 0;
 
+ const activeArts = getActiveMonthArticles(state, monthKey);
+ const stashArt = activeArts.find(a => /заначк/i.test(a.name || ""));
+ const stashArtId = stashArt ? stashArt.id : "";
+ const personalAccSet = new Set();
+ for (const a of (state.accounts || [])) {
+ if (a && a.group === "personal") {
+ if (a.name) personalAccSet.add(String(a.name).trim().toLowerCase());
+ if (a.drebName) personalAccSet.add(String(a.drebName).trim().toLowerCase());
+ }
+ }
+ function isStashAccName(accStr) {
+ const al = String(accStr || "").trim().toLowerCase();
+ if (!al) return false;
+ if (personalAccSet.has(al)) return true;
+ return /на плюшк|пенци|заначк/i.test(al);
+ }
+ function addToArt(aid, rec) {
+ if (!byArt[aid]) byArt[aid] = { sum: 0, ops: [] };
+ byArt[aid].sum += rec.amountRub;
+ byArt[aid].ops.push(rec);
+ }
+
  for (const r of drebRecords) {
- if (r.kind !== "income" && r.kind !== "expense") continue;
+ if (r.kind !== "income" && r.kind !== "expense" && !(stashArtId && r.kind === "transfer")) continue;
  if (state.familyFilter !== "all" && r.member !== state.familyFilter) continue;
 
  let rMonth = r.date.slice(0, 7);
@@ -7519,12 +7573,23 @@
  else if (cn.includes("зп6") || cn.includes("зарплата 14")) inc6 += r.amountRub;
  else if (cn.includes("зп21") || cn.includes("аванс")) inc21 += r.amountRub;
  else incOther += r.amountRub;
+
+ if (stashArtId && cn !== "умное округление") {
+ const isStashInc = isStashAccName(r.account) || /заначк/i.test((r.category || "") + " " + (r.comment || ""));
+ if (isStashInc) addToArt(stashArtId, r);
+ }
+ } else if (r.kind === "transfer") {
+ const cn = (r.category || "").toLowerCase();
+ if (stashArtId && cn !== "умное округление") {
+ const toStash = isStashAccName(r.toAccount);
+ const fromStash = isStashAccName(r.fromAccount || r.account);
+ const byText = /заначк/i.test((r.category || "") + " " + (r.comment || ""));
+ if ((toStash || byText) && !fromStash) addToArt(stashArtId, r);
+ }
  } else if (r.kind === "expense") {
  const artId = r.artId || dreb.categoryMap[r.category] || "";
  if (artId) {
- if (!byArt[artId]) byArt[artId] = { sum: 0, ops: [] };
- byArt[artId].sum += r.amountRub;
- byArt[artId].ops.push(r);
+ addToArt(artId, r);
  } else {
  other.sum += r.amountRub;
  other.ops.push(r);
@@ -8214,13 +8279,15 @@
  p6: ov && ov.p6 !== undefined ? ov.p6 : a.p6,
  p21: ov && ov.p21 !== undefined ? ov.p21 : a.p21,
  note: ov && ov.note !== undefined ? ov.note : (a.note || ""),
- manual: !!ov,
+ done6: !!(ov && ov.done6),
+ done21: !!(ov && ov.done21),
+ manual: !!(ov && (ov.name !== undefined || ov.p6 !== undefined || ov.p21 !== undefined || ov.note !== undefined)),
  isExtra: false
  });
  }
  const extras = (s.monthExtraArticles && s.monthExtraArticles[mk]) || [];
  for (const ex of extras) {
- list.push({ id: ex.id, name: ex.name, p6: ex.p6, p21: ex.p21, note: ex.note || "", manual: true, isExtra: true });
+ list.push({ id: ex.id, name: ex.name, p6: ex.p6, p21: ex.p21, note: ex.note || "", done6: !!ex.done6, done21: !!ex.done21, manual: true, isExtra: true });
  }
  return list;
  }
@@ -8320,8 +8387,11 @@
  const monthForecastWithStash = netMonthTot + dm.incOlya - planMonthWithStash - otherTot;
  const monthForecastWithoutStash = netMonthTot + dm.incOlya - planMonthNoStash - otherTot;
 
- const diffExpPlan = planMonthNoStash - factArtTot;
- const planSpentPct = planMonthNoStash > 0 ? Math.min(100, Math.round((factArtTot / planMonthNoStash) * 100)) : 0;
+ const stashArtIds = new Set(stashArts.map(a => a.id));
+ const factStashTot = stashArts.reduce((acc, a) => acc + ((dm.byArt[a.id] && dm.byArt[a.id].sum) || 0), 0);
+ const factExpArtTot = Math.max(0, factArtTot - factStashTot);
+ const diffExpPlan = planMonthNoStash - factExpArtTot;
+ const planSpentPct = planMonthNoStash > 0 ? Math.min(100, Math.round((factExpArtTot / planMonthNoStash) * 100)) : 0;
  return `
  <div class="plan-top-box" style="display:flex;flex-direction:column;gap:10px">
  <div style="padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,0.12)">
@@ -8360,17 +8430,17 @@
  <div style="font-size:0.78rem;font-weight:800;color:var(--hero-sub);margin-bottom:1px">Итого по плану за месяц</div>
  <div class="plan-sum-kv">
  <span style="color:var(--hero-sub)">Потрачено (расходы):</span>
- <span><strong>${fmtRub(factArtTot)}</strong> из <strong>${fmtRub(planMonthNoStash)}</strong> (${planSpentPct}%)</span>
+ <span><strong>${fmtRub(factExpArtTot)}</strong> из <strong>${fmtRub(planMonthNoStash)}</strong> (${planSpentPct}%)</span>
  </div>
- <div class="bar-track" style="height:6px;margin:2px 0 4px;background:rgba(255,255,255,0.16)"><div class="bar-fill" style="width:${planSpentPct}%;background:${factArtTot > planMonthNoStash ? "#f87171" : "#34d399"}"></div></div>
+ <div class="bar-track" style="height:6px;margin:2px 0 4px;background:rgba(255,255,255,0.16)"><div class="bar-fill" style="width:${planSpentPct}%;background:${factExpArtTot > planMonthNoStash ? "#f87171" : "#34d399"}"></div></div>
  <div class="plan-sum-kv">
  <span style="color:var(--hero-sub)">${diffExpPlan >= 0 ? "Осталось от плана расходов:" : "Перерасход по плану:"}</span>
  <strong class="${diffExpPlan >= 0 ? "" : "c-red"}">${fmtRub(Math.abs(diffExpPlan))}</strong>
  </div>
  ${stashMonthTot > 0 ? `
  <div class="plan-sum-kv">
- <span style="color:var(--hero-muted)">Заначка по плану:</span>
- <strong class="c-sky">${fmtRub(stashMonthTot)}</strong>
+ <span style="color:var(--hero-muted)">Заначка (факт / план):</span>
+ <strong class="${factStashTot >= stashMonthTot ? "c-green" : "c-sky"}">${fmtRub(factStashTot)} / ${fmtRub(stashMonthTot)}</strong>
  </div>` : ""}
  <div class="plan-sum-kv">
  <span style="color:var(--hero-muted)">Разовые (вне плана):</span>
@@ -8400,9 +8470,12 @@
  const pct = pSum > 0 ? Math.min(100, (fSum / pSum) * 100) : (fSum > 0 ? 100 : 0);
  const over = fSum > pSum && fSum > 0;
  const ok = fSum > 0 && fSum <= pSum;
- const rowCls = over ? "row-over" : (ok ? "row-ok" : "");
- const diffCls = diff < 0 ? "t-red" : (ok || (diff > 0 && fSum > 0) ? "t-green" : "");
- const statusIcon = over ? "⚠️ " : (ok ? "✓ " : "");
+ const allDone = (safeNum(a.p6) > 0 || safeNum(a.p21) > 0)
+ ? ((safeNum(a.p6) <= 0 || !!a.done6) && (safeNum(a.p21) <= 0 || !!a.done21))
+ : !!(a.done6 || a.done21);
+ const rowCls = over ? "row-over" : (allDone ? "row-done" : (ok ? "row-ok" : ""));
+ const diffCls = diff < 0 ? "t-red" : (ok || allDone || (diff > 0 && fSum > 0) ? "t-green" : "");
+ const statusIcon = over ? "⚠️ " : ((ok || allDone) ? "✓ " : "");
  return `
  <div class="art-card-row ${rowCls}">
  <div class="art-col-name">
@@ -8418,11 +8491,17 @@
  </div>
  <div>
  <div class="art-mob-lbl">План 6-го</div>
+ <div class="art-plan-cell">
  <input type="text" inputmode="decimal" class="art-inp-xs" data-art-p6="${a.id}" value="${a.p6}" ${isFrozen ? "disabled" : ""}>
+ <button type="button" class="art-done-btn ${a.done6 ? "is-done" : ""}" data-art-done6="${a.id}" title="Отметить платёж 6-го выполненным">${a.done6 ? "✓" : "+"}</button>
+ </div>
  </div>
  <div>
  <div class="art-mob-lbl">План 21-го</div>
+ <div class="art-plan-cell">
  <input type="text" inputmode="decimal" class="art-inp-xs" data-art-p21="${a.id}" value="${a.p21}" ${isFrozen ? "disabled" : ""}>
+ <button type="button" class="art-done-btn ${a.done21 ? "is-done" : ""}" data-art-done21="${a.id}" title="Отметить платёж 21-го выполненным">${a.done21 ? "✓" : "+"}</button>
+ </div>
  </div>
  <div class="art-num-r">
  <div class="art-mob-lbl">План</div>
@@ -9459,10 +9538,11 @@
  if (!cl.includes("доступно") && !cl.includes("баланс") && !cl.includes("остаток")) return;
  if (cl.includes("корректировка баланса") || cl.includes("не упускайте кешбэк") || cl.includes("для получения кешбэка")) return;
 
+ const isOutgoingTransfer = /\bперевод\s+\d/i.test(comment) || cl.includes("перевод по сбп") || cl.includes("перевод клиенту") || cl.includes("списан перевод");
  let owner = member || "Анатолий";
  if (cl.includes("рыбулька") || cl.includes("*3123") || cl.includes("*5507") || cl.includes("*9082") || cl.includes("*8143") || cl.includes("*0037")) owner = "Ольга";
- else if (cl.includes("софия анатольевна") || cl.includes("*7675") || cl.includes("*8076")) owner = "София";
- else if (cl.includes("яна анатольевна") || cl.includes("*6736")) owner = "Яна";
+ else if (cl.includes("*7675") || cl.includes("*8076") || (!isOutgoingTransfer && !member && cl.includes("софия анатольевна"))) owner = "София";
+ else if (cl.includes("*6736") || (!isOutgoingTransfer && !member && cl.includes("яна анатольевна"))) owner = "Яна";
  const ownerTag = owner === "Анатолий" ? "au" : (owner === "Ольга" ? "olya" : (owner === "София" ? "sofia" : (owner === "Яна" ? "yana" : "other")));
 
  const mCardNum = comment.match(/(?:\*|•\s*)(\d{4})\b/);
@@ -9680,7 +9760,7 @@
  // Проход 1: явные одиночные пуши внутренних переводов самому себе
  for (let i = 0; i < records.length; i++) {
  const r = records[i];
- if (dreb.recOverrides && dreb.recOverrides[r.key]) continue;
+ if (r.manualEdited || (dreb.recOverrides && dreb.recOverrides[r.key])) continue;
  if (r.kind !== "expense" && r.kind !== "income") continue;
  const cl = getOpFullText(r).toLowerCase();
  const isUncat = !r.category || r.category.toLowerCase().includes("без категории") || r.category === "Анатолий" || r.category === "Ольга";
@@ -9913,7 +9993,11 @@
  const cleanList = [];
 
  for (const r of drebRecords) {
- extractPushBalance(r.comment, r.dt || r.date, r.account, r.member, pushMap);
+ extractPushBalance(getOpFullText(r), r.dt || r.date, r.account, r.member, pushMap);
+ if (r.manualEdited) {
+ cleanList.push(r);
+ continue;
+ }
  if (dreb.ruleIgnoreTransfers && isPromoOrFailedPush(r.comment)) {
  promoIgnored++;
  continue;
@@ -9942,7 +10026,7 @@
 
  let kwCount = 0;
  for (const r of drebRecords) {
- if (dreb.recOverrides && dreb.recOverrides[r.key] && dreb.recOverrides[r.key].kind === "transfer") {
+ if (!r.manualEdited && dreb.recOverrides && dreb.recOverrides[r.key] && dreb.recOverrides[r.key].kind === "transfer") {
  r.kind = "transfer";
  r.artId = "";
  continue;
@@ -10760,7 +10844,7 @@
  return;
  }
 
- // ===== ИИ-АНАЛИТИК v18.4: КЛИКИ ПО ВСЕМ 6 ВКЛАДКАМ =====
+ // ===== ИИ-АНАЛИТИК v19.0: КЛИКИ ПО ВСЕМ 6 ВКЛАДКАМ =====
  if (t.id === "btnTopAiSummary" || t.id === "btnMoreAiSummary" || t.id === "btnOpenAiSummary") {
  openAiSummaryModal();
  return;
@@ -11555,6 +11639,27 @@
  commit(); toast("Строка добавлена в " + mk);
  return;
  }
+ const done6Btn = t.closest("[data-art-done6]");
+ const done21Btn = t.closest("[data-art-done21]");
+ if (done6Btn || done21Btn) {
+ const mk = s.activeMonthKey;
+ const id = done6Btn ? done6Btn.dataset.artDone6 : done21Btn.dataset.artDone21;
+ const field = done6Btn ? "done6" : "done21";
+ if (s.frozenMonths && s.frozenMonths[mk] && Array.isArray(s.frozenMonths[mk].articles)) {
+ const fa = s.frozenMonths[mk].articles.find(x => x.id === id);
+ if (fa) fa[field] = !fa[field];
+ } else if (s.monthExtraArticles && s.monthExtraArticles[mk] && s.monthExtraArticles[mk].some(x => x.id === id)) {
+ const ex = s.monthExtraArticles[mk].find(x => x.id === id);
+ if (ex) ex[field] = !ex[field];
+ } else {
+ if (!s.monthArticleOverrides[mk]) s.monthArticleOverrides[mk] = {};
+ const cur = Object.assign({}, s.monthArticleOverrides[mk][id] || {});
+ cur[field] = !cur[field];
+ s.monthArticleOverrides[mk][id] = cur;
+ }
+ commit();
+ return;
+ }
  if (t.dataset.delMonthArt) {
  const mk = s.activeMonthKey;
  const id = t.dataset.delMonthArt;
@@ -11853,7 +11958,8 @@
  if (!s.monthArticleOverrides[mk]) s.monthArticleOverrides[mk] = {};
  const tplVer = getTemplateVersionForMonth(s, mk);
  const base = (tplVer.articles || []).find(a => a.id === id) || { name: "", p6: 0, p21: 0, note: "" };
- const cur = s.monthArticleOverrides[mk][id] || { name: base.name, p6: base.p6, p21: base.p21, note: base.note || "" };
+ const prevOv = s.monthArticleOverrides[mk][id] || {};
+ const cur = Object.assign({ name: base.name, p6: base.p6, p21: base.p21, note: base.note || "" }, prevOv);
  if (t.dataset.artP6) cur.p6 = parseSmartAmount(t.value, 0);
  else if (t.dataset.artP21) cur.p21 = parseSmartAmount(t.value, 0);
  else if (t.dataset.artNote) cur.note = t.value.trim();
@@ -12868,6 +12974,21 @@
  renderSecurityModal();
  document.getElementById("securityModal").classList.add("open");
  });
+ const btnTopRef = document.getElementById("btnTopRefresh");
+ if (btnTopRef) {
+ btnTopRef.addEventListener("click", async () => {
+ if (btnTopRef.disabled) return;
+ btnTopRef.disabled = true;
+ btnTopRef.classList.add("btn-spin");
+ try {
+ await flushPendingOps().catch(() => {});
+ await forcePullFromCloud();
+ } finally {
+ btnTopRef.disabled = false;
+ btnTopRef.classList.remove("btn-spin");
+ }
+ });
+ }
 
  document.addEventListener("click", async e => {
  const t = e.target;
@@ -12963,7 +13084,7 @@
  window.addEventListener("online", () => { if (cloudUser) { setSyncPill("s-ok", "☁️ Онлайн"); flushPendingOps().catch(() => {}); cloudPushState(); } });
  window.addEventListener("offline", () => setSyncPill("", "☁️ Офлайн"));
 
- // Интерактивные поля, ползунки, фото чека и Enter в чате ИИ-Аналитика v18.4
+ // Интерактивные поля, ползунки, фото чека и Enter в чате ИИ-Аналитика v19.0
  document.addEventListener("change", e => {
  const t = e.target;
  const s = st();
@@ -14613,6 +14734,7 @@
  kind: ef.kind === "exchange" ? "transfer" : ef.kind,
  member: ef.member,
  source: "manual",
+ manualEdited: true,
  artId: "",
  comment: (ef.comment || "").trim(),
  tags: [...(ef.tags || [])],
@@ -14637,6 +14759,8 @@
  ...(sk2 === "transfer" ? { fromAccount: ef.account, toAccount: st2 } : {}),
  kind: sk2 === "transfer" && (st2 || "").toLowerCase() === "втб" && s.dreb.ruleMergeIpoteka ? "expense" : sk2,
  member: ef.member,
+ source: "manual",
+ manualEdited: true,
  artId: "",
  comment: "Погашение тела ипотеки",
  tags: [...(ef.tags || [])],
@@ -15009,8 +15133,8 @@
  const ac = s.aiConfig || {};
  return `
  <div class="card">
- <strong style="font-size:0.9rem;display:block;margin-bottom:4px">🤖 ИИ-Аналитик v18.4 (Gemini через прокси Код.gs)</strong>
- <div class="hint" style="margin-bottom:10px">Укажите URL веб-приложения из <strong>DrebSync_Kod_v18_4.js</strong> (/exec) — сводка, чат, разбор категорий и сканер чеков работают с телефона без VPN.</div>
+ <strong style="font-size:0.9rem;display:block;margin-bottom:4px">🤖 ИИ-Аналитик v19.0 (Gemini через прокси Код.gs)</strong>
+ <div class="hint" style="margin-bottom:10px">Укажите URL веб-приложения из <strong>DrebSync_Kod_v19.js</strong> (/exec) — сводка, чат, разбор категорий и сканер чеков работают с телефона без VPN.</div>
  <div class="field">
  <label class="field-lbl"><span>URL прокси Код.gs (Веб-приложение /exec)</span></label>
  <input type="url" class="input input-sm" id="inpAiProxyUrl" value="${escHtml(ac.proxyUrl || "")}" placeholder="https://script.google.com/macros/s/.../exec">
@@ -15333,6 +15457,7 @@
  kind: ed.kind === "exchange" ? "transfer" : ed.kind,
  member: ed.member,
  source: (prevRec && prevRec.source) ? prevRec.source : "manual",
+ manualEdited: true,
  artId: "",
  comment: (ed.comment || "").trim(),
  ...(ed.rawPush ? { rawPush: String(ed.rawPush).trim() } : {}),
@@ -15372,6 +15497,7 @@
  kind: ed.splitKind2 === "transfer" && (ed.splitToAcc2 || "").toLowerCase() === "втб" && s.dreb.ruleMergeIpoteka ? "expense" : ed.splitKind2,
  member: ed.member,
  source: "manual",
+ manualEdited: true,
  artId: "",
  comment: (ed.splitCom2 || ed.comment || "").trim(),
  ...(ed.rawPush ? { rawPush: String(ed.rawPush).trim() } : {}),
@@ -15760,7 +15886,32 @@
  }
  }
  await pullLiveOpsV2();
- setSyncPill("s-ok", "☁️ Онлайн");
+ try {
+ const devSnap = await withTimeout(fbDb.collection("devices").get(), 6000);
+ if (devSnap) {
+ const list = [];
+ if (!workState.dreb.pushBalances) workState.dreb.pushBalances = {};
+ devSnap.forEach(doc => {
+ const dv = { id: doc.id, ...doc.data() };
+ if (dv.pushBalances && typeof dv.pushBalances === "object") {
+ for (const [pk, pb] of Object.entries(dv.pushBalances)) {
+ if (!pb || !pb.dt) continue;
+ if (isRoleFamily() && isPersonalPushBalance(pb)) continue;
+ const prev = workState.dreb.pushBalances[pk];
+ if (!prev || String(pb.dt) > String(prev.dt || "")) {
+ workState.dreb.pushBalances[pk] = pb;
+ }
+ }
+ }
+ if (dv.id !== "drebsync_gas" && !dv.isService) list.push(dv);
+ });
+ uiState.devicesList = list;
+ saveStore();
+ }
+ } catch (e) {}
+ invalidateAccCalcCache();
+ lastCloudSyncAt = new Date().toLocaleTimeString("ru-RU");
+ setSyncPill("s-ok", isRoleFamily() ? "☁️ Семья Онлайн" : "☁️ Онлайн");
  renderAll();
  toast(`Загружено из облака (${fmtInt(drebRecords.length)} оп.)`);
  } catch (err) {
@@ -15840,7 +15991,7 @@
  if (!rawD || !rawD.key) return;
  const d = normalizeIncomingLiveOp(rawD);
  const prev = mergeMap.get(d.key);
- if (!prev || (d.updatedAt || 0) !== (prev.updatedAt || 0) || prev.amountRub !== d.amountRub || prev.category !== d.category || prev.comment !== d.comment || prev.rawPush !== d.rawPush || prev.account !== d.account || prev.kind !== d.kind) {
+ if (!prev || (d.updatedAt || 0) !== (prev.updatedAt || 0) || prev.amountRub !== d.amountRub || prev.category !== d.category || prev.comment !== d.comment || prev.rawPush !== d.rawPush || prev.account !== d.account || prev.kind !== d.kind || prev.fromAccount !== d.fromAccount || prev.toAccount !== d.toAccount || !!prev.manualEdited !== !!d.manualEdited) {
  mergeMap.set(d.key, d);
  changed = true;
  }
@@ -15944,7 +16095,7 @@
  if (recMap.delete(d.key)) changed = true;
  } else {
  const prev = recMap.get(d.key);
- if (!prev || (d.updatedAt || 0) !== (prev.updatedAt || 0) || prev.amountRub !== d.amountRub || prev.category !== d.category || prev.comment !== d.comment || prev.rawPush !== d.rawPush || prev.kind !== d.kind || prev.account !== d.account) {
+ if (!prev || (d.updatedAt || 0) !== (prev.updatedAt || 0) || prev.amountRub !== d.amountRub || prev.category !== d.category || prev.comment !== d.comment || prev.rawPush !== d.rawPush || prev.kind !== d.kind || prev.account !== d.account || prev.fromAccount !== d.fromAccount || prev.toAccount !== d.toAccount || !!prev.manualEdited !== !!d.manualEdited) {
  recMap.set(d.key, d);
  changed = true;
  }
@@ -16267,6 +16418,8 @@
  uiState.uncatPickRecKey = "";
  if (r && pv && pv !== "all") {
  r.category = pv;
+ r.manualEdited = true;
+ r.updatedAt = Date.now();
  r.artId = resolveArticleForRecord(r, s.dreb);
  const extraCnt = await learnCategoryByAnalogy(s, r, pv);
  invalidateAccCalcCache();
@@ -16904,6 +17057,8 @@
  const cat = uSet.dataset.uncatCat;
  if (r && cat) {
  r.category = cat;
+ r.manualEdited = true;
+ r.updatedAt = Date.now();
  r.artId = resolveArticleForRecord(r, s.dreb);
  const extraCnt = await learnCategoryByAnalogy(s, r, cat);
  invalidateAccCalcCache();
@@ -17210,7 +17365,7 @@
  const respSec = nav && nav.responseEnd ? (nav.responseEnd / 1000).toFixed(2) : "?";
  const jsSec = (performance.now() / 1000).toFixed(2);
  const swTag = (navigator.serviceWorker && navigator.serviceWorker.controller) ? "SW" : "нет-SW";
- diagEl.textContent = `v18.4 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
+ diagEl.textContent = `v19.0 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
  const nBtn = document.getElementById("btnAuthNativeSettings");
  if (nBtn && hasNativeApkSettings()) nBtn.style.display = "inline-block";
  }
