@@ -14,7 +14,7 @@
  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
  <link rel="apple-touch-icon" href="./icon-192.png">
  <!-- Firebase SDK загружается асинхронно без блокировки старта -->
- <style>
+ <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=SWmChI7FLQydHTaewBK9SsY5GoE4u5s3SFm8gNTpW0sORzmZr-t8A3fPZJAHPvSTx21upq5hv2bTrmukHxQhJTMG7N4Edyr2iq9Y9ATzer5fMVTi1TBzO2P7MXouzecXs4dta9STMsDF3wcZDYQG4H_ZqNxaBXxKQlmDDR4ECqMWV8GkyrWRwN6MYUVMdpqFCQOHHxRNrRiQAe81LRiGi6pYWLZfuzWIE5UliJk_LnPV7hSESY8dlt2N5_NCRN_0_FDP44j4OzrYLI1nvxI8GEnD4noLSQ0OYAag5YQ9lhmP0oaR1IZB2HGa--piS2aQWFsYytpe0sWf_UMYgCiWdA" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMVptVXlaVGt4TWpFeVpXUXpObVUyTURBd05qWXpNbUZoWlRreVpERmlOVEEzWm1SaVpEZzJZell3TVRZMFlqWVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4X3YxOV8xLmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
  /* ===== Дизайн-токены (Светлая и тёмная финтех-темы) ===== */
  :root {
  --bg: #f1f5f9;
@@ -2431,7 +2431,7 @@
  </div>
  </div>
  <button type="button" class="link-btn" id="btnAuthNativeSettings" style="display:none;margin-top:6px">🔧 Настройки Android APK</button>
- <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v19.0</div>
+ <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v19.1</div>
  </div>
  </div>
 
@@ -2554,11 +2554,11 @@
  </div>
  </div>
 
- <!-- ===== МОДАЛКА: ИИ-АНАЛИТИК v19.0 (СВОДКА, ГРАФИКИ, КАЛЬКУЛЯТОРЫ, ЧАТ, ИНСТРУМЕНТЫ, ВВОД) ===== -->
+ <!-- ===== МОДАЛКА: ИИ-АНАЛИТИК v19.1 (СВОДКА, ГРАФИКИ, КАЛЬКУЛЯТОРЫ, ЧАТ, ИНСТРУМЕНТЫ, ВВОД) ===== -->
  <div class="modal-bg" id="aiSummaryModal">
  <div class="modal-card ai-modal-card">
  <div class="modal-head" style="margin-bottom:8px">
- <h3 style="font-size:0.98rem;font-weight:800">🤖 ИИ-Аналитик <span class="badge b-blue" style="margin-left:4px">v19.0</span></h3>
+ <h3 style="font-size:0.98rem;font-weight:800">🤖 ИИ-Аналитик <span class="badge b-blue" style="margin-left:4px">v19.1</span></h3>
  <div style="display:flex;gap:5px;align-items:center">
  <button type="button" class="btn btn-sm" id="btnAiGoSettings" title="Настройки прокси и модели Gemini">⚙️</button>
  <button type="button" class="btn btn-sm" data-close="aiSummaryModal">✕</button>
@@ -3619,7 +3619,7 @@
  const netDiff = totInc - totExp;
  const coverageSources = Object.entries(saveNetFlow)
  .filter(([, v]) => Math.abs(v) >= 100)
- .sort((a, b) => b[1] - a[1]);
+ .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
 
  // 3. Сравнение с прошлым аналогичным периодом и средним за 3 полных месяца
  const rangeDays = Math.max(1, Math.round(((parseIso(range.to) || new Date()) - (parseIso(range.from) || new Date())) / 86400000) + 1);
@@ -3828,12 +3828,17 @@
  }
  const histYrCnt = Math.max(1, yearsSeen.size);
  const seasonalHits = [];
+ const minSeasonalYears = histYrCnt >= 3 ? 2 : Math.max(1, histYrCnt);
  for (const [cn, ymObj] of Object.entries(seasonalByCatYear)) {
  if (cn === "Без категории" || cn === "Продукты" || cn === "Аренда жилья" || cn === "Ипотека_23" || cn === "Проценты ипотека_23") continue;
+ const yrs = Object.keys(ymObj).map(Number);
  const vals = Object.values(ymObj);
+ if (vals.length < minSeasonalYears) continue;
+ const lastSeenYr = Math.max(...yrs);
+ if (lastSeenYr < curY - 2) continue;
  const avgInNextM = vals.reduce((a, b) => a + b, 0) / vals.length;
  const avgAnyM = (allYearCatAvg[cn] || 0) / (histYrCnt * 12);
- if (avgInNextM >= 5000 && (avgInNextM >= avgAnyM * 1.45 || vals.length >= 2)) {
+ if (avgInNextM >= 5000 && avgInNextM >= avgAnyM * 1.35) {
  seasonalHits.push({ category: cn, avg: Math.round(avgInNextM), yearsCount: vals.length });
  }
  }
@@ -4221,7 +4226,7 @@
  return famLines.join("\n");
  }
  const covLines = an.coverageSources.length
- ? an.coverageSources.map(([nm, v]) => v > 0 ? `- Забрали из «${nm}» на карты/расходы: ${Math.round(v)} ₽` : `- Отложили в «${nm}»: ${Math.round(Math.abs(v))} ₽`).join("\n")
+ ? an.coverageSources.slice(0, 6).map(([nm, v]) => v > 0 ? `- Забрали из «${nm}» на карты/расходы: ${Math.round(v)} ₽` : `- Отложили в «${nm}»: ${Math.round(Math.abs(v))} ₽`).join("\n")
  : "- Явных переводов между Сейвами и картами за период не зафиксировано";
 
  const goalsLines = (s.aiGoals || []).map(g => {
@@ -4230,9 +4235,63 @@
  return `- Цель «${g.name}»: собрано ${curBal} ₽ из ${Math.round(safeNum(g.target, 0))} ₽ (срок: ${g.targetDate || "не задан"}, план пополнения: ${Math.round(safeNum(g.monthly, 0))} ₽/мес.)`;
  }).join("\n");
 
- const topCatLines = an.topCats.slice(0, 12).map(c =>
+ const topCatLines = an.topCats.slice(0, 10).map(c =>
  `- ${c.name}: ${Math.round(c.sum)} ₽ (${c.count} оп.${c.vsAvgPct !== null ? `, к средн. за 3 мес.: ${c.vsAvgPct >= 0 ? "+" : ""}${c.vsAvgPct}%` : ""})`
  ).join("\n");
+
+ if (mode === "summary") {
+ const overRows = an.planSummary
+ ? an.planSummary.rows.filter(r => !r.isStashRow && r.plan > 0 && r.diff < -500)
+ : [];
+ const summaryCtx = [
+ `Сегодня: ${fmtDateRu(an.tIso)} | Период: ${an.range.label} (${an.range.from} .. ${an.range.to})`,
+ ``,
+ `СЧЕТА И КАРТЫ СЕЙЧАС:`,
+ `- Всего накоплений и карт: ${Math.round(an.totAssets)} ₽ (Личный капитал: ${Math.round(an.totPers)} ₽, Семейные Сейвы: ${Math.round(an.totFam)} ₽, Карты и наличные: ${Math.round(an.totCards)} ₽)`,
+ an.mgDebt > 0 ? `- Остаток по ипотеке: ${Math.round(an.mgDebt)} ₽` : ``,
+ ``,
+ `ИТОГИ ЗА ПЕРИОД (${an.range.label}):`,
+ `- Заработано (доходы): ${Math.round(an.totInc)} ₽`,
+ `- Потрачено (расходы): ${Math.round(an.totExp)} ₽ (обычные статьи плана: ${Math.round(an.totRegExp)} ₽, разовые вне плана: ${Math.round(an.totOneOffExp)} ₽)`,
+ `- Баланс периода (доходы − расходы): ${Math.round(an.netDiff)} ₽`,
+ `- Отложено в личные заначки: ${Math.round(an.stashAddedReal)} ₽`,
+ an.uncatCnt > 0 ? `- Не разобрано («Без категории»): ${an.uncatCnt} оп. на ${Math.round(an.uncatSum)} ₽` : ``,
+ ``,
+ `ДВИЖЕНИЕ СЕЙВОВ ЗА ПЕРИОД:`,
+ covLines,
+ ``,
+ `ТОП КАТЕГОРИЙ РАСХОДОВ:`,
+ topCatLines || "- нет расходов"
+ ];
+ if (an.planSummary) {
+ summaryCtx.push(
+ ``,
+ `ПЛАН И ДНЕВНОЙ ЛИМИТ (${an.planSummary.mk}):`,
+ `- Регулярный план: ${Math.round(an.planSummary.planTot)} ₽, Факт по плану: ${Math.round(an.planSummary.factPlanTot)} ₽, Разовые вне плана: ${Math.round(an.planSummary.oneOffTot)} ₽`,
+ an.planSummary.dailyLimitObj
+ ? `- До ближайшей выплаты (${an.planSummary.dailyLimitObj.nextPayDay}-го числа) осталось ${an.planSummary.dailyLimitObj.daysToPay} дн.; на картах сейчас ${Math.round(an.totCards)} ₽ (${an.planSummary.dailyLimitObj.perDayFromCards} ₽/день с карт), остаток регулярного плана ${Math.round(an.planSummary.dailyLimitObj.remReg)} ₽`
+ : `- Это НЕ текущий месяц — дневной лимит не рассчитывается.`
+ );
+ if (overRows.length) {
+ summaryCtx.push(
+ `Крупные выходы за заданный план:`,
+ ...overRows.map(r => `- ${r.name}: факт ${Math.round(r.fact)} ₽ при плане ${Math.round(r.plan)} ₽ (перерасход ${Math.round(Math.abs(r.diff))} ₽)`)
+ );
+ }
+ }
+ const nextNotes = [];
+ if (an.seasonalRadar.hits.length) {
+ nextNotes.push(`- Повторяющиеся сезонные траты в ${an.seasonalRadar.nextMonthName}: ~${an.seasonalRadar.totalEst} ₽ (${an.seasonalRadar.hits.map(h => h.category + " ~" + h.avg + " ₽").join(", ")})`);
+ }
+ if (an.taxRadar.interestTaxDue > 0) {
+ nextNotes.push(`- Налог на проценты сверх лимита 363-ФЗ (${Math.round(an.taxRadar.exemptionLimit)} ₽): ~${an.taxRadar.interestTaxDue} ₽`);
+ }
+ if (goalsLines) nextNotes.push(goalsLines);
+ if (nextNotes.length) {
+ summaryCtx.push(``, `ОРИЕНТИРЫ НА СЛЕДУЮЩИЙ МЕСЯЦ И ЦЕЛИ:`, ...nextNotes);
+ }
+ return summaryCtx.filter(Boolean).join("\n");
+ }
 
  const planBlock = an.planSummary ? [
  `ПЛАН / ФАКТ ЗА ${an.planSummary.mk}:`,
@@ -4241,7 +4300,7 @@
  an.planSummary.dailyLimitObj
  ? `- ТЕКУЩИЙ МЕСЯЦ — до ближайшей выплаты (${an.planSummary.dailyLimitObj.nextPayDay}-го числа) осталось ${an.planSummary.dailyLimitObj.daysToPay} дн., придёт ~${Math.round(an.planSummary.dailyLimitObj.nextPayAmt)} ₽; сейчас на картах ${Math.round(an.totCards)} ₽ (${an.planSummary.dailyLimitObj.perDayFromCards} ₽/день с карт), остаток регулярного плана ${Math.round(an.planSummary.dailyLimitObj.remReg)} ₽`
  : `- Это НЕ текущий месяц — дневной лимит до выплаты не рассчитывается.`,
- ...an.planSummary.rows.map(r => `- ${r.name}: план ${Math.round(r.plan)} ₽, факт ${Math.round(r.fact)} ₽ (${r.diff >= 0 ? "остаток +" : "перерасход "}${Math.round(r.diff)} ₽)${r.isStashRow ? " [реальное пополнение заначки]" : ""}`)
+ ...an.planSummary.rows.filter(r => r.plan > 0 || r.fact >= 3000).map(r => `- ${r.name}: план ${Math.round(r.plan)} ₽, факт ${Math.round(r.fact)} ₽ (${r.diff >= 0 ? "остаток +" : "перерасход "}${Math.round(r.diff)} ₽)${r.isStashRow ? " [реальное пополнение заначки]" : ""}`)
  ].join("\n") : "План по конкретному месяцу не привязан (выбран многомесячный период).";
 
  const monthlyDyn = an.last12Rows.slice(-6).map(m =>
@@ -4280,7 +4339,7 @@
  `ЗАПАС ПРОЧНОСТИ И НАЛОГИ:`,
  `- Без дохода на семейных Сейвах: ${an.stressTest.famNormalMo} мес. (обычная жизнь) / ${an.stressTest.famMinMo} мес. (экономия); со всем капиталом: ${an.stressTest.allNormalMo} мес. / ${an.stressTest.allMinMo} мес.`,
  `- Налог на проценты за ${an.taxRadar.year} г. сверх лимита 363-ФЗ (${Math.round(an.taxRadar.exemptionLimit)} ₽): ~${an.taxRadar.interestTaxDue} ₽ | НДФЛ сейчас ${an.taxRadar.curNdflRate}%, до следующей ступени ${an.taxRadar.nextNdflRate}% осталось ${Math.round(an.taxRadar.toNextNdfl)} ₽`,
- `- Сезонный радар на ${an.seasonalRadar.nextMonthName}: ориентир разовых трат ~${an.seasonalRadar.totalEst} ₽ (${an.seasonalRadar.hits.map(h => h.category + " ~" + h.avg).join(", ") || "крупных всплесков нет"})`,
+ an.seasonalRadar.hits.length ? `- Сезонный радар на ${an.seasonalRadar.nextMonthName}: ориентир разовых трат ~${an.seasonalRadar.totalEst} ₽ (${an.seasonalRadar.hits.map(h => h.category + " ~" + h.avg).join(", ")})` : `- Сезонный радар на ${an.seasonalRadar.nextMonthName}: повторяющихся всплесков не выявлено`,
  goalsLines ? `\nЦЕЛИ:\n${goalsLines}` : ""
  ];
 
@@ -10844,7 +10903,7 @@
  return;
  }
 
- // ===== ИИ-АНАЛИТИК v19.0: КЛИКИ ПО ВСЕМ 6 ВКЛАДКАМ =====
+ // ===== ИИ-АНАЛИТИК v19.1: КЛИКИ ПО ВСЕМ 6 ВКЛАДКАМ =====
  if (t.id === "btnTopAiSummary" || t.id === "btnMoreAiSummary" || t.id === "btnOpenAiSummary") {
  openAiSummaryModal();
  return;
@@ -10911,7 +10970,7 @@
  renderAiCockpit(s);
  const range = resolveAiPeriodRange(ai.period, ai.customFrom, ai.customTo);
  const ctx = buildAiSummaryPrompt(s, range, "summary");
- const prompt = ctx + "\n\nСделай живую, понятную сводку по этому периоду:\n1) Главное в 3 предложениях (заработано, потрачено, откуда реально закрыли разницу — например с Сейва БАНК — и сколько отложили в заначки).\n2) Обычная жизнь отдельно от разовых покупок, где вышли за план.\n3) Только если это текущий месяц — сколько осталось на картах до выплаты и сколько безопасно тратить в день.\n4) Что учесть в следующем месяце (сезонность, налоги, цели) и 2–3 конкретных совета.";
+ const prompt = ctx + "\n\nСделай короткую, живую и предметную сводку по этому периоду:\n1) Главное в 2–3 предложениях: доходы, расходы, итог периода, главные движения Сейвов и сколько отложили в заначки.\n2) Куда реально ушли деньги: разбери 5–7 главных категорий расходов в рублях (отдельно обычная жизнь и разовые покупки), отмечай только реальные крупные выходы за заданный план без придирок к мелочам.\n3) Только если в данных есть блок дневного лимита — сколько осталось на картах до выплаты и ориентир трат в день.\n4) 2–3 конкретных практических совета (и если в данных указаны реальные сезонные траты/налоги/цели — коротко учти их без паники).";
  callGeminiProxy(s, "summary", prompt)
  .then(res => {
  const nowAt = new Date().toLocaleString("ru-RU");
@@ -13084,7 +13143,7 @@
  window.addEventListener("online", () => { if (cloudUser) { setSyncPill("s-ok", "☁️ Онлайн"); flushPendingOps().catch(() => {}); cloudPushState(); } });
  window.addEventListener("offline", () => setSyncPill("", "☁️ Офлайн"));
 
- // Интерактивные поля, ползунки, фото чека и Enter в чате ИИ-Аналитика v19.0
+ // Интерактивные поля, ползунки, фото чека и Enter в чате ИИ-Аналитика v19.1
  document.addEventListener("change", e => {
  const t = e.target;
  const s = st();
@@ -15133,7 +15192,7 @@
  const ac = s.aiConfig || {};
  return `
  <div class="card">
- <strong style="font-size:0.9rem;display:block;margin-bottom:4px">🤖 ИИ-Аналитик v19.0 (Gemini через прокси Код.gs)</strong>
+ <strong style="font-size:0.9rem;display:block;margin-bottom:4px">🤖 ИИ-Аналитик v19.1 (Gemini через прокси Код.gs)</strong>
  <div class="hint" style="margin-bottom:10px">Укажите URL веб-приложения из <strong>DrebSync_Kod_v19.js</strong> (/exec) — сводка, чат, разбор категорий и сканер чеков работают с телефона без VPN.</div>
  <div class="field">
  <label class="field-lbl"><span>URL прокси Код.gs (Веб-приложение /exec)</span></label>
@@ -17365,7 +17424,7 @@
  const respSec = nav && nav.responseEnd ? (nav.responseEnd / 1000).toFixed(2) : "?";
  const jsSec = (performance.now() / 1000).toFixed(2);
  const swTag = (navigator.serviceWorker && navigator.serviceWorker.controller) ? "SW" : "нет-SW";
- diagEl.textContent = `v19.0 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
+ diagEl.textContent = `v19.1 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
  const nBtn = document.getElementById("btnAuthNativeSettings");
  if (nBtn && hasNativeApkSettings()) nBtn.style.display = "inline-block";
  }
