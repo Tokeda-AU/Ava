@@ -14,7 +14,7 @@
  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
  <link rel="apple-touch-icon" href="./icon-192.png">
  <!-- Firebase SDK загружается асинхронно без блокировки старта -->
- <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=SWmChI7FLQydHTaewBK9SsY5GoE4u5s3SFm8gNTpW0sORzmZr-t8A3fPZJAHPvSTx21upq5hv2bTrmukHxQhJTMG7N4Edyr2iq9Y9ATzer5fMVTi1TBzO2P7MXouzecXs4dta9STMsDF3wcZDYQG4H_ZqNxaBXxKQlmDDR4ECqMWV8GkyrWRwN6MYUVMdpqFCQOHHxRNrRiQAe81LRiGi6pYWLZfuzWIE5UliJk_LnPV7hSESY8dlt2N5_NCRN_0_FDP44j4OzrYLI1nvxI8GEnD4noLSQ0OYAag5YQ9lhmP0oaR1IZB2HGa--piS2aQWFsYytpe0sWf_UMYgCiWdA" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMVptVXlaVGt4TWpFeVpXUXpObVUyTURBd05qWXpNbUZoWlRreVpERmlOVEEzWm1SaVpEZzJZell3TVRZMFlqWVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4X3YxOV8xLmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
+ <style>
  /* ===== Дизайн-токены (Светлая и тёмная финтех-темы) ===== */
  :root {
  --bg: #f1f5f9;
@@ -2431,7 +2431,7 @@
  </div>
  </div>
  <button type="button" class="link-btn" id="btnAuthNativeSettings" style="display:none;margin-top:6px">🔧 Настройки Android APK</button>
- <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v19.1</div>
+ <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v19.2</div>
  </div>
  </div>
 
@@ -2554,11 +2554,11 @@
  </div>
  </div>
 
- <!-- ===== МОДАЛКА: ИИ-АНАЛИТИК v19.1 (СВОДКА, ГРАФИКИ, КАЛЬКУЛЯТОРЫ, ЧАТ, ИНСТРУМЕНТЫ, ВВОД) ===== -->
+ <!-- ===== МОДАЛКА: ИИ-АНАЛИТИК v19.2 (СВОДКА, ГРАФИКИ, КАЛЬКУЛЯТОРЫ, ЧАТ, ИНСТРУМЕНТЫ, ВВОД) ===== -->
  <div class="modal-bg" id="aiSummaryModal">
  <div class="modal-card ai-modal-card">
  <div class="modal-head" style="margin-bottom:8px">
- <h3 style="font-size:0.98rem;font-weight:800">🤖 ИИ-Аналитик <span class="badge b-blue" style="margin-left:4px">v19.1</span></h3>
+ <h3 style="font-size:0.98rem;font-weight:800">🤖 ИИ-Аналитик <span class="badge b-blue" style="margin-left:4px">v19.2</span></h3>
  <div style="display:flex;gap:5px;align-items:center">
  <button type="button" class="btn btn-sm" id="btnAiGoSettings" title="Настройки прокси и модели Gemini">⚙️</button>
  <button type="button" class="btn btn-sm" data-close="aiSummaryModal">✕</button>
@@ -3557,6 +3557,14 @@
  if (famAi && !hasUserPerm("readFamilyIncome")) continue;
  totInc += r.amountRub;
  byMonthMap[mk].inc += r.amountRub;
+ if (!famAi) {
+ const accL = (r.account || "").trim().toLowerCase();
+ const cnL = (r.category || "").trim().toLowerCase();
+ if (cnL !== "умное округление" && (personalNames.has(accL) || /на плюшк|пенци|заначк/i.test(accL + " " + cnL + " " + (r.comment || "")))) {
+ stashAddedReal += r.amountRub;
+ byMonthMap[mk].stash += r.amountRub;
+ }
+ }
  } else if (r.kind === "expense") {
  totExp += r.amountRub;
  byMonthMap[mk].exp += r.amountRub;
@@ -3599,7 +3607,9 @@
  } else if (!fromIsSave && toIsSave) {
  saveNetFlow[tRaw || "Сейв"] = (saveNetFlow[tRaw || "Сейв"] || 0) - r.amountRub;
  }
- if (toIsPers && !fromIsPers) {
+ const trCatL = (r.category || "").trim().toLowerCase();
+ const trByText = /заначк/i.test((r.category || "") + " " + (r.comment || ""));
+ if (trCatL !== "умное округление" && (toIsPers || trByText) && !fromIsPers) {
  stashAddedReal += r.amountRub;
  byMonthMap[mk].stash += r.amountRub;
  }
@@ -3714,20 +3724,29 @@
  const mpObj = getMonthPlanPayouts(s, range.singleMk);
  let planTot = 0, factPlanTot = 0;
  const rows = [];
+ let planStashFact = 0;
+ let hasStashRow = false;
  for (const a of articles) {
  const p = safeNum(a.p6) + safeNum(a.p21);
  const f = (dm.byArt[a.id] && dm.byArt[a.id].sum) || 0;
  const isStashRow = /заначк/i.test(a.name || "");
+ if (isStashRow) {
+ hasStashRow = true;
+ planStashFact += f;
+ }
  planTot += p;
  factPlanTot += f;
  if (p > 0 || f > 0) {
  rows.push({
  id: a.id, name: a.name, plan: p,
- fact: isStashRow ? stashAddedReal : f,
- diff: p - (isStashRow ? stashAddedReal : f),
+ fact: f,
+ diff: p - f,
  isStashRow
  });
  }
+ }
+ if (!famAi && hasStashRow) {
+ stashAddedReal = planStashFact;
  }
  // Дневной лимит ТОЛЬКО для текущего месяца!
  let dailyLimitObj = null;
@@ -10903,7 +10922,7 @@
  return;
  }
 
- // ===== ИИ-АНАЛИТИК v19.1: КЛИКИ ПО ВСЕМ 6 ВКЛАДКАМ =====
+ // ===== ИИ-АНАЛИТИК v19.2: КЛИКИ ПО ВСЕМ 6 ВКЛАДКАМ =====
  if (t.id === "btnTopAiSummary" || t.id === "btnMoreAiSummary" || t.id === "btnOpenAiSummary") {
  openAiSummaryModal();
  return;
@@ -13143,7 +13162,7 @@
  window.addEventListener("online", () => { if (cloudUser) { setSyncPill("s-ok", "☁️ Онлайн"); flushPendingOps().catch(() => {}); cloudPushState(); } });
  window.addEventListener("offline", () => setSyncPill("", "☁️ Офлайн"));
 
- // Интерактивные поля, ползунки, фото чека и Enter в чате ИИ-Аналитика v19.1
+ // Интерактивные поля, ползунки, фото чека и Enter в чате ИИ-Аналитика v19.2
  document.addEventListener("change", e => {
  const t = e.target;
  const s = st();
@@ -15192,7 +15211,7 @@
  const ac = s.aiConfig || {};
  return `
  <div class="card">
- <strong style="font-size:0.9rem;display:block;margin-bottom:4px">🤖 ИИ-Аналитик v19.1 (Gemini через прокси Код.gs)</strong>
+ <strong style="font-size:0.9rem;display:block;margin-bottom:4px">🤖 ИИ-Аналитик v19.2 (Gemini через прокси Код.gs)</strong>
  <div class="hint" style="margin-bottom:10px">Укажите URL веб-приложения из <strong>DrebSync_Kod_v19.js</strong> (/exec) — сводка, чат, разбор категорий и сканер чеков работают с телефона без VPN.</div>
  <div class="field">
  <label class="field-lbl"><span>URL прокси Код.gs (Веб-приложение /exec)</span></label>
@@ -17424,7 +17443,7 @@
  const respSec = nav && nav.responseEnd ? (nav.responseEnd / 1000).toFixed(2) : "?";
  const jsSec = (performance.now() / 1000).toFixed(2);
  const swTag = (navigator.serviceWorker && navigator.serviceWorker.controller) ? "SW" : "нет-SW";
- diagEl.textContent = `v19.1 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
+ diagEl.textContent = `v19.2 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
  const nBtn = document.getElementById("btnAuthNativeSettings");
  if (nBtn && hasNativeApkSettings()) nBtn.style.display = "inline-block";
  }
