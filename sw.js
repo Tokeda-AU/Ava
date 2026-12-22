@@ -1,5 +1,5 @@
-// Личная бухгалтерия Service Worker v19.2
-const CACHE_NAME = "lb-pwa-v19-2";
+// Личная бухгалтерия Service Worker v19.3
+const CACHE_NAME = "lb-pwa-v19-3";
 const CDN_CACHE_NAME = "lb-firebase-cdn-v1";
 const HTML_KEY = new URL("./index.html", self.location.href).href;
 const EXTRA_ASSETS = [
@@ -147,4 +147,4 @@ self.addEventListener("fetch", event => {
  )
  );
 });
-// Build: SW v19.2 (stash-fix)
+// Build: SW v19.3

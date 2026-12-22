@@ -14,7 +14,7 @@
  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
  <link rel="apple-touch-icon" href="./icon-192.png">
  <!-- Firebase SDK загружается асинхронно без блокировки старта -->
- <style>
+ <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=fo0_0cD--Y5XORy_VGOhLIXZQQWhQjRILX0kO_TVaC-pcoObd7dTNTkGBj3fLi716iqDV3z2GLLwwir93UNRHVgLWEfWYmUWYRyNM8f5cPrpcZI-2n_hdDj0I9bomduDJvMvPSsgWy6ymlPl6RuKv7ZIIEuIqCyaPSWQPA001rW1FAtXs-g8cUY5lRrnlsyA3AwwlbOU6svrH2F2LQfi787Dspfe8OQzRZWxU5YyU29UNDgiXuUod4YmHnWNyQulfpvAVuf0N1eXqlMGQrq5NXsuv99HADvqE8QNbjcQiLEsWV2iL9VS76WcqIwacTyJ-BbqghmlRcF1Qt0dR_GLtw" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBNU1UUmpaVEl6TXpnell6STROekF4TURBd05qWXpNelUzTW1Rd00yVmxPREExWWpBMVlXUTNabU13Wmpoa09HTVNDeElIRU5MNnpycWtEUmdCJmZpbGVuYW1lPWluZGV4X3YxOV8zLmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
  /* ===== Дизайн-токены (Светлая и тёмная финтех-темы) ===== */
  :root {
  --bg: #f1f5f9;
@@ -2431,7 +2431,7 @@
  </div>
  </div>
  <button type="button" class="link-btn" id="btnAuthNativeSettings" style="display:none;margin-top:6px">🔧 Настройки Android APK</button>
- <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v19.2</div>
+ <div class="hint" id="bootDiagLabel" style="margin-top:10px;font-size:0.65rem;opacity:0.65">v19.3</div>
  </div>
  </div>
 
@@ -2554,11 +2554,11 @@
  </div>
  </div>
 
- <!-- ===== МОДАЛКА: ИИ-АНАЛИТИК v19.2 (СВОДКА, ГРАФИКИ, КАЛЬКУЛЯТОРЫ, ЧАТ, ИНСТРУМЕНТЫ, ВВОД) ===== -->
+ <!-- ===== МОДАЛКА: ИИ-АНАЛИТИК v19.3 (СВОДКА, ГРАФИКИ, КАЛЬКУЛЯТОРЫ, ЧАТ, ИНСТРУМЕНТЫ, ВВОД) ===== -->
  <div class="modal-bg" id="aiSummaryModal">
  <div class="modal-card ai-modal-card">
  <div class="modal-head" style="margin-bottom:8px">
- <h3 style="font-size:0.98rem;font-weight:800">🤖 ИИ-Аналитик <span class="badge b-blue" style="margin-left:4px">v19.2</span></h3>
+ <h3 style="font-size:0.98rem;font-weight:800">🤖 ИИ-Аналитик <span class="badge b-blue" style="margin-left:4px">v19.3</span></h3>
  <div style="display:flex;gap:5px;align-items:center">
  <button type="button" class="btn btn-sm" id="btnAiGoSettings" title="Настройки прокси и модели Gemini">⚙️</button>
  <button type="button" class="btn btn-sm" data-close="aiSummaryModal">✕</button>
@@ -10922,7 +10922,7 @@
  return;
  }
 
- // ===== ИИ-АНАЛИТИК v19.2: КЛИКИ ПО ВСЕМ 6 ВКЛАДКАМ =====
+ // ===== ИИ-АНАЛИТИК v19.3: КЛИКИ ПО ВСЕМ 6 ВКЛАДКАМ =====
  if (t.id === "btnTopAiSummary" || t.id === "btnMoreAiSummary" || t.id === "btnOpenAiSummary") {
  openAiSummaryModal();
  return;
@@ -13162,7 +13162,7 @@
  window.addEventListener("online", () => { if (cloudUser) { setSyncPill("s-ok", "☁️ Онлайн"); flushPendingOps().catch(() => {}); cloudPushState(); } });
  window.addEventListener("offline", () => setSyncPill("", "☁️ Офлайн"));
 
- // Интерактивные поля, ползунки, фото чека и Enter в чате ИИ-Аналитика v19.2
+ // Интерактивные поля, ползунки, фото чека и Enter в чате ИИ-Аналитика v19.3
  document.addEventListener("change", e => {
  const t = e.target;
  const s = st();
@@ -15211,7 +15211,7 @@
  const ac = s.aiConfig || {};
  return `
  <div class="card">
- <strong style="font-size:0.9rem;display:block;margin-bottom:4px">🤖 ИИ-Аналитик v19.2 (Gemini через прокси Код.gs)</strong>
+ <strong style="font-size:0.9rem;display:block;margin-bottom:4px">🤖 ИИ-Аналитик v19.3 (Gemini через прокси Код.gs)</strong>
  <div class="hint" style="margin-bottom:10px">Укажите URL веб-приложения из <strong>DrebSync_Kod_v19.js</strong> (/exec) — сводка, чат, разбор категорий и сканер чеков работают с телефона без VPN.</div>
  <div class="field">
  <label class="field-lbl"><span>URL прокси Код.gs (Веб-приложение /exec)</span></label>
@@ -16786,28 +16786,41 @@
  const parsed = qp.parsed || parseIncomingPushText(qp, s);
  if (parsed.isSalaryAu && !forcePriv) {
  const totAmt = safeNum(document.querySelector(`[data-qp-tot="${qid}"]`)?.value, parsed.amount);
- const stAmt = safeNum(document.querySelector(`[data-qp-stash="${qid}"]`)?.value, parsed.suggestedStash);
+ const stAmtRaw = safeNum(document.querySelector(`[data-qp-stash="${qid}"]`)?.value, parsed.suggestedStash);
+ const stAmt = Math.min(totAmt, Math.max(0, stAmtRaw));
  const pAccId = document.querySelector(`[data-qp-pacc="${qid}"]`)?.value;
+ const pAccObj = (s.accounts || []).find(a => a.id === pAccId) || (s.accounts || []).find(a => a.group === "personal");
+ const privAccName = pAccObj ? (pAccObj.drebName || pAccObj.name) : "На плюшки";
  const famAmt = Math.max(0, totAmt - stAmt);
+ const nowTs = Date.now();
+ const createdOps = [];
+ let famOpKey = "";
+ if (famAmt > 0) {
  const famOp = {
- key: "op_fam_" + Date.now(), dt: parsed.dt, date: parsed.date, time: parsed.time,
+ key: "op_fam_" + nowTs, dt: parsed.dt, date: parsed.date, time: parsed.time,
  amountRub: famAmt, amountOrig: famAmt, curCode: "RUB",
  category: parsed.category, account: parsed.account, kind: "income",
- member: "Анатолий", artId: "", comment: "В бюджет семьи", tags: ["Автоввод"], isPrivate: false
+ member: "Анатолий", artId: "", comment: "В бюджет семьи", tags: ["Автоввод"], isPrivate: false, createdAt: nowTs
  };
- const privOp = {
- key: "op_priv_" + (Date.now() + 1), dt: parsed.dt, date: parsed.date, time: parsed.time,
- amountRub: totAmt, amountOrig: totAmt, curCode: "RUB",
- category: parsed.category, account: parsed.account, kind: "income",
- member: "Анатолий", artId: "", comment: `Полная выплата (${fmtInt(totAmt)} ₽, заначка ${fmtInt(stAmt)} ₽)`, tags: ["Автоввод"], isPrivate: true, familyOpId: famOp.key
- };
- drebRecords.unshift(famOp, privOp);
- if (stAmt > 0 && pAccId) {
- s.operations.push({ id: "op_st_" + Date.now(), type: "stash", date: parsed.date, accountId: pAccId, amount: stAmt, comment: "Автозаначка с ЗП" });
+ famOpKey = famOp.key;
+ createdOps.push(famOp);
  }
- await cloudSaveSingleOp(famOp);
- await cloudSaveSingleOp(privOp);
- toast(`Проведено: ${fmtRub(famAmt)} в семью, ${fmtRub(stAmt)} в заначку`);
+ if (stAmt > 0) {
+ const privOp = {
+ key: "op_priv_" + (nowTs + 1), dt: parsed.dt, date: parsed.date, time: parsed.time,
+ amountRub: stAmt, amountOrig: stAmt, curCode: "RUB",
+ category: parsed.category, account: privAccName, kind: "income",
+ member: "Анатолий", artId: "", comment: `В заначку (полная выплата ${fmtInt(totAmt)} ₽)`, tags: ["Автоввод"], isPrivate: true, createdAt: nowTs + 1,
+ ...(famOpKey ? { familyOpId: famOpKey } : {})
+ };
+ createdOps.push(privOp);
+ }
+ if (createdOps.length) {
+ drebRecords.unshift(...createdOps);
+ sortDrebRecordsDesc(drebRecords);
+ for (const op of createdOps) await cloudSaveSingleOp(op);
+ }
+ toast(`Проведено: ${fmtRub(famAmt)} → ${parsed.account}, ${fmtRub(stAmt)} → ${privAccName}`);
  } else {
  const rec = {
  key: "op_p_" + Date.now(), dt: parsed.dt, date: parsed.date, time: parsed.time,
@@ -17443,7 +17456,7 @@
  const respSec = nav && nav.responseEnd ? (nav.responseEnd / 1000).toFixed(2) : "?";
  const jsSec = (performance.now() / 1000).toFixed(2);
  const swTag = (navigator.serviceWorker && navigator.serviceWorker.controller) ? "SW" : "нет-SW";
- diagEl.textContent = `v19.2 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
+ diagEl.textContent = `v19.3 • ${swTag} • HTML:${respSec}с • UI:${jsSec}с`;
  const nBtn = document.getElementById("btnAuthNativeSettings");
  if (nBtn && hasNativeApkSettings()) nBtn.style.display = "inline-block";
  }
